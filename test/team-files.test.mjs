@@ -131,3 +131,11 @@ import { validateTeam } from '../scripts/lib/team-files.mjs';
 test('the real team notebook and agent files are valid', () => {
   assert.deepEqual(validateTeam(process.cwd()), []);
 });
+
+import { existsSync, readFileSync } from 'node:fs';
+
+test('the Standards Editor agent file exists and is a valid director file', () => {
+  const p = '.claude/agents/ctrlwatch-standards-editor.md';
+  assert.ok(existsSync(p), `${p} is missing`);
+  assert.deepEqual(validateAgentFile(readFileSync(p, 'utf8'), 'ctrlwatch-standards-editor'), []);
+});
