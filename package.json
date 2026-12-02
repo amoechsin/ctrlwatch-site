@@ -27,6 +27,8 @@
     "build:creators": "node scripts/build-creators.mjs",
     "build:search": "node scripts/build-search-index.mjs",
     "verify": "node scripts/verify-pipeline.mjs",
+    "verify:team": "node scripts/verify-team.mjs",
+    "fix:apply": "node scripts/apply-replacements.mjs",
     "ship:issue": "node scripts/ship-issue.mjs",
     "cards": "node scripts/generate-cards.mjs",
     "test": "node --test"

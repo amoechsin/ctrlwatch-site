@@ -125,3 +125,9 @@ test('validateAgentFile rejects write tools, a missing section and a missing cha
 test('validateAgentFile rejects a name that does not match the file', () => {
   assert.match(validateAgentFile(AGENT, 'ctrlwatch-y').join('\n'), /frontmatter name is "ctrlwatch-x"/);
 });
+
+import { validateTeam } from '../scripts/lib/team-files.mjs';
+
+test('the real team notebook and agent files are valid', () => {
+  assert.deepEqual(validateTeam(process.cwd()), []);
+});
