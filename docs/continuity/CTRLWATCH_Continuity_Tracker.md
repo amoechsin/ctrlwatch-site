@@ -332,7 +332,7 @@ NONE — POOL FULLY EXHAUSTED
 - NileRed vs Nile Blue (chemistry siblings)
 - Mrwhosetheboss vs Dave2D (global tech review)
 
-> ⚠️ **REMOVED FROM SAFE LIST (#021): Adam Savage vs Colin Furze — RETIRED UNFOUGHT.** Research for the planned #021 Boss Fight confirmed that the 2020 lawsuit against Adam Savage by his sister Miranda Pacchiana (alleging childhood sexual abuse, filed under New York's Child Victims Act; Savage denied the claims) has **no publicly verifiable resolution** — searches surface only the June/July 2020 filing-and-denial coverage. Under the #020 exurb1a precedent, a celebratory head-to-head spotlight is not editorially defensible while that stands unresolved. The pairing was replaced with Mark Rober vs Stuff Made Here (safe list) and the retirement stated in print (Press Start + Post-Fight). Do NOT re-propose this pairing or feature Savage editorially until the operator resolves the question. **Colin Furze is unaffected** — covered positively in #021 Now Loading (20-year channel anniversary, Top Gear bunker project) and explicitly flagged as a strong future Boss Fight/profile candidate with a new opponent.
+> ⚠️ **ON HOLD (#021): Adam Savage vs Colin Furze — NOT FOUGHT. CORRECTED 2026-12-02 (pre-publish fact-check).** The #021 production run pulled this pairing on the belief that the 2020 lawsuit against Adam Savage by his sister Miranda Pacchiana (alleging childhood sexual abuse, filed under New York's Child Victims Act; Savage denied the claims) had no publicly verifiable resolution. **That belief was wrong:** the case (S.D.N.Y. No. 7:20-cv-05774) was settled and dismissed by court order on 25 May 2021 (Order of Dismissal, Doc. 28 — terms not public, no finding either way). The "unresolved" premise and the exurb1a comparison therefore do not apply, and every mention of the lawsuit was CUT from the #021 issue before publish — nothing about it is in print. The pairing was replaced with Mark Rober vs Stuff Made Here (safe list). Whether Savage/Tested is featured in future, and whether this pairing returns to the safe list, is an OPERATOR decision: do NOT re-propose the pairing and do NOT print anything about the lawsuit until the operator rules. **Colin Furze is unaffected** — covered positively in #021 Now Loading (20-year channel anniversary, Top Gear bunker project) and explicitly flagged as a strong future Boss Fight/profile candidate with a new opponent.
 
 > ⚠️ **REMOVED FROM SAFE LIST (#020): exurb1a vs Like Stories of Old.** Research for #020 surfaced that the 2017 police reports against exurb1a (abuse and sexual-assault allegations by a former collaborator; Dutch prosecutors declined to proceed citing insufficient evidence; no public response from him) are documented and unresolved. A celebratory head-to-head spotlight is not editorially defensible. Do NOT re-propose this pairing. His standing #21 ranking (88) is a separate open editorial question flagged to the operator — see Watch-list.
 
@@ -358,7 +358,7 @@ NONE — POOL FULLY EXHAUSTED
 - ~~Jacob Geller vs Jenny Nicholson~~ ✓ #020
 - ~~Mark Rober vs Stuff Made Here~~ ✓ #021
 - ~~exurb1a vs Like Stories of Old~~ ✗ RETIRED UNFOUGHT #020 — see removal note above; do not re-propose
-- ~~Adam Savage vs Colin Furze~~ ✗ RETIRED UNFOUGHT #021 — see removal note above; do not re-propose as a pairing (Furze individually remains viable)
+- ~~Adam Savage vs Colin Furze~~ ⏸ ON HOLD since #021 (not fought) — see corrected note above; operator decision pending; do not re-propose until then (Furze individually remains viable)
 
 ---
 
@@ -773,13 +773,13 @@ NONE — POOL FULLY EXHAUSTED
 5. In/Frame/Out (~39K, stale figure flagged) — collective short essays on overlooked films; possibly resting — printed honestly as the archive pick ("we can vouch for the shelf, not the schedule"); no titles printed (unverifiable)
 
 ### Issue #021 — The Maker Issue — ✅ REAL RUN #5
-> **🚨 REAL CHANNELS.** Standing decision (2026-07-03) honored a FIFTH time: all five are real channels; counts are secondary-source figures (aggregators / channels' own pages / press), dated where datable, flagged stale where stale — channel pages unreadable in the research environment at press time; tolerances stated in the section intro in machinist's language (Halvorsen letter engages the point directly); operator spot-check advised, same precedent as #019/#020.
+> **🚨 REAL CHANNELS.** Standing decision (2026-07-03) honored a FIFTH time: all five are real channels; counts are secondary-source figures (aggregators / channels' own pages / press), dated where datable, flagged stale where stale — channel pages unreadable in the research environment at press time; tolerances stated in the section intro in machinist's language (Halvorsen letter engages the point directly); operator spot-check advised, same precedent as #019/#020. **Pre-publish fact-check 2026-12-02:** counts refreshed to December 2026 third-party tracker reads; Turn Wright card rewritten in the past tense (trackers list liquidation and farewell uploads); atomic14 Crowd Supply date corrected to 2024–25.
 
-1. Turn Wright Machine Works (~131K, aggregator July 2026) — Keith Fenner's working commercial machine shop (business since 1994), Hackaday-covered since 2013; WAZER sponsorship across part of catalogue disclosed in print; 2026 activity unconfirmed + possible shop relocation flagged — "the back catalogue is the sure thing"
-2. polymatt (~121K on ~33 videos, aggregator July 2026) — retro-tech rescue (1993 IBM ThinkPad Tablet restoration, Hackaday-covered); ~4K subs-per-video ratio — **Yob's Pick**
-3. Artisan Makes (~146K, aggregator, count date unclear) — import mini-lathe home machining; creator unnamed (deliberately — an aggregator misattribution was caught and excluded); method described, titles not printed (unverifiable)
-4. Michael Tessin — Handmade Knives (17.5K+ per own Patreon, undated/likely low) — German-language knifemaking since 2018 — **non-English coverage continuation (German again, joked about in print)**
-5. atomic14 (~27K per creator's own 2023 figure — stalest on the page, flagged) — Chris Greening; ESP32 electronics; 2026 Crowd Supply ZX Spectrum emulator board = current activity signal; the video-to-shipping-hardware loop at hobbyist scale
+1. Turn Wright Machine Works (~130K, third-party tracker Dec 2026) — Keith Fenner's commercial machine shop (business since 1994), Hackaday-covered since 2013; WAZER sponsorship across part of catalogue disclosed in print; tracker listings show a Sept 2026 "Turn Wright Liquidation" video run and an Oct 2026 upload titled "Farewell My Friends" — card written in the past tense, reasons not stated or guessed — "the back catalogue is the sure thing"
+2. polymatt (~131K on ~37 videos, third-party tracker Dec 2026) — retro-tech rescue (1993 IBM ThinkPad Tablet restoration, Hackaday-covered); ~3.5K subs-per-video ratio — **Yob's Pick**
+3. Artisan Makes (~156K, third-party tracker Dec 2026) — small-import-lathe home machining; creator unnamed (deliberately — an aggregator misattribution was caught and excluded); method described, titles not printed (unverifiable)
+4. Michael Tessin — Handmade Knives (~18K, third-party tracker Dec 2026; own Patreon says 17,500+) — German-language knifemaking since 2018 — **non-English coverage continuation (German again, joked about in print)**
+5. atomic14 (~57K, third-party tracker Dec 2026) — Chris Greening; ESP32 electronics; ESP32 ZX Spectrum emulator board via Crowd Supply (2024–25); last listed upload Aug 2026; the video-to-shipping-hardware loop at hobbyist scale
 
 ---
 
@@ -947,7 +947,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 - **Theme feasibility check must surface this constraint at proposal stage for every future issue.**
 
 ### Channels to Monitor / Watch-list
-- **🚨 Adam Savage / Tested — OPERATOR DECISION REQUIRED (raised #021)**: The planned #021 Boss Fight (Savage vs Furze, ex-safe-list) was RETIRED UNFOUGHT after research confirmed the 2020 lawsuit by his sister (childhood sexual-abuse allegations under NY's Child Victims Act; denied by Savage) has no publicly verifiable resolution — only the 2020 filing/denial coverage surfaces. Same policy as exurb1a (#020): no celebratory editorial featuring until resolved; the retirement was stated in print (#021 Press Start + Post-Fight) without sensationalising. Tested has never been reviewed or ranked, so no table action needed. Flagged in the #021 PR and production report.
+- **🚨 Adam Savage / Tested — OPERATOR DECISION REQUIRED (raised #021; CORRECTED 2026-12-02)**: The planned #021 Boss Fight (Savage vs Furze, ex-safe-list) was not fought; the production run believed the 2020 lawsuit by his sister (childhood sexual-abuse allegations under NY's Child Victims Act; denied by Savage) had no publicly verifiable resolution. The pre-publish fact-check found that wrong: the case was settled and dismissed by court order on 25 May 2021 (S.D.N.Y. No. 7:20-cv-05774; terms not public; no finding either way). The exurb1a (#020) policy therefore does not apply on its stated terms, and all mentions were cut from #021 before publish. Operator to decide whether Savage/Tested is eligible for coverage; until then do not feature him and do not print anything about the lawsuit. Tested has never been reviewed or ranked, so no table action needed.
 - **Colin Furze — strong future candidate (flagged #021)**: Unaffected by the above; covered positively in #021 Now Loading (channel turned 20 in Nov 2026; Top Gear-covered bunker project July 2026). A future Boss Fight needs a new opponent, or a standalone Player Profile would be the cleaner vehicle.
 - **Wintergatan (84) — re-evaluation trigger armed (#021)**: If Marble Machine 3 ever completes (or the channel returns to steady cadence), the re-eval "writes itself" per the printed review. Watch for MM3 milestones.
 - **Jomboy Media (85) — DROPPED #021**: Three-issue tenure, Priority 5 displacement at the bottom seat; explicitly not a quality verdict; first dropped channel to out-score the whole 84-tier waiting room; re-entry candidate the moment the maths allows. MLB-equity conflict note (from #019) stays live.
@@ -1981,7 +1981,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 |---------|--------|-------|----------|
 | Mark Rober vs Stuff Made Here | Mark Rober | 89 vs 86 | Engineer-Creator |
 
-*(Re-affirmation fight, #015/#020 precedent — both walked in with standing scores (Rober 89/#13 from #002-era + refresh; SMH 86/#37-held-since-#001) and the scores stand. Rounds: CQ Rober (with the March 2025 Tesla/lidar asterisk "noted in ink"), Consistency DRAW (52–52, "the two best-justified 52s on the platform"), Replay Rober narrowly, Community DRAW (79–78), X-Factor Rober (94–91: translation beats density). Decision: "Stuff Made Here is the conscience of engineering YouTube. Mark Rober is its ambassador." No Top 50 movement from the fight; pairing retired. NOTE: the original pairing Adam Savage vs Colin Furze was RETIRED UNFOUGHT for cause — see the safe-list removal note and Watch-list; policy stated in print in Press Start.)*
+*(Re-affirmation fight, #015/#020 precedent — both walked in with standing scores (Rober 89/#13 from #002-era + refresh; SMH 86/#37-held-since-#001) and the scores stand. Rounds: CQ Rober (with the March 2025 Tesla/lidar asterisk "noted in ink"), Consistency DRAW (52–52, "the two best-justified 52s on the platform"), Replay Rober narrowly, Community DRAW (79–78), X-Factor Rober (94–91: translation beats density). Decision: "Stuff Made Here is the conscience of engineering YouTube. Mark Rober is its ambassador." No Top 50 movement from the fight; pairing retired. NOTE: the originally planned pairing Adam Savage vs Colin Furze was not fought — see the corrected safe-list note and Watch-list; nothing about it is in print (cut in the 2026-12-02 pre-publish fact-check).)*
 
 ### Channel Reviews Added
 | Channel | Score | Verdict | Top 50 | Notes |
@@ -2014,11 +2014,11 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 ### Hidden Levels Added — ✅ REAL RUN #5
 | Channel | Approx Subs | Yob's Pick? |
 |---------|-------------|-------------|
-| Turn Wright Machine Works (working commercial machine shop, Cape Cod) | ~131K (aggregator, Jul 2026) | N |
-| polymatt (retro-tech rescue; ~33 videos — the ratio) | ~121K (aggregator, Jul 2026) | Y |
-| Artisan Makes (import mini-lathe home machining; creator deliberately unnamed) | ~146K (aggregator, date unclear) | N |
-| Michael Tessin — Handmade Knives (German knifemaking) | 17.5K+ (own Patreon, undated/low) | N |
-| atomic14 / Chris Greening (ESP32 electronics → shipping hardware) | ~27K (own 2023 figure, stale) | N |
+| Turn Wright Machine Works (commercial machine shop, Cape Cod; farewell upload listed Oct 2026) | ~130K (tracker, Dec 2026) | N |
+| polymatt (retro-tech rescue; ~37 videos — the ratio) | ~131K (tracker, Dec 2026) | Y |
+| Artisan Makes (import mini-lathe home machining; creator deliberately unnamed) | ~156K (tracker, Dec 2026) | N |
+| Michael Tessin — Handmade Knives (German knifemaking) | ~18K (tracker, Dec 2026) | N |
+| atomic14 / Chris Greening (ESP32 electronics → shipping hardware) | ~57K (tracker, Dec 2026) | N |
 
 *(🚨 All five REAL — standing decision honored a FIFTH time. Counts secondary-source with tolerances stated in print in machinist's language; the Halvorsen letter litigates exactly this and the house holds. Non-English continuation: Michael Tessin, German — second German pick in two issues, joked about in print.)*
 
@@ -2070,7 +2070,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 | Indian regional FOOD run (aspirational, #015) | OUTSTANDING — still owed a food-adjacent issue |
 
 ### Notes & Flags for Future Issues
-- **🚨 Adam Savage / Tested — OPERATOR DECISION PENDING (raised #021).** Savage–Furze retired unfought under the exurb1a precedent (unresolved 2020 allegations, denied, no verifiable resolution found). No celebratory featuring until resolved. Policy stated in print without sensationalising. See Watch-list.
+- **🚨 Adam Savage / Tested — OPERATOR DECISION PENDING (raised #021; CORRECTED 2026-12-02).** Savage–Furze was not fought. The "unresolved allegations" premise was wrong — the 2020 lawsuit was settled and dismissed by court order in May 2021 — and every mention was cut from #021 before publish. Nothing about it is in print. No featuring, and nothing printed about the lawsuit, until the operator rules. See Watch-list.
 - **Colin Furze flagged as a strong future candidate** — profile or new-opponent Boss Fight; 20-year channel anniversary + bunker project covered in #021 Now Loading.
 - **🔒 TAXONOMY FROZEN (#021, binding):** Type 7 + Type 8, final. No Type 9 for any reason. Future frameworks get names, never numbers. DepthCharge arc RESOLVED — five-issue no-ask streak paid off as the invoice-for-restraint; his gatepost standing continues.
 - **Halvorsen's concession streak ENDS at four** (the house holds one on the tolerance/verification distinction). Expect the sixth letter to be the hardest yet; the Loss Column rule stands (prints when the record changes, no schedule).
