@@ -139,3 +139,9 @@ test('the Standards Editor agent file exists and is a valid director file', () =
   assert.ok(existsSync(p), `${p} is missing`);
   assert.deepEqual(validateAgentFile(readFileSync(p, 'utf8'), 'ctrlwatch-standards-editor'), []);
 });
+
+test('the Ops Director agent file exists and is a valid director file', () => {
+  const p = '.claude/agents/ctrlwatch-ops-director.md';
+  assert.ok(existsSync(p), `${p} is missing`);
+  assert.deepEqual(validateAgentFile(readFileSync(p, 'utf8'), 'ctrlwatch-ops-director'), []);
+});
