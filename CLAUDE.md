@@ -314,6 +314,13 @@ For platform/UX improvements layered on the existing site, read `PLATFORM_BRIEF.
 | `ctrlwatch-frontend` | HTML / CSS / Astro implementation |
 | `ctrlwatch-promoter` | Generates per-issue distribution packs (never posts) |
 
+**Director team** (shared rules: `docs/team/README.md`; design: `docs/superpowers/specs/2026-12-02-agent-team-design.md`). Directors check and report; workers and the session make the changes. `/team-review` gives one short list of what needs the owner. `/fact-check-issue pr:<N>` runs before a robot issue PR is merged.
+
+| Director | Checks |
+|---|---|
+| `ctrlwatch-standards-editor` | Facts, legal risk about real people, honest labels |
+| `ctrlwatch-ops-director` | The monthly clock: robots, waiting PRs, open decisions, keys |
+
 **Skills** (each is a folder containing a `SKILL.md` — uppercase filename required for detection on case-sensitive filesystems — plus any optional reference files the skill needs):
 
 | Skill | Purpose | Canonical output |
@@ -341,6 +348,7 @@ All six content-producing skills emit a required SEO/AEO output block (see above
 3. Skills called in order: theme-feasibility → continuity-checker → html-generation + content skills → tracker-update + top50-updater.
 4. Every output file gets the SEO/AEO block.
 5. After the issue: update the tracker, run `npm run ship:issue` (full pipeline + consistency gate), work the printed completion checklist, commit, push.
+6. A robot issue PR is fact-checked with `/fact-check-issue pr:<N>` before the merge.
 
 ---
 
