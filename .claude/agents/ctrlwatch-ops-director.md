@@ -25,13 +25,17 @@ Use read-only commands. These give most of what you need:
 ```bash
 gh pr list --state all --limit 20 --json number,title,state,createdAt,mergedAt,headRefName
 git log -15 --format='%h %ad %an %s' --date=short
+gh pr view <N> --json commits --jq '.commits[] | "\(.committedDate[0:10]) \(.oid[0:7]) \(.messageHeadline)"'
+git log origin/main --format='%ad %h %s' --date=short --grep='^feat(issue-[0-9]*): ship'
 /usr/bin/grep -n -E "number:|date:" src/data/issues.js | tail -8
 /bin/ls marketing/
 printenv GOATCOUNTER_TOKEN | wc -c
 ```
 
-1. **PRs.** Every open PR and its age in days. For the last 3 merged issue PRs, the days from opened to merged. An issue PR is stuck after 5 days.
-2. **The issue.** An issue PR exists by the 2nd of the month. `src/data/issues.js` has one issue for each calendar month; name every month with none.
+Read `docs/team/scorecard.md` before you write. It holds your two numbers and each seat's run log. A fact-check in the Standards Editor's run log is a fact-check on record.
+
+1. **PRs.** Every open PR and its age in days. For the last 3 merged issue PRs, the days from opened to merged. An issue PR is stuck after 5 days. List the commits of each open issue PR: a robot commit on the 1st of a later month is a new run of the same issue in the same PR, and a `fix(issue-NNN)` commit is a fact-check fix.
+2. **The issue.** The robot ran by the 2nd of the month: a new issue PR, or a new robot commit in the open one. One issue goes live in each calendar month. Count by the date of the ship commit on `origin/main`, because the cover date in `src/data/issues.js` runs one month ahead (#020 went live on 2026-10-01 with the cover date "November 2026"). Name every month with no issue live.
 3. **Marketing.** A `marketing/issue-NNN-distribution.md` exists within 3 days of each merge. Say whether its "Visits at 48h" table is filled.
 4. **Open decisions.** Every entry in `docs/team/open-decisions.md` older than 14 days.
 5. **Numbers rhythm.** The date of the last reading in `docs/SEO_SCOREBOARD.md`. It is stuck after 30 days.
