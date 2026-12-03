@@ -61,3 +61,8 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Date: 2026-12-02
 - Decided by: owner
 - Source: session of 2026-12-02; the owner's reference PDF
+
+## D-013 · Issue #021 (PR #3) gets a full fact-check before the merge
+- Date: 2026-12-03
+- Decided by: owner
+- Source: session of 2026-12-03. The Chief of Staff recommended `/fact-check-issue pr:3` as the next step after the merge of PR #4; the owner merged PR #4 and the run followed. Was Q-010. Report: `docs/team/reports/factcheck-021-2026-12-03.md`

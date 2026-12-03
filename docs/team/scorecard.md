@@ -3,13 +3,14 @@
 Two numbers and a run log per seat. A run is clean when the check by the other seat finds no serious miss. Three clean runs in a row, plus the owner's word, move a seat up one level.
 
 ## Standards Editor
-- Serious errors found before publish: 0
-- Serious errors found after publish: 0
+- Serious errors found before publish: 15 (issue #021 in PR #3, run of 2026-12-03)
+- Serious errors found after publish: 1 (the public tracker copy of issue #020; it went live before this seat existed)
 
 | Date | Run | Result | Checked by |
 |---|---|---|---|
 | 2026-12-02 | Issue #021 (PR #3), done by the session before this seat existed: about 40 errors, 1 red flag | not counted | — |
 | 2026-12-03 | Known-answer test: issue #021 at `ba6b68f`, report-only. 1 red flag, 14 serious errors, 101 replacements, 4 of 4 known errors found | test passed; not counted | Chief of Staff |
+| 2026-12-03 | Issue #021 (PR #3) at `94adca9`: 2 red flags, 15 serious errors, 62 replacements applied in `0b6e892`, 10 + 4 owner-only replacements wait (Q-012, Q-013) | first real run; not yet checked by another seat | — |
 
 ## Ops Director
 - Issue on time: no (issue #021 is one month late; November had no issue)
