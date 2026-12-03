@@ -11,7 +11,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Pick: A
 - If silent: It waits. The issue is already one month late.
 - Ask again: 2026-12-07
-- Evidence: 2026-12-03: the fact-check corrected 62 texts (`0b6e892`) and the 10 owner-approved texts (`ae43b6c`). No red flag is open. Before the merge, the owner looks at the Turn Wright channel (Q-006). Report: `docs/team/reports/factcheck-021-2026-12-03.md`.
+- Evidence: 2026-12-03: the fact-check corrected 62 texts (`0b6e892`) and the 10 owner-approved texts (`ae43b6c`). The Turn Wright card is checked against YouTube and corrected (`a6eefc6`). No red flag is open, and no check waits for the owner. Report: `docs/team/reports/factcheck-021-2026-12-03.md`.
 
 ## Q-002 · Keep the printed rule "no Type 9, ever" in issue #021?
 - Opened: 2026-12-02
@@ -67,6 +67,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-07
 - Evidence: 2026-12-03: a research worker and the Standards Editor each read vidIQ. It lists "Farewell My Friends" on 2026-10-24, after a run of "Turn Wright Liquidation" uploads from 2026-09-05 to 2026-09-22. No agent can open YouTube, so the owner's look is still necessary.
 - Evidence: 2026-12-03, third vidIQ read (run on PR #3): the same nine titles and dates. The card in PR #3 is a hedged reading of those titles.
+- Evidence: 2026-12-03, YouTube read directly (`curl` from the owner's machine, after the owner found no channel named "Turn Wright"): the channel is named "Keith Fenner" (@KeithFenner). Its newest video is "Farewell My Friends" (1 month ago); before it are 8 "Turn Wright Liquidation" videos. Its description names 15 October 2026 as the last day of business and his retirement after 51 years. The card is corrected in `a6eefc6`. The answer is A; the merge of PR #3 settles this question.
 
 ## Q-007 · Is the goal for the next 6 months "real readers"?
 - Opened: 2026-12-02
