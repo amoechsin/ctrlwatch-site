@@ -11,7 +11,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Pick: A
 - If silent: It waits. The issue is already one month late.
 - Ask again: 2026-12-07
-- Evidence: 2026-12-03: answer Q-012 first. The fact-check of that date corrected 62 texts (commit `0b6e892`). 2 red flags stay open until the owner answers Q-012 and Q-013. Report: `docs/team/reports/factcheck-021-2026-12-03.md`.
+- Evidence: 2026-12-03: the fact-check corrected 62 texts (`0b6e892`) and the 10 owner-approved texts (`ae43b6c`). No red flag is open. Before the merge, the owner looks at the Turn Wright channel (Q-006). Report: `docs/team/reports/factcheck-021-2026-12-03.md`.
 
 ## Q-002 · Keep the printed rule "no Type 9, ever" in issue #021?
 - Opened: 2026-12-02
@@ -109,28 +109,6 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-07
 - Evidence: the three Consistency scores are argued from upload claims that vidIQ contradicts (read 2026-12-03). A higher score for Wintergatan (84, threshold 85) would change the Top 50.
 - Evidence: 2026-12-03, run on PR #3: the wording is corrected in `0b6e892`; the scores are unchanged. vidIQ lists 5 long videos and 43 Shorts for Simone Giertz from June to December 2026. No source was found for the Troom Troom "hacks don't work" claim; the review now states it as the magazine's own charge.
-
-## Q-012 · Apply the 10 owner-only replacements to PR #3 (list B)?
-- Opened: 2026-12-03
-- Seat: Standards Editor
-- Risk: high
-- A: Yes. The tracker keeps "do not re-propose, operator decision pending" and drops the text about allegations against two real people. The Mark Rober phrase "the sponsor-adjacent lidar supplier" becomes "the lidar supplier's role".
-- B: No. The owner says what the tracker and the Boss Fight print instead.
-- Pick: A
-- If silent: PR #3 stays DO NOT MERGE.
-- Ask again: 2026-12-07
-- Evidence: `docs/team/reports/factcheck-021-2026-12-03.md`, findings 1 and 2. The list matches the text in a dry run, 10 of 10.
-
-## Q-013 · Take the text about allegations out of the live tracker copy of issue #020 now (list C)?
-- Opened: 2026-12-03
-- Seat: Standards Editor
-- Risk: high
-- A: Yes. Apply the 4 replacements to `public/issues/020/CTRLWATCH_Continuity_Tracker_VERIFIED_Post020.md` on `main` and push. The live site changes.
-- B: Wait until PR #3 is merged.
-- Pick: A
-- If silent: The text stays live at the #020 address. It has no primary source.
-- Ask again: 2026-12-07
-- Evidence: `docs/team/reports/factcheck-021-2026-12-03.md`, finding 1. The list matches the text in a dry run, 4 of 4.
 
 ## Q-014 · Stop the public copy of the tracker that goes out with each issue?
 - Opened: 2026-12-03

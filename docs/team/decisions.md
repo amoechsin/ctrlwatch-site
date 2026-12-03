@@ -66,3 +66,13 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Date: 2026-12-03
 - Decided by: owner
 - Source: session of 2026-12-03. The Chief of Staff recommended `/fact-check-issue pr:3` as the next step after the merge of PR #4; the owner merged PR #4 and the run followed. Was Q-010. Report: `docs/team/reports/factcheck-021-2026-12-03.md`
+
+## D-014 · The 10 owner-only replacements of the #021 fact-check are applied to PR #3
+- Date: 2026-12-03
+- Decided by: owner
+- Source: session of 2026-12-03, answer "A". Was Q-012. Commit `ae43b6c` on branch `issue-021`. The tracker keeps its "do not re-propose" notes and no longer describes the legal matters of two real people.
+
+## D-015 · The text about a legal matter is removed from the live tracker copy of issue #020
+- Date: 2026-12-03
+- Decided by: owner
+- Source: session of 2026-12-03, answer "A". Was Q-013. Commit `3084185` on `main`. The live file was read after the deploy: the text is gone.
