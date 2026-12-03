@@ -775,7 +775,7 @@ NONE — POOL FULLY EXHAUSTED
 ### Issue #021 — The Maker Issue — ✅ REAL RUN #5
 > **🚨 REAL CHANNELS.** Standing decision (2026-07-03) honored a FIFTH time: all five are real channels; counts are secondary-source figures (aggregators / channels' own pages / press), dated where datable, flagged stale where stale — channel pages unreadable in the research environment at press time; tolerances stated in the section intro in machinist's language (Halvorsen letter engages the point directly); operator spot-check advised, same precedent as #019/#020. **Pre-publish fact-check 2026-12-02:** counts refreshed to December 2026 third-party tracker reads; Turn Wright card rewritten in the past tense (trackers list liquidation and farewell uploads); atomic14 Crowd Supply date corrected to 2024–25.
 
-1. Turn Wright Machine Works (~130K, third-party tracker Dec 2026) — Keith Fenner's commercial machine shop, Hackaday-covered since 2013; WAZER sponsorship across part of catalogue disclosed in print; tracker listings show a Sept 2026 "Turn Wright Liquidation" video run and an Oct 2026 upload titled "Farewell My Friends" — card written in the past tense, reasons not stated or guessed — "the back catalogue is the sure thing"
+1. Keith Fenner — Turn Wright Machine Works (the YouTube channel is named "Keith Fenner", @KeithFenner; ~130K, third-party tracker Dec 2026) — Keith Fenner's commercial machine shop, Hackaday-covered since 2013; WAZER sponsorship across part of catalogue disclosed in print; tracker listings show a Sept 2026 "Turn Wright Liquidation" video run and an Oct 2026 upload titled "Farewell My Friends" ; channel page checked 2026-12-03: its description names 15 Oct 2026 as the last day of business and his retirement after 51 years — card written in the past tense — "the back catalogue is the sure thing"
 2. polymatt (~131K on ~37 videos, third-party tracker Dec 2026) — retro-tech rescue (1993 IBM ThinkPad Tablet restoration, Hackaday-covered); ~3.5K subs-per-video ratio — **Yob's Pick**
 3. Artisan Makes (~156K, third-party tracker Dec 2026) — small-import-lathe home machining; creator unnamed (deliberately — an aggregator misattribution was caught and excluded); method described, titles not printed (unverifiable)
 4. Michael Tessin — Handmade Knives (~18K, third-party tracker Dec 2026; own Patreon says 17,500+) — German-language knifemaking since 2018 — **non-English coverage continuation (German again, joked about in print)**
@@ -2014,7 +2014,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 ### Hidden Levels Added — ✅ REAL RUN #5
 | Channel | Approx Subs | Yob's Pick? |
 |---------|-------------|-------------|
-| Turn Wright Machine Works (commercial machine shop, Cape Cod; farewell upload listed Oct 2026) | ~130K (tracker, Dec 2026) | N |
+| Keith Fenner — Turn Wright Machine Works (commercial machine shop, Cape Cod; closing, farewell upload Oct 2026) | ~130K (tracker, Dec 2026) | N |
 | polymatt (retro-tech rescue; ~37 videos — the ratio) | ~131K (tracker, Dec 2026) | Y |
 | Artisan Makes (import mini-lathe home machining; creator deliberately unnamed) | ~156K (tracker, Dec 2026) | N |
 | Michael Tessin — Handmade Knives (German knifemaking) | ~18K (tracker, Dec 2026) | N |
