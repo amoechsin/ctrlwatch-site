@@ -322,7 +322,7 @@ NONE — POOL FULLY EXHAUSTED
 - NileRed vs Nile Blue (chemistry siblings)
 - Mrwhosetheboss vs Dave2D (global tech review)
 
-> ⚠️ **REMOVED FROM SAFE LIST (#020): exurb1a vs Like Stories of Old.** Research for #020 surfaced that the 2017 police reports against exurb1a (abuse and sexual-assault allegations by a former collaborator; Dutch prosecutors declined to proceed citing insufficient evidence; no public response from him) are documented and unresolved. A celebratory head-to-head spotlight is not editorially defensible. Do NOT re-propose this pairing. His standing #21 ranking (88) is a separate open editorial question flagged to the operator — see Watch-list.
+> ⚠️ **REMOVED FROM SAFE LIST (#020): exurb1a vs Like Stories of Old.** The reason is an open matter for the operator and is deliberately not repeated here, because this file is published. Do NOT re-propose this pairing. His standing #21 ranking (88) is a separate open editorial question flagged to the operator — see Watch-list.
 
 ### Boss Fight Matchups — USED (DO NOT REPEAT)
 - ~~Dan Carlin vs Joe Rogan~~ ✓ #001
@@ -909,7 +909,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 - **Theme feasibility check must surface this constraint at proposal stage for every future issue.**
 
 ### Channels to Monitor / Watch-list
-- **🚨 exurb1a (88, #21) — OPERATOR DECISION REQUIRED (raised #020)**: Research for the planned #020 Boss Fight surfaced that the 2017 police reports against him (abuse and sexual-assault allegations by a former collaborator, Pieke Roelofs; Dutch prosecutors declined to proceed citing insufficient evidence; no public response from him; never resolved) are documented and persistent. The #020 fight was replaced (Geller vs Jenny) and the safe-list pairing retired unfought. The open question is his standing #21 seat: the drop-criteria precedent is Priority 4 (controversy/ethical concern — MKBHD, #011). NOT acted on autonomously — the magazine has ranked him since #001 and a public de-listing is an operator-level editorial and legal judgment. Flagged in the #020 PR and production report.
+- **🚨 exurb1a (88, #21) — OPERATOR DECISION REQUIRED (raised #020)**: The planned #020 Boss Fight was pulled for a reason that is an open matter for the operator and is deliberately not repeated here. The #020 fight was replaced (Geller vs Jenny) and the safe-list pairing retired unfought. The open question is his standing #21 seat: the drop-criteria precedent is Priority 4 (controversy/ethical concern — MKBHD, #011). NOT acted on autonomously — the magazine has ranked him since #001 and a public de-listing is an operator-level editorial and legal judgment. Flagged in the #020 PR and production report.
 - **Eddy Burback (83)**: Strong stunt-form work; one big upload tier above current floor would push him into Top 50 cleanly. Re-evaluation candidate by #016.
 - **Porta dos Fundos (82)**: Below Top 50 threshold but the magazine's first Brazilian profile and 26M-sub flagship of non-English comedy. Re-evaluation candidate as non-English coverage deepens.
 - **Techmoan**: Dropped at 85 (#012) — displacement injustice flag still active. Re-entry candidate if output justifies.
@@ -1808,7 +1808,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 |---------|--------|-------|----------|
 | Jacob Geller vs Jenny Nicholson | Jacob Geller | 91 vs 91 | Long-Form Video Essay |
 
-*(FIRST ALL-ESSENTIAL BOSS FIGHT in magazine history — a re-affirmation fight, #015 precedent: both keep 91, per-category scores from their existing review frontmatter. The cathedral vs the courtroom. Rounds: CQ draw, Consistency Geller (68–65), Replay draw, Community Nicholson outright, X-Factor Geller by a point (97–96) — level into the final round. Decision: "Jenny Nicholson is the essay's best defence. Jacob Geller is its definition." Quiet errata printed in-round: the Galactic Starcruiser closed ~18 months after opening, not the "twenty months" our #014 review said. No Top 50 movement; pairing retired. NOTE: the original safe-list pairing exurb1a vs Like Stories of Old was RETIRED UNFOUGHT for cause — see the Boss Fight safe-list removal note and Watch-list.)*
+*(FIRST ALL-ESSENTIAL BOSS FIGHT in magazine history — a re-affirmation fight, #015 precedent: both keep 91, per-category scores from their existing review frontmatter. The cathedral vs the courtroom. Rounds: CQ draw, Consistency Geller (68–65), Replay draw, Community Nicholson outright, X-Factor Geller by a point (97–96) — level into the final round. Decision: "Jenny Nicholson is the essay's best defence. Jacob Geller is its definition." Quiet errata printed in-round: the Galactic Starcruiser closed ~18 months after opening, not the "twenty months" our #014 review said. No Top 50 movement; pairing retired. NOTE: the original safe-list pairing exurb1a vs Like Stories of Old was RETIRED UNFOUGHT — see the Boss Fight safe-list removal note and Watch-list.)*
 
 ### Channel Reviews Added
 | Channel | Score | Verdict | Top 50 | Notes |
@@ -1900,7 +1900,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 | Type 9 / new Type proposals | HELD — DepthCharge's no-ask streak reaches FOUR issues; Type 7/8 integrity holds; watch for the payoff letter |
 
 ### Notes & Flags for Future Issues
-- **🚨 exurb1a (88, #21) — OPERATOR DECISION PENDING.** See Watch-list entry (raised #020): documented, unresolved 2017 allegations; the planned Boss Fight was replaced and the pairing retired unfought; the standing ranking is now an open editorial question flagged to the operator in the #020 PR and production report. Do not feature him editorially until resolved.
+- **🚨 exurb1a (88, #21) — OPERATOR DECISION PENDING.** See Watch-list entry (raised #020); the planned Boss Fight was replaced and the pairing retired unfought; the standing ranking is now an open editorial question flagged to the operator in the #020 PR and production report. Do not feature him editorially until resolved.
 - **FIRST REAL READER LETTER now DUE #021 — STILL BINDING/ROLLING.** Fourth honest roll-forward. Gag arc: fruit machine (#018) → unset world record (#019) → "On Receiving No Letters" (#020).
 - **ESSAYISTS Time Capsule category opened; LEGACY POOL NOW MUSIC-ONLY.** Woolf was the last non-music legacy figure. Every future non-music issue MUST open or extend a themed category. The music reserve (Lennon, Joplin, Hendrix, Mitchell) remains protected for a music-adjacent issue.
 - **Halvorsen: four letters, four concessions** (#017 accountability, #018 sourcing, #019 loss column, #020 the Loss Column printed). The ledger is now an occasional in-print fixture — reprint only when the record changes.
