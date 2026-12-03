@@ -1,0 +1,63 @@
+# Decisions made
+
+Settled matters. Robots and directors read this file and build on it. The Chief of Staff adds an entry only with the owner's answer or a merged PR as the source.
+
+## D-001 · Hidden Levels uses real channels only, from issue #017
+- Date: 2026-07-03
+- Decided by: owner
+- Source: continuity tracker, standing decision; CLAUDE.md
+
+## D-002 · Robots are review-first: a robot opens a PR and the owner merges
+- Date: 2026-08-28
+- Decided by: owner
+- Source: session of 2026-08-28
+
+## D-003 · The marketing robot sends outreach email by itself, as editor@ctrl-watch.xyz
+- Date: 2026-09-24
+- Decided by: owner
+- Source: session of 2026-09-24
+
+## D-004 · The About page says that AI drafts and the editor fact-checks and approves
+- Date: 2026-09-24
+- Decided by: owner
+- Source: commit fa6a62e
+
+## D-005 · The team is designed before the look-and-feel redesign
+- Date: 2026-12-02
+- Decided by: owner
+- Source: session of 2026-12-02
+
+## D-006 · The team starts as advisors with one coordinator; the end goal is a full handover of ops
+- Date: 2026-12-02
+- Decided by: owner
+- Source: docs/superpowers/specs/2026-12-02-agent-team-design.md, section 1
+
+## D-007 · The team has 8 seats: Chief of Staff, Editor-in-Chief, Standards Editor, Art Director, Lead Architect, Product Director, Chief Marketing Officer, Ops Director
+- Date: 2026-12-02
+- Decided by: owner
+- Source: design, section 4
+
+## D-008 · Models: Standards Editor on fable; Editor-in-Chief, Art Director, Lead Architect and Product Director on opus; Chief Marketing Officer and Ops Director on sonnet
+- Date: 2026-12-02
+- Decided by: owner
+- Source: design, section 4
+
+## D-009 · The ladder has 4 levels; a seat goes up after 3 clean runs, a check by a different seat and the owner's word; one serious miss moves it down
+- Date: 2026-12-02
+- Decided by: owner
+- Source: design, section 6
+
+## D-010 · Runs: team review on demand; issue fact-check each month; alarm check each week
+- Date: 2026-12-02
+- Decided by: owner
+- Source: design, section 7
+
+## D-011 · The team is built in 3 steps, and each seat must pass a known-answer test
+- Date: 2026-12-02
+- Decided by: owner
+- Source: design, sections 12 and 13
+
+## D-012 · The look-and-feel target is Computer + Video Games issue 89, March 1989
+- Date: 2026-12-02
+- Decided by: owner
+- Source: session of 2026-12-02; the owner's reference PDF
