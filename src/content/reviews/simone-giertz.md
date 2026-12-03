@@ -1,7 +1,7 @@
 ---
 channel: Simone Giertz
 creator: Simone Giertz
-dateline: "~2.8M subs (third-party, 2026) · invention / product design · sparse but alive"
+dateline: "~2.9M subs (third-party tracker, Dec 2026) · invention / product design · active"
 genre: Invention / Product Design
 axes:
   contentQuality: 90
@@ -35,7 +35,7 @@ The X-Factor at 93 is the persona the whole arc built: the inventor whose author
 
 #### Where It Falls Short
 
-The Consistency at 62 is the honest cost of the pivot. A product company eats the calendar: the uploads have thinned, and the channel is now the shop window of a studio whose main work happens off-camera, in tooling and freight and customer emails. That is a reasonable life decision and a real subscription cost, and the rubric prices what a subscriber can rely on, not what a founder can justify. There is also a subtler trade: the shitty-robot era had a lunatic freedom the product era, with real money and real customers on the table, visibly cannot afford. The channel is wiser now. It is occasionally, and we say this with love, less fun.
+The Consistency at 62 is the honest cost of the pivot. A product company eats the calendar: on one tracker's listing for the second half of 2026 the long builds come about monthly, with product Shorts in between, and the channel is now the shop window of a studio whose main work happens off-camera, in tooling and freight and customer emails. That is a reasonable life decision and a real subscription cost, and the rubric prices what a subscriber can rely on, not what a founder can justify. There is also a subtler trade: the shitty-robot era had a lunatic freedom the product era, with real money and real customers on the table, visibly cannot afford. The channel is wiser now. It is occasionally, and we say this with love, less fun.
 
 **The verdict.** EXCELLENT, 87, and a [Top 50](/top50/) seat at NEW #30 — the first new entry since hbomberguy in #020. The maker genre's standard arc runs from obscurity to competence porn. Giertz ran the arc backwards: she started with failure, showed every working, and made the competence the twist. In an issue about what the camera does to the workshop, she is the control group — the builder the camera made more honest, not less.
 

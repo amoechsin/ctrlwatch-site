@@ -1,7 +1,7 @@
 ---
 channel: Grandpa Amu (阿木爷爷)
 creator: Wang Dewen
-dateline: "Chinese-language · ~2M+ subs (third-party, mid-2025) · traditional joinery, no narration"
+dateline: "Chinese-language · ~2.3M subs (third-party tracker, Dec 2026) · traditional joinery, no narration"
 genre: Traditional Woodworking / Craft
 axes:
   contentQuality: 90
@@ -25,9 +25,9 @@ The most-watched video on this channel is an old man building a wooden arch brid
 
 #### What It Does
 
-The man is Wang Dewen, a carpenter from Shandong province — coverage when he went viral in 2020 put him in his early sixties — working in the mortise-and-tenon tradition, the interlocking joinery that held up Chinese temples and furniture for millennia before the nail got cheap. The channel is a family operation: his son, an animator by trade, films and edits, and the pair built a large audience on China's own platforms before the YouTube channel carried the work outward — past a million subscribers within months of international attention in 2020, and roughly two million-plus on mid-2025 third-party figures, which is the most recent count we could corroborate. The signature works are the bridge; the Luban stool, a folding seat cut from a single block of wood, no fasteners, named for the ancient master carpenter every Chinese woodworker descends from; and a steady line of wooden toys engineered for his grandson, which is the detail that tells you what the channel actually is. Not a brand. A grandfather, documented.
+The man is Wang Dewen, a carpenter from Shandong province — coverage when he went viral in 2020 put him in his early sixties — working in the mortise-and-tenon tradition, the interlocking joinery that held up Chinese temples and furniture for millennia before the nail got cheap. The channel is a family operation: his son, an animator by trade, films and edits, and the pair built a large audience on China's own platforms before the YouTube channel carried the work outward — past a million subscribers within months of international attention in 2020, and about 2.3 million on a December 2026 third-party tracker read. The signature works are the bridge; the Luban stool, a folding seat cut from a single block of wood, no fasteners, named for the ancient master carpenter every Chinese woodworker descends from; and a steady line of wooden toys engineered for his grandson, which is the detail that tells you what the channel actually is. Not a brand. A grandfather, documented.
 
-One disclosure, in the house style: we could not verify the channel's upload cadence into 2026 to our standard, and this profile grades the archive, not a schedule. The Every Frame a Painting precedent applies — the archive does not decay.
+One disclosure, in the house style: this profile grades the archive, not a schedule, and we scored it without confirming the upload cadence; a third-party tracker has since shown the channel still posting in December 2026. The Every Frame a Painting precedent applies — the archive does not decay.
 
 #### What It Does Extraordinarily Well
 
@@ -37,7 +37,7 @@ The Content Quality at 90 is the craft itself, which is not YouTube-good but gen
 
 #### Where It Falls Short
 
-The Consistency at 58 prices two honest uncertainties: a cadence we could not confirm at press time, and the structural fact that the channel's pipeline is one family — one craftsman of around seventy and one son with a camera — with everything that implies about fragility. The Community at 78 is the cost of the format's virtue: a wordless channel cannot really converse, and the relationship runs one way, admiration inward, nothing back. And a fair critical note: the channel shows mastery but not method. You cannot learn joinery here; you can only learn that joinery exists. That is a choice, not a failure — but a viewer who wants the *how* will need a different teacher.
+The Consistency at 58 prices two honest uncertainties: a cadence we scored without confirming, and the structural fact that the channel's pipeline is one family — one craftsman of around seventy and one son with a camera — with everything that implies about fragility. The Community at 78 is the cost of the format's virtue: a wordless channel cannot really converse, and the relationship runs one way, admiration inward, nothing back. And a fair critical note: the channel shows mastery but not method. You cannot learn joinery here; you can only learn that joinery exists. That is a choice, not a failure — but a viewer who wants the *how* will need a different teacher.
 
 **The verdict.** EXCELLENT, 82, and no [Top 50](/top50/) seat at a threshold of 85. The standing non-English commitment reaches its eighth consecutive issue and its first Chinese-language channel — after Arabic in #020, another first — and the right reading of the score is the one Karim's letter taught us last issue: the window keeps opening wider, and the discipline stays the same. We print what we verified, flag what we couldn't, and trust the work to carry the rest. It does.
 
