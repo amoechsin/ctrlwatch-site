@@ -76,3 +76,14 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Date: 2026-12-03
 - Decided by: owner
 - Source: session of 2026-12-03, answer "A". Was Q-013. Commit `3084185` on `main`. The live file was read after the deploy: the text is gone.
+
+## D-016 · Issue #021 (THE MAKER ISSUE) is published
+- Date: 2026-12-03
+- Decided by: owner
+- Source: the owner merged PR #3 (merge commit `d34d604`). Was Q-001. The live page was read after the deploy: HTTP 200, the corrected texts are served.
+
+## D-017 · The Hidden Levels card for Keith Fenner (Turn Wright Machine Works) stands as corrected
+- Date: 2026-12-03
+- Decided by: owner
+- Source: the merge of PR #3 settles it. Was Q-006. YouTube was read directly on 2026-12-03: the channel is named "Keith Fenner", the newest video is "Farewell My Friends", and its description names 15 October 2026 as the last day of business. Card corrected in `a6eefc6`.
+

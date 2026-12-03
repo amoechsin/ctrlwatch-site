@@ -2,17 +2,6 @@
 
 Questions that wait for the owner. The Chief of Staff shows at most 5 in a short list: highest risk first, then oldest, then lowest id.
 
-## Q-001 · Merge PR #3 (issue #021, THE MAKER ISSUE)?
-- Opened: 2026-12-02
-- Seat: Ops Director
-- Risk: high
-- A: Merge now. The issue goes live.
-- B: Wait.
-- Pick: A
-- If silent: It waits. The issue is already one month late.
-- Ask again: 2026-12-07
-- Evidence: 2026-12-03: the fact-check corrected 62 texts (`0b6e892`) and the 10 owner-approved texts (`ae43b6c`). The Turn Wright card is checked against YouTube and corrected (`a6eefc6`). No red flag is open, and no check waits for the owner. Report: `docs/team/reports/factcheck-021-2026-12-03.md`.
-
 ## Q-002 · Keep the printed rule "no Type 9, ever" in issue #021?
 - Opened: 2026-12-02
 - Seat: Editor-in-Chief
@@ -56,19 +45,6 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Evidence: 2026-12-03: the Standards Editor read the court's order itself (S.D.N.Y. 20-cv-05774, Doc. 28, dated 2021-05-25): all claims settled, action dismissed. Not checked: the docket after that date.
 - Evidence: 2026-12-03, second read: the Standards Editor also read the notice of removal and the complaint. One phrase of the tracker's description is not in those documents. The tracker's public copy repeats the matter; see Q-012.
 
-## Q-006 · Did Turn Wright Machine Works post a video named "Farewell My Friends"?
-- Opened: 2026-12-02
-- Seat: Standards Editor
-- Risk: high
-- A: Yes, I looked at the channel. The rewritten card is correct.
-- B: No. The card must be fixed.
-- Pick: A
-- If silent: The card stays as rewritten. Its source is tracker sites only.
-- Ask again: 2026-12-07
-- Evidence: 2026-12-03: a research worker and the Standards Editor each read vidIQ. It lists "Farewell My Friends" on 2026-10-24, after a run of "Turn Wright Liquidation" uploads from 2026-09-05 to 2026-09-22. No agent can open YouTube, so the owner's look is still necessary.
-- Evidence: 2026-12-03, third vidIQ read (run on PR #3): the same nine titles and dates. The card in PR #3 is a hedged reading of those titles.
-- Evidence: 2026-12-03, YouTube read directly (`curl` from the owner's machine, after the owner found no channel named "Turn Wright"): the channel is named "Keith Fenner" (@KeithFenner). Its newest video is "Farewell My Friends" (1 month ago); before it are 8 "Turn Wright Liquidation" videos. Its description names 15 October 2026 as the last day of business and his retirement after 51 years. The card is corrected in `a6eefc6`. The answer is A; the merge of PR #3 settles this question.
-
 ## Q-007 · Is the goal for the next 6 months "real readers"?
 - Opened: 2026-12-02
 - Seat: Product Director
@@ -99,17 +75,16 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - If silent: The Product Director and the Chief Marketing Officer report "NOT CHECKED: no key".
 - Ask again: 2026-12-07
 
-## Q-011 · Rescore three Player Profiles of issue #021 before the merge?
+## Q-011 · Rescore three Player Profiles of issue #021 in issue #022?
 - Opened: 2026-12-03
 - Seat: Standards Editor
 - Risk: medium
-- A: Yes. Rescore Consistency for Simone Giertz, Wintergatan and Grandpa Amu on the real upload counts, and find a source for the Troom Troom "hacks don't work" claim.
-- B: No. Correct the wording only, merge, and rescore in #022.
+- A: Yes. Issue #022 re-evaluates Consistency for Simone Giertz (62), Wintergatan (45) and Grandpa Amu (58) on real upload counts, keeps the score history, and finds a source for the Troom Troom "hacks don't work" claim.
+- B: No. The scores stay as printed.
 - Pick: A
-- If silent: B. The scores stay, and the Standards Editor reports both items as open at the next check.
+- If silent: The scores stay. They are argued from upload claims that were wrong at press time; the text of #021 now says so.
 - Ask again: 2026-12-07
-- Evidence: the three Consistency scores are argued from upload claims that vidIQ contradicts (read 2026-12-03). A higher score for Wintergatan (84, threshold 85) would change the Top 50.
-- Evidence: 2026-12-03, run on PR #3: the wording is corrected in `0b6e892`; the scores are unchanged. vidIQ lists 5 long videos and 43 Shorts for Simone Giertz from June to December 2026. No source was found for the Troom Troom "hacks don't work" claim; the review now states it as the magazine's own charge.
+- Evidence: issue #021 went live on 2026-12-03 with the wording corrected and the scores unchanged (`0b6e892`). vidIQ and YouTube reads of 2026-12-03: Giertz 5 long videos and 43 Shorts from June to December 2026; Wintergatan a numbered build series into November 2026; Grandpa Amu an upload on 2026-12-02. A higher score for Wintergatan (84, threshold 85) would change the Top 50.
 
 ## Q-014 · Stop the public copy of the tracker that goes out with each issue?
 - Opened: 2026-12-03

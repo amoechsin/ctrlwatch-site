@@ -13,8 +13,8 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 | 2026-12-03 | Issue #021 (PR #3) at `94adca9`: 2 red flags, 15 serious errors, 62 replacements applied in `0b6e892`; 10 + 4 owner-only replacements applied after the owner's yes (`ae43b6c`, and `3084185` on `main`) | first real run; the owner's own look found 1 miss: a Hidden Levels card named the shop, not the channel (corrected in `a6eefc6`) | owner |
 
 ## Ops Director
-- Issue on time: no (issue #021 is one month late; November had no issue)
-- Age of the oldest waiting PR: 32 days (PR #3 on 2026-12-03)
+- Issue on time: no (issue #021 went live on 2026-12-03, about one month late; November had no issue)
+- Age of the oldest waiting PR: no PR waits (PR #3 was merged on 2026-12-03 after 32 days)
 
 | Date | Run | Result | Checked by |
 |---|---|---|---|
