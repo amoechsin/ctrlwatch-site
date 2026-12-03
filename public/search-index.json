@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-10-01T06:45:59.461Z",
+  "generatedAt": "2026-12-03T19:11:32.574Z",
   "totals": {
-    "total": 310,
-    "issue": 20,
-    "review": 106,
+    "total": 325,
+    "issue": 21,
+    "review": 110,
     "channel": 17,
-    "time-capsule": 115,
-    "boss-fight": 21,
-    "special": 31
+    "time-capsule": 120,
+    "boss-fight": 22,
+    "special": 35
   },
   "entries": [
     {
@@ -149,6 +149,13 @@
       "subtitle": "YouTube invented one literary form of its own: the video essay. We grade the canon — the monarchs, the economics, and the 89 held at the door.",
       "url": "/issues/020/",
       "issueTag": "#020"
+    },
+    {
+      "type": "issue",
+      "title": "THE MAKER ISSUE",
+      "subtitle": "YouTube began in the shed. We grade the workshop — the garage savants, the fabricators, and the builds that exist only for the camera.",
+      "url": "/issues/021/",
+      "issueTag": "#021"
     },
     {
       "type": "review",
@@ -488,6 +495,13 @@
     },
     {
       "type": "review",
+      "title": "Grandpa Amu (阿木爷爷)",
+      "subtitle": "Traditional Woodworking / Craft · 82/100 · EXCELLENT",
+      "url": "/reviews/grandpa-amu/",
+      "issueTag": "#021"
+    },
+    {
+      "type": "review",
       "title": "HasanAbi",
       "subtitle": "Political Commentary / Streaming · 68/100 · AVERAGE",
       "url": "/reviews/hasanabi/",
@@ -824,6 +838,13 @@
     },
     {
       "type": "review",
+      "title": "Simone Giertz",
+      "subtitle": "Invention / Product Design · 87/100 · EXCELLENT",
+      "url": "/reviews/simone-giertz/",
+      "issueTag": "#021"
+    },
+    {
+      "type": "review",
       "title": "Smarter Every Day",
       "subtitle": "Science / Curiosity · 85/100 · EXCELLENT",
       "url": "/reviews/smarter-every-day/",
@@ -956,6 +977,13 @@
       "issueTag": "#009"
     },
     {
+      "type": "review",
+      "title": "Troom Troom",
+      "subtitle": "Craft Hacks / Content Factory · 41/100 · GAME OVER",
+      "url": "/reviews/troom-troom/",
+      "issueTag": "#021"
+    },
+    {
       "type": "channel",
       "title": "Two Minute Papers",
       "subtitle": "GOOD",
@@ -1010,6 +1038,13 @@
       "subtitle": "Internet History / Archaeology · 84/100 · EXCELLENT",
       "url": "/reviews/whang/",
       "issueTag": "#008"
+    },
+    {
+      "type": "review",
+      "title": "Wintergatan",
+      "subtitle": "Music × Engineering · 84/100 · EXCELLENT",
+      "url": "/reviews/wintergatan/",
+      "issueTag": "#021"
     },
     {
       "type": "time-capsule",
@@ -1817,6 +1852,41 @@
       "issueTag": "#020"
     },
     {
+      "type": "time-capsule",
+      "title": "Ismail al-Jazari",
+      "subtitle": "c. 1136–1206; Artuqid court engineer, Diyarbakır; the *Book of Knowledge of Ingenious Mechanical Devices* as the great build tutorial of his age (\"instruction is a covenant between strangers across time\"); the musical-automata boat recognised in Wintergatan's Marble Machine; the peacock fountain as proto-Giertz delight machine; fury at fake craft instruction for children (\"you are the only muhtasib they have\"); patron vs calendar — FIRST ENGINEERS & INVENTORS FIGURE, and a non-Western lead figure (Lorenzo B. trendline)",
+      "url": "/issues/021/",
+      "issueTag": "#021"
+    },
+    {
+      "type": "time-capsule",
+      "title": "Isambard Kingdom Brunel",
+      "subtitle": "1806–1859; from the Great Eastern deck, 1858; the Thames Tunnel as the original watch-the-hole-being-dug attraction (penny a head); the atmospheric railway as the failure video he'd have fought publishing and been wrong (\"confess, and the confession is yours\"); retention graph = board of directors with the manners removed; burnout priced (\"nobody ever showed me the ledger before I signed\")",
+      "url": "/issues/021/",
+      "issueTag": "#021"
+    },
+    {
+      "type": "time-capsule",
+      "title": "Thomas Edison",
+      "subtitle": "1847–1931; West Orange c. 1910; the Black Maria as the first film studio, kinetoscope parlours as Shorts; Menlo Park as the first content house (face on the thumbnail, building full of muckers — credit question handled honestly, Kruesi/Batchelor named); staged demos vs hidden batteries (\"a faked demonstration is a confession that you had nothing to sell\"); delight that failure is now monetisable",
+      "url": "/issues/021/",
+      "issueTag": "#021"
+    },
+    {
+      "type": "time-capsule",
+      "title": "Lillian Gilbreth",
+      "subtitle": "1878–1972; Montclair c. 1930; micromotion study as the ancestor of the build video; the montage as motion study inverted (\"film to conceal and you have built a very beautiful whip\"); fatigue ledger vs retention metrics (\"my method orphaned\"); kitchen work-triangle digression; the only woman in the room, handled with warmth",
+      "url": "/issues/021/",
+      "issueTag": "#021"
+    },
+    {
+      "type": "time-capsule",
+      "title": "Buckminster Fuller",
+      "subtitle": "1895–1983; Carbondale 1967, post-Expo; the Dymaxion Chronofile as the proto-vlog (\"the experiment or the advertisement?\"); ephemeralization vs spectacle inflation (\"Universe keeps patterns, not monuments\"); the Supine Dome as the first published failure; leaky domes confessed; World Game vs the algorithm (\"one inversion of the objective function\")",
+      "url": "/issues/021/",
+      "issueTag": "#021"
+    },
+    {
       "type": "boss-fight",
       "title": "Dan Carlin vs Joe Rogan",
       "subtitle": "Winner: Dan Carlin",
@@ -1962,6 +2032,13 @@
       "subtitle": "Winner: Jacob Geller",
       "url": "/issues/020/",
       "issueTag": "#020"
+    },
+    {
+      "type": "boss-fight",
+      "title": "Mark Rober vs Stuff Made Here",
+      "subtitle": "Winner: Mark Rober",
+      "url": "/issues/021/",
+      "issueTag": "#021"
     },
     {
       "type": "special",
@@ -2158,6 +2235,34 @@
       "subtitle": "A Channel of One's Own — the essay economy: Woolf's money-and-a-room thesis mapped onto the video essay's funding reality (Patreon patronage, Nebula's creator-owned structure, the runtime drift as economics, the patron-first release pattern, the form auditing itself via the Dec 2023 plagiarism reckoning kept consistent with #018)",
       "url": "/issues/020/",
       "issueTag": "#020"
+    },
+    {
+      "type": "special",
+      "title": "Fabrication",
+      "subtitle": "Fabrication — the two meanings of making it: the fake-build economy anatomised (the Cambodian \"primitive\"-build fakery per Coconuts' 2019 reporting + takedowns and later coverage (Boing Boing, Pool Magazine)",
+      "url": "/issues/021/",
+      "issueTag": "#021"
+    },
+    {
+      "type": "special",
+      "title": "the arithmetic of why the fake is the algorithm's preferred shape",
+      "subtitle": "",
+      "url": "/issues/021/",
+      "issueTag": "#021"
+    },
+    {
+      "type": "special",
+      "title": "the camera as a client of the build",
+      "subtitle": "",
+      "url": "/issues/021/",
+      "issueTag": "#021"
+    },
+    {
+      "type": "special",
+      "title": "the magazine's own fiction-to-real Hidden Levels arc claimed as standing)",
+      "subtitle": "the magazine's own fiction-to-real Hidden Levels arc claimed as standing) — closing on the counterfeit-proof thing: the long, documented, consequential failure as the maker economy's proof-of-work",
+      "url": "/issues/021/",
+      "issueTag": "#021"
     },
     {
       "type": "special",

@@ -288,4 +288,15 @@ export const issues = [
     rating: null,
     published: true,
   },
+  {
+    slug: '021',
+    number: '#021',
+    date: 'December 2026',
+    title: 'THE MAKER ISSUE',
+    subtitle: 'YouTube began in the shed. We grade the workshop — the garage savants, the fabricators, and the builds that exist only for the camera.',
+    coverColor: '#FF6B00',
+    tag: 'MAKER',
+    rating: null,
+    published: true,
+  },
 ];

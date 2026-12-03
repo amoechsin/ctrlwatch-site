@@ -1,7 +1,7 @@
 # CTRL+WATCH — Master Continuity Tracker (VERIFIED)
 
 **Verified From:** Actual HTML files for Issues #001-006; Issues #007-014 from generation records  
-**Last Updated:** November 2026 (Post-Issue #020)  
+**Last Updated:** December 2026 (Post-Issue #021)  
 **Purpose:** Track all content to prevent repetition and maintain narrative continuity.
 
 ---
@@ -51,6 +51,7 @@ These duplicates should be noted in editorial continuity. Going forward, maintai
 | #018 | The History Issue | public/issues/018/index.html |
 | #019 | The Competition Issue | public/issues/019/index.html |
 | #020 | The Essay Issue | public/issues/020/index.html |
+| #021 | The Maker Issue | public/issues/021/index.html |
 
 **Note:** Two versions of Issue #004 exist (Spectacle and Craft). Decide which is canonical or treat as #004A and #004B.
 
@@ -227,6 +228,15 @@ These duplicates should be noted in editorial continuity. Going forward, maintai
 
 *(5-figure slate. Opens the ESSAYISTS category — the SIXTH consecutive new-category open. Woolf is the first legacy draw since Turing (#017) and the LAST Arts/Literature figure — that pool is now ZERO. Legacy pool now: the 4-figure music reserve ONLY (Lennon, Joplin, Hendrix, Mitchell — music-adjacent issues only). Essayists shelf runway remains deep: William Hazlitt, Ralph Waldo Emerson, Charles Lamb, Joan Didion (handle recent deaths with care), James Thurber, Lu Xun, Natsume Sōseki, Jonathan Swift, Samuel Johnson.)*
 
+### Issue #021 — The Maker Issue
+1. Ismail al-Jazari — c. 1136–1206; Artuqid court engineer, Diyarbakır; the *Book of Knowledge of Ingenious Mechanical Devices* as the great build tutorial of his age ("instruction is a covenant between strangers across time"); the musical-automata boat recognised in Wintergatan's Marble Machine; the peacock fountain as proto-Giertz delight machine; fury at fake craft instruction for children ("you are the only muhtasib they have"); patron vs calendar — FIRST ENGINEERS & INVENTORS FIGURE, and a non-Western lead figure (Lorenzo B. trendline)
+2. Isambard Kingdom Brunel — 1806–1859; from the Great Eastern deck, 1858; the Thames Tunnel as the original watch-the-hole-being-dug attraction (penny a head); the atmospheric railway as the failure video he'd have fought publishing and been wrong ("confess, and the confession is yours"); retention graph = board of directors with the manners removed; burnout priced ("nobody ever showed me the ledger before I signed")
+3. Thomas Edison — 1847–1931; West Orange c. 1910; the Black Maria as the first film studio, kinetoscope parlours as Shorts; Menlo Park as the first content house (face on the thumbnail, building full of muckers — credit question handled honestly, Kruesi/Batchelor named); staged demos vs hidden batteries ("a faked demonstration is a confession that you had nothing to sell"); delight that failure is now monetisable
+4. Lillian Gilbreth — 1878–1972; Montclair c. 1930; micromotion study as the ancestor of the build video; the montage as motion study inverted ("film to conceal and you have built a very beautiful whip"); fatigue ledger vs retention metrics ("my method orphaned"); kitchen work-triangle digression; the only woman in the room, handled with warmth
+5. Buckminster Fuller — 1895–1983; Carbondale 1967, post-Expo; the Dymaxion Chronofile as the proto-vlog ("the experiment or the advertisement?"); ephemeralization vs spectacle inflation ("Universe keeps patterns, not monuments"); the Supine Dome as the first published failure; leaky domes confessed; World Game vs the algorithm ("one inversion of the objective function")
+
+*(5-figure slate. Opens the ENGINEERS & INVENTORS category — the SEVENTH consecutive new-category open. Legacy pool UNTOUCHED: 4-figure music reserve ONLY. Shelf runway remains deep: James Watt, George Stephenson, Nikola Tesla is USED (#004S), the Wright brothers, Soichiro Honda, George Washington Carver, Zhang Heng, Mimar Sinan, Fazlur Rahman Khan, Hedy Lamarr is USED (#012), Emily Warren Roebling, al-Jazari's Banū Mūsā predecessors. Al-Jazari doubles as non-Western progress on the Lorenzo B. "Rome problem" seed.)*
+
 ---
 
 ## TIME CAPSULE — SAFE TO USE (Never Interviewed)
@@ -315,14 +325,16 @@ NONE — POOL FULLY EXHAUSTED
 | #018 | Johnny Harris vs Vox | Vox | 72 vs 66 | Map Explainer / Visual Journalism |
 | #019 | GothamChess vs agadmator | GothamChess | 83 vs 80 | Chess Content |
 | #020 | Jacob Geller vs Jenny Nicholson | Jacob Geller | 91 vs 91 | Long-Form Video Essay |
+| #021 | Mark Rober vs Stuff Made Here | Mark Rober | 89 vs 86 | Engineer-Creator |
 
 ### Boss Fight Matchups — SAFE TO USE
-- Adam Savage vs Colin Furze
 - Adam Ragusea vs Ethan Chlebowski (cooking science)
 - NileRed vs Nile Blue (chemistry siblings)
 - Mrwhosetheboss vs Dave2D (global tech review)
 
-> ⚠️ **REMOVED FROM SAFE LIST (#020): exurb1a vs Like Stories of Old.** Research for #020 surfaced that the 2017 police reports against exurb1a (abuse and sexual-assault allegations by a former collaborator; Dutch prosecutors declined to proceed citing insufficient evidence; no public response from him) are documented and unresolved. A celebratory head-to-head spotlight is not editorially defensible. Do NOT re-propose this pairing. His standing #21 ranking (88) is a separate open editorial question flagged to the operator — see Watch-list.
+> ⚠️ **ON HOLD (#021): Adam Savage vs Colin Furze — NOT FOUGHT. CORRECTED 2026-12-02 (pre-publish fact-check).** The #021 production run pulled this pairing on a research error, which the pre-publish fact-check corrected; every mention was CUT from the #021 issue before publish. The record is kept under Q-005 in docs/team/ and is deliberately not repeated here, because a copy of this file is published with each issue. The pairing was replaced with Mark Rober vs Stuff Made Here (safe list). Whether Savage/Tested is featured in future, and whether this pairing returns to the safe list, is an OPERATOR decision: do NOT re-propose the pairing and do NOT print anything about the matter until the operator rules. **Colin Furze is unaffected** — covered positively in #021 Now Loading (20-year channel anniversary, Top Gear bunker project) and explicitly flagged as a strong future Boss Fight/profile candidate with a new opponent.
+
+> ⚠️ **REMOVED FROM SAFE LIST (#020): exurb1a vs Like Stories of Old.** The reason is an open matter for the operator (Q-004 in docs/team/) and is deliberately not repeated here, because a copy of this file is published with each issue. Do NOT re-propose this pairing. His standing #21 ranking (88) is a separate open editorial question flagged to the operator — see Watch-list.
 
 ### Boss Fight Matchups — USED (DO NOT REPEAT)
 - ~~Dan Carlin vs Joe Rogan~~ ✓ #001
@@ -344,7 +356,9 @@ NONE — POOL FULLY EXHAUSTED
 - ~~Johnny Harris vs Vox~~ ✓ #018
 - ~~GothamChess vs agadmator~~ ✓ #019
 - ~~Jacob Geller vs Jenny Nicholson~~ ✓ #020
+- ~~Mark Rober vs Stuff Made Here~~ ✓ #021
 - ~~exurb1a vs Like Stories of Old~~ ✗ RETIRED UNFOUGHT #020 — see removal note above; do not re-propose
+- ~~Adam Savage vs Colin Furze~~ ⏸ ON HOLD since #021 (not fought) — see corrected note above; operator decision pending; do not re-propose until then (Furze individually remains viable)
 
 ---
 
@@ -540,9 +554,17 @@ NONE — POOL FULLY EXHAUSTED
 | F.D Signifier | 84 | EXCELLENT | N/A (below 85) | Pseudonymous; sociological thesis-first Black cultural criticism at 3–4-hour scale (Tyler Perry video Feb 2026); runtime is moat and wall; joins the 84 waiting room (now NINE deep — fullest in history) |
 | Al-Daheeh (الدحيح) 🇪🇬 | 81 | EXCELLENT | N/A (below 85) | Ahmed El-Ghandour; MANDATORY non-English profile — FIRST ARABIC PROFILE IN MAGAZINE HISTORY (honors the #013 Arabic flag); platform-nomad arc (AJ+ → New Media Academy → back to AJ+ April 2026); 2021 boycott controversy covered evenhandedly; verification limits stated in print; does NOT enter |
 
+### Issue #021 — The Maker Issue
+| Channel | Score | Verdict | Top 50 | Notes |
+|---------|-------|---------|--------|-------|
+| Simone Giertz | 87 | EXCELLENT | NEW #30 | Shitty-robots-to-products arc; brain tumor/Truckla/Yetch timeline verified; Laundry Chair Kickstarter (Mar 2026, 16x goal) hedged on shipping; X-Factor 93 vs Historia Civilis 94 tie-break seats her at the 87-tier floor; Consistency 62 (product company eats the calendar) |
+| Wintergatan | 84 | EXCELLENT | N/A (below 85) | Marble Machine (Mar 2016) + the MMX public failure (well over 100 videos, disassembled spring 2022) as the genre's best failure document; MM3 prototype-stage per last verifiable coverage; Consistency 45; makes the waiting room TEN deep; re-eval flagged if MM3 ever completes |
+| Grandpa Amu (阿木爷爷) 🇨🇳 | 82 | EXCELLENT | N/A (below 85) | FIRST CHINESE-LANGUAGE PROFILE IN MAGAZINE HISTORY; mandatory non-English FULFILLED (8th consecutive); Wang Dewen, son-run pipeline; bridge video 40M+ views; cadence not confirmed when scored (a tracker shows posts into Dec 2026) — graded as archive (EFAP precedent), stated in print |
+| Troom Troom | 41 | GAME OVER | N/A | MANDATORY NEGATIVE FULFILLED; craft factory whose crafts, the review charges, are built for the camera rather than the kitchen table (a critic's reading, no published test found); aimed at children; sourcing discipline held (Danny Gonzalez 2018 punchline hedged; 5-Minute Crafts-specific criticisms NOT attributed to it; safety concerns stated as concerns); Consistency 90 = highest number ever inside a GAME OVER; counts on Dec 2026 third-party figures |
+
 ---
 
-## TOP 50 — CURRENT STATE (Post-Issue #020)
+## TOP 50 — CURRENT STATE (Post-Issue #021)
 
 | # | Channel | Score | Genre | Last Movement |
 |---|---------|-------|-------|---------------|
@@ -562,42 +584,44 @@ NONE — POOL FULLY EXHAUSTED
 | 14 | Veritasium | 89 | Science / Education | — |
 | 15 | Vsauce | 89 | Science / Philosophy | — |
 | 16 | Fall of Civilizations | 89 | Narrative History / Documentary | — |
-| 17 | hbomberguy | 89 | Long-Form Video Essay | NEW |
-| 18 | Technology Connections | 88 | Technology / History | ↓1 |
-| 19 | Conan O'Brien / Team Coco | 88 | Comedy / Talk | ↓1 |
-| 20 | Contrapoints | 88 | Political Essay / Trans Studies | ↓1 |
-| 21 | exurb1a | 88 | Philosophy / Existential | ↓1 |
-| 22 | Clickspring | 88 | Clockmaking / Machining | ↓1 |
-| 23 | Game Maker's Toolkit | 88 | Game Design Criticism | ↓1 |
-| 24 | Summoning Salt | 88 | Speedrun History / Documentary | ↓1 |
-| 25 | Internet Historian | 87 | Internet Culture / Documentary | ↓1 |
-| 26 | Theo Von | 87 | Comedy / Podcast | ↓1 |
-| 27 | Good Mythical Morning | 87 | Entertainment / Variety | ↓1 |
-| 28 | Caspian Report | 87 | Geopolitics / Analysis | ↓1 |
-| 29 | Historia Civilis | 87 | Ancient History | ↓1 |
-| 30 | JCS — Criminal Psychology | 86 | True Crime / Analysis | ↓1 |
-| 31 | Tasting History with Max Miller | 86 | History × Cooking | ↓1 |
-| 32 | Breaking Points | 86 | Political Analysis / Podcast | ↓1 |
-| 33 | 12tone | 86 | Music Theory / Analysis | ↓1 |
-| 34 | Like Stories of Old | 86 | Philosophy / Video Essay | ↓1 |
-| 35 | Nerdwriter1 | 86 | Art / Film Analysis | ↓1 |
-| 36 | NileRed | 86 | Chemistry | ↓1 |
-| 37 | Stuff Made Here | 86 | Engineering / Maker | ↓1 |
-| 38 | J. Kenji Lopez-Alt | 86 | Food Science / Cooking | ↓1 |
-| 39 | Scott The Woz | 86 | Retro Gaming / Comedy | ↓1 |
-| 40 | Drew Gooden | 86 | Deadpan Comedy Commentary | ↓1 |
-| 41 | Noclip | 86 | Games Documentary | ↓1 |
-| 42 | Binging with Babish | 85 | Cooking / Entertainment | ↓1 |
-| 43 | Tantacrul | 85 | Music Software / Comedy Essay | ↓1 |
-| 44 | Philosophy Tube | 85 | Political Philosophy / Theatre | ↓1 |
-| 45 | Real Engineering | 85 | Engineering / Education | ↓1 |
-| 46 | Chinese Cooking Demystified | 85 | Regional Chinese Cooking | ↓1 |
-| 47 | The Slow Mo Guys | 85 | Science / Entertainment | ↓1 |
-| 48 | Map Men (Jay and Mark) | 85 | Geography / Comedy | ↓1 |
-| 49 | Smarter Every Day | 85 | Science / Curiosity | ↓1 |
-| 50 | Jomboy Media | 85 | Baseball / Sports Breakdown | — |
+| 17 | hbomberguy | 89 | Long-Form Video Essay | — |
+| 18 | Technology Connections | 88 | Technology / History | — |
+| 19 | Conan O'Brien / Team Coco | 88 | Comedy / Talk | — |
+| 20 | Contrapoints | 88 | Political Essay / Trans Studies | — |
+| 21 | exurb1a | 88 | Philosophy / Existential | — |
+| 22 | Clickspring | 88 | Clockmaking / Machining | — |
+| 23 | Game Maker's Toolkit | 88 | Game Design Criticism | — |
+| 24 | Summoning Salt | 88 | Speedrun History / Documentary | — |
+| 25 | Internet Historian | 87 | Internet Culture / Documentary | — |
+| 26 | Theo Von | 87 | Comedy / Podcast | — |
+| 27 | Good Mythical Morning | 87 | Entertainment / Variety | — |
+| 28 | Caspian Report | 87 | Geopolitics / Analysis | — |
+| 29 | Historia Civilis | 87 | Ancient History | — |
+| 30 | Simone Giertz | 87 | Invention / Product Design | NEW |
+| 31 | JCS — Criminal Psychology | 86 | True Crime / Analysis | ↓1 |
+| 32 | Tasting History with Max Miller | 86 | History × Cooking | ↓1 |
+| 33 | Breaking Points | 86 | Political Analysis / Podcast | ↓1 |
+| 34 | 12tone | 86 | Music Theory / Analysis | ↓1 |
+| 35 | Like Stories of Old | 86 | Philosophy / Video Essay | ↓1 |
+| 36 | Nerdwriter1 | 86 | Art / Film Analysis | ↓1 |
+| 37 | NileRed | 86 | Chemistry | ↓1 |
+| 38 | Stuff Made Here | 86 | Engineering / Maker | ↓1 |
+| 39 | J. Kenji Lopez-Alt | 86 | Food Science / Cooking | ↓1 |
+| 40 | Scott The Woz | 86 | Retro Gaming / Comedy | ↓1 |
+| 41 | Drew Gooden | 86 | Deadpan Comedy Commentary | ↓1 |
+| 42 | Noclip | 86 | Games Documentary | ↓1 |
+| 43 | Binging with Babish | 85 | Cooking / Entertainment | ↓1 |
+| 44 | Tantacrul | 85 | Music Software / Comedy Essay | ↓1 |
+| 45 | Philosophy Tube | 85 | Political Philosophy / Theatre | ↓1 |
+| 46 | Real Engineering | 85 | Engineering / Education | ↓1 |
+| 47 | Chinese Cooking Demystified | 85 | Regional Chinese Cooking | ↓1 |
+| 48 | The Slow Mo Guys | 85 | Science / Entertainment | ↓1 |
+| 49 | Map Men (Jay and Mark) | 85 | Geography / Comedy | ↓1 |
+| 50 | Smarter Every Day | 85 | Science / Curiosity | ↓1 |
 
-**Entry threshold post-#020: holds at 85. One entry (hbomberguy NEW #17 at 89 — the highest new entry since Fall of Civilizations at #16 in #018), one exit: TED-Ed (85) dropped at the bottom of the ten-deep 85-tier on the X-Factor tie-break (institutional voicelessness — a Priority 5 displacement, not a quality verdict; its #013 multilingual re-eval flag stays live). Ranks 1–16 unchanged; old #17–#48 slide exactly one seat; Jomboy Media survives at #50 only because the exit happened one row above him — the #019 "lease, not a deed" warning nearly landed in one issue. The 84-tier waiting room is now NINE deep (Videogamedunkey, Coffeezilla, AI Explained, Whang!, Ryan George, Abroad in Japan, Danny Gonzalez + new this issue Folding Ideas and F.D Signifier) — the fullest in the ranking's history — with GothamChess and Eddy Burback still at 83.**
+**Entry threshold post-#021: holds at 85. One entry (Simone Giertz NEW #30 at 87 — seated at the 87-tier floor on the X-Factor tie-break, Historia Civilis 94 vs 93), one exit: Jomboy Media (85) dropped at the bottom seat — the #019 "lease, not a deed" arc completes after a three-issue tenure; Priority 5 displacement, explicitly not a quality verdict; MLB-equity watch-list note stays live; re-entry candidate. Ranks 1–29 unchanged; old #30–#49 slide exactly one seat. The 84-tier waiting room is now TEN deep (Videogamedunkey, Coffeezilla, AI Explained, Whang!, Ryan George, Abroad in Japan, Danny Gonzalez, Folding Ideas, F.D Signifier + new this issue Wintergatan) — a record for the second consecutive issue — with GothamChess and Eddy Burback still at 83, and Jomboy Media now queuing at 85 from OUTSIDE the table, the first dropped channel to out-score the entire waiting room behind him.**
+
+<!-- superseded post-#020 note retained for history: Entry threshold post-#020: held at 85. One entry (hbomberguy NEW #17 at 89 — the highest new entry since Fall of Civilizations at #16 in #018), one exit: TED-Ed (85) dropped at the bottom of the ten-deep 85-tier on the X-Factor tie-break (institutional voicelessness — a Priority 5 displacement, not a quality verdict; its #013 multilingual re-eval flag stays live). Ranks 1–16 unchanged; old #17–#48 slide exactly one seat; Jomboy Media survives at #50 only because the exit happened one row above him — the #019 "lease, not a deed" warning nearly landed in one issue. The 84-tier waiting room is now NINE deep (Videogamedunkey, Coffeezilla, AI Explained, Whang!, Ryan George, Abroad in Japan, Danny Gonzalez + new this issue Folding Ideas and F.D Signifier) — the fullest in the ranking's history — with GothamChess and Eddy Burback still at 83. -->
 
 ### Notable Movements — Issue #014
 - **Jenny Nicholson**: NEW at #9 (91) — first comedy essayist to hold the 91 ESSENTIAL tier; lowest Consistency in the tier (65)
@@ -658,6 +682,7 @@ NONE — POOL FULLY EXHAUSTED
 | Coffeezilla | #019 | 84 | Displaced after ONE-ISSUE tenure — entered #017 at the threshold, exited when two #019 entries (88/85) emptied the 84-tier; explicitly NOT a quality verdict; re-entry candidate |
 | AI Explained | #019 | 84 | Displaced after ONE-ISSUE tenure — same arithmetic as Coffeezilla; SimpleBench contribution stands; re-entry candidate |
 | TED-Ed | #020 | 85 | Dropped at the bottom of the ten-deep 85-tier on the X-Factor tie-break — institutional breadth without a voice; not a quality verdict; #013 multilingual re-eval flag stays live |
+| Jomboy Media | #021 | 85 | Dropped at the bottom seat after a three-issue tenure — the #019 "lease, not a deed" warning lands; Priority 5 displacement by Simone Giertz's entry, explicitly not a quality verdict; re-entry candidate; MLB-equity conflict note stays on watch-list |
 
 ### All-Time Re-Evaluation Records
 | Channel | Issue | Score Change | Rank Change | Notes |
@@ -747,6 +772,15 @@ NONE — POOL FULLY EXHAUSTED
 4. Allie Meowy (~19K) — game/media essayist; "How Many Times Can You Pee in Heavy Rain?" (182K+ views on a ~19K channel — the ratio is the story); hbomberguy comment attributed to Tufts Daily — **Yob's Pick**
 5. In/Frame/Out (~39K, stale figure flagged) — collective short essays on overlooked films; possibly resting — printed honestly as the archive pick ("we can vouch for the shelf, not the schedule"); no titles printed (unverifiable)
 
+### Issue #021 — The Maker Issue — ✅ REAL RUN #5
+> **🚨 REAL CHANNELS.** Standing decision (2026-07-03) honored a FIFTH time: all five are real channels; counts are secondary-source figures (aggregators / channels' own pages / press), dated where datable, flagged stale where stale — channel pages unreadable in the research environment at press time; tolerances stated in the section intro in machinist's language (Halvorsen letter engages the point directly); operator spot-check advised, same precedent as #019/#020. **Pre-publish fact-check 2026-12-02:** counts refreshed to December 2026 third-party tracker reads; Turn Wright card rewritten in the past tense (trackers list liquidation and farewell uploads); atomic14 Crowd Supply date corrected to 2024–25.
+
+1. Keith Fenner — Turn Wright Machine Works (the YouTube channel is named "Keith Fenner", @KeithFenner; ~130K, third-party tracker Dec 2026) — Keith Fenner's commercial machine shop, Hackaday-covered since 2013; WAZER sponsorship across part of catalogue disclosed in print; tracker listings show a Sept 2026 "Turn Wright Liquidation" video run and an Oct 2026 upload titled "Farewell My Friends" ; channel page checked 2026-12-03: its description names 15 Oct 2026 as the last day of business and his retirement after 51 years — card written in the past tense — "the back catalogue is the sure thing"
+2. polymatt (~131K on ~37 videos, third-party tracker Dec 2026) — retro-tech rescue (1993 IBM ThinkPad Tablet restoration, Hackaday-covered); ~3.5K subs-per-video ratio — **Yob's Pick**
+3. Artisan Makes (~156K, third-party tracker Dec 2026) — small-import-lathe home machining; creator unnamed (deliberately — an aggregator misattribution was caught and excluded); method described, titles not printed (unverifiable)
+4. Michael Tessin — Handmade Knives (~18K, third-party tracker Dec 2026; own Patreon says 17,500+) — German-language knifemaking since 2018 — **non-English coverage continuation (German again, joked about in print)**
+5. atomic14 (~57K, third-party tracker Dec 2026) — Chris Greening; ESP32 electronics; ESP32 ZX Spectrum emulator board via Crowd Supply (2024–25); last listed upload Aug 2026; the video-to-shipping-hardware loop at hobbyist scale
+
 ---
 
 ## SPECIAL FEATURES USED
@@ -773,6 +807,7 @@ NONE — POOL FULLY EXHAUSTED
 | #017 | How a Slop Farm Actually Works — pipeline anatomy of synthetic content (trend-scrape → script → synthetic voice → b-roll → thumbnail A/B → volume); documented mechanics only (The Outline's Ridddle translation-line, Dec 2025 Screen Culture/KH Studio terminations) |
 | #019 | The Esports Winter — how the franchised-league model died (OWL wind-down ~$120M, LCS contraction, LTA one-season merger/dissolution, TSM $10M slot fire-sale vs EG's $33M buy-in, FaZe SPAC $725M→~$15M) and who ate the lunch (La Velada 9M+ concurrent record, Kings League, Sidemen Wembley £4.7M) vs the GDQ counterexample ($2.4M/event, no winter — never financialised) and the sovereign-wealth complication (EWC $71.5M pools, PIF $38B); closes Devraj S.'s #016 esports debt |
 | #020 | A Channel of One's Own — the essay economy: Woolf's money-and-a-room thesis mapped onto the video essay's funding reality (Patreon patronage, Nebula's creator-owned structure, the runtime drift as economics, the patron-first release pattern, the form auditing itself via the Dec 2023 plagiarism reckoning kept consistent with #018) |
+| #021 | Fabrication — the two meanings of making it: the fake-build economy anatomised (the Cambodian "primitive"-build fakery per Coconuts' 2019 reporting + takedowns and later coverage (Boing Boing, Pool Magazine); the arithmetic of why the fake is the algorithm's preferred shape; the camera as a client of the build; the magazine's own fiction-to-real Hidden Levels arc claimed as standing) — closing on the counterfeit-proof thing: the long, documented, consequential failure as the maker economy's proof-of-work |
 | #018 | Who Owns the Past? — four models of the history-explainer economy (Narrators / Factories / Readers / Animators) + the Pipeline Problem (Wikipedia→script→stock maps→synthetic voice, no citations norm on YouTube); the hbomberguy "Plagiarism and You(Tube)" reckoning kept in proportion (Internet Historian "Man in Cave"); the one ask — sources in the description |
 
 ---
@@ -798,6 +833,7 @@ NONE — POOL FULLY EXHAUSTED
 | #018 | PRIMARY SOURCE™ ("spray-on citation, smells like vellum"), THE KEN BURNS EFFECT MACHINE™ ("make any JPEG weep, violin sold separately"), EMPIRE IN A BOX™ ("rises, peaks, declines & falls; +GIBBON MODE"), HINDSIGHT 20/20™ ("goggles that show you it was all inevitable — afterwards") |
 | #019 | THE HIGHLIGHT REEL™ ("your life, with the losses removed"), CLUTCH GENE™ ("the intangible, now in capsule form"), ASTERISK-B-GONE™ ("deep-cleans any record, even that one"), RANKED MODE: LIFE™ ("finally — a number that tells you what you're worth") |
 | #020 | THE VISUAL METAPHOR BUCKET™ (b-roll of chess pieces, marionettes and a goldfish for any argument), PRESTIGE MODE™ (serif fonts, letterbox bars, grey grading, Roman numerals, a lowered voice — gravitas without the sad piano), THE DIGRESSION™ (a 40-minute tangent, sold separately), THE EPIGRAPH ENGINE™ (opens any video with a quotation that almost applies) |
+| #021 | THE MONTAGE MACHINE™ (400 hours of workshop truth in, 40 seconds of acoustic-guitar inevitability out), THE LIVED-IN WORKSHOP™ (heritage sawdust, pegboard ghosts, a grandfather's shed by courier — authenticity as set dressing), PERPETUO™ ENERGY LIBERATOR (the free-energy motor; battery sold separately, and secretly), SAFETY THIRD™ GOGGLES (certified protection, for your forehead) |
 
 ---
 
@@ -818,6 +854,7 @@ NONE — POOL FULLY EXHAUSTED
 | #018 | The Historical-Accuracy Grader (historian became a proofreader); the Laser-Legionary Alternate-History Complex ("what if?" answered with "who knows" over a robot Roman); "The DARK History of [Beloved Thing]" (retroactive-sin, true-crime colonising the past); POV Medieval-Peasant Ambience Slop (the Black Death as lo-fi beats to study to); "Historians Don't Want You to Know" (pseudo-archaeology / ancient-aliens grudge) |
 | #019 | The "[Team] Is In SHAMBLES" rage merchant (daily apocalypse fan channels); the AI-voiced "TRAGIC Story of…" sports doc (slop wave at the stadium); the fabricated trick-shot reel (the genre's logical conclusion); the betting-app "analysis" channel (a tout with a thumbnail); the "Ranking Every…" tier-list mill (standings-shaped content with no argued criteria) |
 | #020 | The plot-recap "essay" (a synopsis in a trench coat); the runtime flex (length as prestige — "longer than The Irishman" as a selling point); the six-minute throat-clear ("in this essay I will…" + three sponsor reads before the thesis); the one-lens mill (every video discovers the same conclusion); the AI profundity mill (synthetic awe over stock nebula footage) |
+| #021 | The free-energy machine (the battery is always in the base); the 24-hour build that wasn't (the stopwatch without the referee); the excavator behind the camera (fake "primitive" builds — counterfeiting other people's proof of work); the tool channel that never makes anything (a showroom with sawdust); the pre-rusted restoration (murdering a new tool slowly enough to film the funeral in reverse) |
 
 ---
 
@@ -844,8 +881,9 @@ NONE — POOL FULLY EXHAUSTED
 | #018 | (none) | — | No dedicated negative Player Profile. Lowest full profile is Kings and Generals (75, GOOD — a positive on-merit verdict). Johnny Harris scores 66 (AVERAGE) but as a BOSS FIGHT loser / #011 re-score re-confirmation, not a standalone negative review. Counter advances to 1. |
 | #019 | Dude Perfect | 58 | MEDIOCRE — "competition with the losing removed"; respect-first negative; mandatory negative FULFILLED on the ~#019/#020 deadline |
 | #020 | (none) | — | No negative review this issue — lowest profile is Al-Daheeh (81, EXCELLENT). Counter advances to 1. |
+| #021 | Troom Troom | 41 | GAME OVER — craft-hack factory; the review charges that its crafts are built for the camera, not the kitchen table; aimed at children; the "empty chair" defence printed in the Save Point; mandatory negative FULFILLED inside the ~#021/#022 window |
 
-**Last negative review:** #019 (Dude Perfect, 58). Counter: 1 issue since last negative. **Next due by ~#021/#022 — treat as MANDATORY by #022, no further deferral.**
+**Last negative review:** #021 (Troom Troom, 41). Counter: RESET. **Next due by ~#023/#024.**
 
 ---
 
@@ -859,7 +897,7 @@ Before generating any new issue, verify:
 - [ ] No channels being re-reviewed unless intentional score update
 - [ ] Top 50 references previous issue's state with movement indicators
 - [ ] Hidden Levels channels haven't appeared before
-- [ ] Negative review counter: last was #019 (Dude Perfect, 58); counter at 1 after #020 carried none; MANDATORY by #022
+- [ ] Negative review counter: last was #021 (Troom Troom, 41); counter RESET; next due ~#023/#024
 - [ ] Yob references maintain continuity with past issues
 - [ ] No duplicate Time Capsule subjects
 - [ ] No repeat retro ad concepts (Depth Unlimited™ retired in all forms)
@@ -880,13 +918,13 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 ## NOTES & FLAGS FOR FUTURE ISSUES
 
 ### Outstanding Editorial Commitments (Made in Print)
-- **Hidden Levels — REAL CHANNELS ONLY, MANDATORY FROM #017**: Standing decision 2026-07-03 (see banner atop HIDDEN LEVELS CHANNELS COVERED). Real, verifiable <200K-sub channels, researched before writing. No exceptions, no fictional entries ever again. ✅ **HONORED #017–#020 (REAL RUN #4 — five verified channels; #020 counts secondary-sourced with uncertainty flagged in print; operator spot-check advised).** Standing rule continues every issue.
-- **Non-English Player Profile — MANDATORY EVERY ISSUE**: Binding commitment made in #013, honoured #014 (Porta dos Fundos), #015 (Doña Ángela, 80), #016 (Choque de Cultura, 82), #017 (Dot CSV, Spanish, 81), #018 (Nota Bene, French, 82), #019 (Ibai Llanos, Spanish, 81), and ✅ **FULFILLED #020 (Al-Daheeh / Ahmed El-Ghandour, Arabic, EXCELLENT 81 — FIRST ARABIC PROFILE IN MAGAZINE HISTORY; also discharges the #013 Hidden Levels "Arabic channel" flag at full-profile scale).** Must continue every issue. No skips. Next: #021.
-- **Mandatory Negative Review**: ✓ FULFILLED #015 (Tasty, 50); ✅ FULFILLED #017 (Ridddle, 38); ✅ **FULFILLED #019 (Dude Perfect, MEDIOCRE 58 — "competition with the losing removed").** Counter RESET. Next due by ~#021/#022.
+- **Hidden Levels — REAL CHANNELS ONLY, MANDATORY FROM #017**: Standing decision 2026-07-03 (see banner atop HIDDEN LEVELS CHANNELS COVERED). Real, verifiable <200K-sub channels, researched before writing. No exceptions, no fictional entries ever again. ✅ **HONORED #017–#021 (REAL RUN #5 — five real channels; counts secondary-sourced with tolerances stated in print; operator spot-check advised).** Standing rule continues every issue.
+- **Non-English Player Profile — MANDATORY EVERY ISSUE**: Binding commitment made in #013, honoured #014 (Porta dos Fundos), #015 (Doña Ángela, 80), #016 (Choque de Cultura, 82), #017 (Dot CSV, Spanish, 81), #018 (Nota Bene, French, 82), #019 (Ibai Llanos, Spanish, 81), and ✅ FULFILLED #020 (Al-Daheeh, Arabic, 81 — first Arabic profile), and ✅ **FULFILLED #021 (Grandpa Amu / 阿木爷爷, Wang Dewen, Chinese, EXCELLENT 82 — FIRST CHINESE-LANGUAGE PROFILE IN MAGAZINE HISTORY; eighth consecutive fulfilment).** Must continue every issue. No skips. Next: #022.
+- **Mandatory Negative Review**: ✓ FULFILLED #015 (Tasty, 50); ✅ FULFILLED #017 (Ridddle, 38); ✅ FULFILLED #019 (Dude Perfect, 58); ✅ **FULFILLED #021 (Troom Troom, GAME OVER 41 — "the crafts are made to be filmed").** Counter RESET. Next due by ~#023/#024.
 - **Indian-language AI/education channels — "a proper look, not a token" (NEW, #017 — soft)**: Made in print in Yob's reply to Priya M. in the #017 Save Point — the next time the magazine covers non-English education, Indian-language AI/education channels get a proper look. No hard date. **Distinct from (and additional to) her still-outstanding Indian regional food run promise.**
-- **REAL LETTERS INBOX — FIRST REAL READER LETTER (NEW, #017 — BINDING) → DEFERRED TO #019, STILL BINDING/ROLLING**: yob@ctrl-watch.xyz announced in print in the #017 Save Point; Yob acknowledged in print that all letters to date have been dramatized (per the trust legend). **NOT FULFILLED IN #018 — no genuine reader letter arrived by press time (mailbox verified empty).** The #018 issue handled this HONESTLY rather than faking one: the Save Point intro, the "Pull the Arm" close, and the Now Loading "IN-WORLD · THE INBOX IS OPEN" dispatch all state the promise "stands, un-kept and un-broken" and rolls forward; all five #018 letters remain explicitly dramatized. **NOT FULFILLED IN #019 EITHER — mailbox verified empty again at press time (Gmail checked; only Buttondown subscription confirmations present).** #019 handled it honestly a THIRD time: the Save Point intro keeps stats ("genuine letters received: nil"), the "Set the Record" close reframes the empty inbox as an unset any% world record ("current holder: nobody; current time: infinity"), and the Now Loading dispatch scores it as Yob losing a ranked match to his own spam folder. **NOT FULFILLED IN #020 EITHER — mailbox verified empty a FOURTH time at production time (Gmail checked 2026-10-01; only the 2026-09-24 setup/delivery tests present, no genuine reader mail).** #020 handled it honestly a fourth time: Essay Issue framing — Yob drafting a personal essay, "On Receiving No Letters" ("Montaigne would understand"). **Commitment remains BINDING and ROLLING to #021 — the first genuine letter still prints the moment it exists, badged like a relic.** Running gag arc: fruit machine (#018) → unset world record (#019) → the essay on nothing (#020).
+- **REAL LETTERS INBOX — FIRST REAL READER LETTER (NEW, #017 — BINDING) → DEFERRED TO #019, STILL BINDING/ROLLING**: yob@ctrl-watch.xyz announced in print in the #017 Save Point; Yob acknowledged in print that all letters to date have been dramatized (per the trust legend). **NOT FULFILLED IN #018 — no genuine reader letter arrived by press time (mailbox verified empty).** The #018 issue handled this HONESTLY rather than faking one: the Save Point intro, the "Pull the Arm" close, and the Now Loading "IN-WORLD · THE INBOX IS OPEN" dispatch all state the promise "stands, un-kept and un-broken" and rolls forward; all five #018 letters remain explicitly dramatized. **NOT FULFILLED IN #019 EITHER — mailbox verified empty again at press time (Gmail checked; only Buttondown subscription confirmations present).** #019 handled it honestly a THIRD time: the Save Point intro keeps stats ("genuine letters received: nil"), the "Set the Record" close reframes the empty inbox as an unset any% world record ("current holder: nobody; current time: infinity"), and the Now Loading dispatch scores it as Yob losing a ranked match to his own spam folder. **NOT FULFILLED IN #020 EITHER — mailbox verified empty a FOURTH time at production time (Gmail checked 2026-10-01; only the 2026-09-24 setup/delivery tests present, no genuine reader mail).** #020 handled it honestly a fourth time: Essay Issue framing — Yob drafting a personal essay, "On Receiving No Letters" ("Montaigne would understand"). **NOT FULFILLED IN #021 EITHER — but the inbox is no longer EMPTY: at production time (Gmail checked 2026-12-01) it held 13 pieces of mail, ALL non-reader (cold sales outreach incl. a €29 privacy-policy pitch, Telegram-ads outreach, two Skool community invites, marketing robots, a Buttondown digest, and one phishing attempt dressed as the mail host — senders anonymised in print).** #021 handled it honestly a FIFTH time, Maker Issue framing: Yob built a pneumatic letter-opener and reviewed it (61, AVERAGE — "engineered to a standard its inputs have yet to deserve"); the phishing email received the first GAME OVER ever awarded to an email. **Commitment remains BINDING and ROLLING to #022 — the first genuine letter still prints the moment it exists, badged like a relic.** Running gag arc: fruit machine (#018) → unset world record (#019) → the essay on nothing (#020) → the pneumatic letter-opener and the spam harvest (#021).
 - **Player Profile of channel under 200K subscribers — by #015**: ✓ **FULFILLED #015 — Sohla and Ham (Sohla El-Waylly, ~56K subs, EXCELLENT 83), full Player Profile not Hidden Levels.** Reader K.'s in-print promise CLOSED; the 83 was held one point below the Top 50 threshold on purpose.
-- **Type 8: The Wrapped Confession (DepthCharge framework)**: Adopted in print in #014 Yob's Save Point. Magazine taxonomy now has Type 7 (Collision, #012) and Type 8 (Wrapped Confession, #014). Future issues may build editorial scaffolding around Type 8. **#016 note:** DepthCharge mused on a "gaming collision" Type in the #016 Save Point; Yob deferred to the concepts desk — NO new Type minted. Type 7/8 numbering integrity holds.
+- **Type 8: The Wrapped Confession (DepthCharge framework)**: Adopted in print in #014. **🔒 #021 STANDING DECISION — THE TAXONOMY IS FROZEN.** DepthCharge's five-issue no-ask streak paid off in the #021 Save Point: his "invoice" was a request that the taxonomy STOP at Type 7 (Collision, #012) and Type 8 (Wrapped Confession, #014). Yob paid it in print, in full: **"the taxonomy is complete... There will be no Type 9."** Binding on all future issues — no Type 9 for any theme, reader, or editor; the fence paragraph in #021 is the citable authority, alongside the concept pages. A future framework, if one ever forces itself, gets its own name and its own page — never a Type number.
 - **Indian comedy / Hindi-language Player Profile by #016 or #017**: ✅ **FULFILLED #016 ON-THEME — Total Gaming / Ajju Bhai (Hindi Free Fire gameplay, GOOD 74).** Priya M.'s Hindi-profile promise CLOSED (delivered through a gaming creator on the Gaming Issue).
 - **Choque de Cultura (Brazilian Portuguese)**: Marco T. priority after Porta dos Fundos; was LOCKED for #016. ✅ **FULFILLED #016 (Choque de Cultura, EXCELLENT 82).** Marco T. promise CLOSED. (Hermes e Renato remains a future Brazilian candidate.)
 - **Indian regional FOOD run (NEW, #015 — aspirational)**: STILL OUTSTANDING. In #015 Save Point, Yob told Priya M. that Indian regional food "deserves its own proper run, not a single token slot." **Yob re-committed in the #016 Save Point** — flag for a future food-adjacent issue. Distinct from the (now-closed) Indian-comedy/Hindi promise. Not yet a hard date.
@@ -909,7 +947,12 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 - **Theme feasibility check must surface this constraint at proposal stage for every future issue.**
 
 ### Channels to Monitor / Watch-list
-- **🚨 exurb1a (88, #21) — OPERATOR DECISION REQUIRED (raised #020)**: Research for the planned #020 Boss Fight surfaced that the 2017 police reports against him (abuse and sexual-assault allegations by a former collaborator, Pieke Roelofs; Dutch prosecutors declined to proceed citing insufficient evidence; no public response from him; never resolved) are documented and persistent. The #020 fight was replaced (Geller vs Jenny) and the safe-list pairing retired unfought. The open question is his standing #21 seat: the drop-criteria precedent is Priority 4 (controversy/ethical concern — MKBHD, #011). NOT acted on autonomously — the magazine has ranked him since #001 and a public de-listing is an operator-level editorial and legal judgment. Flagged in the #020 PR and production report.
+- **🚨 Adam Savage / Tested — OPERATOR DECISION REQUIRED (raised #021; CORRECTED 2026-12-02)**: The planned #021 Boss Fight (Savage vs Furze, ex-safe-list) was not fought; the production run pulled it on a research error, which the pre-publish fact-check corrected; all mentions were cut from #021 before publish. The record is kept under Q-005 in docs/team/ and is deliberately not repeated here. Operator to decide whether Savage/Tested is eligible for coverage; until then do not feature him and do not print anything about the matter. Tested has never been reviewed or ranked, so no table action needed.
+- **Colin Furze — strong future candidate (flagged #021)**: Unaffected by the above; covered positively in #021 Now Loading (channel turned 20 in Nov 2026; Top Gear-covered bunker project July 2026). A future Boss Fight needs a new opponent, or a standalone Player Profile would be the cleaner vehicle.
+- **Wintergatan (84) — re-evaluation trigger armed (#021)**: If Marble Machine 3 ever completes (or the channel returns to steady cadence), the re-eval "writes itself" per the printed review. Watch for MM3 milestones.
+- **Jomboy Media (85) — DROPPED #021**: Three-issue tenure, Priority 5 displacement at the bottom seat; explicitly not a quality verdict; first dropped channel to out-score the whole 84-tier waiting room; re-entry candidate the moment the maths allows. MLB-equity conflict note (from #019) stays live.
+- **Simone Giertz (87, #30)**: Laundry Chair shipping (Nov 2026 estimate) unverified at press time — if fulfilment goes badly it becomes a story; if well, it strengthens the video-to-product thesis. Check before #022.
+- **🚨 exurb1a (88, #21) — OPERATOR DECISION REQUIRED (raised #020)**: The planned #020 Boss Fight was pulled for a reason that is an open matter for the operator (Q-004 in docs/team/) and is deliberately not repeated here. The #020 fight was replaced (Geller vs Jenny) and the safe-list pairing retired unfought. The open question is his standing #21 seat: the drop-criteria precedent is Priority 4 (controversy/ethical concern — MKBHD, #011). NOT acted on autonomously — the magazine has ranked him since #001 and a public de-listing is an operator-level editorial and legal judgment. Flagged in the #020 PR and production report.
 - **Eddy Burback (83)**: Strong stunt-form work; one big upload tier above current floor would push him into Top 50 cleanly. Re-evaluation candidate by #016.
 - **Porta dos Fundos (82)**: Below Top 50 threshold but the magazine's first Brazilian profile and 26M-sub flagship of non-English comedy. Re-evaluation candidate as non-English coverage deepens.
 - **Techmoan**: Dropped at 85 (#012) — displacement injustice flag still active. Re-entry candidate if output justifies.
@@ -1808,7 +1851,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 |---------|--------|-------|----------|
 | Jacob Geller vs Jenny Nicholson | Jacob Geller | 91 vs 91 | Long-Form Video Essay |
 
-*(FIRST ALL-ESSENTIAL BOSS FIGHT in magazine history — a re-affirmation fight, #015 precedent: both keep 91, per-category scores from their existing review frontmatter. The cathedral vs the courtroom. Rounds: CQ draw, Consistency Geller (68–65), Replay draw, Community Nicholson outright, X-Factor Geller by a point (97–96) — level into the final round. Decision: "Jenny Nicholson is the essay's best defence. Jacob Geller is its definition." Quiet errata printed in-round: the Galactic Starcruiser closed ~18 months after opening, not the "twenty months" our #014 review said. No Top 50 movement; pairing retired. NOTE: the original safe-list pairing exurb1a vs Like Stories of Old was RETIRED UNFOUGHT for cause — see the Boss Fight safe-list removal note and Watch-list.)*
+*(FIRST ALL-ESSENTIAL BOSS FIGHT in magazine history — a re-affirmation fight, #015 precedent: both keep 91, per-category scores from their existing review frontmatter. The cathedral vs the courtroom. Rounds: CQ draw, Consistency Geller (68–65), Replay draw, Community Nicholson outright, X-Factor Geller by a point (97–96) — level into the final round. Decision: "Jenny Nicholson is the essay's best defence. Jacob Geller is its definition." Quiet errata printed in-round: the Galactic Starcruiser closed ~18 months after opening, not the "twenty months" our #014 review said. No Top 50 movement; pairing retired. NOTE: the original safe-list pairing exurb1a vs Like Stories of Old was RETIRED UNFOUGHT — see the Boss Fight safe-list removal note and Watch-list.)*
 
 ### Channel Reviews Added
 | Channel | Score | Verdict | Top 50 | Notes |
@@ -1900,7 +1943,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 | Type 9 / new Type proposals | HELD — DepthCharge's no-ask streak reaches FOUR issues; Type 7/8 integrity holds; watch for the payoff letter |
 
 ### Notes & Flags for Future Issues
-- **🚨 exurb1a (88, #21) — OPERATOR DECISION PENDING.** See Watch-list entry (raised #020): documented, unresolved 2017 allegations; the planned Boss Fight was replaced and the pairing retired unfought; the standing ranking is now an open editorial question flagged to the operator in the #020 PR and production report. Do not feature him editorially until resolved.
+- **🚨 exurb1a (88, #21) — OPERATOR DECISION PENDING.** See Watch-list entry (raised #020); the planned Boss Fight was replaced and the pairing retired unfought; the standing ranking is now an open editorial question flagged to the operator in the #020 PR and production report. Do not feature him editorially until resolved.
 - **FIRST REAL READER LETTER now DUE #021 — STILL BINDING/ROLLING.** Fourth honest roll-forward. Gag arc: fruit machine (#018) → unset world record (#019) → "On Receiving No Letters" (#020).
 - **ESSAYISTS Time Capsule category opened; LEGACY POOL NOW MUSIC-ONLY.** Woolf was the last non-music legacy figure. Every future non-music issue MUST open or extend a themed category. The music reserve (Lennon, Joplin, Hendrix, Mitchell) remains protected for a music-adjacent issue.
 - **Halvorsen: four letters, four concessions** (#017 accountability, #018 sourcing, #019 loss column, #020 the Loss Column printed). The ledger is now an occasional in-print fixture — reprint only when the record changes.
@@ -1920,4 +1963,129 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 
 ---
 
-*Updated post-Issue #020. Twenty issues complete. Maintain strict no-repeat policy going forward.*
+## CONTINUITY UPDATE — ISSUE #021: THE MAKER ISSUE
+
+### Time Capsule Subjects Added
+| Person | Topics Covered |
+|--------|----------------|
+| Ismail al-Jazari | The great build tutorial of his age (his 1206 book) vs fake craft instruction; the musical-automata boat recognised in the Marble Machine; the peacock fountain as delight-machine; patron vs calendar — FIRST ENGINEERS & INVENTORS FIGURE |
+| Isambard Kingdom Brunel | The Thames Tunnel as the original watch-the-dig attraction; the atmospheric railway as the unpublished failure video ("confess, and the confession is yours"); retention graphs as shareholders; burnout's unshown ledger |
+| Thomas Edison | The Black Maria as the first film studio; Menlo Park as the first content house; credit and the name on the door (Kruesi/Batchelor named); staged demos vs hidden batteries; "film the perspiration" |
+| Lillian Gilbreth | Micromotion study as ancestor of the build video; the montage as her instrument with the loyalty inverted; the missing fatigue ledger in platform metrics; the kitchen as the unstudied workshop |
+| Buckminster Fuller | The Dymaxion Chronofile as proto-vlog; ephemeralization vs spectacle inflation; the Supine Dome and the leaky domes confessed; World Game vs the algorithm's objective function |
+
+*(5-figure slate. Opens ENGINEERS & INVENTORS — the SEVENTH consecutive new-category open. Legacy pool UNTOUCHED: the 4-figure music reserve ONLY. Al-Jazari leads the shelf — non-Western lead figure, logged as Lorenzo B. trendline progress.)*
+
+### Boss Fight Added
+| Matchup | Winner | Score | Category |
+|---------|--------|-------|----------|
+| Mark Rober vs Stuff Made Here | Mark Rober | 89 vs 86 | Engineer-Creator |
+
+*(Re-affirmation fight, #015/#020 precedent — both walked in with standing scores (Rober 89/#13 from #002-era + refresh; SMH 86/#37-held-since-#001) and the scores stand. Rounds: CQ Rober (with the March 2025 Tesla/lidar asterisk "noted in ink"), Consistency DRAW (52–52, "the two best-justified 52s on the platform"), Replay Rober narrowly, Community DRAW (79–78), X-Factor Rober (94–91: translation beats density). Decision: "Stuff Made Here is the conscience of engineering YouTube. Mark Rober is its ambassador." No Top 50 movement from the fight; pairing retired. NOTE: the originally planned pairing Adam Savage vs Colin Furze was not fought — see the corrected safe-list note and Watch-list; nothing about it is in print (cut in the 2026-12-02 pre-publish fact-check).)*
+
+### Channel Reviews Added
+| Channel | Score | Verdict | Top 50 | Notes |
+|---------|-------|---------|--------|-------|
+| Simone Giertz | 87 | EXCELLENT | NEW #30 | Failure-as-apprenticeship arc; tumor/Truckla/Yetch timeline sourced; Laundry Chair (16x-funded, Mar 2026) shipping hedged; 87-tier floor seat on X-Factor tie-break (HC 94 vs 93) |
+| Wintergatan | 84 | EXCELLENT | N/A | The Marble Machine + the MMX failure archive as the genre's best engineering document; Consistency 45; waiting room goes TEN deep; re-eval armed on MM3 completion |
+| Grandpa Amu (阿木爷爷) 🇨🇳 | 82 | EXCELLENT | N/A | FIRST CHINESE-LANGUAGE PROFILE; mandatory non-English fulfilled (8th consecutive); graded as archive, cadence not confirmed when scored |
+| Troom Troom | 41 | GAME OVER | N/A | Mandatory negative FULFILLED; evidence-bounded case (no 5-Minute-Crafts criticisms misattributed; safety stated as concern not verdict); Consistency 90 = highest number ever inside a GAME OVER |
+
+### Boss Fight Channels (scores for Top 50)
+| Channel | Score | Verdict | Top 50 |
+|---------|-------|---------|--------|
+| Mark Rober | 89 | EXCELLENT | holds #13 (no movement) |
+| Stuff Made Here | 86 | EXCELLENT | #37 → #38 (↓1, displacement from the Giertz entry, not the fight) |
+
+### Top 50 — Full Change Log
+**Entries:**
+- Simone Giertz: NEW at #30 (87) — only entry this issue; 87-tier floor by X-Factor tie-break (Historia Civilis 94 vs 93), hbomberguy-precedent seating
+
+**Movements (single-seat displacement from the #30 insertion):**
+- JCS #30→#31, Tasting History #31→#32, Breaking Points #32→#33, 12tone #33→#34, Like Stories of Old #34→#35, Nerdwriter1 #35→#36, NileRed #36→#37, Stuff Made Here #37→#38, J. Kenji López-Alt #38→#39, Scott The Woz #39→#40, Drew Gooden #40→#41, Noclip #41→#42 (all ↓1)
+- Binging with Babish #42→#43, Tantacrul #43→#44, Philosophy Tube #44→#45, Real Engineering #45→#46, Chinese Cooking Demystified #46→#47, The Slow Mo Guys #47→#48, Map Men #48→#49, Smarter Every Day #49→#50 (all ↓1)
+
+**Drops:**
+- Jomboy Media (85): DROPPED — bottom seat, three-issue tenure, Priority 5 displacement; the #019 "lease, not a deed" arc completes; explicitly not a quality verdict; re-entry candidate; now queuing at 85 OUTSIDE a table whose waiting room tops out at 84
+
+**No change (notable):**
+- Ranks 1–29 unchanged (hbomberguy's #17 and the whole top half hold for a second issue)
+
+### Hidden Levels Added — ✅ REAL RUN #5
+| Channel | Approx Subs | Yob's Pick? |
+|---------|-------------|-------------|
+| Keith Fenner — Turn Wright Machine Works (commercial machine shop, Cape Cod; closing, farewell upload Oct 2026) | ~130K (tracker, Dec 2026) | N |
+| polymatt (retro-tech rescue; ~37 videos — the ratio) | ~131K (tracker, Dec 2026) | Y |
+| Artisan Makes (import mini-lathe home machining; creator deliberately unnamed) | ~156K (tracker, Dec 2026) | N |
+| Michael Tessin — Handmade Knives (German knifemaking) | ~18K (tracker, Dec 2026) | N |
+| atomic14 / Chris Greening (ESP32 electronics → shipping hardware) | ~57K (tracker, Dec 2026) | N |
+
+*(🚨 All five REAL — standing decision honored a FIFTH time. Counts secondary-source with tolerances stated in print in machinist's language; the Halvorsen letter litigates exactly this and the house holds. Non-English continuation: Michael Tessin, German — second German pick in two issues, joked about in print.)*
+
+### Special Feature
+- **Title:** Fabrication — the two meanings of making it
+- **Summary:** The fake-build economy anatomised — the documented Cambodian "primitive"-build fakery (Coconuts 2019 + takedowns; later coverage for the fakery), the arithmetic that makes the fake the algorithm's preferred shape, the camera as a client of the build, the magazine's own fiction-to-real Hidden Levels arc claimed as standing — closing on the counterfeit-proof thing: the long, documented, consequential failure as the maker economy's proof-of-work. Deliberately NOT minted as a concept page — an essay argument, not a framework; the taxonomy freeze (see Save Point) made the same point structurally.
+
+### Retro Ads Used
+| Ad Name | Core Concept |
+|---------|-------------|
+| THE MONTAGE MACHINE™ | 400 hours of workshop truth in, 40 seconds of acoustic-guitar inevitability out; doubt removed at the edit point |
+| THE LIVED-IN WORKSHOP™ | Authenticity as set dressing — heritage sawdust, pegboard ghosts, initial-stamped tools, grandfather not included |
+| PERPETUO™ ENERGY LIBERATOR | The free-energy motor; battery sold separately, and secretly; "The Indicated Angle™" |
+| SAFETY THIRD™ GOGGLES | PPE as costume — certified protection for the forehead; fine print tells the fifteen-year-olds the truth |
+
+### Game Over Trends Roasted
+1. The free-energy machine — the battery is always in the base
+2. The 24-hour build that wasn't — speedrunning's stopwatch without speedrunning's referee
+3. The excavator behind the camera — fake "primitive" builds counterfeiting other people's proof of work
+4. The tool channel that never makes anything — a showroom with sawdust
+5. The pre-rusted restoration — a new tool murdered slowly enough to film the funeral in reverse
+
+### Negative Review Tracker Update
+- **Last negative review:** Issue #021 (Troom Troom, 41)
+- **Counter:** RESET — next due by ~#023/#024
+
+### Yob's Save Point — Letter Writers (#021)
+| Writer | Location | Subject | Rating | Outcome |
+|--------|----------|---------|--------|---------|
+| Halvorsen | Tromsø, Norway | FIFTH letter — Hidden Levels counts are "a guess wearing a lab coat"; the warm micrometer | ★★★ (3) | "THE HOUSE HOLDS ONE" — the concession streak ENDS at four: Yob distinguishes verified-real (channels) from stated-tolerance (counts); "±aggregator is a tolerance, declared every issue"; the micrometer line stolen with credit |
+| DepthCharge | Lagos, Nigeria | FIFTH letter — THE INVOICE ARRIVES: his ask is that the taxonomy STOP (no Type 9, ever) | ★★★★★ (5) | "THE INVOICE, PAID IN FULL" — taxonomy FROZEN in print at Type 7/8; the fence paragraph is binding; first five stars ever awarded to an invoice; arc resolved after five issues of bracing |
+| Lorenzo B. | Turin, Italy | SECOND letter — the Rome-problem audit re-run: al-Jazari + Grandpa Amu logged as trendline, "not a tradition" | ★★★★ (4) | "THE AUDIT CONTINUES" — progress acknowledged without self-congratulation; Khmer Empire / Great Zimbabwe cells logged as open; NO promise (house rule holds); "the missing star is in the Khmer cell" |
+| Niamh R. | Galway, Ireland | NEW WRITER — parent of a nine-year-old Troom Troom fan: "grade it as what it is" | ★★★★ (4) | "THE EMPTY CHAIR DEFENCE" — what it IS, is a craft channel, and the promise a craft channel makes; Ryan's World precedent restated: children's attention deserves MORE scrutiny, not less |
+| Brendan W. | Sheffield, England | NEW WRITER — 22-year welder: "you grade the filming of making, not the making; none of you can spot a cold weld" | ★★★★★ (5) | "CHECKED BY A WELDER" — full concession of the format's limit (channels, not chisels; the seat stops where the weld starts) + the counter: honest full-process filming turns the audience into the auditors the desk can't be |
+
+*(Structural note: the first real reader letter did NOT arrive — FIFTH honest roll-forward, but the inbox is no longer empty: 13 pieces at production time (Gmail checked 2026-12-01), all non-reader (sales outreach, community invites, robots, one phishing attempt — senders anonymised in print; the phishing email got the first GAME OVER ever awarded to an email). Maker Issue framing: Yob built and formally reviewed a pneumatic letter-opener (61, AVERAGE). Promise BINDING and ROLLING to #022.)*
+
+### Editorial Commitments — Status Update
+| Commitment | Status |
+|------------|--------|
+| Non-English Player Profile every issue | ✅ FULFILLED #021 (Grandpa Amu, Chinese, EXCELLENT 82 — first Chinese-language profile in magazine history; 8th consecutive) — standing, continues #022 |
+| Hidden Levels — REAL channels only (standing) | ✅ HONORED #021 — REAL RUN #5; tolerances stated in print; operator spot-check advised |
+| Mandatory negative review (~#021/#022 window) | ✅ FULFILLED #021 (Troom Troom, GAME OVER 41) — counter RESET; next due ~#023/#024 |
+| REAL letters inbox / first genuine reader letter (BINDING, #017) | ⏳ ROLLED TO #022 — inbox now receives mail, none of it reader mail; handled honestly a FIFTH time; still BINDING |
+| 🔒 Taxonomy freeze — NO Type 9, ever (NEW, #021, BINDING) | ✅ ADOPTED IN PRINT — DepthCharge's invoice paid; Type 7/8 final; binding on all future issues |
+| Arabic / non-Western coverage ("window or token?", Karim A., #020) | 📈 TRENDLINE CONTINUES — al-Jazari leads the Time Capsule shelf; Grandpa Amu first Chinese profile; Lorenzo B. logs it as "a trendline, not a tradition"; seed stays live, still NO promise |
+| "Rome problem" non-Western history seed (Lorenzo B., #018) | 📈 PROGRESS LOGGED (#021 audit letter) — Khmer Empire / Great Zimbabwe cells named as open in print; seed stays live |
+| Indian-language AI/education "proper look" (soft, #017) | OUTSTANDING — not an education/AI issue; Priya M.'s promise remains open |
+| Indian regional FOOD run (aspirational, #015) | OUTSTANDING — still owed a food-adjacent issue |
+
+### Notes & Flags for Future Issues
+- **🚨 Adam Savage / Tested — OPERATOR DECISION PENDING (raised #021; CORRECTED 2026-12-02).** Savage–Furze was not fought. The premise for pulling it was a research error (record: Q-005 in docs/team/), and every mention was cut from #021 before publish. No featuring, and nothing printed about the matter, until the operator rules. See Watch-list.
+- **Colin Furze flagged as a strong future candidate** — profile or new-opponent Boss Fight; 20-year channel anniversary + bunker project covered in #021 Now Loading.
+- **🔒 TAXONOMY FROZEN (#021, binding):** Type 7 + Type 8, final. No Type 9 for any reason. Future frameworks get names, never numbers. DepthCharge arc RESOLVED — five-issue no-ask streak paid off as the invoice-for-restraint; his gatepost standing continues.
+- **Halvorsen's concession streak ENDS at four** (the house holds one on the tolerance/verification distinction). Expect the sixth letter to be the hardest yet; the Loss Column rule stands (prints when the record changes, no schedule).
+- **FIRST REAL READER LETTER now DUE #022 — STILL BINDING/ROLLING.** Fifth honest roll-forward; the inbox now gets spam, which is new material, not fulfilment. Gag arc: fruit machine → world record → essay on nothing → pneumatic letter-opener.
+- **Simone Giertz Laundry Chair shipping** (Nov 2026 estimate) unverified at press — check before #022 either way; it's a story in both directions.
+- **Wintergatan re-eval armed** on MM3 completion or cadence return.
+- **Jomboy Media (85) queues OUTSIDE the table** above a TEN-deep 84-tier waiting room — the bottom-seat arithmetic is now the ranking's most visible pressure point; a re-evaluation issue remains the named relief valve.
+- **Engineers & Inventors shelf opened with deep runway** (Watt, Stephenson, Wright brothers, Honda, Carver, Zhang Heng, Mimar Sinan, F.R. Khan, Emily Warren Roebling, the Banū Mūsā) — Tesla (#004S) and Lamarr (#012) already used; the structural lesson (new shelf per theme, legacy pool sealed) holds for a seventh consecutive issue.
+- **Canonical assets shipped:** /reviews/ for simone-giertz, wintergatan, grandpa-amu, troom-troom; /vs/mark-rober-vs-stuff-made-here/. No new concept page — no new framework coined (deliberate, and now structurally guaranteed by the taxonomy freeze). /criticism/time-capsule/ routes still do not exist — Time Capsule canonical URLs remain forthcoming (slugs reserved in the issue HTML comment).
+- **Fact-pass notes for reuse:** Time Capsule staging details are fiction but anchored where possible (al-Jazari's peacock fountain/musical boat, Brunel's atmospheric-railway valve failure, Edison's Black Maria/Kruesi phonograph build, Gilbreth micromotion/therbligs, Fuller's Chronofile/Supine Dome are all attested in the general record; the specific dialogue is invented). Troom Troom review deliberately excludes the Doctor Mike / BBC Click criticisms — those attach to 5-Minute Crafts, not Troom Troom; do not migrate them in future coverage.
+
+---
+
+**Issue #021 complete. Twenty-one issues published.**
+
+---
+
+*Updated post-Issue #021. Twenty-one issues complete. Maintain strict no-repeat policy going forward.*
