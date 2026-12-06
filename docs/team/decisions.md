@@ -87,3 +87,12 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Decided by: owner
 - Source: the merge of PR #3 settles it. Was Q-006. YouTube was read directly on 2026-12-03: the channel is named "Keith Fenner", the newest video is "Farewell My Friends", and its description names 15 October 2026 as the last day of business. Card corrected in `a6eefc6`.
 
+## D-018 · The owner-only wording fixes about real people are applied (issue #020, the tracker, issue #018)
+- Date: 2026-12-06
+- Decided by: owner
+- Source: session of 2026-12-06, answer "A". Was Q-015. Commits `eb7f0ee` and `f44397d` on branch `factfix/issue-020` (PR #5). In issue #020, one statement about a named person is attributed to the video that made it, a wrong timing claim is corrected, and the Al-Daheeh passage says what the host answered. A sentence with no source is cut from issue #018 and its canonical review; the matching note is cut from the tracker and its four public copies. The preview was read after the push: the old texts are gone.
+
+## D-019 · Issue #020 gets dated correction lines, and issue #022 re-evaluates two Consistency scores
+- Date: 2026-12-06
+- Decided by: owner
+- Source: session of 2026-12-06, answer "A". Was Q-016. Commit `eb7f0ee` on branch `factfix/issue-020` (PR #5): a correction line under Player Profiles and under Hidden Levels, and one at the foot of the Folding Ideas and hbomberguy reviews. Issue #022 re-evaluates Consistency for Folding Ideas (38) and hbomberguy (52), with score history, together with Q-011.
