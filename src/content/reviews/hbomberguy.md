@@ -18,11 +18,11 @@ related:
   - jenny-nicholson
   - fall-of-civilizations
   - internet-historian
-updated: 2026-10-01
+updated: 2026-12-06
 draft: false
 ---
 
-In December 2023 a British essayist uploaded a video called "Plagiarism and You(Tube)," nearly four hours long, and spent roughly the first two of those hours building a case — the method, the lesser offenders, the slow stacking of evidence — before naming the person the whole thing was actually about. James Somerton, a video essayist with more than 300,000 subscribers, had been passing off other people's scholarship as his own. Within a day of the upload, Somerton had shut his accounts. Tedium named it the best YouTube video of the year. Nobody who was on the platform that week remembers it as an upload. They remember it as weather.
+In December 2023 a British essayist uploaded a video called "Plagiarism and You(Tube)," nearly four hours long, and spent roughly the first two of those hours building a case — the method, the lesser offenders, the slow stacking of evidence — before naming the person the whole thing was actually about. James Somerton, a video essayist with more than 300,000 subscribers, had, on the video's evidence, been passing off other people's scholarship as his own. Within three weeks of the upload, Somerton had hidden his videos from public view. Tedium named it the best YouTube video of the year. Nobody who was on the platform that week remembers it as an upload. They remember it as weather.
 
 Call the model what it is: the event-essay. Harry Brewis doesn't run a channel in the sense this magazine usually grades — a cadence, a relationship, a weekly appointment you keep. He runs something closer to a theatre that opens rarely, sells out every time, and leaves the street arguing for a month afterwards. The Essay Issue was always going to have to price that model, and the price is 89: EXCELLENT, NEW at #17 in the [Top 50](/top50/), and stopped at ESSENTIAL's door by exactly one thing, which is the calendar.
 
@@ -45,6 +45,8 @@ Then the receipts that sit outside the catalogue entirely. In January 2019, afte
 Which brings us to the 52. Consistency is the axis this model cannot win, and the cost runs deeper than the gaps themselves. When every upload has to be an event, anything smaller registers as minor, because the audience has been trained to expect four hours and a body. A habit cannot form around a schedule that isn't one, and the community is convened rather than continuous: it gathers in force, then disperses for months. Compare [Jenny Nicholson](/reviews/jenny-nicholson/), who holds ESSENTIAL on a Consistency of 65. Thirteen points is the gap between sporadic and eruptive, and it accounts for most of the distance between her 91 and his 89.
 
 **The verdict.** In Issue #018, [Fall of Civilizations](/reviews/fall-of-civilizations/) entered the Top 50 at #16 on an 89 held under the line by its calendar. hbomberguy enters directly beneath it, on the same number, for the same reason — the second 89 in three issues stopped at ESSENTIAL's door by cadence alone. The [rubric](/concepts/scoring-rubric/) is doing exactly what it was built to do, and it is not comfortable to watch. EXCELLENT, 89, NEW at #17. If 2026 turns out to have an essay in it after all, you'll know before we do: the whole platform will be talking about it.
+
+*Correction, December 2026: as first published, this review described three videos from 2024 and 2025 as public uploads. They are not on the public YouTube channel, whose newest video dates from December 2023. The text is corrected; the scores are as printed and will be looked at again in issue #022.*
 
 <!--
 SEO/AEO BLOCK — hbomberguy Player Profile

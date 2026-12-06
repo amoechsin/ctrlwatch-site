@@ -24,7 +24,7 @@ originatingIssue: "#020"
 related:
   - agadmator-vs-gothamchess
   - danny-gonzalez-vs-drew-gooden
-updated: 2026-10-01
+updated: 2026-12-06
 ---
 
 Across nineteen issues of Boss Fights, one corner of the ring has always been the challenger. Not this time. [Jacob Geller](/reviews/jacob-geller/) holds 91 and ESSENTIAL, awarded in Issue #012. [Jenny Nicholson](/reviews/jenny-nicholson/) holds 91 and ESSENTIAL, awarded two issues later. In the [Top 50](/top50/) they sit four places apart, at #5 and #9, kept apart by a single X-Factor point and three other channels on 91. This is the first Boss Fight in the magazine's history in which both fighters walk in holding the belt, and nobody is putting it down.

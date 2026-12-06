@@ -16,7 +16,7 @@ related:
   - hbomberguy
   - contrapoints
   - philosophy-tube
-updated: 2026-10-01
+updated: 2026-12-06
 draft: false
 ---
 

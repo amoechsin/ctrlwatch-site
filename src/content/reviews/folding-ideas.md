@@ -17,7 +17,7 @@ related:
   - hbomberguy
   - nerdwriter1
   - coffeezilla
-updated: 2026-10-01
+updated: 2026-12-06
 draft: false
 ---
 
@@ -42,6 +42,8 @@ The fair critique of the masterpiece deserves its paragraph. Ours is that "Line 
 The 84 is a calendar verdict, and the 38 sets it. In Issue #018 we held [OverSimplified](/reviews/oversimplified/) out of the Top 50 on the same principle and said so plainly: a calendar problem no drop can solve. Folding Ideas gets the same treatment, with the same respect. The economics deserve naming fairly, because they are not a vice. The most recent essay, "Belle and the Meaning of Place," went to patrons in March 2026 and reached YouTube on 7 July. That is the room-of-one's-own arrangement the Issue #020 Cheat Codes feature describes, working exactly as designed: the people paying the rent get the key first. Nothing about it is hoarding. But the Top 50 ranks a public channel's present-tense presence on the platform, and that presence is a door that opens about three times a year. Community at 78 is the same fact seen from the far side of the paywall — a thriving room inside, a waiting street outside.
 
 **The verdict.** EXCELLENT, 84, and into the 84 waiting room alongside [Coffeezilla](/reviews/coffeezilla/), the platform's other great chronicler of financial delusion, and seven others, [F.D Signifier](/reviews/f-d-signifier/) among them — nine deep, the fullest that room has ever been. If the verdict feels wrong, good. It should. A ranking that let one masterpiece outvote the calendar would be a ranking of videos, and you already keep one of those. It's called your Watch Later.
+
+*Correction, December 2026: as first published, this review said the public channel showed one new video between September 2023 and July 2026. YouTube shows nine. The text is corrected; the scores are as printed and will be looked at again in issue #022.*
 
 <!--
 SEO/AEO BLOCK — Folding Ideas Player Profile

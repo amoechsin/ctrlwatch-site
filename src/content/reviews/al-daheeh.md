@@ -17,7 +17,7 @@ related:
   - dot-csv
   - nota-bene
   - kurzgesagt
-updated: 2026-10-01
+updated: 2026-12-06
 draft: false
 ---
 
@@ -37,7 +37,7 @@ The X-Factor at 92 is that register, and its significance is cultural before it 
 
 > Al-Daheeh has changed paymasters more often than most channels change thumbnail fonts, and its audience walked through every door behind it. The only thing in the whole arc that never moved was the voice.
 
-The strangest evidence for that Community score is the ugliest chapter in the show's history. In June 2021, after the move to the UAE-backed New Media Academy, a boycott campaign spread under the slogan قاطع الدحيح — "boycott Daheeh" — with critics tying the new platform to the regional politics of normalisation with Israel. El-Ghandour answered the criticism publicly; Masrawy reported his response that month. The evenhanded reading, and the one we hold, is that this was the cost of platform churn rather than a verdict on the man: across its life, the show's funding homes have been geopolitical actors on more than one side of the region's arguments, Doha's Al Jazeera on one hand and a UAE-backed academy on the other. An Arabic education show at this scale has, so far, only ever found homes that were also somebody's soft power. And nobody organises a boycott of a show they don't care about.
+The strangest evidence for that Community score is the ugliest chapter in the show's history. In June 2021, after the move to the UAE-backed New Media Academy, a boycott campaign spread under the slogan قاطع الدحيح — "boycott Daheeh" — with critics tying the new platform to the regional politics of normalisation with Israel. El-Ghandour answered the criticism publicly, saying he would never normalise and that the show's content would not change; Masrawy reported his response that month. The evenhanded reading, and the one we hold, is that this was the cost of platform churn rather than a verdict on the man: across its life, the show's funding homes have been geopolitical actors on more than one side of the region's arguments, Doha's Al Jazeera on one hand and a UAE-backed academy on the other. An Arabic education show at this scale has, so far, only ever found homes that were also somebody's soft power. And nobody organises a boycott of a show they don't care about.
 
 #### Where It Falls Short
 
