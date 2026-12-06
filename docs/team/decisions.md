@@ -96,3 +96,8 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Date: 2026-12-06
 - Decided by: owner
 - Source: session of 2026-12-06, answer "A". Was Q-016. Commit `eb7f0ee` on branch `factfix/issue-020` (PR #5): a correction line under Player Profiles and under Hidden Levels, and one at the foot of the Folding Ideas and hbomberguy reviews. Issue #022 re-evaluates Consistency for Folding Ideas (38) and hbomberguy (52), with score history, together with Q-011.
+
+## D-020 · The corrections of the issue #020 fact-check are published
+- Date: 2026-12-06
+- Decided by: owner
+- Source: session of 2026-12-06, the owner's word "merge". PR #5 is merged (merge commit `9966fbe`). The live pages were read after the deploy: `/issues/020/` serves the corrected texts and two correction lines, `/issues/018/` and the four public tracker copies no longer carry the cut sentence and note, 14 pages HTTP 200.
