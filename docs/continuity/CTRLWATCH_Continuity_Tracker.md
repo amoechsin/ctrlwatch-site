@@ -531,7 +531,7 @@ NONE — POOL FULLY EXHAUSTED
 |---------|-------|---------|-------|
 | Fall of Civilizations | 89 | EXCELLENT | Dr Paul Cooper; feature-length literary narrative history; NEW #16 — HIGHEST NEW ENTRY SINCE THE OPENING ISSUES; Content Quality 97 / Replay 95 / X-Factor 96 vs Consistency 58 (~2 episodes/year); one point under the 90 line, held there by cadence |
 | Nota Bene 🇫🇷 | 82 | EXCELLENT | Benjamin Brillaud; largest French-language history channel (~2.7M); MANDATORY non-English Player Profile; BnF/RetroNews institutional moat; Consistency 95 vs Replay 72; does NOT enter (below 84) |
-| Kings and Generals | 75 | GOOD | Team documentary factory (~4.1M, 2,000+ videos); deliberate on-merit GOOD — coverage bought at the cost of voice (X-Factor 58) vs Consistency 96; AI-script allegation reported-and-denied, asserted-nothing; does NOT enter |
+| Kings and Generals | 75 | GOOD | Team documentary factory (~4.1M, 2,000+ videos); deliberate on-merit GOOD — coverage bought at the cost of voice (X-Factor 58) vs Consistency 96; does NOT enter |
 | OverSimplified | 80 | EXCELLENT | RE-EVALUATION 79→80 (GOOD→EXCELLENT); the perennial "#51 in queue" question CLOSED; Consistency 35 (~1 video/year) is the ceiling; four points under the 84 threshold — does NOT enter |
 | Johnny Harris | 66 | AVERAGE | Boss Fight loser; consistent with #011 methodology re-score; Content Quality 52 (Ukraine retraction, McGill, Kyiv Independent) holds him below GOOD; does NOT enter |
 | Vox | 72 | GOOD | Boss Fight winner; stagnant/star-less but Consistency 92 floor holds; live entry candidate but NOT added this issue; does NOT enter (below 84) |
@@ -1556,7 +1556,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 | Fall of Civilizations | 89 | EXCELLENT | NEW #16 | Dr Paul Cooper; feature-length literary narrative history; HIGHEST NEW ENTRY SINCE THE OPENING ISSUES; CQ 97 / Replay 95 / X-Factor 96 vs Consistency 58 (~2 eps/year); the 58 holds it one point under the 90 ESSENTIAL line |
 | OverSimplified | 80 | EXCELLENT | N/A (below 84) | RE-EVALUATION 79→80 (GOOD→EXCELLENT); the "#51 in queue" question CLOSED; Consistency 35 (~1 video/year) is the ceiling; a calendar problem no drop solves |
 | Nota Bene 🇫🇷 | 82 | EXCELLENT | N/A (below 84) | Benjamin Brillaud; largest French-language history channel (~2.7M); MANDATORY non-English profile; BnF/RetroNews institutional moat; Consistency 95 vs Replay 72 |
-| Kings and Generals | 75 | GOOD | N/A | Team documentary factory (~4.1M, 2,000+ videos); deliberate on-merit GOOD — coverage bought at the cost of voice (X-Factor 58) vs Consistency 96; AI-script allegation reported-and-denied, asserted nothing |
+| Kings and Generals | 75 | GOOD | N/A | Team documentary factory (~4.1M, 2,000+ videos); deliberate on-merit GOOD — coverage bought at the cost of voice (X-Factor 58) vs Consistency 96 |
 
 ### Re-Evaluations
 | Channel | Old Score | New Score | Rank Change | Reason |

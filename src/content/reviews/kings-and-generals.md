@@ -39,8 +39,6 @@ The Content Quality at 76 credits the craft; the Consistency at 96 credits somet
 
 But coverage is exactly what the factory buys, and the price is the thing the X-Factor at 58 has to name: no voice. With multiple narrators and a rotating bench of writers, no single episode belongs to anyone — the channel has a house style but not a soul, and that absence is structural, not incidental. You cannot run a thousand battles through a production pipeline and also have each one carry a point of view; the model that guarantees the coverage is the same model that forecloses the voice. Where a Fall of Civilizations episode is unmistakably Paul Cooper's, a Kings and Generals episode is unmistakably Kings and Generals', which is to say it is unmistakably no one's.
 
-For completeness, and reported with the discipline this magazine holds itself to: 2024 allegations that some scripts were AI-assisted in ways that introduced inaccuracies were denied by the channel's writer and were never substantiated. We report the allegation and the denial together and assert nothing beyond that.
-
 **The verdict.** This is criticism from respect, not a takedown. The factory is a real achievement of scale and reliability, and 75 is a real, positive placement — GOOD is not a consolation prize but an accurate reading of a channel that has traded the one thing that makes history unforgettable for the ability to make all of it, forever. Watch it to learn what happened. Watch [Fall of Civilizations](/reviews/fall-of-civilizations/) to be changed by it. GOOD, 75.
 
 <!--
