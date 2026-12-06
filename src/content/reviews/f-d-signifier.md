@@ -16,7 +16,7 @@ related:
   - hbomberguy
   - contrapoints
   - philosophy-tube
-updated: 2026-10-01
+updated: 2026-12-06
 draft: false
 ---
 
@@ -26,7 +26,7 @@ The essayist behind the pseudonym is a Black American former teacher with a soci
 
 #### What It Does
 
-The essay that announced the channel's ambition was "Bo Burnham's Inside and White Liberal Performative Art" (2021), which took Burnham's acclaimed lockdown special and put its thesis in the title before the first frame had played. The multi-part "Understanding the Black Manosphere" series pointed the same instruments at a corner of the internet most critics only sneer at from a distance; again the title is the method, understanding first and indictment second. A roughly three-hour essay took on the Kendrick Lamar–Drake beef. And on 14 February 2026 came "The Tyler Perry Video," around four hours arguing that Perry's output is creatively bankrupt and returns again and again to colorism and toxic religious and gender tropes. Aftermath covered it under the headline "The Bell Finally Tolls for Tyler Perry." A four-hour breakup letter to one of Black American entertainment's biggest institutions, released on Valentine's Day, reads as either a joke or a statement, and on this channel the answer is usually both.
+The essay that announced the channel's ambition was "Bo Burnham's Inside and White Liberal Performative Art" (2021), which took Burnham's acclaimed lockdown special and put its thesis in the title before the first frame had played. The multi-part "Understanding the Black Manosphere" series pointed the same instruments at a corner of the internet most critics only sneer at from a distance; again the title is the method, understanding first and indictment second. A roughly three-hour essay took on the Kendrick Lamar–Drake beef. And on 18 February 2026 came "I'm Afraid of Tyler Perry," around four hours of criticism aimed at Perry's body of work. Aftermath covered it under the headline "The Bell Finally Tolls For Tyler Perry." Four hours on one of Black American entertainment's biggest institutions, under a title that puts the fear up front.
 
 #### What It Does Extraordinarily Well
 

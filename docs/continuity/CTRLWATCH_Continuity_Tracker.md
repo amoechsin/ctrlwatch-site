@@ -531,7 +531,7 @@ NONE — POOL FULLY EXHAUSTED
 |---------|-------|---------|-------|
 | Fall of Civilizations | 89 | EXCELLENT | Dr Paul Cooper; feature-length literary narrative history; NEW #16 — HIGHEST NEW ENTRY SINCE THE OPENING ISSUES; Content Quality 97 / Replay 95 / X-Factor 96 vs Consistency 58 (~2 episodes/year); one point under the 90 line, held there by cadence |
 | Nota Bene 🇫🇷 | 82 | EXCELLENT | Benjamin Brillaud; largest French-language history channel (~2.7M); MANDATORY non-English Player Profile; BnF/RetroNews institutional moat; Consistency 95 vs Replay 72; does NOT enter (below 84) |
-| Kings and Generals | 75 | GOOD | Team documentary factory (~4.1M, 2,000+ videos); deliberate on-merit GOOD — coverage bought at the cost of voice (X-Factor 58) vs Consistency 96; AI-script allegation reported-and-denied, asserted-nothing; does NOT enter |
+| Kings and Generals | 75 | GOOD | Team documentary factory (~4.1M, 2,000+ videos); deliberate on-merit GOOD — coverage bought at the cost of voice (X-Factor 58) vs Consistency 96; does NOT enter |
 | OverSimplified | 80 | EXCELLENT | RE-EVALUATION 79→80 (GOOD→EXCELLENT); the perennial "#51 in queue" question CLOSED; Consistency 35 (~1 video/year) is the ceiling; four points under the 84 threshold — does NOT enter |
 | Johnny Harris | 66 | AVERAGE | Boss Fight loser; consistent with #011 methodology re-score; Content Quality 52 (Ukraine retraction, McGill, Kyiv Independent) holds him below GOOD; does NOT enter |
 | Vox | 72 | GOOD | Boss Fight winner; stagnant/star-less but Consistency 92 floor holds; live entry candidate but NOT added this issue; does NOT enter (below 84) |
@@ -549,8 +549,8 @@ NONE — POOL FULLY EXHAUSTED
 ### Issue #020 — The Essay Issue
 | Channel | Score | Verdict | Top 50 | Notes |
 |---------|-------|---------|--------|-------|
-| hbomberguy | 89 | EXCELLENT | NEW #17 | Harry Brewis; event-scale essays (Plagiarism and You(Tube) Dec 2023; Adobe Must Die First Aug 2025); the FoC parallel — an 89 held under ESSENTIAL by cadence alone (Consistency 52); highest new entry since #018 |
-| Folding Ideas | 84 | EXCELLENT | N/A (below 85) | Dan Olson; Line Goes Up (Jan 2022) drew formal rebuttals from Time/Nasdaq/Decrypt/Cointelegraph; one verified public upload Sep 2023→Jul 2026; Consistency 38 — the OverSimplified calendar problem applied with respect; joins the 84 waiting room |
+| hbomberguy | 89 | EXCELLENT | NEW #17 | Harry Brewis; event-scale essays (Plagiarism and You(Tube) Dec 2023; "Adobe Must Die" Patreon edition Aug 2025, not on public YouTube; no public upload since Dec 2023, per YouTube Dec 2026); the FoC parallel — an 89 held under ESSENTIAL by cadence alone (Consistency 52); highest new entry since #018 |
+| Folding Ideas | 84 | EXCELLENT | N/A (below 85) | Dan Olson; Line Goes Up (Jan 2022) drew rebuttals and write-ups in Time/Nasdaq/Decrypt/Cointelegraph; nine public uploads between Sep 2023 and Belle (Jul 2026), per YouTube Dec 2026 — the printed "one upload" was wrong; Consistency 38 — the OverSimplified calendar problem applied with respect; joins the 84 waiting room |
 | F.D Signifier | 84 | EXCELLENT | N/A (below 85) | Pseudonymous; sociological thesis-first Black cultural criticism at 3–4-hour scale (Tyler Perry video Feb 2026); runtime is moat and wall; joins the 84 waiting room (now NINE deep — fullest in history) |
 | Al-Daheeh (الدحيح) 🇪🇬 | 81 | EXCELLENT | N/A (below 85) | Ahmed El-Ghandour; MANDATORY non-English profile — FIRST ARABIC PROFILE IN MAGAZINE HISTORY (honors the #013 Arabic flag); platform-nomad arc (AJ+ → New Media Academy → back to AJ+ April 2026); 2021 boycott controversy covered evenhandedly; verification limits stated in print; does NOT enter |
 
@@ -766,11 +766,11 @@ NONE — POOL FULLY EXHAUSTED
 ### Issue #020 — The Essay Issue — ✅ REAL RUN #4
 > **🚨 REAL CHANNELS.** Standing decision (2026-07-03) honored a FOURTH time: all five are real channels verified via secondary sources; counts are 2025–26 secondary-source figures with uncertainty flagged honestly in print (channel pages unreadable in the research environment at press time — operator spot-check advised, same precedent as #019).
 
-1. Die Filmanalyse (~120K+ subs, stale figure flagged) — Wolfgang M. Schmitt's weekly ideology-critical film analysis (Marx/Adorno), running ~15 years; the "least hidden" pick, said so in print — **non-English coverage continuation (German)**
-2. Lola Sebastian (~80–90K, sources conflict — range printed) — hour-plus scripted film/music/culture essays ("Stupid Sexy Tennis Movies", "How Tim Burton Butchered Sweeney Todd"); rigour compared to Lindsay Ellis by Tufts Daily
-3. KamSandwich (~108K, undated figure flagged) — humorous long-form essays on weird/bad board games; the genre-stretch pick
-4. Allie Meowy (~19K) — game/media essayist; "How Many Times Can You Pee in Heavy Rain?" (182K+ views on a ~19K channel — the ratio is the story); hbomberguy comment attributed to Tufts Daily — **Yob's Pick**
-5. In/Frame/Out (~39K, stale figure flagged) — collective short essays on overlooked films; possibly resting — printed honestly as the archive pick ("we can vouch for the shelf, not the schedule"); no titles printed (unverifiable)
+1. Filmanalyse (YouTube's name for the channel; 137K on YouTube, Dec 2026) — Wolfgang M. Schmitt's weekly ideology-critical film analysis (Marx/Adorno), running 15 years; one of the two least hidden picks — **non-English coverage continuation (German)**
+2. Lola Sebastian (94.1K on YouTube, Dec 2026; four uploads in 2026) — hour-plus scripted film/music/culture essays ("Stupid Sexy Tennis Movies", "How Tim Burton Butchered Sweeney Todd"); rigour compared to Lindsay Ellis by Tufts Daily
+3. KamSandwich (202K on YouTube, Dec 2026 — over the 200K ceiling) — humorous long-form essays on weird/bad board games; the genre-stretch pick
+4. Allie Meowy (27.2K on YouTube, Dec 2026) — game/media essayist; "How Many Times Can You Pee in Heavy Rain?" (367K views on a 27.2K channel, YouTube Dec 2026 — the ratio is the story); hbomberguy comment attributed to Tufts Daily — **Yob's Pick**
+5. In/Frame/Out (51.6K on YouTube, Dec 2026) — film essays, mostly 20–40 minutes; uploading about monthly through 2026 — the "possibly resting" label printed in October was wrong, corrected Dec 2026
 
 ### Issue #021 — The Maker Issue — ✅ REAL RUN #5
 > **🚨 REAL CHANNELS.** Standing decision (2026-07-03) honored a FIFTH time: all five are real channels; counts are secondary-source figures (aggregators / channels' own pages / press), dated where datable, flagged stale where stale — channel pages unreadable in the research environment at press time; tolerances stated in the section intro in machinist's language (Halvorsen letter engages the point directly); operator spot-check advised, same precedent as #019/#020. **Pre-publish fact-check 2026-12-02:** counts refreshed to December 2026 third-party tracker reads; Turn Wright card rewritten in the past tense (trackers list liquidation and farewell uploads); atomic14 Crowd Supply date corrected to 2024–25.
@@ -1556,7 +1556,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 | Fall of Civilizations | 89 | EXCELLENT | NEW #16 | Dr Paul Cooper; feature-length literary narrative history; HIGHEST NEW ENTRY SINCE THE OPENING ISSUES; CQ 97 / Replay 95 / X-Factor 96 vs Consistency 58 (~2 eps/year); the 58 holds it one point under the 90 ESSENTIAL line |
 | OverSimplified | 80 | EXCELLENT | N/A (below 84) | RE-EVALUATION 79→80 (GOOD→EXCELLENT); the "#51 in queue" question CLOSED; Consistency 35 (~1 video/year) is the ceiling; a calendar problem no drop solves |
 | Nota Bene 🇫🇷 | 82 | EXCELLENT | N/A (below 84) | Benjamin Brillaud; largest French-language history channel (~2.7M); MANDATORY non-English profile; BnF/RetroNews institutional moat; Consistency 95 vs Replay 72 |
-| Kings and Generals | 75 | GOOD | N/A | Team documentary factory (~4.1M, 2,000+ videos); deliberate on-merit GOOD — coverage bought at the cost of voice (X-Factor 58) vs Consistency 96; AI-script allegation reported-and-denied, asserted nothing |
+| Kings and Generals | 75 | GOOD | N/A | Team documentary factory (~4.1M, 2,000+ videos); deliberate on-merit GOOD — coverage bought at the cost of voice (X-Factor 58) vs Consistency 96 |
 
 ### Re-Evaluations
 | Channel | Old Score | New Score | Rank Change | Reason |
@@ -1851,13 +1851,13 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 |---------|--------|-------|----------|
 | Jacob Geller vs Jenny Nicholson | Jacob Geller | 91 vs 91 | Long-Form Video Essay |
 
-*(FIRST ALL-ESSENTIAL BOSS FIGHT in magazine history — a re-affirmation fight, #015 precedent: both keep 91, per-category scores from their existing review frontmatter. The cathedral vs the courtroom. Rounds: CQ draw, Consistency Geller (68–65), Replay draw, Community Nicholson outright, X-Factor Geller by a point (97–96) — level into the final round. Decision: "Jenny Nicholson is the essay's best defence. Jacob Geller is its definition." Quiet errata printed in-round: the Galactic Starcruiser closed ~18 months after opening, not the "twenty months" our #014 review said. No Top 50 movement; pairing retired. NOTE: the original safe-list pairing exurb1a vs Like Stories of Old was RETIRED UNFOUGHT — see the Boss Fight safe-list removal note and Watch-list.)*
+*(FIRST ALL-ESSENTIAL BOSS FIGHT in magazine history — a re-affirmation fight, #015 precedent: both keep 91, per-category scores from their existing review frontmatter. The cathedral vs the courtroom. Rounds: CQ draw, Consistency Geller (68–65), Replay draw, Community Nicholson outright, X-Factor Geller by a point (97–96) — level into the final round. Decision: "Jenny Nicholson is the essay's best defence. Jacob Geller is its definition." Quiet errata printed in-round: the Galactic Starcruiser closed 19 months after opening (1 Mar 2022 – 30 Sep 2023), not the "twenty months" our #014 review said. No Top 50 movement; pairing retired. NOTE: the original safe-list pairing exurb1a vs Like Stories of Old was RETIRED UNFOUGHT — see the Boss Fight safe-list removal note and Watch-list.)*
 
 ### Channel Reviews Added
 | Channel | Score | Verdict | Top 50 | Notes |
 |---------|-------|---------|--------|-------|
 | hbomberguy | 89 | EXCELLENT | NEW #17 | The event-essay priced; FoC parallel (89 held under ESSENTIAL by cadence); Consistency 52; Plagiarism framing kept consistent with #018; Internet Historian tension acknowledged in one honest sentence |
-| Folding Ideas | 84 | EXCELLENT | N/A | Line Goes Up as the essay an industry answered; one verified public upload Sep 2023→Jul 2026; Consistency 38; OverSimplified calendar precedent applied with respect; patron-first release named fairly |
+| Folding Ideas | 84 | EXCELLENT | N/A | Line Goes Up as the essay an industry answered; nine public uploads between Sep 2023 and Belle (Jul 2026), per YouTube Dec 2026 — the printed "one upload" was wrong; Consistency 38; OverSimplified calendar precedent applied with respect; patron-first release named fairly |
 | F.D Signifier | 84 | EXCELLENT | N/A | Sociological thesis-first Black cultural criticism at 3–4-hour scale; Tyler Perry essay (Feb 2026) as essay-as-event; runtime as moat and wall; pseudonymity respected (no real name printed) |
 | Al-Daheeh (الدحيح) 🇪🇬 | 81 | EXCELLENT | N/A | FIRST ARABIC PROFILE IN MAGAZINE HISTORY; mandatory non-English FULFILLED; platform-nomad arc (AJ+ → New Media Academy → back to AJ+ Apr 2026); 2021 boycott handled evenhandedly; view totals attributed as the show's own claims; no sub count printed; verification limits stated in print |
 
@@ -1886,11 +1886,11 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 ### Hidden Levels Added — ✅ REAL RUN #4
 | Channel | Approx Subs | Yob's Pick? |
 |---------|-------------|-------------|
-| Die Filmanalyse (Wolfgang M. Schmitt, German ideology-critical film analysis) | ~120K+ (stale, flagged) | N |
-| Lola Sebastian (hour-plus film/music/culture essays) | ~80–90K (range printed) | N |
-| KamSandwich (long-form board-game essays) | ~108K (undated, flagged) | N |
-| Allie Meowy (game/media essays; the 182K-views-on-a-19K-channel ratio) | ~19K | Y |
-| In/Frame/Out (collective short essays on overlooked films; possibly resting — the archive pick) | ~39K (stale, flagged) | N |
+| Filmanalyse (Wolfgang M. Schmitt, German ideology-critical film analysis) | 137K (YouTube, Dec 2026) | N |
+| Lola Sebastian (hour-plus film/music/culture essays) | 94.1K (YouTube, Dec 2026) | N |
+| KamSandwich (long-form board-game essays) | 202K (YouTube, Dec 2026 — over the ceiling) | N |
+| Allie Meowy (game/media essays; 367K views on a 27.2K channel, Dec 2026) | 27.2K (YouTube, Dec 2026) | Y |
+| In/Frame/Out (film essays, mostly 20–40 minutes; uploading about monthly — the archive pick) | 51.6K (YouTube, Dec 2026) | N |
 
 *(🚨 All five REAL channels — standing decision honored a FOURTH time. Counts are 2025–26 secondary-source figures; channel pages unreadable in the research environment at press time; uncertainty printed in the section intro; no handles printed (unverified — "search ▶ [name]" used instead); operator spot-check advised. Die Filmanalyse doubles as the non-English continuation (German).)*
 
@@ -1952,7 +1952,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 - **84-tier waiting room at NINE** (fullest ever): Dunkey, Coffeezilla, AI Explained, Whang!, Ryan George, Abroad in Japan, Danny Gonzalez, Folding Ideas, F.D Signifier — plus GothamChess/Eddy Burback at 83. A future re-evaluation issue could relieve the pressure; threshold-exact entries remain a revolving-door risk on record.
 - **TED-Ed dropped (85, tie-break)** — #013 multilingual re-eval flag stays live; a genuine multilingual-quality story would justify re-entry review.
 - **Early-issue Top 50 tables (pre-tracker) are not in the tracker:** the #004 issue page's table listed Folding Ideas and "Hbomberguy" with early-scale scores never recorded as reviews. #020 prints both as NEW on the tracker's authority (the tracker is the source of truth); a sharp reader may raise the #004 page. Logged so the discrepancy is known, not hidden.
-- **Jenny Nicholson #014 review correction:** the Galactic Starcruiser closed ~18 months after opening, not "twenty months" — corrected in print in the #020 Boss Fight; the #014 review page should be amended at the next refresh.
+- **Jenny Nicholson #014 review correction:** the Galactic Starcruiser closed 19 months after opening (1 Mar 2022 – 30 Sep 2023), not "twenty months" — corrected in print in the #020 Boss Fight; the #014 review page should be amended at the next refresh.
 - **Every Frame a Painting review page refreshed (#020):** the "has not uploaded since 2016" claim was outdated — amended to record the Dec 2017 farewell and Aug 2024 return; score and verdict unchanged (the archive is what it grades).
 - **Time Capsule staging details flagged by the fact-pass (fiction, but noted):** E.B. White's ad-copy years and the Ise no kami epilogue detail rest on unchecked memory — verify before any reuse as fact.
 - **Canonical assets shipped:** /reviews/ for hbomberguy, Folding Ideas, F.D Signifier, Al-Daheeh; /vs/jacob-geller-vs-jenny-nicholson/. No new concept page — no new framework coined (deliberate). /criticism/time-capsule/ routes still do not exist — Time Capsule canonical URLs remain forthcoming.
