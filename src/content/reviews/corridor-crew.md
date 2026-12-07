@@ -16,7 +16,7 @@ originatingIssue: "#003"
 related:
   - nerdwriter1
   - baumgartner-restoration
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 Corridor Crew shouldn't work. A bunch of VFX artists sitting around dissecting movie effects while cracking jokes — that's a pitch that gets you laughed out of a network meeting. But on YouTube, where authenticity beats polish and expertise beats production value, it's become one of the platform's most consistently excellent channels.
@@ -35,7 +35,7 @@ Consistency is phenomenal. Multiple videos weekly, for years, maintaining qualit
 
 Community engagement is where things get interesting. The comment sections are full of industry professionals chiming in, casual viewers asking smart questions, and genuine discussions about technique. Corridor's audience trends technical but not gatekeeping. They've built a community of people who appreciate craft, who want to understand how the magic is made.
 
-If there's a weakness, it's the occasional venture into sponsored content that feels off-brand. Videos where they're clearly contractually obligated to praise a piece of software lack the critical edge that makes their best work compelling. But these are rare, and they're transparent about sponsorships, which counts for something.
+If there's a weakness, it's the occasional venture into sponsored content that feels off-brand. Videos built around a sponsor's software lack the critical edge that makes their best work compelling. But these are rare, and they're transparent about sponsorships, which counts for something.
 
 The X-factor: Corridor makes you see movies differently. After binging their videos, you can't watch a blockbuster without noticing the VFX seams, appreciating the craft, understanding the compromises. They've made millions of people more visually literate. That's a genuine contribution to culture.
 

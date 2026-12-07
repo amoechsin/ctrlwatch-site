@@ -16,7 +16,7 @@ originatingIssue: "#001"
 related:
   - nilered
   - real-engineering
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 Shane Wighton does not make videos about engineering. He makes videos about the particular agony of being a person who cannot leave a problem alone. The basketball hoop that rearranges itself mid-flight to ensure every shot goes in is not a product demonstration. It is a portrait of a man who heard "impossible" and treated it as a personal insult.
@@ -29,7 +29,7 @@ What separates Wighton from the wider maker-video ecosystem is the gap between t
 
 > The machine always works. The man operating it is a disaster. That tension is the entire show.
 
-The X-Factor here is unusually easy to name: Wighton has the rarest quality in educational content, which is that you learn something real while being completely convinced you are watching a man suffer. The robotic barber works — it cuts hair, imperfectly, on a moving human head — and the fact that it works is almost beside the point. The point is the eighteen-month journey to get there, the failed first head-clamping rig, the lawsuit-adjacent early tests, and the moment where his wife looks directly at the camera with an expression that has crossed the event horizon of patience into something approaching scientific curiosity. The chess-lock video is a masterclass in mechanical engineering communication that most university lecturers couldn't match, and you spend most of it laughing.
+The X-Factor here is unusually easy to name: Wighton has the rarest quality in educational content, which is that you learn something real while being completely convinced you are watching a man suffer. The robotic barber works — it cuts hair, imperfectly, on a moving human head — and the fact that it works is almost beside the point. The point is the eighteen-month journey to get there, the failed first head-clamping rig, the hair-raising early tests, and the moment where his wife looks directly at the camera with an expression that has crossed the event horizon of patience into something approaching scientific curiosity. The chess-lock video is a masterclass in mechanical engineering communication that most university lecturers couldn't match, and you spend most of it laughing.
 
 Production values are substantial without being ostentatious. Wighton shoots in his own shop, edits himself, and has developed a visual shorthand — time-lapses of machining, close-ups of failed parts, the whiteboard where the idea looked so much simpler — that is immediately recognizable. There is no presenter-mode performance; the camera catches him mid-thought, mid-mistake, mid-recalibration. The pacing is long by YouTube standards and earns every minute.
 

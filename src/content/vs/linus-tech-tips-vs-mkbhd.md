@@ -23,7 +23,7 @@ originatingIssue: "#002"
 related:
   - kurzgesagt-vs-ted-ed
   - dan-carlin-vs-joe-rogan
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 This is the tech YouTube fight everyone's been waiting for. On one side: Marques Brownlee, MKBHD, the man who made tech reviews look like cinema. Twenty million subscribers. Every frame a wallpaper. Reviews so visually gorgeous that you sometimes forget to listen to the actual opinion. On the other: Linus Sebastian, Linus Tech Tips, the relentless content machine. Sixteen million subscribers on the main channel alone, with a sprawling media empire that publishes daily across multiple channels with the energy of a caffeinated lab that never sleeps.
@@ -66,7 +66,7 @@ MKBHD's community is loyal and vocal — 20M subscribers don't evaporate over a 
 
 His expansion into Auto Focus (1M+ subscribers), the Waveform podcast, and The Studio shows ambition matched by quality. The Panels app debacle was a genuine miss — a $50/year subscription for wallpapers from a guy who reviews pricing decisions for a living was a self-own of impressive proportions. He handled the backlash reasonably (reduced pricing, eventually shut it down), but it revealed a gap between his tech critic identity and his business instincts. The channel itself, however, remains untouched by the controversy. If anything, his handling of it reinforced why people trust him: he acknowledged the mistake rather than doubling down.
 
-LTT's X-Factor is volume-as-authority: 9.2 billion total views is not an accident, and the institutional depth of a 100-person operation gives it a range no solo creator can match. But the X-Factor axis is where the controversies bite hardest. The 2025 feud reignited with plagiarism allegations, leaked emails, and WAN Show segments that ranged from defensive to combative. A former employee of nearly a decade left citing stagnant pay and shifting expectations. LTT's viewership took a measurable hit in late 2025, with Linus himself admitting videos were underperforming their historical benchmarks. The controversies don't erase LTT's value as an information resource, but they've fundamentally damaged the intangible quality that makes a channel more than the sum of its uploads. **MKBHD wins.**
+LTT's X-Factor is volume-as-authority: 9.2 billion total views is not an accident, and the institutional depth of a 100-person operation gives it a range no solo creator can match. But the X-Factor axis is where the controversies bite hardest. The 2025 feud reignited with plagiarism allegations from Gamers Nexus, published emails, and WAN Show segments that ranged from defensive to combative. A former employee of nearly a decade left citing stagnant pay and shifting expectations. LTT's viewership took a measurable hit in late 2025, with Linus himself admitting videos were underperforming their historical benchmarks. The controversies don't erase LTT's value as an information resource, but they've fundamentally damaged the intangible quality that makes a channel more than the sum of its uploads. **MKBHD wins.**
 
 ### The Decision
 

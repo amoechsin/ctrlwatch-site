@@ -17,10 +17,10 @@ related:
   - j-kenji-lopez-alt
   - binging-with-babish
   - joshua-weissman
-updated: 2026-06-06
+updated: 2026-12-08
 ---
 
-You may know her face from the most-watched food-media operation of the 2010s, where she was, by wide agreement, the most technically gifted cook on the line and one of the least fairly compensated — a fact that became a public reckoning in 2020 and helped pull the whole glossy test-kitchen-industrial-complex apart. What you may not know is where she went next. Sohla El-Waylly went small. Her channel with her husband Ham has around fifty-five thousand subscribers — a rounding error against the empire she helped build — and it is, dish for dish, one of the most rigorous cooking channels on the platform.
+You may know her face from the most-watched food-media operation of the 2010s, where she was, by wide agreement, the most technically gifted cook on the line and, by her own account, one of the least fairly compensated — a charge that became a public reckoning in 2020 and helped pull the whole glossy test-kitchen-industrial-complex apart. What you may not know is where she went next. Sohla El-Waylly went small. Her channel with her husband Ham has around fifty-five thousand subscribers — a rounding error against the empire she helped build — and it is, dish for dish, one of the most rigorous cooking channels on the platform.
 
 Here is the argument of CTRL+WATCH's entire [Food Issue](/issues/015/), compressed into one creator. Sohla was the engine of the content machine — the hands that actually knew what they were doing while the brand monetised the personalities around her. She has a James Beard Award for *Start Here*, a cookbook explicitly built to teach the fundamentals the content era skipped. And having seen the machine from the inside, she walked out and started doing the unprofitable thing: long, dense, genuinely instructional cooking for a tiny audience that wants to actually learn. The channel is proof that the technical heart of food media and the algorithmic success of food media were never the same organ.
 

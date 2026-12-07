@@ -16,10 +16,10 @@ originatingIssue: "#009"
 related:
   - townsends
   - binging-with-babish
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
-Chris from Clickspring has no formal training as a machinist or clockmaker. He lives in Cairns, Australia. He works from a modest home workshop with mid-range imported tools. He has produced 128 videos in a decade. And his work is among the most beautiful things on YouTube.
+Chris from Clickspring has no formal training as a machinist or clockmaker. He lives in Australia. He works from a modest home workshop with mid-range imported tools. He has produced 128 videos in a decade. And his work is among the most beautiful things on YouTube.
 
 That sentence should be impossible. Clockmaking — the actual, physical, hand-turning-brass craft of making mechanical timepieces — should not work as visual entertainment. It's slow. It's repetitive. The differences between success and failure are measured in hundredths of a millimetre. And yet Clickspring makes it hypnotic, because Chris understands something fundamental about niche content: the audience doesn't need to understand the craft to appreciate the devotion.
 

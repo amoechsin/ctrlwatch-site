@@ -16,7 +16,7 @@ originatingIssue: "#004"
 related:
   - every-frame-a-painting
   - primitive-technology
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 CGP Grey (C.G.P. Grey, or just Grey to fans) represents a different approach to spectacle: precision over flash, clarity over production value, ideas over aesthetics. His videos look like they could have been made in 2008, and that's entirely the point.
@@ -25,7 +25,7 @@ The content is extraordinary. Grey's superpower is taking complex topics — vot
 
 What that requires, intellectually, is underappreciated. Clarity at this level isn't the absence of complexity — it's complexity so thoroughly understood that it can be stripped to its skeleton without losing a gram of meaning. The video on why the Electoral College exists walks you through centuries of American political compromise in eleven minutes without a single moment of confusion. The video on the UK's constitutional geography — "The Difference between the UK, Great Britain and England Explained" — is the canonical internet reference for that topic. You do not dethrone Grey from that position. You cite him.
 
-Consistency is the problem, and it's been the problem since the beginning. Grey uploads when Grey uploads. Sometimes it's a few months. Sometimes it's a year. The quality justifies the wait, but the inconsistency means you can't build a content habit around him. Grey has talked openly about this being a perfectionism problem, which is at least honest. He knows. He's not trying to game you with an artificial scarcity play — he's genuinely incapable of publishing something he considers unfinished. In a landscape of daily uploads that say nothing, you could argue this is a virtue. We're choosing to score it as a cost, because it is one.
+Consistency is the problem, and it's been the problem since the beginning. Grey uploads when Grey uploads. Sometimes it's a few months. Sometimes it's a year. The quality justifies the wait, but the inconsistency means you can't build a content habit around him. He's not trying to game you with an artificial scarcity play. In a landscape of daily uploads that say nothing, you could argue this is a virtue. We're choosing to score it as a cost, because it is one.
 
 Replay value is extremely high. These are videos you come back to when you need to explain something to someone else. They're reference material. The voting systems video gets shared every election cycle. "The Trouble with the Electoral College" is evergreen. You rewatch Grey videos because you *learn* from them, and the learning compounds over time. An explanation you half-understood at eighteen lands differently at twenty-five. The videos don't get older; your comprehension of them deepens.
 
