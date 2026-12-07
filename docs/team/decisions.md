@@ -101,3 +101,28 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Date: 2026-12-06
 - Decided by: owner
 - Source: session of 2026-12-06, the owner's word "merge". PR #5 is merged (merge commit `9966fbe`). The live pages were read after the deploy: `/issues/020/` serves the corrected texts and two correction lines, `/issues/018/` and the four public tracker copies no longer carry the cut sentence and note, 14 pages HTTP 200.
+
+## D-021 · exurb1a keeps the #21 seat, and the magazine prints nothing about the matter
+- Date: 2026-12-08
+- Decided by: owner
+- Source: session of 2026-12-08, answer "A" to the team report of 2026-12-07. Was Q-004. Commit `470c6c8` on branch `factfix/owner-2026-12-08` (PR #6): one paragraph is cut from `src/content/reviews/exurb1a.md`, and the tracker records the decision. A new feature on him (a profile refresh or a Boss Fight) is still the owner's call.
+
+## D-022 · The back issues get a fact-check, sentences about real people first
+- Date: 2026-12-08
+- Decided by: owner
+- Source: session of 2026-12-08, answer "A". Was Q-018. Step 1 ran on 2026-12-08: nine research workers read issues #001 to #019 and the canonical review, matchup and concept pages for sentences about real people. Their reports are kept off this repository. Step 2: the Standards Editor judges the reports and gives the owner a cut list. Step 3: a full `/fact-check-issue` for #018, #019 and #017, one at a time. The sentence on `/about` stays until the checks are done.
+
+## D-023 · The printed rule "no Type 9, ever" is taken out of issue #021 and the tracker
+- Date: 2026-12-08
+- Decided by: owner
+- Source: session of 2026-12-08, answer "B". Was Q-002. Commit `470c6c8` (PR #6): the Save Point letter and the reply that froze the taxonomy are cut from `public/issues/021/index.html`; the tracker and its public copy say that the taxonomy is not frozen. A new Type is the owner's decision. The letter is cut as a whole, so no new text was written.
+
+## D-024 · Adam Savage / Tested is eligible for coverage again
+- Date: 2026-12-08
+- Decided by: owner
+- Source: session of 2026-12-08, answer "A". Was Q-005. Commit `470c6c8` (PR #6): the tracker lifts the hold on him and on the Savage vs Furze pairing. The magazine prints nothing about the old court matter.
+
+## D-025 · The goal for the next 6 months is "real readers"
+- Date: 2026-12-08
+- Decided by: owner
+- Source: session of 2026-12-08, answer "A". Was Q-007. The team works on reach, numbers and trust.
