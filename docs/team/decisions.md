@@ -126,3 +126,9 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Date: 2026-12-08
 - Decided by: owner
 - Source: session of 2026-12-08, answer "A". Was Q-007. The team works on reach, numbers and trust.
+
+## D-026 · The three owner cuts and the people-first pass are published
+- Date: 2026-12-08
+- Decided by: owner
+- Source: session of 2026-12-08, answer "A" (merge both). Was Q-019. PR #6 is merged (merge commit `64cf6f0`) and PR #7 is merged (merge commit `6516b3c`). `main` passed `npm run verify` and 50 of 50 tests after the merges. The live site was read after the deploy: 17 phrase checks on 15 pages gave the corrected texts (the cut paragraph, letter and news items are gone; the reworded sentences are served; the second copies are fixed too), and 15 other pages answered HTTP 200.
+

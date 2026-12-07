@@ -71,17 +71,6 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Evidence: 2026-12-06: YouTube shows 202K subscribers. The one figure for the day the issue went live (vidIQ, about 188K) is under the ceiling.
 - Evidence: 2026-12-06: the owner was told that the default is used. The owner gave no answer to this question. The card stays with the note in PR #5.
 
-## Q-019 · Publish the fixes that wait in PR #6 and PR #7?
-- Opened: 2026-12-08
-- Seat: Standards Editor
-- Risk: high
-- A: Merge both. PR #6 holds the three cuts the owner decided on 2026-12-08 (D-021, D-023, D-024). PR #7 holds the people-first pass: 240 replacements and 40 block cuts.
-- B: Merge PR #6 now. The owner reads PR #7 first.
-- Pick: A
-- If silent: Nothing is published. 121 sentences that the Standards Editor marked FIX stay live.
-- Ask again: 2026-12-10
-- Evidence: 2026-12-08: both branches pass `npm run verify`, 50 of 50 tests and the build. The preview of PR #6 serves the cuts. Report: `docs/team/reports/people-pass-2026-12-08.md`.
-
 ## Q-020 · Delete the older second copies of issues #001 to #014?
 - Opened: 2026-12-08
 - Seat: Standards Editor

@@ -1,6 +1,6 @@
 # People-first pass over the back issues — 2026-12-08
 
-Summary: 121 fixes confirmed, 0 applied to `main`, 1 owner decision (merge PR #7). This is step 2 of decision D-022. The detailed verdicts name people and are kept off this repository.
+Summary: 121 fixes confirmed. The owner said "merge" on 2026-12-08: PR #7 is merged as `6516b3c` and live (D-026). This is step 2 of decision D-022. The detailed verdicts name people and are kept off this repository.
 
 ## What ran
 
