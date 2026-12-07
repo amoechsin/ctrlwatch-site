@@ -44,6 +44,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-07
 - Evidence: issue #021 went live on 2026-12-03 with the wording corrected and the scores unchanged (`0b6e892`). vidIQ and YouTube reads of 2026-12-03: Giertz 5 long videos and 43 Shorts from June to December 2026; Wintergatan a numbered build series into November 2026; Grandpa Amu an upload on 2026-12-02. A higher score for Wintergatan (84, threshold 85) would change the Top 50.
 - Evidence: 2026-12-06: the fact-check of issue #020 found two more Consistency scores that were argued from wrong upload records: Folding Ideas (38; YouTube shows nine public uploads between September 2023 and July 2026, and the issue said one) and hbomberguy (52; no public upload since December 2023, and the issue said one to three a year). The owner answered on 2026-12-06 that issue #022 re-evaluates both (D-019). A higher score for Folding Ideas (84, threshold 85) would change the Top 50.
+- Evidence: 2026-12-08: the people-first pass leaves two more reviews on thinner ground. Bright Side (28): the evidence for a decline is cut in PR #7, so the verdict rests on opinion. JCS – Criminal Psychology (86): the review praises the narration, and one outlet reports a change of narration in December 2024 that nobody here has verified. The Standards Editor's pick: add both to the #022 re-evaluation.
 
 ## Q-014 · Stop the public copy of the tracker that goes out with each issue?
 - Opened: 2026-12-03
@@ -69,3 +70,36 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-07
 - Evidence: 2026-12-06: YouTube shows 202K subscribers. The one figure for the day the issue went live (vidIQ, about 188K) is under the ceiling.
 - Evidence: 2026-12-06: the owner was told that the default is used. The owner gave no answer to this question. The card stays with the note in PR #5.
+
+## Q-019 · Publish the fixes that wait in PR #6 and PR #7?
+- Opened: 2026-12-08
+- Seat: Standards Editor
+- Risk: high
+- A: Merge both. PR #6 holds the three cuts the owner decided on 2026-12-08 (D-021, D-023, D-024). PR #7 holds the people-first pass: 240 replacements and 40 block cuts.
+- B: Merge PR #6 now. The owner reads PR #7 first.
+- Pick: A
+- If silent: Nothing is published. 121 sentences that the Standards Editor marked FIX stay live.
+- Ask again: 2026-12-10
+- Evidence: 2026-12-08: both branches pass `npm run verify`, 50 of 50 tests and the build. The preview of PR #6 serves the cuts. Report: `docs/team/reports/people-pass-2026-12-08.md`.
+
+## Q-020 · Delete the older second copies of issues #001 to #014?
+- Opened: 2026-12-08
+- Seat: Standards Editor
+- Risk: low
+- A: Delete the 15 copies and send their addresses to `/issues/NNN/`. This is platform work on a branch.
+- B: Keep them. Every later fix must then be made twice.
+- Pick: A
+- If silent: The copies stay live. PR #7 gives them the same fixes as the issue pages.
+- Ask again: 2026-12-14
+- Evidence: 2026-12-08: each folder `public/issues/001` to `014` holds a second HTML file of the issue, for example `public/issues/009/CTRLWATCH_issue009_niche.html`; issue #004 holds two. `https://ctrl-watch.xyz/issues/004/ctrlwatch_issue_004_craft.html` answers HTTP 200. No research worker had read the "Craft" edition of #004 before 2026-12-08.
+
+## Q-021 · Use the Standards Editor's picks for four wording choices it left open?
+- Opened: 2026-12-08
+- Seat: Standards Editor
+- Risk: medium
+- A: Yes. (1) The pull quote in `src/content/reviews/prageru.md` that states intent becomes a line about appearance. (2) The `creator` field of `src/content/reviews/react-media-fbe.md` names the company, with the founders as founders. (3) The footer legend of issue #003 no longer says that all Time Capsule subjects are dead; three are alive. (4) `src/content/reviews/ryan-s-world.md` stays as opinion.
+- B: No. The owner reads each one first.
+- Pick: A
+- If silent: None of the four changes. They stay as PR #7 leaves them.
+- Ask again: 2026-12-14
+- Evidence: 2026-12-08: the four editor reports list these under "choices for the owner". The reports name people and are kept off this repository.

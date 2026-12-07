@@ -4,7 +4,7 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 
 ## Standards Editor
 - Serious errors found before publish: 15 (issue #021 in PR #3, run of 2026-12-03)
-- Serious errors found after publish: 18 (1 in the public tracker copy of issue #020; 14 in issue #020 itself, run of 2026-12-06. Issue #020 went live on 2026-10-01, before this seat existed. 3 in the team review of 2026-12-07, all on pages older than this seat and all still open: `src/content/reviews/exurb1a.md:38`, `public/issues/018/index.html:597`, `public/issues/002/index.html:1622`; see Q-004 and Q-018)
+- Serious errors found after publish: 137 (15 by the run of 2026-12-06: 1 in the public tracker copy of issue #020 and 14 in issue #020 itself. 1 in a canonical review, found on 2026-12-07, fixed in PR #6. 121 FIX verdicts in the people-first pass of 2026-12-08 over issues #001 to #019 and the canonical pages, fixed in PR #7. All 137 were on pages that went live before this seat existed)
 
 | Date | Run | Result | Checked by |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 | 2026-12-06 | Issue #020 (live since 2026-10-01) at `764e32a`: 2 red flags, 14 serious errors, 143 replacements applied in `199de8a` (PR #5); 24 owner-only replacements applied after the owner's yes (`eb7f0ee`, `f44397d`); PR #5 merged as `9966fbe`, live | first run on a live issue; not yet checked by another seat | — |
 | 2026-12-07 | Team review, first real run: the state of trust. A fact-check is on record for 2 of 21 live issues (#020, #021). 2 red flags are open on live pages (Q-004, Q-018). `public/issues/019/index.html:802` and `src/content/reviews/jomboy-media.md:40` hold | red; the Chief of Staff read each named line and found it as reported | Chief of Staff |
 | 2026-12-07 | Audit of issue #021 (live since 2026-12-03): 10 claims at random line numbers (drawn with `shuf`: 569, 570, 804, 846, 886, 906, 954, 964, 1117, 1165), each verified on the web. 9 true, 0 false, 1 not verified (`public/issues/021/index.html:847`, one source only) | clean: no false claim | `ctrlwatch-research`; the Chief of Staff opened 3 of its sources: 2 match, 1 blocked (HTTP 403) |
+| 2026-12-08 | People-first pass over issues #001 to #019 and 126 canonical pages (D-022): ten workers, four editor runs. About 200 findings judged: 121 FIX, 58 KEEP, 20 rejected or left for a full fact-check. 240 replacements and 40 block cuts on branch `factfix/people-pass` (PR #7). Report: `docs/team/reports/people-pass-2026-12-08.md` | waits for the owner's merge; the run reversed one verdict of 2026-12-07 (`public/issues/019/index.html:802`); not yet checked by another seat | — |
 
 ## Ops Director
 - Issue on time: no (November 2026 had no issue; issue #021 went live on 2026-12-03)
