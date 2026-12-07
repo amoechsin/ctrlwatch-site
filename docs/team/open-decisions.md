@@ -32,6 +32,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - If silent: The seat stays. The Standards Editor checks what issue #020 printed first.
 - Ask again: 2026-12-07
 - Evidence: 2026-12-03: the #020 issue page prints no allegation. The public tracker copy of #020 does; see Q-013.
+- Evidence: 2026-12-07: the canonical review prints one paragraph about the matter (`src/content/reviews/exurb1a.md:38`, live at `/reviews/exurb1a/` since 2026-05-30). No primary source is on file. The earlier checks read the issue pages and the tracker, not this file. Answer A means "print nothing", so with A this paragraph is cut. The cut is owner-only. If silent, the paragraph stays live.
 
 ## Q-005 · Is Adam Savage / Tested eligible for coverage again?
 - Opened: 2026-12-02
@@ -74,6 +75,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Pick: A
 - If silent: The Product Director and the Chief Marketing Officer report "NOT CHECKED: no key".
 - Ask again: 2026-12-07
+- Evidence: 2026-12-07: all three are still missing (`printenv GOATCOUNTER_TOKEN | wc -c` prints 0). The "Visits at 48h" tables of issues #019 and #020 are empty. The last reading in `docs/SEO_SCOREBOARD.md` is from 2026-07-03, 157 days ago.
 
 ## Q-011 · Rescore three Player Profiles of issue #021 in issue #022?
 - Opened: 2026-12-03
@@ -98,6 +100,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-07
 - Evidence: `.claude/skill/ctrlwatch-tracker-update/SKILL.md` line 157 tells the robot to publish the copy. Issues #016 to #020 have live copies. This repository is public on GitHub too, so the tracker and `docs/team/` can be read there.
 - Evidence: 2026-12-06: the fact-check of issue #020 found a second note of this kind in the tracker and in its four public copies (issues #018 to #021). It is cut (D-018, PR #5).
+- Evidence: 2026-12-07: eight public copies exist, not five: `public/issues/014/` to `public/issues/021/` each hold one (`/bin/ls public/issues/*/CTRLWATCH_Continuity_Tracker*`).
 
 ## Q-017 · Keep the KamSandwich card in the Hidden Levels of issue #020?
 - Opened: 2026-12-06
@@ -110,3 +113,17 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-07
 - Evidence: 2026-12-06: YouTube shows 202K subscribers. The one figure for the day the issue went live (vidIQ, about 188K) is under the ceiling.
 - Evidence: 2026-12-06: the owner was told that the default is used. The owner gave no answer to this question. The card stays with the note in PR #5.
+
+## Q-018 · Fact-check the back issues, or change the sentence on `/about`?
+- Opened: 2026-12-07
+- Seat: Standards Editor
+- Risk: high
+- A: Check them. First one pass over issues #001 to #019 that reads only the sentences about real people and gives the owner a cut list. Then a full `/fact-check-issue` for #018, #019 and #017, one at a time.
+- B: Do not check them. `/about` is changed to say that issues are fact-checked from #020.
+- Pick: A
+- If silent: The sentence on `/about` stays untrue for 19 issues, and the item in issue #018 stays live.
+- Ask again: 2026-12-14
+- Evidence: 2026-12-07: `src/pages/about.astro:113` says "Every issue is fact-checked" (since 2026-09-24). A fact-check is on record for 2 of 21 live issues: #021 before publish and #020 after publish (`docs/team/scorecard.md`). Issue #019 was checked by a session before the seat existed; no report is on file.
+- Evidence: 2026-12-07: `public/issues/018/index.html:597` prints a 2025 event about a named person. The Standards Editor found no source in two searches, and a worker of the 2026-12-06 run found no reporting from 2025–26 either. It is not proved false. The section header at `:581` says "The facts are real".
+- Evidence: 2026-12-07: one keyword search found more sentences about legal or conduct matters that nobody has judged: `public/issues/002/index.html:1622` (printed without its later outcome; the canonical page `src/content/vs/linus-tech-tips-vs-mkbhd.md:45` omits it), `public/issues/011/index.html:2383`, `public/issues/012/index.html:1064` and `:1639`, `src/content/reviews/nas-daily.md:34`, `public/issues/017/index.html:740`, `src/content/reviews/coffeezilla.md:37`.
+- Evidence: 2026-12-07: cost. A is a new cost, so it is the owner's call. One full fact-check used about 945,000 agent tokens and 45 minutes (issue #020, 2026-12-06). The people-only pass is smaller for each issue; nobody has measured it.
