@@ -16,7 +16,7 @@ originatingIssue: "#001"
 related:
   - historia-civilis
   - 3blue1brown
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 If the universe is going to end in approximately 100 trillion years and every human being who ever lived will be equally forgotten and all of our collective meaning-making will dissolve into entropy, then at least one person on YouTube has decided the correct response is a dry voiceover and a hand-drawn cartoon of a man staring into the void. That person is Exurb1a. He is, without serious competition, the funniest nihilist on the platform — and the most unsettling optimist.
@@ -34,8 +34,6 @@ The books extend this. He has published several, and they are consistent enough 
 The weaknesses are real and should not be minimised.
 
 The consistency score tells the story bluntly: Exurb1a uploads when he uploads. Gaps of six months to a year are not unusual; there have been periods where the channel appeared dormant entirely. For an audience that has made a habit of watching, this is manageable — the archive is rewatchable and the individual videos are long enough that there is always something to return to. But for the channel's growth trajectory, it is a self-imposed ceiling. The algorithm does not love absence, and there is no structural mechanism here — no series, no regular format — that would suggest this will change.
-
-There is also the matter of a personal controversy from several years ago that circulated in the creator community — accusations that were disputed but not fully resolved. The channel's engagement with its audience during that period was, to put it charitably, minimal. This review concerns the work, not a verdict on the person, and the record since has not compounded the problem. But CTRL+WATCH does not pretend these histories do not exist; readers who seek them out should make their own conclusions.
 
 None of this makes the channel less essential to understand, or less worth watching. Exurb1a has been in our Top 50 since Issue [#001](/issues/001/) for the same reason he belongs there now: no one else is making what he makes. The gap in the YouTube ecosystem where melancholic-comic cosmic philosophy should live is an exact Exurb1a-shaped hole. He fills it about four times a year, imperfectly, and it remains some of the most honest work on the platform.
 
