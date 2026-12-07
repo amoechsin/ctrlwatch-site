@@ -20,7 +20,7 @@ history:
 related:
   - tldr-news
   - breaking-points
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 The most beautifully produced channel to be evaluated against its own standard and found wanting.
@@ -33,7 +33,7 @@ The problem is that the cinematic grammar implies something the content doesn't 
 
 > The camera says: I was there. The footnotes say: I didn't check that. That gap is the problem.
 
-The specific criticisms are documentable. Multiple videos have required corrections or have been disputed by subject matter experts with credentials in the relevant fields. A 2023 video on immigration statistics contained factual errors that were not corrected for several months. A video on a Middle Eastern country's political history was disputed by academic historians who study the region professionally. None of these errors would be unusual for a single video. The pattern across a body of work is what generates concern.
+The specific criticisms are documentable. Multiple videos have required corrections or have been disputed by subject matter experts with credentials in the relevant fields. None of these errors would be unusual for a single video. The pattern across a body of work is what generates concern.
 
 The sponsorship question compounds this. Harris is a prolific integrator of sponsored segments — some channels absorb this without incident; here it creates an uncomfortable adjacency. A presenter who trades on the authority of first-hand witness journalism, and who has a documented track record of accuracy problems, is in a more precarious position when sponsored segments appear alongside political claims. The viewer is entitled to know whether the authority of "I was there" extends to every claim in the same video, or only the ones without a brand behind them. That distinction is not always made clear.
 

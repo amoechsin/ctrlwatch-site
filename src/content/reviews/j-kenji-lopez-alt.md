@@ -17,7 +17,7 @@ related:
   - chinese-cooking-demystified
   - sohla-and-ham
   - binging-with-babish
-updated: 2026-06-06
+updated: 2026-12-08
 ---
 
 There is a man cooking dinner, and you are inside his skull. The camera is strapped to his forehead, so you see exactly what he sees: his own hands, the cutting board, the pan, the bottle of fish sauce he reaches for without explaining because his hands already know where it is. He drops a clove of garlic and decides it's fine. He tastes, frowns, adds salt, tastes again. He calls it, accurately, an "anti-cooking show," and it is the single most quietly radical thing in the food category — a rejection of every instinct a professional cooking program has ever had.
@@ -28,7 +28,7 @@ What he does extraordinarily well is dissolve the gap between the expert and the
 
 > "Kenji is what happens when a man with nothing left to prove decides to stop performing competence and simply have it, on camera, with the mistakes left in."
 
-Where it falls short is structure. The channel has no architecture — no series, no escalation, nothing the algorithm can grip — and Kenji posts in floods and then goes quiet; his own Instagram once called the channel "long-dormant" before a restart. The POV format also demands active attention, which caps its reach in a medium built on ambient half-watching. But those are the costs of the idea, not flaws in it.
+Where it falls short is structure. The channel has no architecture — no series, no escalation, nothing the algorithm can grip — and Kenji posts in floods and then goes quiet. The POV format also demands active attention, which caps its reach in a medium built on ambient half-watching. But those are the costs of the idea, not flaws in it.
 
 He enters the [Top 50](/top50/) this issue at #34 — the first food-science creator to make the list, and a worthy one. The anti-cooking show is one of the few genuinely new ideas the food category has produced in a decade, and it works precisely because it costs him the things other channels chase. First reviewed in [Issue #015](/issues/015/).
 

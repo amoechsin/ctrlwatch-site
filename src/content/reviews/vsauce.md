@@ -16,7 +16,7 @@ originatingIssue: "#004"
 related:
   - veritasium
   - kurzgesagt
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 There is a specific sensation Vsauce produces that no other channel has reliably reproduced: the feeling of the floor dropping out from under your certainty. You came to learn how much a shadow weighs. Twenty minutes later you are sitting with the quiet horror that you may not have ever perceived anything correctly, and you are not even sure that bothers you as much as it should. Michael Stevens did that to you. He didn't rush. He didn't yell. He just kept asking the next question.
@@ -33,7 +33,7 @@ The community built around this reflects it. Vsauce comment sections are, improb
 
 Now the honest part.
 
-The Consistency score of 65 is not harsh — it is accurate, and it is the thing that keeps Vsauce at EXCELLENT rather than ESSENTIAL. The main channel has been semi-dormant for years. Michael has been transparent about the reasons — perfectionism, mental health, the weight of expectation that comes with building something this good — and none of that is criticism. But the effect is that Vsauce functions as an archive more than a channel. You cannot subscribe and expect regular content. You can only return, occasionally, to find that something extraordinary appeared while you weren't looking.
+The Consistency score of 65 is not harsh — it is accurate, and it is the thing that keeps Vsauce at EXCELLENT rather than ESSENTIAL. The main channel has been semi-dormant for years. The effect is that Vsauce functions as an archive more than a channel. You cannot subscribe and expect regular content. You can only return, occasionally, to find that something extraordinary appeared while you weren't looking.
 
 This creates a particular kind of relationship with the channel: reverence rather than habit. Vsauce videos are events. Each one is treated by its audience like a comet sighting. That is not nothing. But it does mean the channel cannot be recommended in the way a live, regularly producing channel can. You can lose an afternoon to the back catalogue. You cannot build a watching routine around new releases.
 

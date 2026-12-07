@@ -22,12 +22,12 @@ originatingIssue: "#019"
 related:
   - internet-historian-vs-lemmino
   - 12tone-vs-rick-beato
-updated: 2026-08-28
+updated: 2026-12-08
 ---
 
 Before October 2020, chess YouTube had a king, and it was a soft-spoken Croatian named Antonio Radić who filmed a chessboard, a captured-pieces tray, and nothing else. agadmator was the first chess channel to a million subscribers, the biggest in the world from 2018 onward, built one daily historical game at a time. Then Netflix aired The Queen's Gambit, a pandemic-bored planet discovered that chess.com existed — a million new accounts a month, at the peak — and the boom needed something the archive could not supply: a broadcaster. It found Levy Rozman, an International Master from New York who could make a tournament recap feel like a heavyweight presser, and by late 2021 GothamChess had taken the crown. Today Levy sits near eight million subscribers; agadmator holds around 1.35 million, roughly where the boom left him. The market has spoken. The market, however, does not get to write this magazine, which is why the fight is worth staging.
 
-Because this is the cleanest possible test of a question the whole Competition Issue circles: when a game becomes a spectator sport, what actually gets rewarded — the game, or the coverage of the game? agadmator is the archivist: Morphy, Tal, Fischer, the immortal games, narrated with the same layout and the same gentle cadence since 2016, a museum that happens to upload daily. GothamChess is the broadcaster: recaps, drama, Guess the Elo, the Carlsen–Niemann scandal called like a title fight days after it broke. One of them kept the flame. One of them caught the fire.
+Because this is the cleanest possible test of a question the whole Competition Issue circles: when a game becomes a spectator sport, what actually gets rewarded — the game, or the coverage of the game? agadmator is the archivist: Morphy, Tal, Fischer, the immortal games, narrated with the same layout and the same gentle cadence since 2016, a museum that happens to upload daily. GothamChess is the broadcaster: recaps, drama, Guess the Elo, the Carlsen–Niemann controversy called like a title fight days after it broke. One of them kept the flame. One of them caught the fire.
 
 | Tale of the Tape | agadmator | GothamChess |
 |---|---|---|

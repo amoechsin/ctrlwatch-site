@@ -16,7 +16,7 @@ originatingIssue: "#009"
 related:
   - binging-with-babish
   - townsends
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 "We're the Map Men, and here's the map." With those eight words, Jay Foreman and Mark Cooper-Jones created one of the most precisely crafted formats on YouTube. A comedian and a former geography teacher, sitting behind a desk, making jokes about cartography. It shouldn't work. It works brilliantly.
@@ -25,7 +25,7 @@ Map Men succeeds because it understands that every niche is, at its core, a come
 
 > "Map Men proves that the most specific subject in the world becomes the most universal when you combine it with genuine wit and production values that border on the pathological."
 
-The channel's recent rebranding to "Jay and Mark" — and Mark's departure from his TV career to work on the channel full-time — signals a bet on the niche that should inspire every creator reading this. When a professional television producer quits TV to make geography comedy on YouTube, the old media hierarchy has officially inverted.
+The channel's recent rebranding to "Jay and Mark" signals a bet on the niche that should inspire every creator reading this.
 
 The upload schedule is infrequent — a handful of videos per year — and each one is crafted with the care of a short film. Videos routinely attract 1–5 million views, which for a channel about maps is either miraculous or proof that maps were always this interesting and nobody had the sense to film it properly before.
 

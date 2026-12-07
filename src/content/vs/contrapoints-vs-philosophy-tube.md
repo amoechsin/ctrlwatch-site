@@ -23,7 +23,7 @@ originatingIssue: "#011"
 related:
   - kurzgesagt-vs-ted-ed
   - 12tone-vs-rick-beato
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 Both channels make long-form political video essays. Both are trans women. Both have been described, accurately, as the high-water mark of political YouTube's intellectual ambition. Putting them against each other in a Boss Fight is the kind of editorial decision that will generate correspondence. We are doing it anyway, because the differences between these channels are substantive and revealing, and because pretending they don't exist in order to avoid the implication of criticism would be more disrespectful than honest comparison.
@@ -49,7 +49,7 @@ Contrapoints' videos improve on rewatch. The performance layer, the jokes, the r
 
 ### Round 4 — Community
 
-Both channels have difficult community histories. Philosophy Tube's community is more recently established as a positive culture; older community history is complicated. Contrapoints has had well-documented episodes of community controversy — the content invites intense engagement that sometimes tips into harassment, both directed at and originating from the fan community. Neither channel's community is straightforwardly healthy. Slight edge: **Philosophy Tube**
+Both channels have difficult community histories. Philosophy Tube's community is more recently established as a positive culture. Contrapoints has had well-documented episodes of community controversy — the content invites intense engagement that sometimes tips into harassment directed at Wynn herself. Neither channel's community is straightforwardly healthy. Slight edge: **Philosophy Tube**
 
 ### Round 5 — X-Factor (decisive)
 

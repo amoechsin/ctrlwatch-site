@@ -22,7 +22,7 @@ originatingIssue: "#004"
 related:
   - kurzgesagt-vs-ted-ed
   - internet-historian-vs-lemmino
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 Both channels teach science. Both have millions of subscribers. Both are run by genuinely knowledgeable creators who care about education. But they've taken radically different approaches to production value and spectacle. Michael Stevens (Vsauce) operates from what looks like a spare room with a whiteboard. Derek Muller (Veritasium) travels the globe with film crews to nuclear facilities, research labs, and extreme environments.
@@ -44,7 +44,7 @@ Veritasium meets Vsauce on ideas and surpasses it on execution at volume. Derek 
 
 ### Round 2 — Consistency
 
-This round is not close. Vsauce main channel uploads are rare to the point of being events. Michael has been transparent about perfectionism and mental health struggles, which is admirable, but it means the channel is semi-dormant. The minimal production, while philosophically sound, can feel dated compared to modern educational content. You cannot rely on Vsauce as a channel — only as an archive.
+This round is not close. Vsauce main channel uploads are rare to the point of being events. The channel is semi-dormant. The minimal production, while philosophically sound, can feel dated compared to modern educational content. You cannot rely on Vsauce as a channel — only as an archive.
 
 Veritasium uploads regularly. You can rely on it. That reliability is not a minor quality — it is the difference between a channel and a monument. **Veritasium wins convincingly.**
 

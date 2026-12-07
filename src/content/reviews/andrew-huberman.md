@@ -16,7 +16,7 @@ originatingIssue: "#002"
 related:
   - mark-rober
   - joe-rogan-experience
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 Andrew Huberman is the most influential and most problematic science communicator on YouTube. Both things are true simultaneously, and you need to hold them in your head at the same time to understand what his channel actually is.
@@ -25,7 +25,7 @@ Let's start with what works. Huberman Lab episodes are, at their best, remarkabl
 
 The problem is that Huberman almost never stays in his lane. The podcast has metastasized from neuroscience explainers into a sprawling wellness empire that covers everything from gut health to testosterone optimization to supplement protocols — topics well outside his area of research expertise. Scientists like Jonathan Jarry have criticized his promotion of poorly regulated dietary supplements. Cancer biologist Joseph Zundell has noted his tendency to extrapolate animal studies to human application without scientific justification. New York Magazine described his podcast as a place where Huberman "posits certainty where there is ambiguity."
 
-And then there's the TRT revelation. In early 2026, Huberman confirmed he's been on testosterone replacement therapy since age 45 — while simultaneously promoting (and sponsoring) supplements designed to naturally boost testosterone. The hypocrisy isn't subtle. His subreddit called him a "scam artist" and a "charlatan," and while that's harsh, the credibility hit is real and deserved. When your monetization model depends on people buying supplements because they trust your scientific authority, and you've been quietly using pharmaceutical-grade testosterone the entire time, you have a transparency problem that no amount of morning sunlight is going to fix.
+And then there's the TRT revelation. In early 2026, Huberman confirmed he's been on testosterone replacement therapy since age 45 — while simultaneously promoting supplements designed to naturally boost testosterone. The hypocrisy isn't subtle. His subreddit called him a "scam artist" and a "charlatan," and while that's harsh, the credibility hit is real and deserved. When your monetization model depends on people buying supplements because they trust your scientific authority, and you've been using pharmaceutical-grade testosterone since 45, you have a transparency problem that no amount of morning sunlight is going to fix.
 
 The community score suffers most. Huberman Lab has spawned a "protocol bro" subculture that treats his podcast episodes like religious texts — dogmatic adherence to morning routines, cold exposure timings, and supplement stacks that are presented with far more confidence than the underlying science warrants. This isn't entirely Huberman's fault, but he's done nothing to discourage it, and his CBS News appointment suggests he's happy to expand his influence rather than sharpen his focus.
 

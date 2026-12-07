@@ -15,7 +15,7 @@ originatingIssue: "#014"
 related:
   - jenny-nicholson
   - ryan-george-pitch-meeting
-updated: 2026-05-01
+updated: 2026-12-08
 ---
 
 Porta dos Fundos has 26 million subscribers, has been making YouTube comedy for thirteen years, and has never been reviewed in this magazine until now. That is a problem of our own making, and this profile is part of correcting it. The promise we made to Marco T. of São Paulo in Issue #013 was that the Portuguese-speaking world would not stay invisible to us. Fulfilling that promise meant starting with the most obvious channel imaginable, the one we should have written about years ago, and which we are writing about now with the appropriate amount of mild self-flagellation.
@@ -26,7 +26,7 @@ The format is studio-quality sketch comedy, multiple uploads per week, in Portug
 
 The first thing is volume at quality. Porta dos Fundos uploads multiple times a week and the median sketch is genuinely good — not "good for an internet sketch troupe," but good in the way that a strong SNL Update segment is good. The hit rate is the production miracle. Most sketch troupes who upload at this volume produce mostly mediocre content with the occasional standout. Porta produces consistently strong work, and a few times a year produces something that breaks containment internationally — usually a Christmas special, usually one that gets them protested or sued.
 
-The second thing is the willingness to provoke. The 2019 Christmas special *The First Temptation of Christ* earned them a Molotov cocktail thrown at their offices and an attempted court injunction in Brazil. The 2023 Christmas special continued the tradition with a sketch that several members of Brazilian congress called for criminal prosecution over. The troupe's response, broadly, has been: keep doing it. There is a directness in their political and religious sketch comedy that simply does not exist anywhere on the English-language YouTube algorithm right now, because the English-language YouTube algorithm has trained that directness out of its comedians via demonetisation. Porta still has it because they had to fight a different fight to keep it. They won that fight. They are, quietly, the proof that another comedy ecosystem is possible.
+The second thing is the willingness to provoke. The 2019 Christmas special *The First Temptation of Christ* earned them a Molotov cocktail thrown at their offices and a court-ordered ban that Brazil's Supreme Court overturned within days. The troupe's response, broadly, has been: keep doing it. There is a directness in their political and religious sketch comedy that simply does not exist anywhere on the English-language YouTube algorithm right now, because the English-language YouTube algorithm has trained that directness out of its comedians via demonetisation. Porta still has it because they had to fight a different fight to keep it. They won that fight. They are, quietly, the proof that another comedy ecosystem is possible.
 
 > Porta dos Fundos is what English-language YouTube comedy used to be, before the platform decided it was too risky. The fact that this magazine is only now profiling them is our embarrassment, not theirs.
 

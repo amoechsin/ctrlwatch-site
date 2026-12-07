@@ -15,7 +15,7 @@ pullQuote: "Ryan's World is YouTube's original sin commercialised and scaled to 
 originatingIssue: "#004"
 related:
   - mrbeast
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 There is a version of this review that begins with: *"Look, this isn't the kid's fault."* That caveat is true, and we'll return to it. But starting there lets the machinery off the hook, and the machinery is exactly what needs examining.
@@ -42,7 +42,7 @@ The comments section is largely children under ten who lack the critical faculti
 
 **X-Factor: 15**
 
-The only distinctive factor is the *scale* of the commercialisation. Ryan's World has branded toys, clothing, bedroom furniture, school supplies, a television show, and a streaming deal. They have turned a child into a corporate entity. His parents have reportedly made hundreds of millions of dollars by making their son's entire childhood into content. There is something genuinely difficult to look at in watching a teenager whose whole public life has been product since he was three years old. The X-Factor question — what makes this channel unrepeatable — is grim: child-as-brand at a scale the platform had never seen before. Child labour laws have not caught up with digital platforms. That is the competitive moat.
+The only distinctive factor is the *scale* of the commercialisation. Ryan's World has branded toys, clothing, bedroom furniture, school supplies, a television show, and a streaming deal. They have turned a child into a corporate entity. His parents have made a fortune by making their son's entire childhood into content. There is something genuinely difficult to look at in watching a teenager whose whole public life has been product since he was three years old. The X-Factor question — what makes this channel unrepeatable — is grim: child-as-brand at a scale the platform had never seen before. Child labour laws have not caught up with digital platforms. That is the competitive moat.
 
 ---
 
@@ -56,4 +56,4 @@ None of which changes the score. A channel that exists primarily to sell product
 
 We do not give GAME OVER casually. We gave it here. [Read the full Issue #004 context](/issues/004/), and [see where Ryan's World sits in the Top 50](/top50/) for the complete ranking picture.
 
-> Ryan's World is YouTube's original sin commercialised and scaled to industrial proportions. It's exploitation dressed as family content. The spectacle here isn't in the production — it's in the audacity of building a billion-dollar empire by marketing to children too young to understand what's happening to them.
+> Ryan's World is YouTube's original sin commercialised and scaled to industrial proportions. It's exploitation dressed as family content. The spectacle here isn't in the production — it's in the audacity of building a merchandising empire by marketing to children too young to understand what's happening to them.

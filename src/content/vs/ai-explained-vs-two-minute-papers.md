@@ -22,7 +22,7 @@ originatingIssue: "#017"
 related:
   - veritasium-vs-vsauce
   - internet-historian-vs-lemmino
-updated: 2026-07-03
+updated: 2026-12-08
 ---
 
 Nobody declared the emergency, but it arrived anyway. For the first time in the platform's life, the most consequential technology story on earth is also the most technically opaque, moving faster than anyone can verify, wrapped in the marketing language of the companies who profit from your credulity. Into that gap step the explainers — the people who stand between a frontier lab's launch livestream and your understanding of it. And the single most important thing about an explainer, in a moment like this, is not how much they know. It is what reflex they install in you. Do you leave the video feeling the wonder, or do you leave it checking the claim?
@@ -66,7 +66,7 @@ AI Explained's audience is a fraction of the size and an entirely different anim
 
 This is where the fight is actually won, and it comes down to a single word: contribution.
 
-Two Minute Papers' X-factor was, for years, real and infectious — an academic who could make you *feel* why a rendering result or a language model mattered, whose sincerity was the whole appeal. But something happened to the enthusiasm. By October 2025 the channel was drawing open charges of clickbait on Hacker News over titles like "The Worst Bug In Games Is Now Gone Forever" — the sincerity industrialised into a formula, the wonder detached from the substance that once justified it. When the enthusiasm becomes the product, the enthusiasm is the thing you have to start distrusting. That is a fatal wound in an X-factor round about an epistemic emergency.
+Two Minute Papers' X-factor was, for years, real and infectious — an academic who could make you *feel* why a rendering result or a language model mattered, whose sincerity was the whole appeal. But something happened to the enthusiasm. The channel has since drawn viewer complaints of clickbait over titles like "The Worst Bug In Games Is Now Gone Forever" — the sincerity industrialised into a formula, the wonder detached from the substance that once justified it. When the enthusiasm becomes the product, the enthusiasm is the thing you have to start distrusting. That is a fatal wound in an X-factor round about an epistemic emergency.
 
 AI Explained's X-factor is not a personality at all — it is SimpleBench (August 2024), a 100-plus-question, PhD-vetted common-sense reasoning benchmark he *built*, which exposed reasoning gaps in frontier models that the labs' own marketing had papered over. Sit with what that means. He did not react to the AI story; he added a measuring instrument to it. He is not a commentator on the field; he is, in a small and real way, a participant in it. In a moment defined by unverifiable claims, the guy who built the verification tool is doing the single most valuable thing an explainer can do. **AI Explained wins, and it is not close.**
 

@@ -15,7 +15,7 @@ pullQuote: "You could teach a hundred animators to draw like Oversimplified. You
 originatingIssue: "#012"
 related:
   - oversimplified
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 Sam O'Nella Academy is history as it exists inside one specific brain: chaotic, deeply researched, and constitutionally incapable of pretending that any topic is simple. The stick figures are not a stylistic affectation. They are a structural confession — this channel does not have the patience for polish, because the ideas are moving too fast.
@@ -30,7 +30,7 @@ The community is a cult in the purest descriptive sense of the word — a group 
 
 And then there is the consistency problem, which is not a soft spot but a crater.
 
-Sam O'Nella disappeared for three years. Three. His 2023 return was met with the kind of celebration normally reserved for hostage releases — genuine, slightly hysterical relief from an audience that had collectively given up hope. The multi-year hiatus is a body blow that no score can pretend away. A 42 in Consistency is not a knock against the channel's character; it is an honest accounting of what happens to an audience when a creator stops showing up. The community survived it. The score cannot.
+Sam O'Nella disappeared for nearly three years. Three. His 2022 return was met with the kind of celebration normally reserved for hostage releases — genuine, slightly hysterical relief from an audience that had collectively given up hope. The multi-year hiatus is a body blow that no score can pretend away. A 42 in Consistency is not a knock against the channel's character; it is an honest accounting of what happens to an audience when a creator stops showing up. The community survived it. The score cannot.
 
 Whether the hiatus represents a genuine break or a permanent slowdown is, as of this review, unresolved. The uploads that have appeared since the return are as good as anything in the archive — possibly better, with a confidence and looseness that suggests someone who came back because he wanted to, not because the algorithm demanded it. That matters. A Sam O'Nella video that exists is worth twenty videos from channels that upload on schedule because they have to.
 

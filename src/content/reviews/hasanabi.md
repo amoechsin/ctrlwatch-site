@@ -16,7 +16,7 @@ originatingIssue: "#011"
 related:
   - breaking-points
   - some-more-news
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 HasanAbi is the most-watched political streamer on the platform. He is also a case study in what happens when genuine political conviction is systematically dissolved by the format in which it's expressed.
@@ -37,6 +37,6 @@ Consistency earns its 88 honestly. The man streams. With a regularity that borde
 
 Content Quality at 72 reflects the genuine intelligence on display — Piker knows his frameworks, cites his sources more often than the format would require him to, and has enough intellectual honesty to correct himself on camera when he gets something wrong. That is rare and worth marking. But the same score reflects that the intelligence is filtered through a format optimised for emotional resonance over analytical precision, and the ratio tips decisively toward resonance over the course of a typical broadcast.
 
-The X-Factor sits at 66 because cultural reach and format waste are equally real. HasanAbi is a genuine media phenomenon — a Lebanese-American streamer who built a mass audience for left political ideas through sheer force of personality and the willingness to be unapologetically political at a scale where most people would sand the edges down. That is not nothing. The ceiling on X-Factor is set by the floor of the problem: that much of what makes the channel distinctive is also what makes it structurally incapable of becoming what it could be.
+The X-Factor sits at 66 because cultural reach and format waste are equally real. HasanAbi is a genuine media phenomenon — a Turkish-American streamer who built a mass audience for left political ideas through sheer force of personality and the willingness to be unapologetically political at a scale where most people would sand the edges down. That is not nothing. The ceiling on X-Factor is set by the floor of the problem: that much of what makes the channel distinctive is also what makes it structurally incapable of becoming what it could be.
 
 The score is not a verdict on Piker as a political voice. It's a verdict on a format that is eating the political voice for engagement calories. This review first appeared in [Issue #011](/issues/011/). HasanAbi does not enter the [Top 50](/top50/) at this score.

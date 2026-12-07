@@ -22,7 +22,7 @@ originatingIssue: "#012"
 related:
   - danny-gonzalez-vs-drew-gooden
   - kurzgesagt-vs-ted-ed
-updated: 2026-03-01
+updated: 2026-12-08
 ---
 
 Two channels. Both collide history with comedy animation. Both have cult followings. Both have been accused of "dumbing down" history by people who have clearly never watched an episode of either. Both make you laugh and learn simultaneously, which is the hardest thing to do in any medium.
@@ -44,7 +44,7 @@ Sam O'Nella's content quality is deceptive: the stick figures and chaotic delive
 
 ### Round 2 — Consistency
 
-This round is a bloodbath, and nobody wins. Sam O'Nella disappeared for three years. Three. Years. His 2023 return was met with the kind of celebration normally reserved for hostage releases. Oversimplified uploads perhaps three or four times a year, glacial by YouTube standards. Both have trained their audiences to expect long gaps — but Sam O'Nella's multi-year hiatus is a body blow he can't recover from here. **Oversimplified 55 · Sam O'Nella 42.**
+This round is a bloodbath, and nobody wins. Sam O'Nella disappeared for nearly three years. Three. Years. His 2022 return was met with the kind of celebration normally reserved for hostage releases. Oversimplified uploads perhaps three or four times a year, glacial by YouTube standards. Both have trained their audiences to expect long gaps — but Sam O'Nella's multi-year hiatus is a body blow he can't recover from here. **Oversimplified 55 · Sam O'Nella 42.**
 
 ### Round 3 — Replay Value
 

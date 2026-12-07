@@ -16,18 +16,18 @@ originatingIssue: "#011"
 related:
   - johnny-harris
   - hasanabi
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 Not a conservative channel. An advocacy operation formatted as an educational channel in order to claim the epistemic authority of education while avoiding its obligations.
 
-Let us deal with the political question first, because it will otherwise be raised by readers who assume this review is a political statement. CTRL+WATCH would give the same review to a progressive channel that did the same things PragerU does, and we mean that: a channel that systematically misrepresents source material, presents advocacy as scholarship, uses production aesthetics that imply neutrality they are not entitled to, and refuses correction when specific factual errors are documented. Political direction is irrelevant to this review. Methodology is everything.
+Let us deal with the political question first, because it will otherwise be raised by readers who assume this review is a political statement. CTRL+WATCH would give the same review to a progressive channel that did the same things PragerU does, and we mean that: a channel that systematically misrepresents source material, presents advocacy as scholarship, and uses production aesthetics that imply neutrality they are not entitled to. Political direction is irrelevant to this review. Methodology is everything.
 
-PragerU's format is the five-minute explainer: a polished, accessible video presenting a political or historical claim, narrated by a notable figure, animated with the visual language of educational content. The implication of this format — the educational explainer — is that what follows is a fair-minded summary of the available evidence on a topic. PragerU uses the format while explicitly rejecting this obligation. Its co-founder Dennis Prager has stated publicly that PragerU is "not a university" and does not present "both sides." This is accurate. It does not explain why the channel produces content with the visual and structural grammar of educational material if not to claim the trust that educational material earns.
+PragerU's format is the five-minute explainer: a polished, accessible video presenting a political or historical claim, narrated by a notable figure, animated with the visual language of educational content. The implication of this format — the educational explainer — is that what follows is a fair-minded summary of the available evidence on a topic. PragerU uses the format while rejecting this obligation. PragerU is not a university and confers no degrees, whatever the name says. That does not explain why the channel produces content with the visual and structural grammar of educational material if not to claim the trust that educational material earns.
 
 > Using the aesthetics of scholarship to distribute advocacy is not an editorial choice. It is a con. A very well-produced one.
 
-The factual record is not a matter of perspective. Multiple PragerU videos have been independently fact-checked by researchers with relevant credentials and found to contain demonstrable errors: misattributed quotes, statistical misrepresentation, historical claims that contradict the primary sources cited. The channel has not issued corrections. The videos remain live. The errors accumulate. This is not the pattern of a channel that made mistakes. It is the pattern of a channel that does not experience false claims as mistakes.
+The factual record is not a matter of perspective. Multiple PragerU videos have been independently fact-checked by researchers with relevant credentials and found to contain demonstrable errors. The errors accumulate. This is not the pattern of a channel that made mistakes. It is the pattern of a channel that does not experience false claims as mistakes.
 
 The Content Quality score is 14. That number reflects the gap between the production investment and the intellectual honesty. PragerU's videos are well-produced by the standards of political YouTube — professional animation, high-profile narrators, clear visual hierarchy. The production budget is real. The commitment to accuracy is not. Scoring content quality on a channel that presents false information confidently is not about political taste; it is about whether the content does what it claims to do. A five-minute explainer about climate science that misrepresents the consensus of climate scientists is not educational content at any level of production polish. The polish makes it worse.
 

@@ -16,14 +16,12 @@ originatingIssue: "#010"
 related:
   - adam-neely
   - 12tone
-updated: 2026-05-30
+updated: 2026-12-08
 ---
 
 Martin Keary — Tantacrul — has produced the most purely funny video essays on YouTube about a subject that has no right to be funny. Music software design should not be entertaining. It should be the thing you endure before making the music. Instead, Keary has made the design of music software into a vehicle for comedy writing of a very specific and high quality: the comedy of righteous exasperation, of someone who understands a system deeply enough to see exactly why it is terrible, and is furious about it in the most articulate possible way.
 
 His video on Sibelius — the notation software — is a document about how legacy software accumulates design decisions the way a Victorian house accumulates insulation, each layer made by people who could not see the full structure and could not afford to tear it down. This is, technically, a video about a music notation program. It is also, in practice, a philosophical essay about institutional inertia, about sunk cost, about how the people closest to a system develop a learned blindness to its absurdities. The music angle is almost incidental. The comedy is not incidental at all.
-
-His video "Music Theory and White Supremacy" — a genuinely confrontational title, deployed with full awareness of what it would generate in terms of defensive reactions — argues that much of what music conservatories teach as universal theory is not universal but culturally specific, and that the specificity has been obscured to serve a particular tradition at the expense of others. This is the same argument Nina Simone makes in Issue [#010](/issues/010/)'s Time Capsule. That a video essay by an Irish software designer arrives at the same conclusion as one of the great African American musicians of the twentieth century is either evidence that the argument is correct, or evidence that they've both read the same source material. Either way, the argument is worth engaging with, and Tantacrul makes you engage with it by being funny about it first.
 
 Consistency is the one category that demands a reckoning. Tantacrul uploads infrequently. Not rarely-but-prolifically the way Clickspring does, where each video is a complete masterwork that justifies a three-month wait. More in the manner of someone who has a full creative process and a low tolerance for rushing it. This is respectable and also means that subscribers spend long periods staring at a channel page that hasn't changed. The algorithm punishes this. The audience forgives it. The magazine takes it into account.
 
