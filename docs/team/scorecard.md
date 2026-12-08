@@ -4,7 +4,7 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 
 ## Standards Editor
 - Serious errors found before publish: 15 (issue #021 in PR #3, run of 2026-12-03)
-- Serious errors found after publish: 137 (15 by the run of 2026-12-06: 1 in the public tracker copy of issue #020 and 14 in issue #020 itself. 1 in a canonical review, found on 2026-12-07, fixed in PR #6 (merged). 121 FIX verdicts in the people-first pass of 2026-12-08 over issues #001 to #019 and the canonical pages, fixed in PR #7 (merged). All 137 were on pages that went live before this seat existed)
+- Serious errors found after publish: 163 (15 by the run of 2026-12-06: 1 in the public tracker copy of issue #020 and 14 in issue #020 itself. 1 in a canonical review, found on 2026-12-07, fixed in PR #6 (merged). 121 FIX verdicts in the people-first pass of 2026-12-08 over issues #001 to #019 and the canonical pages, fixed in PR #7 (merged). 26 in the fact-check of issue #018 on 2026-12-08, fixed in PR #8 (waits for the owner's merge). All 163 were on pages that went live before this seat existed)
 
 | Date | Run | Result | Checked by |
 |---|---|---|---|
@@ -15,6 +15,7 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 | 2026-12-07 | Team review, first real run: the state of trust. A fact-check is on record for 2 of 21 live issues (#020, #021). 2 red flags are open on live pages (Q-004, Q-018). `public/issues/019/index.html:802` and `src/content/reviews/jomboy-media.md:40` hold | red; the Chief of Staff read each named line and found it as reported | Chief of Staff |
 | 2026-12-07 | Audit of issue #021 (live since 2026-12-03): 10 claims at random line numbers (drawn with `shuf`: 569, 570, 804, 846, 886, 906, 954, 964, 1117, 1165), each verified on the web. 9 true, 0 false, 1 not verified (`public/issues/021/index.html:847`, one source only) | clean: no false claim | `ctrlwatch-research`; the Chief of Staff opened 3 of its sources: 2 match, 1 blocked (HTTP 403) |
 | 2026-12-08 | People-first pass over issues #001 to #019 and 126 canonical pages (D-022): ten workers, four editor runs. About 200 findings judged: 121 FIX, 58 KEEP, 20 rejected or left for a full fact-check. 240 replacements and 40 block cuts on branch `factfix/people-pass` (PR #7). Report: `docs/team/reports/people-pass-2026-12-08.md` | merged on the owner's word as `6516b3c` (D-026), live; the run reversed one verdict of 2026-12-07 (`public/issues/019/index.html:802`); not yet checked by another seat | — |
+| 2026-12-08 | Issue #018 (live since 2026-08-04) at `845a925`, D-022 step 3: 1 red flag, 47 errors confirmed of 88 claims judged (26 of them serious), 125 replacements and 1 block cut applied in `491aafc` (PR #8); 8 owner-only entries wait (Q-022). YouTube was read directly first: 16 channel pages. Report: `docs/team/reports/factcheck-018-2026-12-08.md` | PR #8 waits for the owner's merge; not yet checked by another seat | — |
 
 ## Ops Director
 - Issue on time: no (November 2026 had no issue; issue #021 went live on 2026-12-03)

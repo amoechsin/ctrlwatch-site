@@ -45,6 +45,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Evidence: issue #021 went live on 2026-12-03 with the wording corrected and the scores unchanged (`0b6e892`). vidIQ and YouTube reads of 2026-12-03: Giertz 5 long videos and 43 Shorts from June to December 2026; Wintergatan a numbered build series into November 2026; Grandpa Amu an upload on 2026-12-02. A higher score for Wintergatan (84, threshold 85) would change the Top 50.
 - Evidence: 2026-12-06: the fact-check of issue #020 found two more Consistency scores that were argued from wrong upload records: Folding Ideas (38; YouTube shows nine public uploads between September 2023 and July 2026, and the issue said one) and hbomberguy (52; no public upload since December 2023, and the issue said one to three a year). The owner answered on 2026-12-06 that issue #022 re-evaluates both (D-019). A higher score for Folding Ideas (84, threshold 85) would change the Top 50.
 - Evidence: 2026-12-08: the people-first pass leaves two more reviews on thinner ground. Bright Side (28): the evidence for a decline is cut in PR #7, so the verdict rests on opinion. JCS – Criminal Psychology (86): the review praises the narration, and one outlet reports a change of narration in December 2024 that nobody here has verified. The Standards Editor's pick: add both to the #022 re-evaluation.
+- Evidence: 2026-12-08: the fact-check of issue #018 corrected facts that five more scores were argued from (PR #8; the scores are unchanged). Fall of Civilizations, Consistency 58: four episodes in thirty months, not three in twenty-two. OverSimplified, Consistency 35 and Replay Value 92: the newest video is dated 2025-01-18, and "most-rewatched" had no source. Nota Bene, X-Factor 76 and Consistency 95: the BnF series is from 2020, and the per-season episode counts had no source on the channel. Kings and Generals, X-Factor 58: "multiple narrators" and "a rotating bench of writers" are not verified. Vox, Consistency 92: "thirteen videos a month" had no source.
 
 ## Q-014 · Stop the public copy of the tracker that goes out with each issue?
 - Opened: 2026-12-03
@@ -58,6 +59,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Evidence: `.claude/skill/ctrlwatch-tracker-update/SKILL.md` line 157 tells the robot to publish the copy. Issues #016 to #020 have live copies. This repository is public on GitHub too, so the tracker and `docs/team/` can be read there.
 - Evidence: 2026-12-06: the fact-check of issue #020 found a second note of this kind in the tracker and in its four public copies (issues #018 to #021). It is cut (D-018, PR #5).
 - Evidence: 2026-12-07: eight public copies exist, not five: `public/issues/014/` to `public/issues/021/` each hold one (`/bin/ls public/issues/*/CTRLWATCH_Continuity_Tracker*`).
+- Evidence: 2026-12-08: the fact-check of issue #018 found an unsupported note about a Hidden Levels channel in the tracker and in its four public copies (issues #018 to #021). It is cut in PR #8.
 
 ## Q-017 · Keep the KamSandwich card in the Hidden Levels of issue #020?
 - Opened: 2026-12-06
@@ -92,3 +94,25 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - If silent: None of the four changes. They stay as PR #7 leaves them.
 - Ask again: 2026-12-14
 - Evidence: 2026-12-08: the four editor reports list these under "choices for the owner". The reports name people and are kept off this repository.
+
+## Q-022 · Apply the 8 held entries of the issue #018 fact-check?
+- Opened: 2026-12-08
+- Seat: Standards Editor
+- Risk: medium
+- A: Yes, all eight. Two rewordings of sentences about real people (one of them in two files), two dated correction lines in issue #018 (under Hidden Levels and under Player Profiles), and one correction line at the foot of three reviews.
+- B: The two rewordings only. No correction line is printed.
+- Pick: A
+- If silent: None of the eight is applied. One sentence in the Boss Fight keeps two events in the wrong order, and no correction line is printed.
+- Ask again: 2026-12-14
+- Evidence: 2026-12-08: `docs/team/reports/factcheck-018-2026-12-08.md`, findings 1 and 2. `public/issues/018/index.html:905` and `src/content/vs/johnny-harris-vs-vox.md:44`: the opinion piece is dated five days after the video was withdrawn. `public/issues/018/index.html:1114`: the page states as its own fact what a video alleged. The eight entries are kept off this repository. A correction line follows D-019.
+
+## Q-023 · Keep the two Hidden Levels cards of issue #018 whose channels had no upload in 2026?
+- Opened: 2026-12-08
+- Seat: Standards Editor
+- Risk: low
+- A: Keep both cards with the corrected wording. It says that each channel is an archive and gives the month of the last upload.
+- B: Remove both cards and change the count of channels on the page.
+- Pick: A
+- If silent: Both cards stay with the corrected wording of PR #8.
+- Ask again: 2026-12-14
+- Evidence: 2026-12-08, YouTube read directly: Buyuuden Japanese History, newest upload 2025-08-17; The SPQR Historian, newest upload 2025-05-16. Both are real channels under 200K subscribers. The same question was answered for issue #020 in D-017.
