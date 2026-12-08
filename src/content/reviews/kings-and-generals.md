@@ -1,7 +1,7 @@
 ---
 channel: Kings and Generals
 creator: Kings and Generals
-dateline: "~4.1M subs · animated military history · the documentary factory, 2,000+ videos"
+dateline: "~4.2M subs (Dec 2026) · animated military history · the documentary factory, 2,000+ videos"
 genre: History / Military
 axes:
   contentQuality: 76
@@ -17,7 +17,7 @@ related:
   - historia-civilis
   - caspian-report
   - fall-of-civilizations
-updated: 2026-08-03
+updated: 2026-12-08
 draft: false
 ---
 
@@ -25,7 +25,7 @@ Two thousand videos. A billion-plus views. Historians on staff, multiple narrato
 
 #### What It Does
 
-The craft is real and should not be condescended to. This is not a slop mill dressed up — there are actual historians involved, the animated battle maps are clear and purposeful, and the channel's whole method is to render the logic of a campaign legible rather than merely narrate its outcome. Recent work like "The Day Europe Almost Fell (1241–1242)" (Nov 2025) does the specific thing Kings and Generals is best at: taking a campaign most viewers have never heard of and making its stakes and mechanics intelligible in a way a textbook rarely manages.
+The craft is real and should not be condescended to. This is not a slop mill dressed up — there are actual historians involved, the animated battle maps are clear and purposeful, and the channel's whole method is to render the logic of a campaign legible rather than merely narrate its outcome. Recent work like "The Day the Mongols Came: Europe's Greatest Military Threat" (Nov 2025) does the specific thing Kings and Generals is best at: taking a campaign most viewers have never heard of and making its stakes and mechanics intelligible in a way a textbook rarely manages.
 
 The scale is the operation. Multiple parallel series means that whatever military-history itch you have — an era, a theatre, a war — the channel has probably already scratched it and is probably making three more videos on it right now. As pure coverage of military history, nothing on YouTube is close.
 
