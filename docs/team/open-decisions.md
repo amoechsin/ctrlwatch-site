@@ -95,17 +95,6 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-14
 - Evidence: 2026-12-08: the four editor reports list these under "choices for the owner". The reports name people and are kept off this repository.
 
-## Q-022 · Apply the 8 held entries of the issue #018 fact-check?
-- Opened: 2026-12-08
-- Seat: Standards Editor
-- Risk: medium
-- A: Yes, all eight. Two rewordings of sentences about real people (one of them in two files), two dated correction lines in issue #018 (under Hidden Levels and under Player Profiles), and one correction line at the foot of three reviews.
-- B: The two rewordings only. No correction line is printed.
-- Pick: A
-- If silent: None of the eight is applied. One sentence in the Boss Fight keeps two events in the wrong order, and no correction line is printed.
-- Ask again: 2026-12-14
-- Evidence: 2026-12-08: `docs/team/reports/factcheck-018-2026-12-08.md`, findings 1 and 2. `public/issues/018/index.html:905` and `src/content/vs/johnny-harris-vs-vox.md:44`: the opinion piece is dated five days after the video was withdrawn. `public/issues/018/index.html:1114`: the page states as its own fact what a video alleged. The eight entries are kept off this repository. A correction line follows D-019.
-
 ## Q-023 · Keep the two Hidden Levels cards of issue #018 whose channels had no upload in 2026?
 - Opened: 2026-12-08
 - Seat: Standards Editor
@@ -116,3 +105,4 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - If silent: Both cards stay with the corrected wording of PR #8.
 - Ask again: 2026-12-14
 - Evidence: 2026-12-08, YouTube read directly: Buyuuden Japanese History, newest upload 2025-08-17; The SPQR Historian, newest upload 2025-05-16. Both are real channels under 200K subscribers. The same question was answered for issue #020 in D-017.
+- Evidence: 2026-12-09: the owner was told that the default is used. The owner gave no answer to this question. Both cards stay with the corrected wording in PR #8.

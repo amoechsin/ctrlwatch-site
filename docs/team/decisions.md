@@ -132,3 +132,8 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Decided by: owner
 - Source: session of 2026-12-08, answer "A" (merge both). Was Q-019. PR #6 is merged (merge commit `64cf6f0`) and PR #7 is merged (merge commit `6516b3c`). `main` passed `npm run verify` and 50 of 50 tests after the merges. The live site was read after the deploy: 17 phrase checks on 15 pages gave the corrected texts (the cut paragraph, letter and news items are gone; the reworded sentences are served; the second copies are fixed too), and 15 other pages answered HTTP 200.
 
+
+## D-027 · The 8 held entries of the issue #018 fact-check are applied
+- Date: 2026-12-09
+- Decided by: owner
+- Source: session of 2026-12-09, answer "A". Was Q-022. Commit `a0c380b` on branch `factfix/issue-018` (PR #8): two rewordings of sentences about real people (one of them in two files), two dated correction lines in issue #018 (under Hidden Levels and under Player Profiles), and one correction line at the foot of three reviews. The correction lines follow D-019. `npm run verify` passed, 50 of 50 tests passed, and the build made 146 pages. The merge of PR #8 is the owner's.
