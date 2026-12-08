@@ -45,6 +45,8 @@ Set the towering Content Quality and X-Factor against that 58 and you get the sp
 
 **The verdict.** This is the best writing in the genre, published at the speed of a novelist, and both halves of that sentence are true at once. EXCELLENT, 89, entering the [Top 50](/top50/) at #16 as a NEW arrival — the highest debut we can justify for a channel that is, by any literary measure, essential and, by any calendar measure, barely there. Watch the Bronze Age Collapse episode. Then understand why the number is exactly where it is.
 
+*Correction, December 2026: as first published, this review left out Episode 21, released four days before it went live, placed a scene in the "second hour" of an episode that runs just over one, and spoke of a two-year gap between episodes; the longest recent gap is eleven months. The text is corrected; the scores are as printed.*
+
 <!--
 SEO/AEO BLOCK — Fall of Civilizations Player Profile
 Canonical URL: /reviews/fall-of-civilizations/

@@ -45,6 +45,8 @@ That is not a failure — it is the deliberate trade of a channel built for reac
 
 **The verdict.** At 82 it lands below the 84 Top 50 threshold, which is the correct outcome and not a slight: this is a superb, load-bearing channel for an entire language's history education, with one honest limitation, and the number reflects exactly that. The standing commitment to non-English YouTube — Dot CSV in [Issue #017](/issues/017/), Choque de Cultura in [Issue #016](/issues/016/) — continues here, and it continues because channels like this one earn the column, not to fill a quota. EXCELLENT, 82.
 
+*Correction, December 2026: as first published, this review described a 2020 BnF video series as a current partnership, misdated an episode on the Shroud of Turin and said it had reached the mainstream press, and gave episode counts by "season" that we could not trace to the channel. The text is corrected; the scores are as printed.*
+
 <!--
 SEO/AEO BLOCK — Nota Bene Player Profile
 Canonical URL: /reviews/nota-bene/
