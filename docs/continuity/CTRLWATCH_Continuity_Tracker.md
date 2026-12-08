@@ -748,11 +748,11 @@ NONE — POOL FULLY EXHAUSTED
 ### Issue #018 — The History Issue — ✅ REAL RUN #2
 > **🚨 REAL CHANNELS.** Standing decision (2026-07-03) honored a SECOND time: all five are real, verified YouTube channels under 200K subs (Pete Kelly borderline at ~176K, flagged, same precedent as Robert Miles ~170K in #017). Cited as real coverage.
 
-1. Parlons Y-stoire (~105K subs) — question-first French history; Baptiste Cornabas, a working middle-school history teacher in Haguenau, Alsace, since 2014; ~130 videos, Larousse book; French-only, feast-and-famine cadence — the ~105K sibling of the Nota Bene register; **non-English coverage continuation**
-2. Classical Numismatics (~24K subs) — one ancient coin as a primary source; "Leo"; Roman/Hellenistic out to Byzantine, Parthian, Sassanian, Kushan, Indian coinage; the purest labour of love on the list — **Yob's Pick**
-3. Buyuuden Japanese History (~31K subs) — pre-modern Japan, seriously (Heian/Kamakura); American creator in Japan (name not public); "Japanese History: The Textbook" playlist; no anime bait, no "weird Japan"; 6–8 videos/year, treat as an archive
-4. The SPQR Historian (~74K subs) — imperial Rome reign-by-reign; anonymous, possibly a small team, since Feb 2019; cumulative documentary built to be watched in sequence; FLAGGED — recent "…EXPOSED" packaging chases the algorithm against the measured work underneath
-5. Pete Kelly (~176K subs — borderline, flagged) — field archaeology, boots on the ground; personal channel (main = History Time, 1M+ subs); site says "NO AI used"; cadence flatters (livestreams/cross-promos inflate the count) — weigh on the field originals; the only history-with-a-shovel on the list
+1. Parlons Y-stoire (~105K subs) — question-first French history; Baptiste Cornabas, a working history-geography teacher, on YouTube since 2014; ~130 videos, Larousse book; French-only, feast-and-famine cadence — the ~105K sibling of the Nota Bene register; **non-English coverage continuation**
+2. Classical Numismatics (~54K subs, YouTube Dec 2026; the printed ~24K was a July 2024 figure) — one ancient coin as a primary source; "Leo"; Roman/Hellenistic out to Byzantine, Parthian, Sassanian, Kushan, Indian coinage; the purest labour of love on the list — **Yob's Pick**
+3. Buyuuden Japanese History (~31K subs) — pre-modern Japan, seriously (Heian/Kamakura); Japan-based creator (name not public); "Japanese History: The Textbook" playlist; no anime bait, no "weird Japan"; no upload since Aug 2025 (YouTube, Dec 2026) — treat as an archive
+4. The SPQR Historian (~74K subs) — imperial Rome reign-by-reign; no name on the channel page, since Feb 2019; cumulative documentary built to be watched in sequence; no upload since May 2025 (YouTube, Dec 2026)
+5. Pete Kelly (~176K subs — borderline, flagged) — field archaeology, boots on the ground; personal channel (main = History Time, 1M+ subs); channel page says "Made entirely by me, the old fashioned way"; cadence flatters (livestreams/cross-promos inflate the count) — weigh on the field originals; the only history-with-a-shovel on the list
 
 ### Issue #019 — The Competition Issue — ✅ REAL RUN #3
 > **🚨 REAL CHANNELS.** Standing decision (2026-07-03) honored a THIRD time: all five are real, verified YouTube channels under 200K subs. Sub counts are best-available aggregator figures flagged honestly in print (direct channel-page reads blocked in the research environment at press time — operator spot-check recommended, uncertainty stated in the copy itself). Ben Finegold borderline at ~165K, flagged, same precedent as Robert Miles (~170K, #017) and Pete Kelly (~176K, #018).
@@ -1617,11 +1617,11 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 ### Hidden Levels Added — ✅ REAL RUN #2
 | Channel | Approx Subs | Yob's Pick? |
 |---------|-------------|-------------|
-| Parlons Y-stoire (question-first French history; Baptiste Cornabas, teacher, Alsace) | ~105K | N |
-| Classical Numismatics (one ancient coin as a primary source; "Leo") | ~24K | Y |
+| Parlons Y-stoire (question-first French history; Baptiste Cornabas, teacher) | ~105K | N |
+| Classical Numismatics (one ancient coin as a primary source; "Leo") | ~54K (Dec 2026) | Y |
 | Buyuuden Japanese History (pre-modern Japan; no anime bait) | ~31K | N |
-| The SPQR Historian (imperial Rome reign-by-reign; "…EXPOSED" packaging flagged) | ~74K | N |
-| Pete Kelly (field archaeology, boots on; borderline; "NO AI used") | ~176K | N |
+| The SPQR Historian (imperial Rome reign-by-reign) | ~74K | N |
+| Pete Kelly (field archaeology, boots on; borderline) | ~176K | N |
 
 *(🚨 All five REAL, verified <200K channels — standing decision honored a SECOND time. Pete Kelly borderline at ~176K, flagged, same precedent as Robert Miles ~170K in #017. Parlons Y-stoire doubles as the non-English continuation and the ~105K sibling of the Nota Bene register. NOTE: Eastern Roman History was EXCLUDED from consideration for unverifiable titles — usable later ONLY if verified.)*
 
