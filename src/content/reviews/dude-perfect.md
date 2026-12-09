@@ -42,6 +42,8 @@ Replay Value 45, because a resolved trick has no tension the second time — the
 
 **The verdict.** MEDIOCRE, 58 — watchable, professional, safe, and a warning label for everything else this issue covers: the audience for competition is enormous, but what it actually pays for is stakes, and stakes are the one thing you cannot manufacture in post. This fulfils the magazine's negative-review mandate, on schedule, with respect and without apology.
 
+*Correction, December 2026: as first published, this review called Dude Perfect the biggest sports channel on the platform and said a theme park was planned outside Dallas. The park was announced in 2022 and no site has been named. The text is corrected; the scores are as printed.*
+
 <!--
 SEO/AEO BLOCK — Dude Perfect Player Profile
 Canonical URL: /reviews/dude-perfect/

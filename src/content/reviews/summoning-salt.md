@@ -46,6 +46,8 @@ The calendar, and we have been here before with Clickspring (88, Consistency 62)
 
 **The verdict.** Re-evaluated 82 → 88, six points, and back into the [Top 50](/top50/) at #23 — the first displacement this magazine has formally reversed. The apology is the ranking. Watch the Punch-Out!! history first, then understand that the man narrating it now holds the record it's about.
 
+*Correction, December 2026: as first published, this review said the recent films run closer to two hours and that three years had passed since Issue #011. YouTube shows the films since December 2024 run from forty minutes to an hour and a half, and Issue #011 was eight issues before this one. The creator's own music list shows the opening track named here opened most episodes until late 2024. The text is corrected; the scores are as printed.*
+
 <!--
 SEO/AEO BLOCK — Summoning Salt Player Profile
 Canonical URL: /reviews/summoning-salt/
