@@ -109,17 +109,6 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Evidence: 2026-12-08, YouTube read directly: Buyuuden Japanese History, newest upload 2025-08-17; The SPQR Historian, newest upload 2025-05-16. Both are real channels under 200K subscribers. The same question was answered for issue #020 in D-017.
 - Evidence: 2026-12-09: the owner was told that the default is used. The owner gave no answer to this question. Both cards stay with the corrected wording in PR #8.
 
-## Q-024 · Print the seven dated correction lines for issue #019?
-- Opened: 2026-12-09
-- Seat: Standards Editor
-- Risk: low
-- A: Yes. Four lines go into the issue (Now Loading, Player Profiles, Hidden Levels, the Special Feature) and three go to the foot of the reviews of Summoning Salt, Ibai and Dude Perfect. Each line says what was wrong as first published.
-- B: No. The text is corrected in PR #9 and no line says so.
-- Pick: A
-- If silent: The lines are not applied. PR #9 holds the corrected text only.
-- Ask again: 2026-12-14
-- Evidence: 2026-12-09: the seven texts are written and tested for an exact match; they are kept on the owner's machine. The same question was answered with yes for issue #020 (D-019) and for issue #018 (D-027).
-
 ## Q-025 · Change the "nine million" figure for La Velada V to "more than seven million"?
 - Opened: 2026-12-09
 - Seat: Standards Editor

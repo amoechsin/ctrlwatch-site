@@ -142,3 +142,8 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Date: 2026-12-09
 - Decided by: owner
 - Source: session of 2026-12-09, answer "merged". PR #8 is merged (merge commit `d6d3dba`). `main` passed `npm run verify` and 50 of 50 tests after the merge. The live site was read after the deploy: 15 phrase checks on 8 pages gave the corrected texts (`/issues/018/` holds "Reaches Episode 21" 1 time, "EXPOSED" 0 times and "Correction, December 2026" 2 times; the three review pages hold their correction line; the public tracker copies of issues #018 and #021 hold "EXPOSED" 0 times), and 7 other pages gave HTTP 200. The red flag of this run is closed on the live site. Next in D-022 step 3: issue #019, then issue #017.
+
+## D-029 · The 7 dated correction lines of the issue #019 fact-check are applied
+- Date: 2026-12-09
+- Decided by: owner
+- Source: session of 2026-12-09, answer "A". Was Q-024. Commit `8fb2485` on branch `factfix/issue-019` (PR #9): four dated correction lines in issue #019 (under Now Loading, Player Profiles, Hidden Levels and the Special Feature) and one correction line at the foot of three reviews (Summoning Salt, Ibai, Dude Perfect). The lines follow D-019 and D-027. `npm run verify` passed, 50 of 50 tests passed, and the build made 146 pages. The merge of PR #9 is the owner's.
