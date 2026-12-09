@@ -46,6 +46,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Evidence: 2026-12-06: the fact-check of issue #020 found two more Consistency scores that were argued from wrong upload records: Folding Ideas (38; YouTube shows nine public uploads between September 2023 and July 2026, and the issue said one) and hbomberguy (52; no public upload since December 2023, and the issue said one to three a year). The owner answered on 2026-12-06 that issue #022 re-evaluates both (D-019). A higher score for Folding Ideas (84, threshold 85) would change the Top 50.
 - Evidence: 2026-12-08: the people-first pass leaves two more reviews on thinner ground. Bright Side (28): the evidence for a decline is cut in PR #7, so the verdict rests on opinion. JCS – Criminal Psychology (86): the review praises the narration, and one outlet reports a change of narration in December 2024 that nobody here has verified. The Standards Editor's pick: add both to the #022 re-evaluation.
 - Evidence: 2026-12-08: the fact-check of issue #018 corrected facts that five more scores were argued from (PR #8; the scores are unchanged). Fall of Civilizations, Consistency 58: four episodes in thirty months, not three in twenty-two. OverSimplified, Consistency 35 and Replay Value 92: the newest video is dated 2025-01-18, and "most-rewatched" had no source. Nota Bene, X-Factor 76 and Consistency 95: the BnF series is from 2020, and the per-season episode counts had no source on the channel. Kings and Generals, X-Factor 58: "multiple narrators" and "a rotating bench of writers" are not verified. Vox, Consistency 92: "thirteen videos a month" had no source.
+- Evidence: 2026-12-09: the fact-check of issue #019 corrected the description that one more score was argued from (PR #9; the score is unchanged). Ibai, Replay Value 58 and the "does not enter" reasoning: the review called the YouTube channel a daily archive of streams; YouTube shows about one edited video a week, and the stream replays are on a second channel.
 
 ## Q-014 · Stop the public copy of the tracker that goes out with each issue?
 - Opened: 2026-12-03
@@ -60,6 +61,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Evidence: 2026-12-06: the fact-check of issue #020 found a second note of this kind in the tracker and in its four public copies (issues #018 to #021). It is cut (D-018, PR #5).
 - Evidence: 2026-12-07: eight public copies exist, not five: `public/issues/014/` to `public/issues/021/` each hold one (`/bin/ls public/issues/*/CTRLWATCH_Continuity_Tracker*`).
 - Evidence: 2026-12-08: the fact-check of issue #018 found an unsupported note about a Hidden Levels channel in the tracker and in its four public copies (issues #018 to #021). It is cut in PR #8.
+- Evidence: 2026-12-09: the fact-check of issue #019 found the same 13 wrong rows in the tracker and in its three public copies (issues #019 to #021). They are corrected in PR #9.
 
 ## Q-017 · Keep the KamSandwich card in the Hidden Levels of issue #020?
 - Opened: 2026-12-06
@@ -106,3 +108,25 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-14
 - Evidence: 2026-12-08, YouTube read directly: Buyuuden Japanese History, newest upload 2025-08-17; The SPQR Historian, newest upload 2025-05-16. Both are real channels under 200K subscribers. The same question was answered for issue #020 in D-017.
 - Evidence: 2026-12-09: the owner was told that the default is used. The owner gave no answer to this question. Both cards stay with the corrected wording in PR #8.
+
+## Q-024 · Print the seven dated correction lines for issue #019?
+- Opened: 2026-12-09
+- Seat: Standards Editor
+- Risk: low
+- A: Yes. Four lines go into the issue (Now Loading, Player Profiles, Hidden Levels, the Special Feature) and three go to the foot of the reviews of Summoning Salt, Ibai and Dude Perfect. Each line says what was wrong as first published.
+- B: No. The text is corrected in PR #9 and no line says so.
+- Pick: A
+- If silent: The lines are not applied. PR #9 holds the corrected text only.
+- Ask again: 2026-12-14
+- Evidence: 2026-12-09: the seven texts are written and tested for an exact match; they are kept on the owner's machine. The same question was answered with yes for issue #020 (D-019) and for issue #018 (D-027).
+
+## Q-025 · Change the "nine million" figure for La Velada V to "more than seven million"?
+- Opened: 2026-12-09
+- Seat: Standards Editor
+- Risk: medium
+- A: Leave "above nine million" as printed until somebody reads what the organiser said in late July 2026.
+- B: Change each instance to "more than seven million". This is true on both readings. It is about eight replacements in the issue, one review and the tracker.
+- Pick: A
+- If silent: The figure stays as printed and stays flagged.
+- Ask again: 2026-12-14
+- Evidence: 2026-12-09: the tracker page that first published 9.33M now shows about 7.68M for the channel, with a note that the final numbers were updated in late July 2026. A trade report of 28 July 2025 still says "more than 9.3 million", and the organisers' sources in July 2026 called edition six (8.7M) "at the gates of the record". The reason for the revision was not found. The record wording is corrected in PR #9 either way: it is the Twitch record for a single channel.
