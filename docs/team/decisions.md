@@ -147,3 +147,8 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Date: 2026-12-09
 - Decided by: owner
 - Source: session of 2026-12-09, answer "A". Was Q-024. Commit `8fb2485` on branch `factfix/issue-019` (PR #9): four dated correction lines in issue #019 (under Now Loading, Player Profiles, Hidden Levels and the Special Feature) and one correction line at the foot of three reviews (Summoning Salt, Ibai, Dude Perfect). The lines follow D-019 and D-027. `npm run verify` passed, 50 of 50 tests passed, and the build made 146 pages. The merge of PR #9 is the owner's.
+
+## D-030 · The fact-check of issue #019 is published
+- Date: 2026-12-09
+- Decided by: owner
+- Source: session of 2026-12-09, answer "merged". PR #9 is merged (merge commit `d930b98`). `main` passed `npm run verify` and 50 of 50 tests after the merge. The live site was read after the deploy: 21 phrase checks on 7 pages gave the corrected texts (`/issues/019/` holds "Twitch record for a single channel" 6 times, "~120K subs" 1 time, "like clockwork" 0 times, "Last Summer" 0 times and "Correction, December 2026" 4 times; the three review pages hold their correction line; the public tracker copies of issues #019 and #021 hold "ONE-ISSUE tenure" 0 times), and 8 other pages answered HTTP 200. The working copy is removed. Q-025 stays open with its default.
