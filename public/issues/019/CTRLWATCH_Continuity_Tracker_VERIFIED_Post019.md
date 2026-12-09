@@ -513,7 +513,7 @@ NONE — POOL FULLY EXHAUSTED
 | Summoning Salt | 88 | EXCELLENT | RE-EVALUATION 82→88; NEW #23 — first displacement formally reversed in magazine history (dropped #011 "displaced," not a quality verdict); feature-length World Record Progression docs; holds the Punch-Out!! sub-2:00 record himself (Feb 2025, ~75K attempts) |
 | Jomboy Media | 85 | EXCELLENT | NEW #50; lip-reading breakdown genre inventor; Astros trash-can video (Nov 2019); MLB equity stake (2025) noted as a standing conflict to watch; buzzer-theory caveat printed |
 | Ibai Llanos 🇪🇸 | 81 | EXCELLENT | MANDATORY non-English Player Profile; La Velada V 9M+ concurrent single-channel record (2025); Kings League; Twitch-primary honesty (YouTube = archive); does NOT enter (below 85) |
-| Dude Perfect | 58 | MEDIOCRE | MANDATORY negative FULFILLED; "competition with the losing removed"; Highmount $100M+ (Apr 2024), first CEO hired ex-NBA (Oct 2024), Frisco theme park; respect-first negative, our own analysis (no external critic cited) |
+| Dude Perfect | 58 | MEDIOCRE | MANDATORY negative FULFILLED; "competition with the losing removed"; Highmount $100M+ (Apr 2024), first CEO hired ex-NBA (Oct 2024; exit announced Sept 2026), theme park announced in 2022 with no named site; respect-first negative, our own analysis (no external critic cited) |
 | GothamChess | 83 | EXCELLENT | Boss Fight winner; ~8M subs; the boom's broadcaster; 83-tier waiting room with Eddy Burback; does NOT enter |
 | agadmator | 80 | EXCELLENT | Boss Fight loser; chess YouTube's founding institution; won Replay + Community rounds; does NOT enter |
 
@@ -574,7 +574,7 @@ NONE — POOL FULLY EXHAUSTED
 | 49 | TED-Ed | 85 | Animated Education / Global | ↓1 |
 | 50 | Jomboy Media | 85 | Baseball / Sports Breakdown | NEW |
 
-**Entry threshold post-#019: 85 — the highest in the ranking's history. The 84-tier was emptied this issue: two entries (Summoning Salt NEW #23 at 88, the first formally reversed displacement in magazine history; Jomboy Media NEW #50 at 85) forced two drops, and both #017 entrants — Coffeezilla (84) and AI Explained (84) — exit after one-issue tenures. Ranks 1–22 unchanged for the third consecutive issue; #24–#49 slide down exactly one seat each from the #23 insertion. The re-entry queue outside now holds seven channels at 84 plus GothamChess (83, new this issue) and Eddy Burback (83).**
+**Entry threshold post-#019: 85 — the highest in the ranking's history. The 84-tier was emptied this issue: two entries (Summoning Salt NEW #23 at 88, the first formally reversed displacement in magazine history; Jomboy Media NEW #50 at 85) forced two drops, and both #017 entrants — Coffeezilla (84) and AI Explained (84) — exit after two-issue tenures. Ranks 1–22 unchanged for the third consecutive issue; #24–#49 slide down exactly one seat each from the #23 insertion. The re-entry queue outside now holds seven channels at 84 plus GothamChess (83, new this issue) and Eddy Burback (83).**
 
 ### Notable Movements — Issue #014
 - **Jenny Nicholson**: NEW at #9 (91) — first comedy essayist to hold the 91 ESSENTIAL tier; lowest Consistency in the tier (65)
@@ -632,8 +632,8 @@ NONE — POOL FULLY EXHAUSTED
 | Whang! | #017 | 84 | Displaced at threshold by Machine Issue entrants — tier crowding |
 | Ryan George / Pitch Meeting | #017 | 84 | Displaced at threshold by Machine Issue entrants — tier crowding |
 | Videogamedunkey | #018 | 84 | Displaced by Fall of Civilizations (89 NEW #16); 84-tier knife fight went against the best-covered lane (gaming has GMTK/Scott The Woz/Noclip); re-entry candidate the moment the tier reshuffles |
-| Coffeezilla | #019 | 84 | Displaced after ONE-ISSUE tenure — entered #017 at the threshold, exited when two #019 entries (88/85) emptied the 84-tier; explicitly NOT a quality verdict; re-entry candidate |
-| AI Explained | #019 | 84 | Displaced after ONE-ISSUE tenure — same arithmetic as Coffeezilla; SimpleBench contribution stands; re-entry candidate |
+| Coffeezilla | #019 | 84 | Displaced after TWO-ISSUE tenure (#017–#018) — entered #017 at the threshold, exited when two #019 entries (88/85) emptied the 84-tier; explicitly NOT a quality verdict; re-entry candidate |
+| AI Explained | #019 | 84 | Displaced after TWO-ISSUE tenure (#017–#018) — same arithmetic as Coffeezilla; SimpleBench contribution stands; re-entry candidate |
 
 ### All-Time Re-Evaluation Records
 | Channel | Issue | Score Change | Rank Change | Notes |
@@ -708,10 +708,10 @@ NONE — POOL FULLY EXHAUSTED
 ### Issue #019 — The Competition Issue — ✅ REAL RUN #3
 > **🚨 REAL CHANNELS.** Standing decision (2026-07-03) honored a THIRD time: all five are real, verified YouTube channels under 200K subs. Sub counts are best-available aggregator figures flagged honestly in print (direct channel-page reads blocked in the research environment at press time — operator spot-check recommended, uncertainty stated in the copy itself). Ben Finegold borderline at ~165K, flagged, same precedent as Robert Miles (~170K, #017) and Pete Kelly (~176K, #018).
 
-1. GuileWinQuote (~100K subs) — retro fighting-game video essays; the FGC's resident historian of forgotten arcade fighters; monthly cadence; the "GuileWinQuote effect" running community joke
+1. GuileWinQuote (~100K subs) — retro fighting-game video essays; the FGC's resident historian of forgotten arcade fighters; About page promises a monthly video; six uploads from July 2025 to June 2026 (YouTube, Dec 2026)
 2. Will Anderson / wanderer15 (~71K subs) — competitive Scrabble commentary from the 2017 North American champion; "Better Know a Letter" series; Patreon-funded pure obsession — **Yob's Pick**
-3. Sylvain Ravot (~12K subs — least-corroborated figure, flagged in print) — French chess pedagogy from a FIDE Master and former French national youth coach; smallest channel ever covered — **non-English coverage continuation**
-4. Displaced Gamers (est. under ~100K — stale figure, flagged in print) — "Behind the Code" assembly-level retro game analysis; reprogrammed Ghosts 'n Goblins to 60fps; the science under the speedrun
+3. Sylvain Ravot (~12K subs — least-corroborated figure, flagged in print) — French chess pedagogy from a FIDE Master and former French national youth coach; smallest real channel covered — **non-English coverage continuation**
+4. Displaced Gamers (~122K, YouTube Dec 2026; first printed as "under ~100K") — "Behind the Code" assembly-level retro game analysis; reprogrammed the Ghosts 'n Goblins sprite engine to show how the game might run at 60fps; the science under the speedrun
 5. GM Benjamin Finegold (~165K subs — borderline, flagged) — grandmaster chess teaching in a stand-up register; the least "hidden" pick, said so in print; the boom rewarded broadcasters, not teachers
 
 ---
@@ -878,9 +878,9 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 - **Tom Scott**: Dropped #014 due to confirmed slowdown. Auto-return to Top 50 if regular schedule resumes — no re-evaluation required, just timeline-based reinstatement.
 - **OverSimplified (80)**: RE-EVALUATED #018 (79→80, GOOD→EXCELLENT). The "#51 in queue" question is now CLOSED — held out of the Top 50 on the merits, four points under the 84 threshold, capped by Consistency 35 (~1 video/year). Not a queue problem; a calendar problem no drop solves. Re-entry only ever possible if cadence changes fundamentally.
 - **Videogamedunkey (84)**: DROPPED #018 — re-entry candidate; the #019 threshold rise to 85 pushes the queue back further. Still watching.
-- **Coffeezilla (84)** and **AI Explained (84)**: DROPPED #019 after one-issue tenures — explicitly not quality verdicts; both named re-entry candidates the moment the maths allows. The revolving-door risk of threshold-exact entries is now on record.
+- **Coffeezilla (84)** and **AI Explained (84)**: DROPPED #019 after two-issue tenures — explicitly not quality verdicts; both named re-entry candidates the moment the maths allows. The revolving-door risk of threshold-exact entries is now on record.
 - **GothamChess (83)**: Boss Fight winner #019 — new 83-tier waiting-room resident alongside Eddy Burback; flagged a genuine future entrant "if the instructional side keeps gaining on the news side."
-- **Summoning Salt (88, #23)**: The first formally reversed displacement — watch cadence; a verified 2026 upload gap was flagged in research but NOT asserted in print (Consistency 62 priced the long-gap pattern honestly).
+- **Summoning Salt (88, #23)**: The first formally reversed displacement — watch cadence; a 2026 upload gap was flagged in research in error (YouTube shows uploads on 7 April, 5 June and 26 August 2026) and was NOT asserted in print (Consistency 62 priced the long-gap pattern honestly).
 - **Vox (72, GOOD)**: Boss Fight winner #018; NOT added to Top 50 (below 84) but explicitly flagged a live entry candidate on the strength of Consistency 92. Watch if it ever builds a new landmark.
 - **Defunctland**: Dropped #011. Output monitoring flagged.
 - **Luisito Comunica (80)**: Watch as non-English editorial commitment deepens.
@@ -1640,13 +1640,13 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 |---------|-------|---------|--------|-------|
 | Summoning Salt | 88 | EXCELLENT | NEW #23 | RE-EVALUATION 82→88 — first displacement formally reversed; feature-length WRP docs; holds Punch-Out!! sub-2:00 himself (Feb 2025) |
 | Jomboy Media | 85 | EXCELLENT | NEW #50 | Lip-read breakdown genre inventor; Astros trash-can receipts; MLB equity stake logged as standing conflict-to-watch |
-| Ibai Llanos 🇪🇸 | 81 | EXCELLENT | N/A (below 85) | MANDATORY non-English profile; La Velada V 9M+ single-channel record; Twitch-primary honesty in print |
+| Ibai Llanos 🇪🇸 | 81 | EXCELLENT | N/A (below 85) | MANDATORY non-English profile; La Velada V 9M+ Twitch single-channel record; Twitch-primary honesty in print |
 | Dude Perfect | 58 | MEDIOCRE | N/A | MANDATORY negative FULFILLED — "competition with the losing removed"; respect-first; our own analysis, no external critic cited |
 
 ### Re-Evaluations
 | Channel | Old Score | New Score | Rank Change | Reason |
 |---------|-----------|-----------|-------------|--------|
-| Summoning Salt | 82 (dropped #011, "displaced") | 88 | Re-enters at NEW #23 | Three years of feature-length work made the displacement indefensible; Clickspring precedent (high CQ/XF outvoting Consistency 62) |
+| Summoning Salt | 82 (dropped #011, "displaced") | 88 | Re-enters at NEW #23 | Eight issues of feature-length work made the displacement indefensible; Clickspring precedent (high CQ/XF outvoting Consistency 62) |
 
 ### Boss Fight Channels (scores for Top 50)
 | Channel | Score | Verdict | Top 50 |
@@ -1665,7 +1665,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 - Binging with Babish #40→#41, Tantacrul #41→#42, Philosophy Tube #42→#43, Real Engineering #43→#44, Chinese Cooking Demystified #44→#45, The Slow Mo Guys #45→#46, Map Men #46→#47, Smarter Every Day #47→#48, TED-Ed #48→#49 (all ↓1)
 
 **Drops:**
-- Coffeezilla (84): DROPPED — one-issue tenure; the 84-tier emptied by two higher entries; explicitly not a quality verdict; re-entry candidate
+- Coffeezilla (84): DROPPED — two-issue tenure; the 84-tier emptied by two higher entries; explicitly not a quality verdict; re-entry candidate
 - AI Explained (84): DROPPED — same arithmetic, same caveat; re-entry candidate
 
 **No change (notable):**
@@ -1677,7 +1677,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 | GuileWinQuote (retro FGC video essays) | ~100K | N |
 | Will Anderson / wanderer15 (competitive Scrabble, 2017 NA champion) | ~71K | Y |
 | Sylvain Ravot (French chess pedagogy, FIDE Master) | ~12K (least-corroborated figure, flagged in print) | N |
-| Displaced Gamers (Behind the Code retro analysis) | est. under ~100K (stale figure, flagged in print) | N |
+| Displaced Gamers (Behind the Code retro analysis) | ~122K (YouTube, Dec 2026; first printed as "under ~100K") | N |
 | GM Benjamin Finegold (grandmaster chess teaching) | ~165K (borderline, flagged) | N |
 
 *(🚨 All five REAL channels — standing decision honored a THIRD time. Research environment blocked direct channel-page reads; counts are best-available aggregator figures with uncertainty stated in the printed copy itself. Operator spot-check before/at merge recommended. Two chess picks declared deliberate in print on the chess-Boss-Fight issue.)*
@@ -1733,12 +1733,12 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 ### Notes & Flags for Future Issues
 - **FIRST REAL READER LETTER now DUE #020 — STILL BINDING/ROLLING.** Third honest roll-forward. The competitive framing (undefeated mailbox, unset any% record) is live continuity; badge the first real letter "like a relic" the instant it exists.
 - **ATHLETES & ARENA VOICES category opened** — fifth consecutive new-category open; deep runway remains (Owens, Robinson, Lombardi, Shankly, Maradona, Ashe, Zátopek, Arledge). Legacy pool STILL Woolf + 4 music reserve only.
-- **Entry threshold now 85 — historic high.** The 84-tier is empty; seven channels at 84 circle zero seats. The revolving-door risk of threshold-exact entries (Coffeezilla/AI Explained one-issue tenures) is now on the record and will generate mail.
+- **Entry threshold now 85 — historic high.** The 84-tier is empty; seven channels at 84 circle zero seats. The revolving-door risk of threshold-exact entries (Coffeezilla/AI Explained two-issue tenures) is now on the record and will generate mail.
 - **Halvorsen is now a confirmed running feature** — three letters, three concessions (#017 accountability, #018 sourcing, #019 loss column). The standing errata-ledger idea is NOTED in the tracker without a promise; if he writes a fourth time, consider making the ledger real.
 - **DepthCharge no-ask streak at three issues** — Yob flagged unease in print ("whatever you're building toward"). Watch for the payoff letter.
 - **MLB equity stake in Jomboy logged as a standing conflict-to-watch** — "the first story that truly costs the shareholder" is pre-positioned as a future re-evaluation trigger.
 - **GothamChess (83) and Eddy Burback (83)** share the waiting room — both flagged genuine future entrants.
-- **Summoning Salt cadence watch** — research found no verified 2026 upload at production time (not asserted in print; Consistency 62 priced the pattern). If the silence extends another two issues, it becomes a story.
+- **Summoning Salt cadence watch** — research found no verified 2026 upload at production time (not asserted in print; Consistency 62 priced the pattern). YouTube, read Dec 2026, shows four uploads in 2026 (7 April, 5 June, 26 August, 14 November): there was no silence.
 - **Hidden Levels verification caveat (#019)** — research environment could not read live channel pages; all five channels verified real via multiple secondary sources, counts flagged as approximations in print. Restore direct-read verification next issue if possible.
 - **Canonical assets shipped:** /reviews/ for Summoning Salt (with score history), Jomboy Media, Ibai Llanos, Dude Perfect; /vs/agadmator-vs-gothamchess/. No new concept page — no new framework coined (deliberate).
 

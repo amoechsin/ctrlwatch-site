@@ -1,7 +1,7 @@
 ---
 channel: Ibai
 creator: Ibai Llanos
-dateline: "~16–17M subs (trackers vary) · Spanish-language streaming · Twitch-primary, YouTube as archive"
+dateline: "~17.5M subs · Spanish-language streaming · Twitch-primary, YouTube as second stage"
 genre: Streaming / Invented Competition
 axes:
   contentQuality: 76
@@ -17,15 +17,15 @@ related:
   - dot-csv
   - porta-dos-fundos
   - luisito-comunica
-updated: 2026-08-28
+updated: 2026-12-09
 draft: false
 ---
 
-Every so often the non-English column of this magazine gets to file a report the Anglosphere genuinely needs, and this is one: the most important competition organiser on the modern internet is not a league, a federation, or a platform. He is a thirty-one-year-old from Bilbao who started as a League of Legends caster in Spain's LVP in 2014 — best caster in the league four years running — went independent in early 2021, and has since invented more successful competitive formats from scratch than the entire franchised-esports industry managed in a decade of burning venture capital.
+Every so often the non-English column of this magazine gets to file a report the Anglosphere genuinely needs, and this is one: the most important competition organiser on the modern internet is not a league, a federation, or a platform. He is a thirty-one-year-old from Bilbao who started as a League of Legends caster in Spain's LVP — best caster in the league four years running — went independent in early 2021, and has since invented more successful competitive formats from scratch than the entire franchised-esports industry managed in a decade of burning venture capital.
 
 #### What It Does
 
-La Velada del Año is the flagship: an amateur boxing card where streamers and creators train for months and fight in front of actual stadiums. In five editions it grew from a Barcelona club night in 2021 to the single biggest livestream any individual channel has ever produced — the 2025 edition peaked above nine million concurrent viewers, a record for the entire medium, and the 2026 edition simulcast across Twitch, YouTube, and TikTok to a reported thirty-plus million devices. There are World Cup broadcasts that would take those numbers. The Kings League, co-founded in 2022 with Gerard Piqué, took seven-a-side football and rebuilt it with game-design logic — secret weapons, penalty roulettes, streamer-owned teams broadcasting their own matches — and is expanding across the Americas with nine-figure ambitions. The Balloon World Cup — keeping a balloon off the floor, as an international televised sport — was a one-joke format that half a million people watched sincerely.
+La Velada del Año is the flagship: an amateur boxing card where streamers and creators train for months and fight in front of actual stadiums. In five editions it grew from a Barcelona club night in 2021 to the Twitch record for a single channel — the 2025 edition peaked above nine million concurrent viewers, and the 2026 edition simulcast across Twitch, YouTube, and TikTok to more than thirty million unique devices, by the organisers' own count. There are World Cup broadcasts that would take those numbers. The Kings League, co-founded in 2022 with Gerard Piqué, took seven-a-side football and rebuilt it with game-design logic — secret weapons, penalty roulettes, streamer-owned teams broadcasting their own matches — and expanded across the Americas before cutting staff and pausing its Spanish league in 2026. The Balloon World Cup — keeping a balloon off the floor, as an international televised sport — was a one-joke format that half a million people watched sincerely.
 
 The pattern is the point. Where esports tried to imitate the NBA and died of the overheads, Ibai starts from the other end: what would be joyful to watch? What can a community feel it owns? The competition is designed as content from the first whistle — and that turns out not to be a corruption of sport but a return to what sport was before television dressed it in a league office.
 
@@ -37,9 +37,9 @@ Community 93 and X-Factor 96 are as high as this magazine has scored either axis
 
 #### Where It Falls Short
 
-Platform honesty first: this is a YouTube magazine and Ibai is not primarily a YouTube phenomenon. He is the second-most-followed channel on all of Twitch; YouTube — sixteen to seventeen million subscribers, depending which tracker you squint at — is his archive and his overflow car park. The channel's daily output is streaming culture's: reactions, food tours, event VODs, a torrent of Consistency-88 material with the shelf life of fruit. Replay Value 58 is the price of living live; almost nothing here is built to be watched twice, La Velada excepted. The occasional flare-up — a botched chilaquiles that annoyed Mexico, a World Cup remark that annoyed Argentina — is the cost of talking on camera eight hours a day, and none of it rises above weather.
+Platform honesty first: this is a YouTube magazine and Ibai is not primarily a YouTube phenomenon. He is the second-most-followed channel on all of Twitch; YouTube — seventeen and a half million subscribers — is his second stage. The channel's output is streaming culture's, edited down: about one video a week of challenges, food tours and La Velada fight cuts (the daily stream replays sit on a second channel), Consistency-88 material with the shelf life of fruit. Replay Value 58 is the price of living live; almost nothing here is built to be watched twice, La Velada excepted. The occasional flare-up — a botched chilaquiles that annoyed Mexico, a World Cup remark that annoyed Argentina — is the cost of talking on camera eight hours a day, and none of it rises above weather.
 
-**The verdict.** EXCELLENT, 81. The number will look low to his fans and high to anyone who only counts YouTube, and both readings miss the exercise: on this platform's terms, a channel that is majority archive cannot argue past a [Top 50](/top50/) that now cuts at 85. The standing non-English commitment — Nota Bene in #018, Dot CSV in #017 — continues here, and continues because of creators like this, not as a quota.
+**The verdict.** EXCELLENT, 81. The number will look low to his fans and high to anyone who only counts YouTube, and both readings miss the exercise: on this platform's terms, a channel that is his second stage cannot argue past a [Top 50](/top50/) that now cuts at 85. The standing non-English commitment — Nota Bene in #018, Dot CSV in #017 — continues here, and continues because of creators like this, not as a quota.
 
 <!--
 SEO/AEO BLOCK — Ibai Player Profile
