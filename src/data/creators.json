@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T10:47:36.793Z",
+  "generatedAt": "2026-12-09T15:56:48.594Z",
   "source": "docs/continuity/CTRLWATCH_Continuity_Tracker.md",
   "totals": {
     "creators": 127,
@@ -150,7 +150,7 @@
       "currentRank": null,
       "status": "dropped",
       "droppedAt": "#019",
-      "droppedReason": "Displaced after ONE-ISSUE tenure — same arithmetic as Coffeezilla; SimpleBench contribution stands; re-entry candidate",
+      "droppedReason": "Displaced after TWO-ISSUE tenure (#017–#018) — same arithmetic as Coffeezilla; SimpleBench contribution stands; re-entry candidate",
       "reEvaluated": false,
       "reviews": [
         {
@@ -500,7 +500,7 @@
       "currentRank": null,
       "status": "dropped",
       "droppedAt": "#019",
-      "droppedReason": "Displaced after ONE-ISSUE tenure — entered #017 at the threshold, exited when two #019 entries (88/85) emptied the 84-tier; explicitly NOT a quality verdict; re-entry candidate",
+      "droppedReason": "Displaced after TWO-ISSUE tenure (#017–#018) — entered #017 at the threshold, exited when two #019 entries (88/85) emptied the 84-tier; explicitly NOT a quality verdict; re-entry candidate",
       "reEvaluated": false,
       "reviews": [
         {
@@ -777,7 +777,7 @@
           "issue": "#019",
           "score": 58,
           "verdict": "MEDIOCRE",
-          "notes": "MANDATORY negative FULFILLED; \"competition with the losing removed\"; Highmount $100M+ (Apr 2024), first CEO hired ex-NBA (Oct 2024), Frisco theme park; respect-first negative, our own analysis (no external critic cited)",
+          "notes": "MANDATORY negative FULFILLED; \"competition with the losing removed\"; Highmount $100M+ (Apr 2024), first CEO hired ex-NBA (Oct 2024; exit announced Sept 2026), theme park announced in 2022 with no named site; respect-first negative, our own analysis (no external critic cited)",
           "approx": false
         }
       ],

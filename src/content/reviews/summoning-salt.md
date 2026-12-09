@@ -1,6 +1,6 @@
 ---
 channel: Summoning Salt
-dateline: "~2.1M subs · feature-length speedrun history documentary · months between uploads"
+dateline: "~2.2M subs · feature-length speedrun history documentary · months between uploads"
 genre: Speedrun History / Documentary
 axes:
   contentQuality: 93
@@ -20,15 +20,15 @@ related:
   - game-maker-s-toolkit
   - fall-of-civilizations
   - clickspring
-updated: 2026-08-28
+updated: 2026-12-09
 draft: false
 ---
 
-Start with an admission, because the readers who remember Issue #011 have earned it: we dropped this channel for a crime it didn't commit. Summoning Salt left our Top 50 at 82, reason logged as "displaced" — not a quality complaint, just crowding at the bottom of the table in a busy issue. Three years of accumulated evidence have made that displacement indefensible, and the Competition Issue is the only honest place to say so. Nobody on this platform — nobody — documents competition itself better than a man you almost never see, narrating the decades-long wars over hundredths of a second in games older than most of the people fighting them.
+Start with an admission, because the readers who remember Issue #011 have earned it: we dropped this channel for a crime it didn't commit. Summoning Salt left our Top 50 at 82, reason logged as "displaced" — not a quality complaint, just crowding at the bottom of the table in a busy issue. Eight issues of accumulated evidence have made that displacement indefensible, and the Competition Issue is the only honest place to say so. Nobody on this platform — nobody — documents competition itself better than a man you almost never see, narrating the decades-long wars over hundredths of a second in games older than most of the people fighting them.
 
 #### What It Does
 
-The format has not changed since the early days, which is precisely the point; it has *deepened*. A World Record Progression video takes one game — Mike Tyson's Punch-Out!!, the original Super Mario Bros., "The History of Minus World Speedruns" (December 2024), "The History of 120 Star's Early Era" (April 2025) — and tells the history of its record the way a war historian tells a campaign: era by era, runner by runner, heartbreak by heartbreak, over the synth swell of HOME's "We're Finally Landing," an intro so ritualised that the first chord now functions as a starting pistol. What has changed is scale. The early videos ran twenty minutes; the recent work runs feature-length, closer to two hours, each one effectively a documentary film researched out of forum archives, dead YouTube accounts, and Twitch VODs that this channel is often the only institution bothering to preserve.
+The format has not changed since the early days, which is precisely the point; it has *deepened*. A World Record Progression video takes one game — Mike Tyson's Punch-Out!!, the original Super Mario Bros., "The History of Minus World Speedruns" (December 2024), "The History of 120 Star's Early Era" (April 2025) — and tells the history of its record the way a war historian tells a campaign: era by era, runner by runner, heartbreak by heartbreak, over the synth swell of HOME's "We're Finally Landing," for years an intro so ritualised that the first chord functioned as a starting pistol (the films since late 2024 open on other music). What has changed is scale. The early videos ran twenty minutes; the recent work runs feature-length, often past the hour, each one effectively a documentary film researched out of forum archives, dead YouTube accounts, and Twitch VODs that this channel is often the only institution bothering to preserve.
 
 That last clause is the part the casual read misses. Speedrun history lives in the most perishable archive on the internet — decade-old forum threads, deleted accounts, unlabeled VODs — and these films are frequently the only durable record of communities' entire competitive eras. He is not a gaming channel that mentions history. He is a sports historian whose sport happens to be Nintendo, and the primary sources are rotting faster than anyone else is reading them.
 
@@ -42,9 +42,11 @@ And then there is the thing that separates the chronicler from the commentator: 
 
 #### Where It Falls Short
 
-The calendar, and we have been here before with Clickspring (88, Consistency 62) and Fall of Civilizations (89, Consistency 58): Consistency at 62, videos arriving like comets, months of silence between uploads that are each two hours long. The one public glimpse of the man himself — a June 2025 face reveal, after eight years, staged to sell a limited-run VHS tape of his own video, a physical artifact for the archive about archives — tells you everything about the pace. This is a person who would rather be right than frequent, and the table has a number for what that costs, even when the trade is correct.
+The calendar, and we have been here before with Clickspring (88, Consistency 62) and Fall of Civilizations (89, Consistency 58): Consistency at 62, videos arriving like comets, months of silence between uploads that are each feature-length. The one public glimpse of the man himself — a June 2025 face reveal, after eight years, staged to sell a VHS tape of his own video, a physical artifact for the archive about archives — tells you everything about the pace. This is a person who would rather be right than frequent, and the table has a number for what that costs, even when the trade is correct.
 
 **The verdict.** Re-evaluated 82 → 88, six points, and back into the [Top 50](/top50/) at #23 — the first displacement this magazine has formally reversed. The apology is the ranking. Watch the Punch-Out!! history first, then understand that the man narrating it now holds the record it's about.
+
+*Correction, December 2026: as first published, this review said the recent films run closer to two hours and that three years had passed since Issue #011. YouTube shows the films since December 2024 run from forty minutes to an hour and a half, and Issue #011 was eight issues before this one. The creator's own music list shows the opening track named here opened most episodes until late 2024. The text is corrected; the scores are as printed.*
 
 <!--
 SEO/AEO BLOCK — Summoning Salt Player Profile
