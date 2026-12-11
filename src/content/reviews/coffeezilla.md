@@ -1,7 +1,7 @@
 ---
 channel: Coffeezilla
 creator: Stephen Findeisen
-dateline: "~4.6M subs · investigative documentary · sparse, event-driven output"
+dateline: "~4.8M subs · investigative documentary · sparse, event-driven output"
 genre: Investigation / Documentary
 axes:
   contentQuality: 92
@@ -17,7 +17,7 @@ related:
   - computerphile
   - ridddle
   - internet-historian
-updated: 2026-12-08
+updated: 2026-12-11
 ---
 
 The Rabbit r1 was a $199 orange gadget that promised to run your life through something called a "Large Action Model" — an AI that would, its makers said, learn to operate any app the way you do and then do it for you. It launched to a wave of tech-press wonder. Then Stephen Findeisen sat down with one, and in "$30,000,000 AI Is Hiding a Scam" (21 May 2024) argued that the Large Action Model was, functionally, scripted automation wearing the costume of intelligence — and that the company behind it had a prior life as an NFT project. The video did the one thing the entire AI news cycle had temporarily forgotten how to do. It checked whether the machine was real.
@@ -26,9 +26,9 @@ That is Coffeezilla's whole method, and it is why he belongs in an issue about t
 
 #### What It Does
 
-Findeisen is an ex-chemical-engineer out of Texas A&M who spent 2017–2020 grinding as "Coffee Break" before the Coffeezilla project found its beat. The beat is financial fraud, told as documentary. The format is instantly legible: green screen, Blender-built sets, money-flow graphics that trace where the funds actually went, and an animated robot bartender named Maxwell for comic relief in what are otherwise fairly grim stories. The signature is the receipt. Findeisen does not describe a scam in the abstract; he shows you the wallet, the timestamp, the on-chain transfer, the deleted tweet.
+Findeisen is a chemical-engineering graduate of Texas A&M who spent 2017–2020 grinding as "Coffee Break" before the Coffeezilla project found its beat. The beat is financial fraud, told as documentary. The format is instantly legible: green screen, Blender-built sets, money-flow graphics that trace where the funds actually went, and an animated robot bartender named Maxwell for comic relief in what are otherwise fairly grim stories. The signature is the receipt. Findeisen does not describe a scam in the abstract; he shows you the wallet, the timestamp, the on-chain transfer, the deleted tweet.
 
-The landmark remains "I Accidentally Got SBF To Admit to Fraud" (December 2022), in which he pressed Sam Bankman-Fried into a self-incriminating answer on a Twitter Spaces call. The CryptoZoo series — his multi-part investigation into Logan Paul's collapsed NFT game — is the fullest expression of the model: patient, sourced, and willing to follow a story across months. And the $HAWK / "Hawk Tuah" investigation (5 December 2024, 6.4M views) caught a meme-coin launch in something close to real time, the token cratering from a market cap near $500M almost as soon as it launched.
+The landmark remains "I Accidentally Got SBF To Admit to Fraud" (December 2022), in which he pressed Sam Bankman-Fried into a self-incriminating answer on a Twitter Spaces call. The CryptoZoo series — his multi-part investigation into Logan Paul's collapsed NFT game — is the fullest expression of the model: patient, sourced, and willing to follow a story across months. And the $HAWK / "Hawk Tuah" investigation, posted on his second channel, voidzilla (5 December 2024, 6.4M views), caught a meme-coin launch in something close to real time, the token cratering from a market cap near $500M almost as soon as it launched.
 
 #### What It Does Extraordinarily Well
 
@@ -40,7 +40,7 @@ Which brings us to the X-factor, and the reason the score is where it is. Coffee
 
 #### Where It Falls Short
 
-Two things, and they are related. The first is cadence. Coffeezilla published only eight videos in all of 2025 — a real figure, and a real problem for a channel whose Consistency we score at 55. Investigation is slow, we accept that; you cannot rush a case to a weekly schedule without becoming the thing you investigate. But eight videos a year is an event calendar, not a diet, and the score reflects it honestly rather than waving it away as artisanal scarcity.
+Two things, and they are related. The first is cadence. Coffeezilla published only eight videos on his main channel in all of 2025 — a real figure, and a real problem for a channel whose Consistency we score at 55. Investigation is slow, we accept that; you cannot rush a case to a weekly schedule without becoming the thing you investigate. But eight videos a year is an event calendar, not a diet, and the score reflects it honestly rather than waving it away as artisanal scarcity.
 
 The second is the immune-system caveat in the pull quote, which is also the channel's most-cited internal critique: he is reactive, not proactive. The great Coffeezilla videos are mostly autopsies. He is exceptional at documenting a collapse and rarer at calling one before it happens — the Rabbit and $HAWK pieces are the exceptions that prove how hard the live version is. In a machine cycle that mints new claims weekly, the lag between the scam and the exposé is the space where the damage gets done.
 

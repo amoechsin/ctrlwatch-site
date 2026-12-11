@@ -1,7 +1,7 @@
 ---
 channel: Computerphile
 creator: Brady Haran / Sean Riley
-dateline: "~2.58M subs · academic explainer · reliable, quality varies widely"
+dateline: "~2.65M subs · academic explainer · reliable, quality varies widely"
 genre: Education / Computer Science
 axes:
   contentQuality: 82
@@ -18,16 +18,16 @@ related:
   - dot-csv
   - veritasium
   - coffeezilla
-updated: 2026-07-03
+updated: 2026-12-11
 ---
 
-Eight hundred and nine videos. Somewhere north of 230 million views. One whiteboard. Computerphile has been running since 15 April 2013, and if you sampled it at random you would come away with two irreconcilable impressions: that this is one of the most important computer-science channels ever made, and that it is a slightly grainy series of men in cluttered university offices pointing pens at diagrams. Both impressions are correct. The gap between them is the entire review.
+More than nine hundred videos. Somewhere north of 240 million views. One whiteboard. Computerphile has been running since 2013, and if you sampled it at random you would come away with two irreconcilable impressions: that this is one of the most important computer-science channels ever made, and that it is a slightly grainy series of men in cluttered university offices pointing pens at diagrams. Both impressions are correct. The gap between them is the entire review.
 
 Computerphile is the computing sister to Numberphile, part of Brady Haran's network and produced day-to-day by Sean Riley. The model is deliberately unglamorous: find a working academic, put a camera on them, and let them explain the thing they actually do for a living, at length, with a marker. No host performs curiosity on your behalf. Instead, someone who knows the material talks to someone off-camera who does not, which turns out to be one of the most durable explainer formats ever devised — and also one of the least reliable.
 
 #### What It Does
 
-The channel's canon is a short list of genuinely great uploads. "How NOT to Store Passwords!" (20 November 2013), presented by a young Tom Scott before Tom Scott was TOM SCOTT, remains a near-perfect eight minutes of security pedagogy and gets cited to this day. Mike Pound is the resident star: his neural-network series — "Inside a Neural Network," the convolutional-net explainers — did the unfashionable work of making machine learning legible years before every channel on the platform discovered it, and his live SQL-injection demonstration is a small classic of showing rather than telling. Rob Miles built out an AI-safety strand here before leaving to run his own channel (worth a look — he turns up in this issue's Hidden Levels). And Professor David Brailsford's "Turing's Enigma Problem" is the kind of thing you send people who think they understand the Bombe and don't.
+The channel's canon is a short list of genuinely great uploads. "How NOT to Store Passwords!" (20 November 2013), presented by a young Tom Scott before Tom Scott was TOM SCOTT, remains a near-perfect nine minutes of security pedagogy and gets cited to this day. Mike Pound is the resident star: his neural-network series — "Inside a Neural Network," the convolutional-net explainers — did the unfashionable work of making machine learning legible years before every channel on the platform discovered it, and his live SQL-injection demonstration is a small classic of showing rather than telling. Rob Miles built out an AI-safety strand here and still appears, alongside a channel of his own (worth a look — he turns up in this issue's Hidden Levels). And Professor David Brailsford's "Turing's Enigma Problem" is the kind of thing you send people who think they understand the Bombe and don't.
 
 That roster is the case for the channel, and it is a strong one. When Computerphile is good it is close to unimprovable, because you are watching the actual expert, not a narrator who read the expert's paper the night before.
 

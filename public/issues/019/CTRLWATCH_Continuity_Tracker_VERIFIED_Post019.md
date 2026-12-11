@@ -688,12 +688,12 @@ NONE — POOL FULLY EXHAUSTED
 5. One More Seed (~970 subs) — single-game speed-farming obsessive (one roguelike, forever); the anti-variety channel
 
 ### Issue #017 — The Machine Issue — ✅ FIRST REAL RUN
-> **🚨 FROM THIS ISSUE ONWARD, THESE ROWS ARE REAL CHANNELS.** The standing decision (2026-07-03, banner above) was HONORED in #017: all five entries below are real, verified YouTube channels under 200K subscribers, researched via `ctrlwatch-research` with sub counts checked at press time. Unlike #001–#016, these may be cited as real coverage.
+> **🚨 FROM THIS ISSUE ONWARD, THESE ROWS ARE REAL CHANNELS.** The standing decision (2026-07-03, banner above) was HONORED in #017: all five entries below are real, verified YouTube channels under 200K subscribers, researched via `ctrlwatch-research` with sub counts taken from secondary sources at press time. Unlike #001–#016, these may be cited as real coverage.
 
 1. AI Coffee Break with Letitia (~63K subs) — one-paper-per-video explainers from a working AI researcher (Letiția Pârcălăbescu); bite-size without hollowing out
-2. Umar Jamil (~50K subs) — from-scratch PyTorch architecture builds, derivations included; ~8-month upload gap (day job) named honestly — **Yob's Pick**
+2. Umar Jamil (~50K subs) — from-scratch PyTorch architecture builds, derivations included; no upload between November 2024 and August 2026 (day job) — **Yob's Pick**
 3. Robert Miles AI Safety (~170K subs — borderline, flagged) — AI alignment education; made reward hacking comprehensible pre-AGI-news; slow cadence named honestly ("the back catalog is the point"); Computerphile origin cross-referenced
-4. Normalized Nerd (~100K+ subs) — RIT PhD student (Sujan Dutta); "Markov Chains Clearly Explained" at 1.2M views on a 100K channel — the ratio is the signal
+4. Normalized Nerd (~100K+ subs) — RIT PhD student (Sujan Dutta); "Markov Chains Clearly Explained" at about 2M views on a 140K channel (December 2026) — the ratio is the signal
 5. Sam Witteveen (~109K subs) — builder-side LLM/agents tutorials; the person who shows you how to BUILD with the things the others explain
 
 ### Issue #018 — The History Issue — ✅ REAL RUN #2
@@ -1344,7 +1344,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 |---------|--------|-------|----------|
 | AI Explained vs Two Minute Papers | AI Explained | 84 vs 71 | AI Explainers |
 
-*(The Enthusiast vs The Auditor — cheerleading vs verification; which posture the AI moment actually needs. AI Explained wins on original contribution (SimpleBench, his own PhD-vetted benchmark), trust economics, and the documented drift evidence against TMP; TMP holds access, consistency, reach — and having taught a generation the papers mattered.)*
+*(The Enthusiast vs The Auditor — cheerleading vs verification; which posture the AI moment actually needs. AI Explained wins on original contribution (SimpleBench, his own vetted benchmark), trust economics, and the documented drift evidence against TMP; TMP holds access, consistency, reach — and having taught a generation the papers mattered.)*
 
 ### Channel Reviews Added
 | Channel | Score | Verdict | Top 50 | Notes |
@@ -1385,7 +1385,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 | AI Coffee Break with Letitia (one-paper-per-video researcher) | ~63K | N |
 | Umar Jamil (from-scratch PyTorch architecture builds) | ~50K | Y |
 | Robert Miles AI Safety (AI alignment education; borderline, flagged) | ~170K | N |
-| Normalized Nerd (RIT PhD student; Markov chains explainer 1.2M views) | ~100K+ | N |
+| Normalized Nerd (RIT PhD student; Markov chains explainer about 2M views) | ~100K+ | N |
 | Sam Witteveen (builder-side LLM/agents tutorials) | ~109K | N |
 
 *(🚨 All five are REAL, verified <200K channels — the standing decision (2026-07-03) HONORED on its first mandatory issue. Unlike #001–#016, these rows may be cited as real coverage. Robert Miles's slow English-longform cadence named honestly in print; his Computerphile origin cross-referenced against the Computerphile Player Profile.)*
