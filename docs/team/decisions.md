@@ -152,3 +152,13 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Date: 2026-12-09
 - Decided by: owner
 - Source: session of 2026-12-09, answer "merged". PR #9 is merged (merge commit `d930b98`). `main` passed `npm run verify` and 50 of 50 tests after the merge. The live site was read after the deploy: 21 phrase checks on 7 pages gave the corrected texts (`/issues/019/` holds "Twitch record for a single channel" 6 times, "~120K subs" 1 time, "like clockwork" 0 times, "Last Summer" 0 times and "Correction, December 2026" 4 times; the three review pages hold their correction line; the public tracker copies of issues #019 and #021 hold "ONE-ISSUE tenure" 0 times), and 8 other pages answered HTTP 200. The working copy is removed. Q-025 stays open with its default.
+
+## D-031 · The 39 held entries of the issue #017 fact-check are applied
+- Date: 2026-12-11
+- Decided by: owner
+- Source: session of 2026-12-11, answer "A". Was Q-026. Commit `1fd22d6` on branch `factfix/issue-017` (PR #10): 29 rewordings and 10 dated correction lines. The Coffeezilla review now gives the end state of the 2024 lawsuit from the court docket (it ended in July 2026; no terms and no winner are printed). The Ridddle review, the issue page, the tracker and its public copies now say no more than the 2018 article says. Five correction lines are in issue #017 (under Player Profiles, Boss Fight, Hidden Levels, the Special Feature and the Save Point) and one is at the foot of four reviews (Coffeezilla, Ridddle, Dot CSV, Computerphile) and the matchup. The lines follow D-019, D-027 and D-029. `src/data/creators.json` is regenerated (one note). `npm run verify` passed, 50 of 50 tests passed, and the build made 146 pages. The merge of PR #10 is the owner's.
+
+## D-032 · The editor's letter of issue #017 no longer says "every fact is human-verified"
+- Date: 2026-12-11
+- Decided by: owner
+- Source: session of 2026-12-11, answer "A". Was Q-027. Commit `1fd22d6` on branch `factfix/issue-017` (PR #10), `public/issues/017/index.html:563`: the line now reads "every fact is put to a human check, and corrected in print when that check fails". Reason: the fact-check of 2026-12-11 found about 45 errors in the issue that carried the first wording. Rule for later issues: no sentence about the magazine's own process unless the run did it.

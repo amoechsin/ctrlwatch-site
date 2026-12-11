@@ -122,28 +122,6 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-14
 - Evidence: 2026-12-09: the tracker page that first published 9.33M now shows about 7.68M for the channel, with a note that the final numbers were updated in late July 2026. A trade report of 28 July 2025 still says "more than 9.3 million", and the organisers' sources in July 2026 called edition six (8.7M) "at the gates of the record". The reason for the revision was not found. The record wording is corrected in PR #9 either way: it is the Twitch record for a single channel.
 
-## Q-026 · Apply the 39 held entries of the issue #017 fact-check?
-- Opened: 2026-12-11
-- Seat: Standards Editor
-- Risk: medium
-- A: Yes. Apply all 39 to PR #10 before the merge: 29 rewordings and 10 dated correction lines.
-- B: No. PR #10 goes in with the 112 plain corrections only.
-- Pick: A
-- If silent: Not applied. The Coffeezilla review keeps the 2024 lawsuit as if it still ran, and issue #017 has no correction line.
-- Ask again: 2026-12-14
-- Evidence: 2026-12-11: `docs/team/reports/factcheck-017-2026-12-11.md`. The held list has three parts. Part 1: the end state of the 2024 lawsuit named in the Coffeezilla review (the court docket, read on 2026-12-11, shows that the case ended in July 2026; the text prints no terms and no winner), three sentences near it, and the two Rabbit r1 videos named together. Part 2: the wording about The Outline's 2018 reporting in the Ridddle review, the issue page, the tracker and four public copies, so that it says no more than the article says; "then" before the seismologist's 2018 post; and one sentence that names the label now in the video's title. Part 3: five dated correction lines in the issue page and one at the foot of each of four reviews and the matchup. A test run against the branch gave `DRY RUN — would apply 39 replacement(s) across 11 file(s)`.
-
-## Q-027 · Change the line "every fact is human-verified" in the editor's letter of issue #017?
-- Opened: 2026-12-11
-- Seat: Standards Editor
-- Risk: medium
-- A: Yes. Print "every fact is put to a human check, and corrected in print when that check fails".
-- B: No. Keep the line as printed.
-- Pick: A
-- If silent: The line stays, and the report records that it was not true of this issue.
-- Ask again: 2026-12-14
-- Evidence: 2026-12-11: `public/issues/017/index.html:563`. The fact-check found about 45 errors in the issue that carries the line. The line is the magazine's claim about itself, so the Standards Editor put it in neither list. One replacement; the old text occurs once.
-
 ## Q-028 · Did the address yob@ctrl-watch.xyz deliver mail on the day issue #017 went live?
 - Opened: 2026-12-11
 - Seat: Standards Editor
@@ -153,4 +131,4 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Pick: A
 - If silent: No change. The point stays under NOT CHECKED in the report.
 - Ask again: 2026-12-18
-- Evidence: 2026-12-11: `public/issues/017/index.html:1135` says "The inbox is real now". The page went live on 2026-07-03. The team's notes say only that mail forwarding was verified on 2026-09-24. Only the owner knows whether the address worked before that day. Answer B needs Q-026 answered A first, because the correction line is part of the held list.
+- Evidence: 2026-12-11: `public/issues/017/index.html:1135` says "The inbox is real now". The page went live on 2026-07-03. The team's notes say only that mail forwarding was verified on 2026-09-24. Only the owner knows whether the address worked before that day. The Save Point correction line is on PR #10 since `1fd22d6` (D-031), so answer B is one added sentence.
