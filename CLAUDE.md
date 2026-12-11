@@ -159,6 +159,27 @@ The tracker is the source of truth. After every issue, update it.
 
 ---
 
+# FACT RULES (CRITICAL)
+
+Scope: every sentence about a real person, channel or video, and every sentence about the magazine itself — in the issue HTML, the review and matchup files, and the tracker. Fiction sections are exempt in their dialogue only; their intros and biographical facts are in scope. Origin: the fact-checks of #017–#021 (`docs/team/reports/factcheck-*.md`).
+
+**Source first.** A specific — a title, date, length, count, rank, job, quote or legal status — is printed from a page loaded in this run. With no such page, write the point without the specific.
+
+1. **Hidden Levels cards.** A title, date or length comes from the channel's own page; with no channel page loaded, the card names no video. A count comes from the channel page, or from a named third-party tracker in the form of rule 10. "Active" carries the date of the newest upload.
+2. **People.** A job, employer, collaboration or speaking slot is printed with a page that states it.
+3. **Quotation marks** hold the source's own words. A summary carries no quotation marks. A hedge in the original stays in.
+4. **Canon.** Confirm which channel a video is on before it enters a channel's canon; a creator's second channel is a different channel.
+5. **Lawsuits** are printed as "filed <date>; status as of <date>", both read from the docket. The sentence takes no side. With no docket read, the lawsuit stays out of print.
+6. **Score reasons.** A score argued from cadence or volume uses the upload dates of the last 18 months.
+7. **Time arithmetic.** "N years ago" and "for N issues" are computed from `src/data/issues.js` and the commit history. "Last year", "just" and "now" are checked against the press date.
+8. **The magazine's own process.** A sentence about it ("every fact verified", "checked at press time") is printed only when this run did that thing.
+9. **Next issue.** A plan for the next issue is printed as a promise, not as a fact.
+10. **Counts.** A view or subscriber count carries its month ("~130K, third-party tracker, Dec 2026"), or is rounded so that it stays true.
+
+**Done when** every specific in scope has a source URL in a source list (a robot run puts the list in its PR body), and every specific without one is gone from the draft.
+
+---
+
 # DESIGN LANGUAGE
 
 **Colors:** Background `#0A0A12`. Neon accents: Cyan `#00F0FF`, Magenta `#FF00AA`, Yellow `#FFE600`, Green `#39FF14`, Orange `#FF6B00`. Text `#E0E0E8` / `#9090A0`.

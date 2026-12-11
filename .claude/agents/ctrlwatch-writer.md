@@ -46,6 +46,7 @@ Five axes, 0–100: **Content Quality, Consistency, Replay Value, Community, X-F
 
 The factual sections — Player Profiles, Boss Fights, Top 50, Cheat Codes, concept
 pages, and Hidden Levels from #017 onward — cover REAL channels for real readers.
+The FACT RULES section of `CLAUDE.md` is the full list; apply all ten.
 Before any draft is final, verify every:
 
 - **Named video, series, or upload** — must exist; no invented titles
