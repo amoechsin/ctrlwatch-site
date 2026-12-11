@@ -80,6 +80,8 @@ What Two Minute Papers does that AI Explained cannot: show up every week for a d
 
 **Post-Fight.** AI Explained enters the [Top 50](/top50/) at the threshold on the strength of an 84 (EXCELLENT), the SimpleBench contribution carrying its X-Factor weighting. Two Minute Papers scores 71 (GOOD) — a real, respectable number for a channel that taught the field to a mass audience, held back from higher by the replay-and-drift problem the machine issue exists to name. Neither channel is diminished by the pairing; the loser here helped build the room the winner now audits.
 
+*Correction, December 2026: as first published, this matchup called SimpleBench "PhD-vetted" with "100-plus" questions and dated it to August 2024; the channel's own description says "vetted", the benchmark's site says over 200 questions, and the first video about it is from July 2024. It said the newsletter was reportedly read inside major AI companies; the source is the newsletter's own description. It described Two Minute Papers as roughly weekly in five-to-twelve-minute videos; YouTube shows about two a week, mostly under ten minutes. The text is corrected; the scores are as printed.*
+
 <!--
 SEO/AEO BLOCK — AI Explained vs Two Minute Papers Boss Fight
 Canonical URL: /vs/ai-explained-vs-two-minute-papers/

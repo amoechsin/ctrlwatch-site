@@ -47,6 +47,8 @@ And the production, which is the X-factor's twin, is also its ceiling. The same 
 
 **The verdict.** GOOD is not a consolation here; it is a considered position. Computerphile earns its 76 the honest way — a soaring ceiling dragged down by an unreliable floor, held up by the sincerity that causes both. The greats deserve a 90; the median deserves a 66; the channel is the weighted truth in between. Watch the canon, cherry-picked. Treat the archive as a lucky dip. And respect, with a straight face, that it was doing the machine-explainer job properly a decade before the machine became the only story anyone wanted to tell.
 
+*Correction, December 2026: as first published, this review counted 809 videos (YouTube shows more than 900), dated the channel's start to a day that YouTube does not confirm, gave the password video eight minutes (it runs 9:24) and said Rob Miles had left the channel (he appeared again in 2025 and 2026). The text is corrected; the scores are as printed.*
+
 <!--
 SEO/AEO BLOCK — Computerphile Player Profile
 Canonical URL: /reviews/computerphile/

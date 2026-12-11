@@ -47,6 +47,8 @@ The other limit is structural and not his fault: he is one man against a firehos
 
 **The verdict.** EXCELLENT, 81, and the number is doing something specific: it says a channel can earn the second-highest tier not by out-crafting the English-language field but by serving an audience the English-language field structurally ignores. What the high X-Factor and Content Quality say together is that importance and quality here reinforce each other — this is rigorous work doing indispensable work. Dot CSV enters the conversation not as a curiosity of the "non-English" bracket but as one of the better AI-education channels on YouTube, full stop, that happens to be teaching in the language of half a billion people.
 
+*Correction, December 2026: as first published, this review gave Santana a teaching post, research collaborations and a 2025 conference slot for which no source was found, called the channel the largest of its kind without a ranking to cite, and described a reliable cadence. YouTube shows that the main channel posted three videos in 2025 and that the regular uploads are on Dot CSV Lab. The text is corrected; the scores are as printed.*
+
 <!--
 SEO/AEO BLOCK — Dot CSV Player Profile
 Canonical URL: /reviews/dot-csv/

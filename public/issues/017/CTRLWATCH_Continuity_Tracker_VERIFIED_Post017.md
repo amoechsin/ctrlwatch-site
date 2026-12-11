@@ -468,7 +468,7 @@ NONE — POOL FULLY EXHAUSTED
 | Coffeezilla | 84 | EXCELLENT | Investigative / tech fraud (Stephen Findeisen); NEW #49; Consistency 55 drag named honestly (8 videos in all of 2025) |
 | Dot CSV 🇪🇸 | 81 | EXCELLENT | Spanish-language AI education (Carlos Santana Vega); MANDATORY non-English Player Profile; does NOT enter (below 84) |
 | Computerphile | 76 | GOOD | Deliberate on-merit GOOD — compression resistance; genius ceiling, whiteboard floor; does NOT enter |
-| Ridddle | 38 | GAME OVER | Negative — proto-slop translation factory; documented misinformation (Harvard seismologist on record); mandatory negative FULFILLED |
+| Ridddle | 38 | GAME OVER | Negative — proto-slop translation operation; documented misinformation (Harvard seismologist on record); mandatory negative FULFILLED |
 | AI Explained | 84 | EXCELLENT | Boss Fight winner; SimpleBench original contribution; NEW #50 |
 | Two Minute Papers | 71 | GOOD | Boss Fight loser; the enthusiasm became the product; does NOT enter |
 
@@ -730,7 +730,7 @@ NONE — POOL FULLY EXHAUSTED
 | #014 | (none) | — | No negative review this issue — counter advances to 2 |
 | #015 | Tasty | 50 | MEDIOCRE — cook-less "hands and pans" format; accomplished emptiness; mandatory negative FULFILLED |
 | #016 | (none) | — | No negative review this issue — last was #015 (Tasty, 50); next due ~#017 |
-| #017 | Ridddle | 38 | GAME OVER — proto-slop translation factory; documented misinformation (Harvard seismologist on record); mandatory negative FULFILLED |
+| #017 | Ridddle | 38 | GAME OVER — proto-slop translation operation; documented misinformation (Harvard seismologist on record); mandatory negative FULFILLED |
 
 **Last negative review:** #017 (Ridddle, 38). Counter: RESET (0 issues since last negative). Next negative review due by ~#019/#020 on the every-2–3-issues cadence.
 
@@ -1267,7 +1267,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 | Coffeezilla | 84 | EXCELLENT | NEW #49 | Investigative / tech fraud (Stephen Findeisen); Consistency 55 drag named honestly (8 videos in all of 2025); the immune system the platform grew |
 | Dot CSV 🇪🇸 | 81 | EXCELLENT | N/A (below 84) | Spanish AI education (Carlos Santana Vega); MANDATORY non-English profile; 500M+ Spanish speakers' AI desert |
 | Computerphile | 76 | GOOD | N/A | Deliberate on-merit GOOD — compression resistance; genius ceiling, whiteboard floor; respect with a straight face, not a takedown |
-| Ridddle | 38 | GAME OVER | N/A | Mandatory negative FULFILLED; proto-slop translation factory; documented misinformation (Harvard seismologist on record) |
+| Ridddle | 38 | GAME OVER | N/A | Mandatory negative FULFILLED; proto-slop translation operation; documented misinformation (Harvard seismologist on record) |
 | AI Explained | 84 | EXCELLENT | NEW #50 | Boss Fight winner; SimpleBench original contribution |
 | Two Minute Papers | 71 | GOOD | N/A | Boss Fight loser; the enthusiasm became the product |
 
