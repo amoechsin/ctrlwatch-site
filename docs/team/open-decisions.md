@@ -47,6 +47,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Evidence: 2026-12-08: the people-first pass leaves two more reviews on thinner ground. Bright Side (28): the evidence for a decline is cut in PR #7, so the verdict rests on opinion. JCS – Criminal Psychology (86): the review praises the narration, and one outlet reports a change of narration in December 2024 that nobody here has verified. The Standards Editor's pick: add both to the #022 re-evaluation.
 - Evidence: 2026-12-08: the fact-check of issue #018 corrected facts that five more scores were argued from (PR #8; the scores are unchanged). Fall of Civilizations, Consistency 58: four episodes in thirty months, not three in twenty-two. OverSimplified, Consistency 35 and Replay Value 92: the newest video is dated 2025-01-18, and "most-rewatched" had no source. Nota Bene, X-Factor 76 and Consistency 95: the BnF series is from 2020, and the per-season episode counts had no source on the channel. Kings and Generals, X-Factor 58: "multiple narrators" and "a rotating bench of writers" are not verified. Vox, Consistency 92: "thirteen videos a month" had no source.
 - Evidence: 2026-12-09: the fact-check of issue #019 corrected the description that one more score was argued from (PR #9; the score is unchanged). Ibai, Replay Value 58 and the "does not enter" reasoning: the review called the YouTube channel a daily archive of streams; YouTube shows about one edited video a week, and the stream replays are on a second channel.
+- Evidence: 2026-12-11: the fact-check of issue #017 corrected facts that five more scores were argued from (PR #10; no score is changed). Dot CSV, Consistency 74: argued from "a reliable cadence"; the main channel posted three videos in 2025, and the regular uploads are on a second channel. Coffeezilla, Consistency 55: "eight videos in all of 2025" is true of the main channel; a second channel carries more. AI Explained, X-Factor 88 and Community 84: argued in part from "PhD-vetted" and from a readership claim that rests on the newsletter's own description. Ridddle, 38: the one documented video now carries a "fantasy" label in its title. Two Minute Papers, Consistency 85: the channel posts about twice a week, not weekly; the score is not weakened.
 
 ## Q-014 · Stop the public copy of the tracker that goes out with each issue?
 - Opened: 2026-12-03
@@ -62,6 +63,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Evidence: 2026-12-07: eight public copies exist, not five: `public/issues/014/` to `public/issues/021/` each hold one (`/bin/ls public/issues/*/CTRLWATCH_Continuity_Tracker*`).
 - Evidence: 2026-12-08: the fact-check of issue #018 found an unsupported note about a Hidden Levels channel in the tracker and in its four public copies (issues #018 to #021). It is cut in PR #8.
 - Evidence: 2026-12-09: the fact-check of issue #019 found the same 13 wrong rows in the tracker and in its three public copies (issues #019 to #021). They are corrected in PR #9.
+- Evidence: 2026-12-11: the fact-check of issue #017 found the same five wrong rows in the tracker and in its five public copies (issues #017 to #021). They are corrected in PR #10.
 
 ## Q-017 · Keep the KamSandwich card in the Hidden Levels of issue #020?
 - Opened: 2026-12-06
@@ -119,3 +121,36 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - If silent: The figure stays as printed and stays flagged.
 - Ask again: 2026-12-14
 - Evidence: 2026-12-09: the tracker page that first published 9.33M now shows about 7.68M for the channel, with a note that the final numbers were updated in late July 2026. A trade report of 28 July 2025 still says "more than 9.3 million", and the organisers' sources in July 2026 called edition six (8.7M) "at the gates of the record". The reason for the revision was not found. The record wording is corrected in PR #9 either way: it is the Twitch record for a single channel.
+
+## Q-026 · Apply the 39 held entries of the issue #017 fact-check?
+- Opened: 2026-12-11
+- Seat: Standards Editor
+- Risk: medium
+- A: Yes. Apply all 39 to PR #10 before the merge: 29 rewordings and 10 dated correction lines.
+- B: No. PR #10 goes in with the 112 plain corrections only.
+- Pick: A
+- If silent: Not applied. The Coffeezilla review keeps the 2024 lawsuit as if it still ran, and issue #017 has no correction line.
+- Ask again: 2026-12-14
+- Evidence: 2026-12-11: `docs/team/reports/factcheck-017-2026-12-11.md`. The held list has three parts. Part 1: the end state of the 2024 lawsuit named in the Coffeezilla review (the court docket, read on 2026-12-11, shows that the case ended in July 2026; the text prints no terms and no winner), three sentences near it, and the two Rabbit r1 videos named together. Part 2: the wording about The Outline's 2018 reporting in the Ridddle review, the issue page, the tracker and four public copies, so that it says no more than the article says; "then" before the seismologist's 2018 post; and one sentence that names the label now in the video's title. Part 3: five dated correction lines in the issue page and one at the foot of each of four reviews and the matchup. A test run against the branch gave `DRY RUN — would apply 39 replacement(s) across 11 file(s)`.
+
+## Q-027 · Change the line "every fact is human-verified" in the editor's letter of issue #017?
+- Opened: 2026-12-11
+- Seat: Standards Editor
+- Risk: medium
+- A: Yes. Print "every fact is put to a human check, and corrected in print when that check fails".
+- B: No. Keep the line as printed.
+- Pick: A
+- If silent: The line stays, and the report records that it was not true of this issue.
+- Ask again: 2026-12-14
+- Evidence: 2026-12-11: `public/issues/017/index.html:563`. The fact-check found about 45 errors in the issue that carries the line. The line is the magazine's claim about itself, so the Standards Editor put it in neither list. One replacement; the old text occurs once.
+
+## Q-028 · Did the address yob@ctrl-watch.xyz deliver mail on the day issue #017 went live?
+- Opened: 2026-12-11
+- Seat: Standards Editor
+- Risk: low
+- A: Yes, or the owner does not know. No change.
+- B: No. Add one sentence to the Save Point correction line: "The address printed here did not deliver mail until 24 September 2026."
+- Pick: A
+- If silent: No change. The point stays under NOT CHECKED in the report.
+- Ask again: 2026-12-18
+- Evidence: 2026-12-11: `public/issues/017/index.html:1135` says "The inbox is real now". The page went live on 2026-07-03. The team's notes say only that mail forwarding was verified on 2026-09-24. Only the owner knows whether the address worked before that day. Answer B needs Q-026 answered A first, because the correction line is part of the held list.
