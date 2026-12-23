@@ -33,22 +33,6 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-07
 - Evidence: 2026-12-07: all three are still missing (`printenv GOATCOUNTER_TOKEN | wc -c` prints 0). The "Visits at 48h" tables of issues #019 and #020 are empty. The last reading in `docs/SEO_SCOREBOARD.md` is from 2026-07-03, 157 days ago.
 
-## Q-011 · Rescore three Player Profiles of issue #021 in issue #022?
-- Opened: 2026-12-03
-- Seat: Standards Editor
-- Risk: medium
-- A: Yes. Issue #022 re-evaluates Consistency for Simone Giertz (62), Wintergatan (45) and Grandpa Amu (58) on real upload counts, keeps the score history, and finds a source for the Troom Troom "hacks don't work" claim.
-- B: No. The scores stay as printed.
-- Pick: A
-- If silent: The scores stay. They are argued from upload claims that were wrong at press time; the text of #021 now says so.
-- Ask again: 2026-12-07
-- Evidence: issue #021 went live on 2026-12-03 with the wording corrected and the scores unchanged (`0b6e892`). vidIQ and YouTube reads of 2026-12-03: Giertz 5 long videos and 43 Shorts from June to December 2026; Wintergatan a numbered build series into November 2026; Grandpa Amu an upload on 2026-12-02. A higher score for Wintergatan (84, threshold 85) would change the Top 50.
-- Evidence: 2026-12-06: the fact-check of issue #020 found two more Consistency scores that were argued from wrong upload records: Folding Ideas (38; YouTube shows nine public uploads between September 2023 and July 2026, and the issue said one) and hbomberguy (52; no public upload since December 2023, and the issue said one to three a year). The owner answered on 2026-12-06 that issue #022 re-evaluates both (D-019). A higher score for Folding Ideas (84, threshold 85) would change the Top 50.
-- Evidence: 2026-12-08: the people-first pass leaves two more reviews on thinner ground. Bright Side (28): the evidence for a decline is cut in PR #7, so the verdict rests on opinion. JCS – Criminal Psychology (86): the review praises the narration, and one outlet reports a change of narration in December 2024 that nobody here has verified. The Standards Editor's pick: add both to the #022 re-evaluation.
-- Evidence: 2026-12-08: the fact-check of issue #018 corrected facts that five more scores were argued from (PR #8; the scores are unchanged). Fall of Civilizations, Consistency 58: four episodes in thirty months, not three in twenty-two. OverSimplified, Consistency 35 and Replay Value 92: the newest video is dated 2025-01-18, and "most-rewatched" had no source. Nota Bene, X-Factor 76 and Consistency 95: the BnF series is from 2020, and the per-season episode counts had no source on the channel. Kings and Generals, X-Factor 58: "multiple narrators" and "a rotating bench of writers" are not verified. Vox, Consistency 92: "thirteen videos a month" had no source.
-- Evidence: 2026-12-09: the fact-check of issue #019 corrected the description that one more score was argued from (PR #9; the score is unchanged). Ibai, Replay Value 58 and the "does not enter" reasoning: the review called the YouTube channel a daily archive of streams; YouTube shows about one edited video a week, and the stream replays are on a second channel.
-- Evidence: 2026-12-11: the fact-check of issue #017 corrected facts that five more scores were argued from (PR #10; no score is changed). Dot CSV, Consistency 74: argued from "a reliable cadence"; the main channel posted three videos in 2025, and the regular uploads are on a second channel. Coffeezilla, Consistency 55: "eight videos in all of 2025" is true of the main channel; a second channel carries more. AI Explained, X-Factor 88 and Community 84: argued in part from "PhD-vetted" and from a readership claim that rests on the newsletter's own description. Ridddle, 38: the one documented video now carries a "fantasy" label in its title. Two Minute Papers, Consistency 85: the channel posts about twice a week, not weekly; the score is not weakened.
-
 ## Q-014 · Stop the public copy of the tracker that goes out with each issue?
 - Opened: 2026-12-03
 - Seat: Standards Editor
@@ -132,3 +116,18 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - If silent: No change. The point stays under NOT CHECKED in the report.
 - Ask again: 2026-12-18
 - Evidence: 2026-12-11: `public/issues/017/index.html:1135` says "The inbox is real now". The page went live on 2026-07-03. The team's notes say only that mail forwarding was verified on 2026-09-24. Only the owner knows whether the address worked before that day. The Save Point correction line is on PR #10 since `1fd22d6` (D-031), so answer B is one added sentence.
+
+## Q-030 · Rescore the other scores whose reasons the fact-checks corrected?
+- Opened: 2026-12-23
+- Seat: Standards Editor
+- Risk: medium
+- A: Yes, two of them. Issue #023 re-evaluates Bright Side (28) and JCS – Criminal Psychology (86), the two that the Standards Editor named on 2026-12-08. The other eleven channels keep their scores.
+- B: No. All thirteen channels keep their scores. The corrected text and the correction lines stand.
+- Pick: A
+- If silent: The scores stay.
+- Ask again: 2026-12-28
+- Evidence: these lines were under Q-011 until the owner answered it on 2026-12-23 (D-036). The five scores of D-019 and D-036 are not part of this question.
+- Evidence: 2026-12-08: the people-first pass leaves two more reviews on thinner ground. Bright Side (28): the evidence for a decline is cut in PR #7, so the verdict rests on opinion. JCS – Criminal Psychology (86): the review praises the narration, and one outlet reports a change of narration in December 2024 that nobody here has verified. The Standards Editor's pick: add both to the #022 re-evaluation.
+- Evidence: 2026-12-08: the fact-check of issue #018 corrected facts that five more scores were argued from (PR #8; the scores are unchanged). Fall of Civilizations, Consistency 58: four episodes in thirty months, not three in twenty-two. OverSimplified, Consistency 35 and Replay Value 92: the newest video is dated 2025-01-18, and "most-rewatched" had no source. Nota Bene, X-Factor 76 and Consistency 95: the BnF series is from 2020, and the per-season episode counts had no source on the channel. Kings and Generals, X-Factor 58: "multiple narrators" and "a rotating bench of writers" are not verified. Vox, Consistency 92: "thirteen videos a month" had no source.
+- Evidence: 2026-12-09: the fact-check of issue #019 corrected the description that one more score was argued from (PR #9; the score is unchanged). Ibai, Replay Value 58 and the "does not enter" reasoning: the review called the YouTube channel a daily archive of streams; YouTube shows about one edited video a week, and the stream replays are on a second channel.
+- Evidence: 2026-12-11: the fact-check of issue #017 corrected facts that five more scores were argued from (PR #10; no score is changed). Dot CSV, Consistency 74: argued from "a reliable cadence"; the main channel posted three videos in 2025, and the regular uploads are on a second channel. Coffeezilla, Consistency 55: "eight videos in all of 2025" is true of the main channel; a second channel carries more. AI Explained, X-Factor 88 and Community 84: argued in part from "PhD-vetted" and from a readership claim that rests on the newsletter's own description. Ridddle, 38: the one documented video now carries a "fantasy" label in its title. Two Minute Papers, Consistency 85: the channel posts about twice a week, not weekly; the score is not weakened.
