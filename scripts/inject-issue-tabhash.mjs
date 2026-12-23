@@ -27,7 +27,7 @@ const START_MARK = '<!-- ctrlwatch:tabhash:start -->';
 const END_MARK = '<!-- ctrlwatch:tabhash:end -->';
 
 const SCRIPT =
-  '<script>/* cw-tabhash-v1 */(function(){' +
+  '<script>/* cw-tabhash-v2 */(function(){' +
   "function idFor(el){if(el.dataset&&el.dataset.tab)return el.dataset.tab;" +
   "var oc=el.getAttribute&&el.getAttribute('onclick');" +
   "if(oc){var m=oc.match(/(?:showTab|switchTab|showSection|openTab)\\(\\s*(?:event\\s*,\\s*)?'([^']+)'/);if(m)return m[1];}" +
@@ -42,7 +42,12 @@ const SCRIPT =
   "if(location.hash!=='#'+id){try{history.pushState(null,'','#'+id);}catch(err){}}" +
   '});' +
   "window.addEventListener('popstate',function(){activate(decodeURIComponent(location.hash.slice(1)));});" +
-  'function init(){if(location.hash.length>1)activate(decodeURIComponent(location.hash.slice(1)));}' +
+  // A reader who came with no hash must leave load with no hash. The #017+
+  // template writes "#press-start" into the URL on load; the browser then
+  // jumps to that section, below the masthead and the tabs. `bare` remembers
+  // how the reader came; init removes a hash that the template added.
+  "var bare=location.hash.length<2;function init(){if(bare&&location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}return;}" +
+  'if(location.hash.length>1)activate(decodeURIComponent(location.hash.slice(1)));}' +
   "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();" +
   '})();</script>';
 
