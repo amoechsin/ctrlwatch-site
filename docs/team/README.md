@@ -52,3 +52,4 @@ NOT CHECKED
 | `open-decisions.md` | Decisions that wait for the owner, `Q-NNN` |
 | `scorecard.md` | Two numbers and a run log per seat |
 | `reports/` | Short lists and fact-check reports; `reports/tests/` holds known-answer runs |
+| `briefs/` | Standing briefs for a seat; `briefs/look-and-feel.md` is the Art Director's |

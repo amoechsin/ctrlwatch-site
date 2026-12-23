@@ -145,3 +145,12 @@ test('the Ops Director agent file exists and is a valid director file', () => {
   assert.ok(existsSync(p), `${p} is missing`);
   assert.deepEqual(validateAgentFile(readFileSync(p, 'utf8'), 'ctrlwatch-ops-director'), []);
 });
+
+test('the look-and-feel brief exists and holds the seven-point checklist', () => {
+  const p = 'docs/team/briefs/look-and-feel.md';
+  assert.ok(existsSync(p), `${p} is missing`);
+  const text = readFileSync(p, 'utf8');
+  assert.match(text, /^## The 1989 checklist$/m);
+  const points = text.split('## The 1989 checklist')[1].split('\n## ')[0].match(/^\d\. \*\*/gm) || [];
+  assert.equal(points.length, 7);
+});
