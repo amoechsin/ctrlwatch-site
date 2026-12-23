@@ -175,3 +175,13 @@ test('the Art Director agent file exists, is a valid director file and points to
   assert.match(text, /^effort: high$/m);
   assert.ok(text.includes('docs/team/briefs/look-and-feel.md'), 'must point to the brief');
 });
+
+test('the Lead Architect agent file exists and is a valid director file', () => {
+  const p = '.claude/agents/ctrlwatch-lead-architect.md';
+  assert.ok(existsSync(p), `${p} is missing`);
+  const text = readFileSync(p, 'utf8');
+  assert.deepEqual(validateAgentFile(text, 'ctrlwatch-lead-architect'), []);
+  assert.match(text, /^tools: Read, Grep, Glob, Bash$/m);
+  assert.match(text, /^model: opus$/m);
+  assert.match(text, /^effort: high$/m);
+});
