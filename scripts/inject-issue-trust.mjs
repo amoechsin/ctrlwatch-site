@@ -24,7 +24,15 @@ const LEGAL_RE = /<p class="legal">[\s\S]*?<\/p>/i;
 const FOOTER_TEXT_RE =
   /CTRL\+WATCH is a work of satirical fiction\.[\s\S]*?fictional constructs created for this publication\.<br>\s*/i;
 
-function buildBlock() {
+// The Time Capsule line of the legend. The standard line is not true of every
+// issue: three Time Capsule subjects of #003 are alive, so #003 has its own.
+const TIME_CAPSULE_STANDARD = 'Fiction. The dead did not sit for interviews.';
+const TIME_CAPSULE_BY_ISSUE = {
+  '003': 'Fiction. Nobody sat for these interviews, living or dead.',
+};
+
+function buildBlock(issue) {
+  const timeCapsule = TIME_CAPSULE_BY_ISSUE[issue.slug] ?? TIME_CAPSULE_STANDARD;
   const line = (tag, color, text) =>
     `<span style="display:inline-block;border:1px solid ${color};color:${color};` +
     `padding:1px 5px;margin-right:6px;font-size:9px;letter-spacing:0.08em;">${tag}</span>${text}`;
@@ -36,7 +44,7 @@ function buildBlock() {
       '<div style="font-family:\'Press Start 2P\',monospace;font-size:9px;letter-spacing:0.1em;' +
       'color:#9090A0;margin-bottom:8px;">WHAT\'S REAL HERE</div>' +
       line('REVIEWS · TOP 50 · BOSS FIGHTS', '#39FF14', 'Real channels. Real scores. Real opinions.') + '<br>' +
-      line('TIME CAPSULE', '#00F0FF', 'Fiction. The dead did not sit for interviews.') + '<br>' +
+      line('TIME CAPSULE', '#00F0FF', timeCapsule) + '<br>' +
       line('LETTERS &amp; STAFF', '#00F0FF', 'Dramatized. Yob is a green blob.') + '<br>' +
       line('NOW LOADING · RETRO ADS', '#00F0FF', 'Satire.') + '<br>' +
       line('HIDDEN LEVELS (#001–#016)', '#00F0FF', 'Fictional channels. Real small-channel picks from #017 onward.') +

@@ -1,6 +1,6 @@
 ---
 channel: React Media (FBE)
-creator: Benny & Rafi Fine
+creator: React Media (founded by Benny & Rafi Fine)
 dateline: "19.8M subs · reaction / entertainment · multiple daily · status: soulless"
 genre: Reaction / Entertainment
 axes:
@@ -16,7 +16,7 @@ originatingIssue: "#006"
 related:
   - nas-daily
   - philip-defranco
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 The Fine Brothers survived a decade on YouTube. Technically. In the same way a ship that's been rebuilt plank by plank over ten years is technically the same ship—the name persists, the channel exists, videos continue to appear. But whatever soul the operation once possessed has been so thoroughly exorcised that what remains is less a creative endeavor than a content factory wearing a familiar logo.

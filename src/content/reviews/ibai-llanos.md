@@ -17,7 +17,7 @@ related:
   - dot-csv
   - porta-dos-fundos
   - luisito-comunica
-updated: 2026-12-09
+updated: 2026-12-24
 draft: false
 ---
 
@@ -25,7 +25,7 @@ Every so often the non-English column of this magazine gets to file a report the
 
 #### What It Does
 
-La Velada del Año is the flagship: an amateur boxing card where streamers and creators train for months and fight in front of actual stadiums. In five editions it grew from a Barcelona club night in 2021 to the Twitch record for a single channel — the 2025 edition peaked above nine million concurrent viewers, and the 2026 edition simulcast across Twitch, YouTube, and TikTok to more than thirty million unique devices, by the organisers' own count. There are World Cup broadcasts that would take those numbers. The Kings League, co-founded in 2022 with Gerard Piqué, took seven-a-side football and rebuilt it with game-design logic — secret weapons, penalty roulettes, streamer-owned teams broadcasting their own matches — and expanded across the Americas before cutting staff and pausing its Spanish league in 2026. The Balloon World Cup — keeping a balloon off the floor, as an international televised sport — was a one-joke format that half a million people watched sincerely.
+La Velada del Año is the flagship: an amateur boxing card where streamers and creators train for months and fight in front of actual stadiums. In five editions it grew from a Barcelona club night in 2021 to the Twitch record for a single channel — the 2025 edition peaked at more than seven million concurrent viewers, and the 2026 edition simulcast across Twitch, YouTube, and TikTok to more than thirty million unique devices, by the organisers' own count. There are World Cup broadcasts that would take those numbers. The Kings League, co-founded in 2022 with Gerard Piqué, took seven-a-side football and rebuilt it with game-design logic — secret weapons, penalty roulettes, streamer-owned teams broadcasting their own matches — and expanded across the Americas before cutting staff and pausing its Spanish league in 2026. The Balloon World Cup — keeping a balloon off the floor, as an international televised sport — was a one-joke format that half a million people watched sincerely.
 
 The pattern is the point. Where esports tried to imitate the NBA and died of the overheads, Ibai starts from the other end: what would be joyful to watch? What can a community feel it owns? The competition is designed as content from the first whistle — and that turns out not to be a corruption of sport but a return to what sport was before television dressed it in a league office.
 
@@ -41,7 +41,7 @@ Platform honesty first: this is a YouTube magazine and Ibai is not primarily a Y
 
 **The verdict.** EXCELLENT, 81. The number will look low to his fans and high to anyone who only counts YouTube, and both readings miss the exercise: on this platform's terms, a channel that is his second stage cannot argue past a [Top 50](/top50/) that now cuts at 85. The standing non-English commitment — Nota Bene in #018, Dot CSV in #017 — continues here, and continues because of creators like this, not as a quota.
 
-*Correction, December 2026: as first published, this review described Ibai's YouTube channel as a daily archive of his streams. YouTube shows about one edited video a week on the main channel; the stream replays sit on a second channel. It also called the La Velada V peak a record for the entire medium; it is the Twitch record for a single channel. The text is corrected; the scores are as printed.*
+*Correction, December 2026: as first published, this review described Ibai's YouTube channel as a daily archive of his streams. YouTube shows about one edited video a week on the main channel; the stream replays sit on a second channel. It also called the La Velada V peak a record for the entire medium; it is the Twitch record for a single channel. The La Velada V peak, first printed as above nine million, now reads more than seven million: the published counts differ, and the smaller figure is true on both. The text is corrected; the scores are as printed.*
 
 <!--
 SEO/AEO BLOCK — Ibai Player Profile
