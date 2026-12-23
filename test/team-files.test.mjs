@@ -205,3 +205,34 @@ test('the Chief Marketing Officer agent file exists and is a valid director file
   assert.match(text, /^model: sonnet$/m);
   assert.match(text, /^effort: medium$/m);
 });
+
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+function fakeRepo({ withAgent }) {
+  const root = mkdtempSync(join(tmpdir(), 'cw-team-'));
+  mkdirSync(join(root, 'docs/team'), { recursive: true });
+  mkdirSync(join(root, '.claude/agents'), { recursive: true });
+  writeFileSync(join(root, 'docs/team/README.md'), '# Charter\n');
+  writeFileSync(
+    join(root, 'docs/team/authority.md'),
+    '| Seat | Agent file | Level | Since | Reason |\n|---|---|---|---|---|\n' +
+      '| X Seat | ctrlwatch-x | 0 | 2026-12-02 | Start level |\n' +
+      '| Chief of Staff | (command: /team-review) | 0 | 2026-12-02 | Start level |\n',
+  );
+  writeFileSync(join(root, 'docs/team/decisions.md'), '# Decisions\n');
+  writeFileSync(join(root, 'docs/team/open-decisions.md'), '# Open decisions\n');
+  writeFileSync(join(root, 'docs/team/scorecard.md'), '# Scorecard\n');
+  if (withAgent) writeFileSync(join(root, '.claude/agents/ctrlwatch-x.md'), AGENT);
+  return root;
+}
+
+test('validateTeam reports a seat whose agent file is missing', () => {
+  const errors = validateTeam(fakeRepo({ withAgent: false }));
+  assert.deepEqual(errors, ['X Seat: missing .claude/agents/ctrlwatch-x.md']);
+});
+
+test('validateTeam accepts a seat whose agent file exists and is valid', () => {
+  assert.deepEqual(validateTeam(fakeRepo({ withAgent: true })), []);
+});
