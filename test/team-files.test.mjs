@@ -145,3 +145,94 @@ test('the Ops Director agent file exists and is a valid director file', () => {
   assert.ok(existsSync(p), `${p} is missing`);
   assert.deepEqual(validateAgentFile(readFileSync(p, 'utf8'), 'ctrlwatch-ops-director'), []);
 });
+
+test('the look-and-feel brief exists and holds the seven-point checklist', () => {
+  const p = 'docs/team/briefs/look-and-feel.md';
+  assert.ok(existsSync(p), `${p} is missing`);
+  const text = readFileSync(p, 'utf8');
+  assert.match(text, /^## The 1989 checklist$/m);
+  const points = text.split('## The 1989 checklist')[1].split('\n## ')[0].match(/^\d\. \*\*/gm) || [];
+  assert.equal(points.length, 7);
+});
+
+test('the Editor-in-Chief agent file exists and is a valid director file', () => {
+  const p = '.claude/agents/ctrlwatch-editor-in-chief.md';
+  assert.ok(existsSync(p), `${p} is missing`);
+  const text = readFileSync(p, 'utf8');
+  assert.deepEqual(validateAgentFile(text, 'ctrlwatch-editor-in-chief'), []);
+  assert.match(text, /^tools: Read, Grep, Glob$/m);
+  assert.match(text, /^model: opus$/m);
+  assert.match(text, /^effort: high$/m);
+});
+
+test('the Art Director agent file exists, is a valid director file and points to its brief', () => {
+  const p = '.claude/agents/ctrlwatch-art-director.md';
+  assert.ok(existsSync(p), `${p} is missing`);
+  const text = readFileSync(p, 'utf8');
+  assert.deepEqual(validateAgentFile(text, 'ctrlwatch-art-director'), []);
+  assert.match(text, /^tools: Read, Grep, Glob$/m);
+  assert.match(text, /^model: opus$/m);
+  assert.match(text, /^effort: high$/m);
+  assert.ok(text.includes('docs/team/briefs/look-and-feel.md'), 'must point to the brief');
+});
+
+test('the Lead Architect agent file exists and is a valid director file', () => {
+  const p = '.claude/agents/ctrlwatch-lead-architect.md';
+  assert.ok(existsSync(p), `${p} is missing`);
+  const text = readFileSync(p, 'utf8');
+  assert.deepEqual(validateAgentFile(text, 'ctrlwatch-lead-architect'), []);
+  assert.match(text, /^tools: Read, Grep, Glob, Bash$/m);
+  assert.match(text, /^model: opus$/m);
+  assert.match(text, /^effort: high$/m);
+});
+
+test('the Product Director agent file exists and is a valid director file', () => {
+  const p = '.claude/agents/ctrlwatch-product-director.md';
+  assert.ok(existsSync(p), `${p} is missing`);
+  const text = readFileSync(p, 'utf8');
+  assert.deepEqual(validateAgentFile(text, 'ctrlwatch-product-director'), []);
+  assert.match(text, /^tools: Read, Grep, Glob, Bash, WebFetch$/m);
+  assert.match(text, /^model: opus$/m);
+  assert.match(text, /^effort: high$/m);
+});
+
+test('the Chief Marketing Officer agent file exists and is a valid director file', () => {
+  const p = '.claude/agents/ctrlwatch-cmo.md';
+  assert.ok(existsSync(p), `${p} is missing`);
+  const text = readFileSync(p, 'utf8');
+  assert.deepEqual(validateAgentFile(text, 'ctrlwatch-cmo'), []);
+  assert.match(text, /^tools: Read, Grep, Glob, WebSearch, WebFetch$/m);
+  assert.match(text, /^model: sonnet$/m);
+  assert.match(text, /^effort: medium$/m);
+});
+
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+function fakeRepo({ withAgent }) {
+  const root = mkdtempSync(join(tmpdir(), 'cw-team-'));
+  mkdirSync(join(root, 'docs/team'), { recursive: true });
+  mkdirSync(join(root, '.claude/agents'), { recursive: true });
+  writeFileSync(join(root, 'docs/team/README.md'), '# Charter\n');
+  writeFileSync(
+    join(root, 'docs/team/authority.md'),
+    '| Seat | Agent file | Level | Since | Reason |\n|---|---|---|---|---|\n' +
+      '| X Seat | ctrlwatch-x | 0 | 2026-12-02 | Start level |\n' +
+      '| Chief of Staff | (command: /team-review) | 0 | 2026-12-02 | Start level |\n',
+  );
+  writeFileSync(join(root, 'docs/team/decisions.md'), '# Decisions\n');
+  writeFileSync(join(root, 'docs/team/open-decisions.md'), '# Open decisions\n');
+  writeFileSync(join(root, 'docs/team/scorecard.md'), '# Scorecard\n');
+  if (withAgent) writeFileSync(join(root, '.claude/agents/ctrlwatch-x.md'), AGENT);
+  return root;
+}
+
+test('validateTeam reports a seat whose agent file is missing', () => {
+  const errors = validateTeam(fakeRepo({ withAgent: false }));
+  assert.deepEqual(errors, ['X Seat: missing .claude/agents/ctrlwatch-x.md']);
+});
+
+test('validateTeam accepts a seat whose agent file exists and is valid', () => {
+  assert.deepEqual(validateTeam(fakeRepo({ withAgent: true })), []);
+});

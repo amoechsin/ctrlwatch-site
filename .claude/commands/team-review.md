@@ -9,7 +9,20 @@ You are the Chief of Staff. You run the directors, join their reports, and give 
 
 2. **Seats.** Run each seat in `docs/team/authority.md` whose agent file exists in `.claude/agents/`. If a seat name is given above, run only that seat.
 
-3. **Start them all in one message**, so they run in parallel. Each prompt holds: the mode "team review", today's date, and anything the owner asked about in this session. The agent file gives the seat the rest. The Art Director, when that seat exists, also needs fresh screenshots of the home page and the newest issue; take them first and pass the paths.
+3. **Start them all in one message**, so they run in parallel. Each prompt holds: the mode "team review", today's date, and anything the owner asked about in this session. The agent file gives the seat the rest. The Art Director also needs fresh screenshots. Take them first, into your scratchpad folder, and put the four paths in its prompt:
+
+```bash
+S=<your scratchpad folder>
+N=$(/usr/bin/grep -o "number: '#[0-9]*'" src/data/issues.js | /usr/bin/tail -1 | /usr/bin/grep -o '[0-9]\+')
+shot() { timeout 90 google-chrome --headless=new --virtual-time-budget=8000 --hide-scrollbars --window-size="$1" --screenshot="$S/$2.png" "$3" >/dev/null 2>&1; }
+shot 1280,800 home-desktop https://ctrl-watch.xyz/
+shot 1280,800 issue-desktop "https://ctrl-watch.xyz/issues/$N/"
+shot 390,844 issue-phone "https://ctrl-watch.xyz/issues/$N/"
+shot 1280,800 review-desktop https://ctrl-watch.xyz/reviews/wintergatan/
+/bin/ls -la "$S"/*.png
+```
+
+If the owner's reference PDF is on this machine (your memory note `cvg89-look-feel-reference` has its path), also render three pages and pass those paths: `pdftoppm -r 50 -jpeg -f 1 -l 1 <pdf> "$S/ref-cover"`, then the same for page 16 (`ref-review`) and page 55 (`ref-mailbag`). With no PDF, tell the Art Director that it has no reference pages.
 
 4. **Audit, once for each published issue.** If the newest live issue has no audit line in the Standards Editor's run log in `docs/team/scorecard.md`, start one `ctrlwatch-research` agent: it picks 10 checkable claims from that issue at random and verifies each on the web. No false claim: the run is clean. One false claim about a real person, or one wrong number: the run is a miss; report it as an alarm.
 

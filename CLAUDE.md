@@ -341,6 +341,11 @@ For platform/UX improvements layered on the existing site, read `PLATFORM_BRIEF.
 |---|---|
 | `ctrlwatch-standards-editor` | Facts, legal risk about real people, honest labels |
 | `ctrlwatch-ops-director` | The monthly clock: robots, waiting PRs, open decisions, keys |
+| `ctrlwatch-editor-in-chief` | What the magazine says: lineup, voice, scores, the tracker, open editorial decisions |
+| `ctrlwatch-art-director` | Look and feel against the 1989 reference (`docs/team/briefs/look-and-feel.md`) |
+| `ctrlwatch-lead-architect` | Code, build, pipeline, live site health, robot reliability |
+| `ctrlwatch-product-director` | The numbers, the reader's path, the roadmap |
+| `ctrlwatch-cmo` | Reach: outreach rounds and their results, search, newsletter |
 
 **Skills** (each is a folder containing a `SKILL.md` — uppercase filename required for detection on case-sensitive filesystems — plus any optional reference files the skill needs):
 

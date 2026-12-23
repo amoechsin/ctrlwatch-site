@@ -153,7 +153,11 @@ export function validateTeam(rootDir) {
   for (const row of parseAuthority(authority)) {
     if (!row.agentFile.startsWith('ctrlwatch-')) continue;
     const p = `.claude/agents/${row.agentFile}.md`;
-    if (existsSync(join(rootDir, p))) errors.push(...validateAgentFile(read(p), row.agentFile));
+    if (!existsSync(join(rootDir, p))) {
+      errors.push(`${row.seat}: missing ${p}`);
+      continue;
+    }
+    errors.push(...validateAgentFile(read(p), row.agentFile));
   }
   return errors;
 }
