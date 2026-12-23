@@ -154,3 +154,13 @@ test('the look-and-feel brief exists and holds the seven-point checklist', () =>
   const points = text.split('## The 1989 checklist')[1].split('\n## ')[0].match(/^\d\. \*\*/gm) || [];
   assert.equal(points.length, 7);
 });
+
+test('the Editor-in-Chief agent file exists and is a valid director file', () => {
+  const p = '.claude/agents/ctrlwatch-editor-in-chief.md';
+  assert.ok(existsSync(p), `${p} is missing`);
+  const text = readFileSync(p, 'utf8');
+  assert.deepEqual(validateAgentFile(text, 'ctrlwatch-editor-in-chief'), []);
+  assert.match(text, /^tools: Read, Grep, Glob$/m);
+  assert.match(text, /^model: opus$/m);
+  assert.match(text, /^effort: high$/m);
+});
