@@ -195,3 +195,13 @@ test('the Product Director agent file exists and is a valid director file', () =
   assert.match(text, /^model: opus$/m);
   assert.match(text, /^effort: high$/m);
 });
+
+test('the Chief Marketing Officer agent file exists and is a valid director file', () => {
+  const p = '.claude/agents/ctrlwatch-cmo.md';
+  assert.ok(existsSync(p), `${p} is missing`);
+  const text = readFileSync(p, 'utf8');
+  assert.deepEqual(validateAgentFile(text, 'ctrlwatch-cmo'), []);
+  assert.match(text, /^tools: Read, Grep, Glob, WebSearch, WebFetch$/m);
+  assert.match(text, /^model: sonnet$/m);
+  assert.match(text, /^effort: medium$/m);
+});
