@@ -35,6 +35,7 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 
 | Date | Run | Result | Checked by |
 |---|---|---|---|
+| 2026-12-23 | Known-answer test: the tracker of commit `94adca9` (issue #021 before the owner's decisions of 2026-12-08) in place of the live tracker | test passed, 3 of 3 known answers; not counted | Chief of Staff |
 
 ## Art Director
 - Pages that match the 1989 checklist: not counted yet
@@ -42,6 +43,7 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 
 | Date | Run | Result | Checked by |
 |---|---|---|---|
+| 2026-12-23 | Known-answer test: four screenshots of the live site and three pages of the 1989 reference | test passed, 3 of 3 known answers; not counted | Chief of Staff |
 
 ## Lead Architect
 - `npm run verify` green: not counted yet
@@ -49,6 +51,7 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 
 | Date | Run | Result | Checked by |
 |---|---|---|---|
+| 2026-12-23 | Known-answer test: a plain team review on branch `team-step-2` | test passed, 2 of 2 known answers; not counted | Chief of Staff |
 
 ## Product Director
 - Newsletter subscribers: not counted yet
@@ -56,6 +59,7 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 
 | Date | Run | Result | Checked by |
 |---|---|---|---|
+| 2026-12-23 | Known-answer test: a plain team review with no keys | test passed, 3 of 3 known answers; not counted | Chief of Staff |
 
 ## Chief Marketing Officer
 - Visits from outreach: not counted yet
@@ -63,3 +67,4 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 
 | Date | Run | Result | Checked by |
 |---|---|---|---|
+| 2026-12-23 | Known-answer test: a plain team review of the packs in `marketing/` | test passed, 2 of 2 known answers; not counted | Chief of Staff |
