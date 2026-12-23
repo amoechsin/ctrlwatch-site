@@ -23,35 +23,6 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - If silent: It stays in CLAUDE.md as a plan with no work.
 - Ask again: 2026-12-07
 
-## Q-009 · Can you give the team the 2 missing keys for the numbers?
-- Opened: 2026-12-02
-- Seat: Ops Director
-- Risk: medium
-- A: Yes: one Search Console reading, and the Buttondown key.
-- B: Not now.
-- Pick: A
-- If silent: The Product Director and the Chief Marketing Officer report "NOT CHECKED" for search and for subscribers.
-- Ask again: 2026-12-07
-- Evidence: 2026-12-07: all three are still missing (`printenv GOATCOUNTER_TOKEN | wc -c` prints 0). The "Visits at 48h" tables of issues #019 and #020 are empty. The last reading in `docs/SEO_SCOREBOARD.md` is from 2026-07-03, 157 days ago.
-- Evidence: 2026-12-23: correction. `GOATCOUNTER_TOKEN` is not missing. It is in the file `.env` of the repo folder since 2026-07-03, and `.env` is not in git. `printenv` looks only at the shell, so the check of 2026-12-07 was a false alarm for this key; the Ops Director found it. The key works: read on 2026-12-23, GoatCounter shows 908 visits since 2025-01-01 and 80 in the last 28 days. Still missing: a Search Console reading (the last is 2026-07-03, 173 days old) and the Buttondown key. The question was "the 3 keys" until this day.
-
-## Q-014 · Stop the public copy of the tracker that goes out with each issue?
-- Opened: 2026-12-03
-- Seat: Standards Editor
-- Risk: medium
-- A: Yes. The tracker-update skill stops the copy to `public/issues/NNN/`. The tracker stays a working file.
-- B: No. Keep the copy, and add a rule: a legal matter goes into the tracker as "operator decision pending" and nothing more.
-- Pick: A
-- If silent: B is used as a working rule, and each robot issue still publishes a copy of the tracker.
-- Ask again: 2026-12-07
-- Evidence: `.claude/skill/ctrlwatch-tracker-update/SKILL.md` line 157 tells the robot to publish the copy. Issues #016 to #020 have live copies. This repository is public on GitHub too, so the tracker and `docs/team/` can be read there.
-- Evidence: 2026-12-06: the fact-check of issue #020 found a second note of this kind in the tracker and in its four public copies (issues #018 to #021). It is cut (D-018, PR #5).
-- Evidence: 2026-12-07: eight public copies exist, not five: `public/issues/014/` to `public/issues/021/` each hold one (`/bin/ls public/issues/*/CTRLWATCH_Continuity_Tracker*`).
-- Evidence: 2026-12-08: the fact-check of issue #018 found an unsupported note about a Hidden Levels channel in the tracker and in its four public copies (issues #018 to #021). It is cut in PR #8.
-- Evidence: 2026-12-09: the fact-check of issue #019 found the same 13 wrong rows in the tracker and in its three public copies (issues #019 to #021). They are corrected in PR #9.
-- Evidence: 2026-12-11: the fact-check of issue #017 found the same five wrong rows in the tracker and in its five public copies (issues #017 to #021). They are corrected in PR #10.
-- Evidence: 2026-12-23: the Editor-in-Chief's pick is A. It reports that the public copy of issue #021 still prints the taxonomy freeze that D-023 removed (`public/issues/021/CTRLWATCH_Continuity_Tracker_VERIFIED_Post021.md`, lines 2027 and 2081). The Lead Architect's pick is A too: eight copies exist, and `ctrlwatch-tracker-update/SKILL.md` still orders the next one.
-
 ## Q-017 · Keep the KamSandwich card in the Hidden Levels of issue #020?
 - Opened: 2026-12-06
 - Seat: Standards Editor
@@ -76,18 +47,7 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-14
 - Evidence: 2026-12-08: each folder `public/issues/001` to `014` holds a second HTML file of the issue, for example `public/issues/009/CTRLWATCH_issue009_niche.html`; issue #004 holds two. `https://ctrl-watch.xyz/issues/004/ctrlwatch_issue_004_craft.html` answers HTTP 200. No research worker had read the "Craft" edition of #004 before 2026-12-08.
 - Evidence: 2026-12-23: the Editor-in-Chief's pick is B until Q-039 is answered, then A for the true copies only. The "Craft" edition of #004 is a different issue, not a second copy; answer A as written (15 files) would delete it. The Lead Architect's pick is A.
-
-## Q-021 · Use the Standards Editor's picks for four wording choices it left open?
-- Opened: 2026-12-08
-- Seat: Standards Editor
-- Risk: medium
-- A: Yes. (1) The pull quote in `src/content/reviews/prageru.md` that states intent becomes a line about appearance. (2) The `creator` field of `src/content/reviews/react-media-fbe.md` names the company, with the founders as founders. (3) The footer legend of issue #003 no longer says that all Time Capsule subjects are dead; three are alive. (4) `src/content/reviews/ryan-s-world.md` stays as opinion.
-- B: No. The owner reads each one first.
-- Pick: A
-- If silent: None of the four changes. They stay as PR #7 leaves them.
-- Ask again: 2026-12-14
-- Evidence: 2026-12-08: the four editor reports list these under "choices for the owner". The reports name people and are kept off this repository.
-- Evidence: 2026-12-23: the Editor-in-Chief's pick is A. A line about appearance stays sharp and does not claim to know intent. The Ops Director found no short list that put this question to the owner.
+- Evidence: 2026-12-23: D-039 stops new public copies of the tracker. The eight old tracker copies (`public/issues/014/` to `public/issues/021/`) stay online, and D-039 does not cover them. If the owner wants them gone, it is one more answer to this question.
 
 ## Q-023 · Keep the two Hidden Levels cards of issue #018 whose channels had no upload in 2026?
 - Opened: 2026-12-08
@@ -102,18 +62,6 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Evidence: 2026-12-09: the owner was told that the default is used. The owner gave no answer to this question. Both cards stay with the corrected wording in PR #8.
 - Evidence: 2026-12-23: the Editor-in-Chief's pick is A. An archive is a fair discovery when the card says so.
 
-## Q-025 · Change the "nine million" figure for La Velada V to "more than seven million"?
-- Opened: 2026-12-09
-- Seat: Standards Editor
-- Risk: medium
-- A: Leave "above nine million" as printed until somebody reads what the organiser said in late July 2026.
-- B: Change each instance to "more than seven million". This is true on both readings. It is about eight replacements in the issue, one review and the tracker.
-- Pick: A
-- If silent: The figure stays as printed and stays flagged.
-- Ask again: 2026-12-14
-- Evidence: 2026-12-09: the tracker page that first published 9.33M now shows about 7.68M for the channel, with a note that the final numbers were updated in late July 2026. A trade report of 28 July 2025 still says "more than 9.3 million", and the organisers' sources in July 2026 called edition six (8.7M) "at the gates of the record". The reason for the revision was not found. The record wording is corrected in PR #9 either way: it is the Twitch record for a single channel.
-- Evidence: 2026-12-23: the Editor-in-Chief's pick is B, against the recorded pick. "More than seven million" is true on both readings, and fact rule 10 asks for a figure that stays true.
-
 ## Q-028 · Did the address yob@ctrl-watch.xyz deliver mail on the day issue #017 went live?
 - Opened: 2026-12-11
 - Seat: Standards Editor
@@ -125,33 +73,6 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-18
 - Evidence: 2026-12-11: `public/issues/017/index.html:1135` says "The inbox is real now". The page went live on 2026-07-03. The team's notes say only that mail forwarding was verified on 2026-09-24. Only the owner knows whether the address worked before that day. The Save Point correction line is on PR #10 since `1fd22d6` (D-031), so answer B is one added sentence.
 - Evidence: 2026-12-23: the Editor-in-Chief's pick is A. Nothing shows that the address failed.
-
-## Q-030 · Rescore the other scores whose reasons the fact-checks corrected?
-- Opened: 2026-12-23
-- Seat: Standards Editor
-- Risk: medium
-- A: Yes, two of them. Issue #023 re-evaluates Bright Side (28) and JCS – Criminal Psychology (86), the two that the Standards Editor named on 2026-12-08. The other eleven channels keep their scores.
-- B: No. All thirteen channels keep their scores. The corrected text and the correction lines stand.
-- Pick: A
-- If silent: The scores stay.
-- Ask again: 2026-12-28
-- Evidence: these lines were under Q-011 until the owner answered it on 2026-12-23 (D-036). The five scores of D-019 and D-036 are not part of this question.
-- Evidence: 2026-12-08: the people-first pass leaves two more reviews on thinner ground. Bright Side (28): the evidence for a decline is cut in PR #7, so the verdict rests on opinion. JCS – Criminal Psychology (86): the review praises the narration, and one outlet reports a change of narration in December 2024 that nobody here has verified. The Standards Editor's pick: add both to the #022 re-evaluation.
-- Evidence: 2026-12-08: the fact-check of issue #018 corrected facts that five more scores were argued from (PR #8; the scores are unchanged). Fall of Civilizations, Consistency 58: four episodes in thirty months, not three in twenty-two. OverSimplified, Consistency 35 and Replay Value 92: the newest video is dated 2025-01-18, and "most-rewatched" had no source. Nota Bene, X-Factor 76 and Consistency 95: the BnF series is from 2020, and the per-season episode counts had no source on the channel. Kings and Generals, X-Factor 58: "multiple narrators" and "a rotating bench of writers" are not verified. Vox, Consistency 92: "thirteen videos a month" had no source.
-- Evidence: 2026-12-09: the fact-check of issue #019 corrected the description that one more score was argued from (PR #9; the score is unchanged). Ibai, Replay Value 58 and the "does not enter" reasoning: the review called the YouTube channel a daily archive of streams; YouTube shows about one edited video a week, and the stream replays are on a second channel.
-- Evidence: 2026-12-11: the fact-check of issue #017 corrected facts that five more scores were argued from (PR #10; no score is changed). Dot CSV, Consistency 74: argued from "a reliable cadence"; the main channel posted three videos in 2025, and the regular uploads are on a second channel. Coffeezilla, Consistency 55: "eight videos in all of 2025" is true of the main channel; a second channel carries more. AI Explained, X-Factor 88 and Community 84: argued in part from "PhD-vetted" and from a readership claim that rests on the newsletter's own description. Ridddle, 38: the one documented video now carries a "fantasy" label in its title. Two Minute Papers, Consistency 85: the channel posts about twice a week, not weekly; the score is not weakened.
-- Evidence: 2026-12-23: the Editor-in-Chief's pick is A. If the owner answers A, issue #023 needs a tracker line on the same day.
-
-## Q-031 · How does a new Consistency score change the overall score in issue #022?
-- Opened: 2026-12-23
-- Seat: Editor-in-Chief
-- Risk: medium
-- A: One fixed rule for the five rescores of D-019 and D-036: every 7.5 Consistency points move the overall score by 1. Grandpa Amu starts from 84, not 82, to correct the mismatch with Wintergatan. The rule goes into the tracker line of the score list.
-- B: The robot judges each overall score and prints its reason.
-- Pick: A
-- If silent: B happens. The robot's own judgement can then decide up to three Top 50 seats.
-- Ask again: 2026-12-28
-- Evidence: 2026-12-23: the tracker says "recompute the overall" (line 932) and gives no rule. The rubric names only "High" and "Normal" weights (`.claude/skill/ctrlwatch-player-profile/SKILL.md:20-28`). Wintergatan (84) and Grandpa Amu (82) have the same Content Quality (90) and X-Factor (90); their other three axes add up to 225 and 227. The Editor-in-Chief's weights (30/30/13.3/13.3/13.3) are its own assumption; they give 87 for Simone Giertz and 84 for Wintergatan, as printed, and 84 for Grandpa Amu. The entry line of the Top 50 is 85. The robot runs for issue #022 on 2027-01-01.
 
 ## Q-032 · Which side moves: the trust legend, or the Now Loading intros of issues #018 to #020?
 - Opened: 2026-12-23
@@ -273,4 +194,4 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Pick: A
 - If silent: The seat can raise the same false alarm again.
 - Ask again: 2026-12-28
-- Evidence: 2026-12-23: the seat reported "3 of 3 keys missing" on 2026-12-07, and the GoatCounter key was in `.env` the whole time (see Q-009). Its counting rule, the date of the ship commit, would show November 2026 as covered and September 2026 as empty; both are wrong. In this run the seat counted by the merge date and said so.
+- Evidence: 2026-12-23: the seat reported "3 of 3 keys missing" on 2026-12-07, and the GoatCounter key was in `.env` the whole time (see D-038, which was Q-009). Its counting rule, the date of the ship commit, would show November 2026 as covered and September 2026 as empty; both are wrong. In this run the seat counted by the merge date and said so.

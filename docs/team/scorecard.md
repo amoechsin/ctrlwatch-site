@@ -32,7 +32,7 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 | 2026-12-23 | Team review: 6 of 6 checks have a line. Marketing for #021 is 17 days late. Last reading in `docs/SEO_SCOREBOARD.md` is 2026-07-03 (173 days). 8 of 11 open decisions are older than 14 days. Correction: `GOATCOUNTER_TOKEN` is in `.env`; "3 of 3 keys missing" of 2026-12-07 was wrong for this key | yellow, with a serious miss of this seat: a false alarm stood for 16 days (Q-042). The Chief of Staff confirmed the key in `.env` by name and length, confirmed that `.env` is not in git, and read GoatCounter with it | Chief of Staff |
 
 ## Editor-in-Chief
-- Open editorial decisions: 9 on 2026-12-23 (Q-003, Q-017, Q-021, Q-023, Q-025, Q-028, Q-030, Q-031, Q-039)
+- Open editorial decisions: 5 after the owner's answers of 2026-12-23 (Q-003, Q-017, Q-023, Q-028, Q-039); 9 in the review of that day
 - Age of the oldest: 21 days (Q-003, opened 2026-12-02)
 
 | Date | Run | Result | Checked by |
@@ -51,7 +51,7 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 
 ## Lead Architect
 - `npm run verify` green: yes (2026-12-23, `main` at `dc9373b`)
-- Open bugs: 5 (the first view of issues #017 to #021; the label conflict, Q-032; the public tracker copies, Q-014; the second copies, Q-020; the Back button in issue #014)
+- Open bugs: 5 (the first view of issues #017 to #021; the label conflict, Q-032; the public tracker copies, D-039 and Q-020; the second copies, Q-020; the Back button in issue #014)
 
 | Date | Run | Result | Checked by |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 | 2026-12-23 | Team review, first real run. The seat's report of the same day is used (`reports/tests/lead-architect-2026-12-23.md`); the seat was not started a second time. Gate green, 58 tests pass, 6 live pages answer 200. Issues #017 to #021 open scrolled past the masthead; a repair is tested on local copies. 5 open bugs | yellow; the Chief of Staff ran `npm run verify` and `npm test` on `main` at `dc9373b` and took its own screenshot of `/issues/021/`: as reported. The repair is not checked yet | Chief of Staff |
 
 ## Product Director
-- Newsletter subscribers: NOT CHECKED, no Buttondown key (Q-009); the public archive shows 0 emails sent (2026-12-23)
+- Newsletter subscribers: NOT CHECKED, no Buttondown key (D-038: the owner gives it); the public archive shows 0 emails sent (2026-12-23)
 - Clicks from search (28 days): NOT CHECKED since 2026-07-03, when it was 0. Visits, all sources: 80 in the last 28 days, 908 since 2025-01-01 (GoatCounter, read 2026-12-23; some of the 80 are the team's own page loads of that day)
 
 | Date | Run | Result | Checked by |

@@ -187,3 +187,33 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Date: 2026-12-23
 - Decided by: owner
 - Source: session of 2026-12-23, answer "A" to the question about the models; PR #14, merged by the owner as `dc9373b`. The seats Editor-in-Chief, Art Director, Lead Architect, Product Director and Chief Marketing Officer have agent files. The models are those of section 4 of the design: opus at high effort for four seats, sonnet at medium effort for the Chief Marketing Officer. Each seat passed its known-answer run, 13 of 13 answers (`docs/team/reports/tests/`, the five files dated 2026-12-23). Build step 2 of the team is complete. No level in `authority.md` changed.
+
+## D-038 · The owner gives the team the two missing keys for the numbers
+- Date: 2026-12-23
+- Decided by: owner
+- Source: session of 2026-12-23, answer "use your picks for all six" to the short list of `docs/team/reports/2026-12-23.md`. Was Q-009, answer A. The owner gives one Search Console reading and the Buttondown key. Not done yet on 2026-12-24: no Buttondown key is in `.env`, and the last row of `docs/SEO_SCOREBOARD.md` is from 2026-07-03. Until both are there, the Product Director and the Chief Marketing Officer report "NOT CHECKED" for search and for subscribers. The GoatCounter key was never missing: it is in `.env` since 2026-07-03.
+
+## D-039 · No new public copy of the tracker goes out with an issue
+- Date: 2026-12-23
+- Decided by: owner
+- Source: session of 2026-12-23, answer "use your picks for all six" to the short list of `docs/team/reports/2026-12-23.md`. Was Q-014, answer A. Commit `dcde719` on branch `tracker/clean-up-before-022` (PR #16): `.claude/skill/ctrlwatch-tracker-update/SKILL.md` tells the issue writer not to write a copy under `public/issues/NNN/`, and `.claude/skill/ctrlwatch-continuity-checker/SKILL.md` and `.claude/commands/fact-check-issue.md` say the same. The tracker stays a working file. The eight older copies (`public/issues/014/` to `public/issues/021/`) stay online; this decision does not cover them (see Q-020). Not checked: the issue robot's cloud prompt. The change is in force when the owner merges PR #16.
+
+## D-040 · The Standards Editor's four wording picks are used
+- Date: 2026-12-23
+- Decided by: owner
+- Source: session of 2026-12-23, answer "use your picks for all six" to the short list of `docs/team/reports/2026-12-23.md`. Was Q-021, answer A. Commit `1623ba5` on branch `owner/wording-answers-1223` (PR #17). (1) The pull quote of the PragerU review is now a line about appearance and no longer a line about intent: two places in `src/content/reviews/prageru.md`, one in `public/issues/011/index.html`, one in the second copy of issue #011. (2) The `creator` field of `src/content/reviews/react-media-fbe.md` names the company, with the founders as founders. (3) The legend of issue #003 reads "Fiction. Nobody sat for these interviews, living or dead."; `scripts/inject-issue-trust.mjs` holds the line for #003 only, and `test/trust-legend.test.mjs` checks it. The wording of that line is the session's. (4) `src/content/reviews/ryan-s-world.md` is not changed. On the branch: 79 of 79 tests pass, `npm run verify` passes, 146 pages build. The texts go live when the owner merges PR #17.
+
+## D-041 · The La Velada V peak reads "more than seven million"
+- Date: 2026-12-23
+- Decided by: owner
+- Source: session of 2026-12-23, answer "use your picks for all six" to the short list of `docs/team/reports/2026-12-23.md`. Was Q-025, answer B. The recorded pick was A; the Editor-in-Chief's pick was B, the short list of the session showed B as the session's pick, and the owner took the session's picks. Commit `1623ba5` (PR #17): six places in `public/issues/019/index.html`, one in `src/content/reviews/ibai-llanos.md`, and three notes in the tracker and in each of its public copies of issues #019, #020 and #021. One sentence that says what changed is added to the three correction lines of issue #019 and to the correction line of the review. Source read on 2026-12-24: https://streamscharts.com/news/la-velada-del-ano-v-ibai-records (the page title says "over 9.3M Peak Viewers"; the page text says "7,675,621 Peak Viewers"). Not changed: `marketing/issue-019-distribution.md` (2 places). The texts go live when the owner merges PR #17.
+
+## D-042 · Issue #023 re-evaluates Bright Side and JCS Criminal Psychology
+- Date: 2026-12-23
+- Decided by: owner
+- Source: session of 2026-12-23, answer "use your picks for all six" to the short list of `docs/team/reports/2026-12-23.md`. Was Q-030, answer A. Issue #023 re-evaluates Bright Side (28) and JCS Criminal Psychology (86). The other eleven channels that were listed with them keep their scores. Issue #022 does not rescore these two. The issue robot reads the tracker and not this notebook, so the commitment is a tracker line under "Outstanding Editorial Commitments (Made in Print)": commit `dcde719` (PR #16). It reaches the robot when the owner merges PR #16.
+
+## D-043 · One fixed rule gives the overall score for the five rescores of issue #022
+- Date: 2026-12-23
+- Decided by: owner
+- Source: session of 2026-12-23, answer "use your picks for all six" to the short list of `docs/team/reports/2026-12-23.md`. Was Q-031, answer A. For the five rescores of D-019 and D-036, every 7.5 points of change in Consistency move the overall score by 1. Grandpa Amu starts from 84, not from the printed 82, to correct the mismatch with Wintergatan. The tracker line (commit `dcde719`, PR #16) writes the rule as: divide the change in Consistency by 7.5, round to the nearest whole number, add it to the old overall score. The rounding is the session's reading of the rule. The same line says that the Loss Column is due in issue #022 if an overall score changes. The rule reaches the robot only if the owner merges PR #16 before the run of 2027-01-01.
