@@ -28,3 +28,38 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 | 2026-12-03 | Known-answer test, run 1 | not ready: it named December as the gap, not November; agent file changed in `7c69798`; not counted | Chief of Staff |
 | 2026-12-03 | Known-answer test, run 2 | test passed, 4 of 4 known answers; not counted | Chief of Staff |
 | 2026-12-07 | Team review, first real run: 6 of 6 checks have a line. No marketing file for issue #021 (due 2026-12-06). Last reading in `docs/SEO_SCOREBOARD.md` is 2026-07-03 (157 days). 3 of 3 keys missing (Q-009). November 2026 had no issue. No open decision is older than 14 days | yellow; the Chief of Staff ran 3 of the checks again (open PRs, `marketing/`, the scoreboard date) and got the same | Chief of Staff |
+
+## Editor-in-Chief
+- Open editorial decisions: not counted yet
+- Age of the oldest: not counted yet
+
+| Date | Run | Result | Checked by |
+|---|---|---|---|
+
+## Art Director
+- Pages that match the 1989 checklist: not counted yet
+- Pages that do not: not counted yet
+
+| Date | Run | Result | Checked by |
+|---|---|---|---|
+
+## Lead Architect
+- `npm run verify` green: not counted yet
+- Open bugs: not counted yet
+
+| Date | Run | Result | Checked by |
+|---|---|---|---|
+
+## Product Director
+- Newsletter subscribers: not counted yet
+- Clicks from search (28 days): not counted yet
+
+| Date | Run | Result | Checked by |
+|---|---|---|---|
+
+## Chief Marketing Officer
+- Visits from outreach: not counted yet
+- Replies: not counted yet
+
+| Date | Run | Result | Checked by |
+|---|---|---|---|
