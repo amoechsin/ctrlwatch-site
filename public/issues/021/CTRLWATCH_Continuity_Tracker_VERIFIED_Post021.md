@@ -2024,7 +2024,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 
 ### Special Feature
 - **Title:** Fabrication — the two meanings of making it
-- **Summary:** The fake-build economy anatomised — the documented Cambodian "primitive"-build fakery (Coconuts 2019 + takedowns; later coverage for the fakery), the arithmetic that makes the fake the algorithm's preferred shape, the camera as a client of the build, the magazine's own fiction-to-real Hidden Levels arc claimed as standing — closing on the counterfeit-proof thing: the long, documented, consequential failure as the maker economy's proof-of-work. Deliberately NOT minted as a concept page — an essay argument, not a framework; the taxonomy freeze (see Save Point) made the same point structurally.
+- **Summary:** The fake-build economy anatomised — the documented Cambodian "primitive"-build fakery (Coconuts 2019 + takedowns; later coverage for the fakery), the arithmetic that makes the fake the algorithm's preferred shape, the camera as a client of the build, the magazine's own fiction-to-real Hidden Levels arc claimed as standing — closing on the counterfeit-proof thing: the long, documented, consequential failure as the maker economy's proof-of-work. Deliberately NOT minted as a concept page — an essay argument, not a framework.
 
 ### Retro Ads Used
 | Ad Name | Core Concept |
@@ -2078,7 +2078,7 @@ Options: treat as #004A/#004B, merge, or declare one canonical. Affects continui
 - **Wintergatan re-eval armed** on MM3 completion or cadence return.
 - **Jomboy Media (85) queues OUTSIDE the table** above a TEN-deep 84-tier waiting room — the bottom-seat arithmetic is now the ranking's most visible pressure point; a re-evaluation issue remains the named relief valve.
 - **Engineers & Inventors shelf opened with deep runway** (Watt, Stephenson, Wright brothers, Honda, Carver, Zhang Heng, Mimar Sinan, F.R. Khan, Emily Warren Roebling, the Banū Mūsā) — Tesla (#004S) and Lamarr (#012) already used; the structural lesson (new shelf per theme, legacy pool sealed) holds for a seventh consecutive issue.
-- **Canonical assets shipped:** /reviews/ for simone-giertz, wintergatan, grandpa-amu, troom-troom; /vs/mark-rober-vs-stuff-made-here/. No new concept page — no new framework coined (deliberate, and now structurally guaranteed by the taxonomy freeze). /criticism/time-capsule/ routes still do not exist — Time Capsule canonical URLs remain forthcoming (slugs reserved in the issue HTML comment).
+- **Canonical assets shipped:** /reviews/ for simone-giertz, wintergatan, grandpa-amu, troom-troom; /vs/mark-rober-vs-stuff-made-here/. No new concept page — no new framework coined (deliberate). /criticism/time-capsule/ routes still do not exist — Time Capsule canonical URLs remain forthcoming (slugs reserved in the issue HTML comment).
 - **Fact-pass notes for reuse:** Time Capsule staging details are fiction but anchored where possible (al-Jazari's peacock fountain/musical boat, Brunel's atmospheric-railway valve failure, Edison's Black Maria/Kruesi phonograph build, Gilbreth micromotion/therbligs, Fuller's Chronofile/Supine Dome are all attested in the general record; the specific dialogue is invented). Troom Troom review deliberately excludes the Doctor Mike / BBC Click criticisms — those attach to 5-Minute Crafts, not Troom Troom; do not migrate them in future coverage.
 
 ---

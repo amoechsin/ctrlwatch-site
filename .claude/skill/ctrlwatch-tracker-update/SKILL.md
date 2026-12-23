@@ -154,7 +154,7 @@ The update is delivered two ways:
 1. **In the conversation** — output the full block as the final section, after the HTML file is confirmed.
 2. **Into the tracker** — append the same block to `docs/continuity/CTRLWATCH_Continuity_Tracker.md`, and refresh the tracker's top-matter (`Last Updated: ... (Post-Issue #0XX)`) plus the live state sections it touches: TOP 50 — CURRENT STATE, the per-category Time Capsule pool warning, the NEGATIVE REVIEW TRACKER counter, and Outstanding Editorial Commitments. The tracker is the editorial source of truth — keep these in sync, never just bolt the new block on and leave the summary sections stale.
 
-A byte-identical per-issue archive is also committed at `public/issues/0XX/CTRLWATCH_Continuity_Tracker_VERIFIED_Post0XX.md`; write/refresh that snapshot when the issue ships so the archived copy matches `docs/continuity/`.
+Do NOT write a copy of the tracker into `public/issues/0XX/` (operator decision D-039, 2026-12-23). The tracker is a working file, and `docs/continuity/` holds the only live copy. The eight older copies (`public/issues/014/` to `public/issues/021/`) stay as they are; an issue from #022 on gets none.
 
 **Never write to `.claude/tracker.md`** — it is a stale, deprecated tracker and must not be treated as a target.
 
@@ -176,4 +176,4 @@ Before outputting the update block:
 - [ ] All outstanding editorial commitments reviewed and marked
 - [ ] New flags and commitments captured in Notes section
 - [ ] `docs/continuity/CTRLWATCH_Continuity_Tracker.md` updated AND its live state sections (Top 50, pool warning, negative counter, commitments) refreshed to match
-- [ ] Per-issue archive at `public/issues/0XX/` refreshed to match the canonical tracker
+- [ ] No copy of the tracker written under `public/issues/0XX/` (D-039)

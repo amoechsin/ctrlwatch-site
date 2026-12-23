@@ -38,7 +38,7 @@ Before proposing anything, read the latest continuity tracker. The canonical, ve
 docs/continuity/CTRLWATCH_Continuity_Tracker.md
 ```
 
-This is the single source of truth — it carries the `(VERIFIED)` header and a `Last Updated: ... (Post-Issue #0XX)` line stating the most recently completed issue. A per-issue snapshot is also committed at `public/issues/0XX/CTRLWATCH_Continuity_Tracker_VERIFIED_Post0XX.md`; these are byte-identical archives, not separate sources — always read `docs/continuity/` as the live copy.
+This is the single source of truth — it carries the `(VERIFIED)` header and a `Last Updated: ... (Post-Issue #0XX)` line stating the most recently completed issue. Issues #014 to #021 also have a snapshot at `public/issues/0XX/CTRLWATCH_Continuity_Tracker_VERIFIED_Post0XX.md`; these are old archives, not sources, and no new one is written (operator decision D-039, 2026-12-23) — always read `docs/continuity/` as the live copy.
 
 **Do NOT read `.claude/tracker.md`** — it is a stale, deprecated tracker and will give you last-issue state.
 
