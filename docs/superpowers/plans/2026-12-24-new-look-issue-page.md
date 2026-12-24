@@ -4,7 +4,7 @@
 
 **Goal:** Build the tools, the style file, the script, the skeleton, the gate checks and the sample page of the "Loud 1989" look, so that an issue with `look: '89'` ships in the new look and no old issue changes.
 
-**Architecture:** An issue stays one HTML file under `public/issues/NNN/`. A new-look issue has `<html data-look="89">` and no style code of its own: the look is one shared style file (`public/issues/_look89.css`) and one shared script (`public/issues/_look89.js`). A new tool, `npm run inject:look`, fills the review blocks and the fight block from the content files, so the short text in the issue and the full text on the canonical page are one text. The injectors of today branch on the look; the gate (`npm run verify`) gets nine checks, L1 to L9.
+**Architecture:** An issue stays one HTML file under `public/issues/NNN/`. A new-look issue has `<html data-look="89">` and no style code of its own: the look is one shared style file (`public/issues/_look89.css`) and one shared script (`public/issues/_look89.js`). A new tool, `npm run inject:look`, fills the review blocks and the fight block from the content files, so the short text in the issue and the full text on the canonical page are one text. The injectors of today branch on the look; the gate (`npm run verify`) gets ten checks, L1 to L10.
 
 **Tech Stack:** Node 24 ESM scripts (`.mjs`), `node --test`, `gray-matter`, `sharp`, `@astrojs/markdown-remark` 6.3.10, plain CSS and plain browser JavaScript. No new framework.
 
@@ -25,7 +25,7 @@ Every task must obey these. Values are copied from the spec.
 - **Pictures (D-045):** only the magazine's own pictures: Player Cards, painted covers, drawn art. No YouTube thumbnail and no screenshot of a video.
 - **Facts:** the sample page and the test fixtures use only text that issue #021 already prints. No new sentence about a real person or channel.
 - **Names that are fixed:** the mark `data-look="89"` on `<html>`; the field `look: '89'` in `src/data/issues.js`; the tool `npm run inject:look`; the fences `ctrlwatch:profile`, `ctrlwatch:fight`, `ctrlwatch:cover`; the cut mark `<!-- more -->`; the mode marker `cw-mode-v7`; the storage key `ctrlwatch_mode` with the values `print` and `terminal`; the dark class `html.mode-terminal`.
-- **Numbers that are fixed:** a short review or fight text is 200 to 300 words by the writing rule, and the gate accepts 120 to 320. The gate fails a run of text above 200 words. Body text is 16px (16.5px on a phone). No text is smaller than 11.5px. The phone rules start at 720px and below.
+- **Numbers that are fixed:** a short review or fight text is 200 to 300 words by the writing rule, and the gate accepts 120 to 320. The gate fails a run of text above 200 words. In Press Start, Now Loading, Time Capsule, Hidden Levels, Cheat Codes and Game Over, the writing rule is a picture about every 250 words, and the gate fails a run above 350 words with no picture. Body text is 16px (16.5px on a phone). No text is smaller than 11.5px. The phone rules start at 720px and below.
 - **Colours (design 4.1):**
 
   | Token | Paper | Dark |
@@ -53,7 +53,7 @@ This plan is **PR 1** of design section 11: sections 7.1 to 7.7. It can merge at
 
 ## How this plan was made
 
-All the code in this plan was written and run in a private copy of the repo at commit `1155c21` before the plan was written. In that copy: `node --test` gave 211 tests, 211 pass (231 after the three sets of repairs below); `npm run verify` passed; `npm run build` passed; after all the injectors ran, no file of an old issue changed. The sample page was looked at in headless Chrome at 1280×800 and 390×844, in paper and in dark.
+All the code in this plan was written and run in a private copy of the repo at commit `1155c21` before the plan was written. In that copy: `node --test` gave 211 tests, 211 pass (231 after the three sets of repairs below, and 242 after the owner's two answers and the fourth score); `npm run verify` passed; `npm run build` passed; after all the injectors ran, no file of an old issue changed. The sample page was looked at in headless Chrome at 1280×800 and 390×844, in paper and in dark.
 
 Then the plan was replayed in a second fresh copy, task by task, in the order below: each test failed before its code and passed after it, with the counts this plan gives.
 
@@ -83,11 +83,32 @@ Then the plan was replayed in a second fresh copy, task by task, in the order be
 6. The fight had a run of 173 words. The fight fixture now carries the pull quote that issue #021 prints in its Boss Fight section.
 7. The last Now Loading item filled the full row with one column of text. A wide item now sets its text in columns (decision 21). The number box sits in the vertical middle of its row.
 
-These points are not repaired. Each one goes to the owner (Task 12 Step 4):
+Three points were not repaired then, because the cause was the design. They went to the owner (Task 12 Step 4):
 
-- **Pictures.** A long text section shows a picture only at its top. The design has no picture part for the inside of such a section.
+- **Pictures.** A long text section showed a picture only at its top. The design had no picture part for the inside of such a section.
 - **Letters and ads in one column on a desktop.** That is the layout of the design and of the mockup.
 - **One paragraph of 165 words in a review.** The words come from a content file of #021, written before the rule. The gate limit is 200.
+
+**After the owner's two answers (2026-12-24).** The owner chose "add a small drawn picture part" and "keep letters and ads in one column, and write this exception in the brief". The code of this plan holds both:
+
+1. A new part, the drawn sign (decision 22): `<figure class="spot sign-NAME">`. Each Now Loading item, each Hidden Levels entry and each Game Over trend shows one. Press Start, Cheat Codes and each interview show one about every 250 words. The style file has 17 new drawings, so 23 signs in all. The gate has a tenth check, L10.
+2. The one column of letters and ads is an exception in point 5 of `docs/team/briefs/look-and-feel.md`. That file is not part of this plan; the session wrote the sentence on `main` with the decision D-049. No code changes for it.
+3. The pull quote of a review or a fight goes where it leaves the shortest long run of text (decision 23). The copy of the Grandpa Amu review for the sample has its paragraph of 165 words cut in two at the end of a sentence (decision 24). The longest run of that review went from 165 words to 155.
+
+**Repairs after the Art Director's fourth score (2026-12-24).** The fourth score: six points matched, and "Short text" was one of them. "Pictures" was "partly". Each fault below was confirmed by a picture or by a measurement, and is repaired in the code of this plan, with a test where a test can know:
+
+1. An interview had about three screens with no picture after its frame. Time Capsule is now in the picture rule: an interview shows a drawn sign about every 250 words, and L10 checks six sections (decision 22).
+2. One Hidden Levels entry had 316 words and one sign. An entry above 250 words now gets a second sign.
+3. Five cards in two columns left a hole as high as one card. With an odd number of cards, the last card is now as wide as the page (decision 25).
+4. On a phone a long word in a headline ("FABRICATION") had small letters and a 3px shadow that filled them. The shadow of a headline now gets smaller with the letters.
+5. The shadow of the sign of a Now Loading item touched the headline below it. The headline now starts 6px lower.
+
+Measured on the sample page after these repairs, in the six sections of the picture rule: the longest stretch with no picture is about 1.2 screens on a desktop (1280×800) and about 1.5 screens on a phone (390×844).
+
+Three points stay open:
+
+- **How strict is "every screen" on a phone?** Point 2 of the brief says "every screen of editorial content shows at least one picture". A phone screen holds 100 to 130 words. So a sign about every 250 words cannot put a picture on every phone screen. This is a question for the owner (Task 12 Step 4).
+- **The signs read as icons, not as pictures.** That is the limit of the part that the owner chose. A real issue has Player Cards and a painted cover beside them.
 - **On a phone the burst covers the foot of the last letter of the logo.** With less overlap the burst touches a tab.
 
 So each "Expected" line below is an observed result. If your result is different, stop and find out why. Do not change a test to make it pass.
@@ -118,20 +139,24 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 18. **Letters with a long mark (ā ē ī ō ū) come from a font of the device.** Jost does not have them. The font face `CW Long Marks` names local fonts only, and its `unicode-range` holds those ten letters only. So no other letter changes, and no font file is added.
 19. **A speaker tag is not a break.** The gate counts the questions and the answers of an interview as one run of text. So an interview needs a pull quote or an "On the screen" box about every 150 words. The note in the skeleton says so. The rule for the robot is part of PR 2.
 20. **A pull quote inside an interview stays in its column.** Design 4.3 puts a pull quote across both columns, and an article does that. An interview has a quote about every 150 words; across both columns, those quotes cut the interview into many short pieces of two columns.
+22. **The drawn sign, and the picture rule (owner, 2026-12-24).** A text section with no card and no table gets small pictures: `<figure class="spot sign-NAME" aria-hidden="true"></figure>`, a yellow tilted block with a black sign and a hard shadow in the section colour. The 23 names are in `SIGNS` (`scripts/lib/look89.mjs`); with no sign class the block shows a star. One in each Now Loading item (on the top edge, at the right), each Hidden Levels entry and each Game Over trend (inside the card, at the right; the text flows round it), and one more before a paragraph when the text of an entry or a trend is above 250 words. In Press Start, in Cheat Codes and in each interview one about every 250 words, before a paragraph; the text flows round it. In an interview the frame at its head is the first picture, and no sign shows a person. The gate check L10 fails a run of text above 350 words with no picture in those six sections (`PICTURE_SECTIONS`). A picture is a `figure`, an `img`, an `svg` or a sticker. The writer does not use one sign two times in one section; in Time Capsule, not two times in one interview.
+23. **The pull quote of a block stands where it helps most.** The review block and the fight block put the quote between the two paragraphs that leave the shortest long run of text. With one paragraph the quote goes after it. Before, the quote was always after the first paragraph, and a long second paragraph had no break.
+24. **One paragraph of a fixture is cut in two.** The copy of the Grandpa Amu review for the sample has a paragraph of 165 words. The fixture script cuts it in two after the sentence that ends with "before the nail got cheap." No word changes, and the real content file does not change. For issue #023 the writing rule of PR 2 does this work: no paragraph above the cut mark is longer than about 150 words.
+25. **With an odd number of cards, the last card is as wide as the page.** Hidden Levels and Game Over show their cards in two columns, and a card does not split. So five cards left a hole as high as one card. On a desktop the last card of an odd number now goes across both columns, with its text in two columns. In such a Game Over card the title bar goes across both columns and the sign stands on the top edge, as in a Now Loading item. These rules are in one `@media (min-width: 721px)` block.
 21. **A wide Now Loading item sets its text in columns.** An item has `columns: 300px`: a card of the usual width keeps one column, and the last item of a row, which grows to the full row, gets two or three. Its heading goes across the columns. No markup changes.
 
 ## File map
 
 | File | New or changed | What it is for |
 |---|---|---|
-| `scripts/lib/look89.mjs` | new | The section list, the fence marks, the cut mark, the limits, `isLook89`, `hasLook89Attr`, `sectionHtml` |
-| `scripts/lib/look89-text.mjs` | new | Counts words and finds runs of text between breaks |
+| `scripts/lib/look89.mjs` | new | The section list, the fence marks, the cut mark, the limits, the names of the drawn signs, `isLook89`, `hasLook89Attr`, `sectionHtml` |
+| `scripts/lib/look89-text.mjs` | new | Counts words, and finds runs of text between breaks and between pictures |
 | `scripts/lib/look89-excerpt.mjs` | new | Finds the text above the cut mark and turns it into paragraphs |
 | `scripts/lib/look89-blocks.mjs` | new | Builds the review block, the fight block, the cover block, and the new-look subscribe and trust blocks |
 | `scripts/lib/look89-fill.mjs` | new | Fills the open blocks of one issue file |
 | `scripts/inject-issue-look.mjs` | new | The tool `npm run inject:look` |
 | `scripts/lib/look89-shell.mjs` | new | The mode script `cw-mode-v7` and the three head tags |
-| `scripts/lib/look89-checks.mjs` | new | The gate checks L1 to L9 and `lookProblems` |
+| `scripts/lib/look89-checks.mjs` | new | The gate checks L1 to L10 and `lookProblems` |
 | `scripts/lib/cover-page.mjs` | new | The page-size copy of a painted cover |
 | `scripts/build-look-sample.mjs` | new, temporary | Builds the sample page from issue #021 |
 | `public/issues/_look89.css` | new | All the style of the new look |
@@ -140,7 +165,7 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 | `public/look89/sample/` | new, temporary | The sample page, its six card copies and its cover |
 | `test/fixtures/look89/` | new, temporary | Copies of the four review files and the fight file of #021, with cut marks |
 | `test/helpers/look89-fixture.mjs`, `test/helpers/look89-repo.mjs` | new | Test data, and a throwaway copy of the tools |
-| `test/look89-*.test.mjs`, `test/cover-page.test.mjs` | new | 107 tests in 12 files |
+| `test/look89-*.test.mjs`, `test/cover-page.test.mjs` | new | 118 tests in 12 files |
 | `scripts/inject-issue-shell.mjs` | changed | A new-look issue gets its own head tags |
 | `scripts/inject-issue-subscribe.mjs`, `scripts/inject-issue-trust.mjs` | changed | The same words, with class names, for a new-look issue |
 | `scripts/inject-issue-top50link.mjs`, `-reviewlinks.mjs`, `-vslinks.mjs`, `-tabhash.mjs` | changed | Skip a new-look issue |
@@ -150,7 +175,7 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 | `src/content.config.ts` | changed | Three optional fields of a fight |
 | `package.json`, `package-lock.json` | changed | Two scripts and one dev dependency |
 
-`node --test` runs every `.mjs` file under `test/`. So the two helper files each count as one passing test. The total goes from 122 to 214: 90 new tests and 2 helper files.
+`node --test` runs every `.mjs` file under `test/`. So the two helper files each count as one passing test. The total goes from 122 to 242: 118 new tests and 2 helper files.
 
 ---
 
@@ -192,6 +217,7 @@ If the count is not 122, the base has moved. Read the new tests before you go on
   - `SECTIONS`: an array of 11 `{ id, tab, c, sticker }`, in page order
   - `MARKS`: `{ profile: [start, end], fight: [start, end], cover: [start, end] }`, each a pair of HTML comments
   - `CUT_MARK = '<!-- more -->'`, `SHORT_MIN = 120`, `SHORT_MAX = 320`, `RUN_MAX = 200`
+  - `PICTURE_SECTIONS`: the ids of the six sections of the picture rule; `PICTURE_MAX = 350`; `SIGNS`: the 23 names of the drawn signs
   - `YOB_ADDRESS = 'yob@ctrl-watch.xyz'`, `REVIEWED_BY = 'Reviewed by: the C+W desk'`
   - `isLook89(issue): boolean`, `hasLook89Attr(html): boolean`, `sectionHtml(html, id): string | null`
 - Produces, from `scripts/lib/look89-text.mjs`:
@@ -199,8 +225,11 @@ If the count is not 122, the base has moved. Read the new tests before you go on
   - `textRuns(html): Array<{ words: number, startsWith: string }>`
   - `longestRun(html): number`, `bodyWords(html): number`
   - `BREAK_TAGS`, `BREAK_CLASSES`: the tags and the class names that end a run
+  - `pictureRuns(html)`: the same shape as `textRuns`, for the body text between two pictures; `PICTURE_TAGS`, `PICTURE_CLASSES`
 
 A "run" is the body text between two breaks. A break is a pull quote, a box, a picture, a heading, a table, a list, or a small label. Text inside a break is not counted.
+
+A "picture run" is the body text between two pictures (decision 22). A picture is a `figure`, an `img`, an `svg` or a sticker. A quote, a box and a heading do not end a picture run.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -209,7 +238,7 @@ Create `test/look89-text.test.mjs`:
 ```js
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { wordCount, textRuns, longestRun, bodyWords } from '../scripts/lib/look89-text.mjs';
+import { wordCount, textRuns, longestRun, bodyWords, pictureRuns } from '../scripts/lib/look89-text.mjs';
 import { SECTIONS, sectionHtml, hasLook89Attr, isLook89 } from '../scripts/lib/look89.mjs';
 
 const words = (n, w = 'word') => Array.from({ length: n }, () => w).join(' ');
@@ -262,6 +291,29 @@ test('comments, scripts and the text of a section opener are not body text', () 
     `<header class="opener"><p class="intro">${words(40)}</p></header><p>${words(10)}</p>`;
   assert.equal(bodyWords(html), 10);
   assert.equal(longestRun(html), 10);
+});
+
+test('pictureRuns counts the body text between two pictures', () => {
+  // The picture rule (design section 6). A pull quote ends a run of text; it does not end a run with no picture.
+  const spot = '<figure class="spot sign-gear" aria-hidden="true"></figure>';
+  const html = `<p>${words(120)}</p><blockquote class="pq">${words(30)}</blockquote><p>${words(90)}</p>${spot}<p>${words(60)}</p>`;
+  assert.deepEqual(pictureRuns(html).map((r) => r.words), [210, 60]);
+});
+
+test('a drawn sign, a card, a cover and a sticker are pictures; a quote, a box and a heading are not', () => {
+  const pictures = [
+    '<figure class="spot sign-key" aria-hidden="true"></figure>',
+    '<figure class="card"><img src="x.png" alt="a card"></figure>',
+    '<figure class="cover"><img src="c.jpg" alt="the cover"><figcaption>The cover.</figcaption></figure>',
+    '<div class="sticker st-press" aria-hidden="true"><span class="b">PRESS START</span></div>',
+  ];
+  for (const pic of pictures) {
+    assert.deepEqual(pictureRuns(`<p>${words(50)}</p>${pic}<p>${words(60)}</p>`).map((r) => r.words), [50, 60], `no picture at ${pic}`);
+  }
+  const others = ['<blockquote class="pq">A quote.</blockquote>', '<aside class="box numbox"><p class="n">8,000</p></aside>', '<h3>Head</h3>'];
+  for (const other of others) {
+    assert.deepEqual(pictureRuns(`<p>${words(50)}</p>${other}<p>${words(60)}</p>`).map((r) => r.words), [110], `a picture at ${other}`);
+  }
 });
 
 test('a run reports its first words', () => {
@@ -335,6 +387,21 @@ export const SHORT_MAX = 320;
 /** The longest run of text with no break that the gate accepts. */
 export const RUN_MAX = 200;
 
+/**
+ * The picture rule. A text section with no card and no table shows a drawn
+ * sign (`<figure class="spot sign-NAME">`) about every 250 words. The gate
+ * accepts PICTURE_MAX words of text with no picture. An interview is long
+ * text too: the frame at its head is its first picture.
+ */
+export const PICTURE_SECTIONS = ['press-start', 'now-loading', 'time-capsule', 'hidden-levels', 'cheat-codes', 'game-over'];
+export const PICTURE_MAX = 350;
+/** The drawn signs of `public/issues/_look89.css`. The first six are the shelves of Time Capsule. */
+export const SIGNS = [
+  'star', 'gear', 'book', 'column', 'flask', 'note',
+  'screen', 'play', 'camera', 'eye', 'robot', 'chat', 'mail', 'heart',
+  'cash', 'chart', 'clock', 'bolt', 'hammer', 'key', 'pad', 'warning', 'skull',
+];
+
 export const YOB_ADDRESS = 'yob@ctrl-watch.xyz';
 export const REVIEWED_BY = 'Reviewed by: the C+W desk';
 
@@ -357,8 +424,8 @@ Create `scripts/lib/look89-text.mjs`:
 
 ```js
 /**
- * Count runs of body text in new-look issue html (gate check L4, and the word
- * counts of L5 and L6).
+ * Count runs of body text in new-look issue html (gate checks L4 and L10, and
+ * the word counts of L5 and L6).
  *
  * A run is the body text between two breaks. A break is a pull quote, a box,
  * a picture, a heading or a label: an element whose tag is in BREAK_TAGS or
@@ -366,6 +433,9 @@ Create `scripts/lib/look89-text.mjs`:
  *
  * The speaker tag of an interview (.who) is not a break: an interview needs a
  * pull quote or a box as each other section does (design section 6).
+ *
+ * A picture run is the body text between two pictures: an element whose tag
+ * is in PICTURE_TAGS or that has a class of PICTURE_CLASSES.
  */
 
 const VOID = new Set(['br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'col']);
@@ -375,19 +445,26 @@ export const BREAK_TAGS = new Set([
   'table', 'blockquote', 'aside', 'ul', 'ol', 'hr', 'button',
 ]);
 
-// Labels of the skeleton that are not one of the tags above.
+// Labels of the skeleton that are not one of the tags above, and the sticker of a section.
 export const BREAK_CLASSES = new Set([
   'tag', 'num', 'from', 'kicker', 'label', 'par', 'punch', 'stars',
-  'stamp', 'go', 'tagline', 'price', 'badge', 'meta', 'handle', 'w1',
+  'stamp', 'go', 'tagline', 'price', 'badge', 'meta', 'handle', 'w1', 'sticker',
 ]);
+
+// A drawn sign, a Player Card and a cover are figures. A sticker is a block of the opener.
+export const PICTURE_TAGS = new Set(['figure', 'img', 'svg']);
+export const PICTURE_CLASSES = new Set(['sticker']);
 
 export function wordCount(text) {
   const t = String(text).replace(/&[a-z#0-9]+;/gi, ' ').trim();
   return t ? t.split(/\s+/).length : 0;
 }
 
-/** → [{ words, startsWith }]: each run of body text in `html`, in page order. */
-export function textRuns(html) {
+/**
+ * → [{ words, startsWith }]: the body text of `html`, cut into runs.
+ * `endsRun({ tag, classes, isBreak, inBreak })` says if an element ends a run.
+ */
+function runsOf(html, endsRun) {
   const src = String(html)
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
@@ -420,12 +497,19 @@ export function textRuns(html) {
     }
     const classes = (/\bclass="([^"]*)"/.exec(attrs)?.[1] ?? '').split(/\s+/);
     const isBreak = BREAK_TAGS.has(tag) || classes.some((c) => BREAK_CLASSES.has(c));
-    if (isBreak && !inBreak()) flush();
+    if (endsRun({ tag, classes, isBreak, inBreak: inBreak() })) flush();
     if (!VOID.has(tag) && !attrs.trimEnd().endsWith('/')) open.push({ tag, isBreak });
   }
   flush();
   return runs;
 }
+
+/** → [{ words, startsWith }]: each run of body text in `html`, in page order. */
+export const textRuns = (html) => runsOf(html, (e) => e.isBreak && !e.inBreak);
+
+/** → [{ words, startsWith }]: each run of body text with no picture in it. */
+export const pictureRuns = (html) =>
+  runsOf(html, (e) => PICTURE_TAGS.has(e.tag) || e.classes.some((c) => PICTURE_CLASSES.has(c)));
 
 /** The longest run of body text in `html`, in words. */
 export const longestRun = (html) => Math.max(0, ...textRuns(html).map((r) => r.words));
@@ -437,7 +521,7 @@ export const bodyWords = (html) => textRuns(html).reduce((n, r) => n + r.words, 
 - [ ] **Step 4: Run the test to see it pass**
 
 Run: `node --test test/look89-text.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 11`, `pass 11`, `fail 0`.
+Expected: `tests 13`, `pass 13`, `fail 0`.
 
 - [ ] **Step 5: Commit**
 
@@ -603,9 +687,9 @@ git commit -m "feat(look89): the cut mark and the short text above it" -m "Co-Au
 - Test: `test/look89-blocks.test.mjs`
 
 **Interfaces:**
-- Consumes: `MARKS`, `REVIEWED_BY` from `scripts/lib/look89.mjs`; `escapeHtml(text)` from `scripts/lib/escape.mjs` (it is there today; it escapes `& < > "`).
+- Consumes: `MARKS`, `REVIEWED_BY` from `scripts/lib/look89.mjs`; `bodyWords` from `scripts/lib/look89-text.mjs`; `escapeHtml(text)` from `scripts/lib/escape.mjs` (it is there today; it escapes `& < > "`).
 - Produces, from `scripts/lib/look89-blocks.mjs` (each returns one HTML string):
-  - `profileBlock({ slug, data, paras, kicker, issueSlug, cardSrc })`: the fenced review block. `data` is the frontmatter of a review file (`channel`, `dateline`, `axes`, `overall`, `verdict`, `pullQuote`). `paras` is the result of `shortParagraphs`. `cardSrc` is the address of the card copy. The name tag carries `style="--len:N"`, the length of the longest word of the name (decision 14).
+  - `profileBlock({ slug, data, paras, kicker, issueSlug, cardSrc })`: the fenced review block. `data` is the frontmatter of a review file (`channel`, `dateline`, `axes`, `overall`, `verdict`, `pullQuote`). `paras` is the result of `shortParagraphs`. `cardSrc` is the address of the card copy. The name tag carries `style="--len:N"`, the length of the longest word of the name (decision 14). The pull quote goes between the two paragraphs that leave the shortest long run of text (decision 23); the fight block does the same.
   - `fightBlock({ slug, data, paras, cardA, cardB })`: the fenced fight block. `data` is the frontmatter of a fight file (`channelA`, `channelB`, `scoresA`, `scoresB`, `winner`, and the optional `pullQuote`, `nickA`, `nickB`). `cardA` or `cardB` is `null` when that fighter has no Player Card.
   - `coverBlock(issue)`: the fenced cover. With no `issue.hero` it is the two marks with nothing between them.
   - `subscribeHtml89()`, `trustHtml89(timeCapsuleLine)`: the subscribe banner and the trust legend with class names and no colour. They do not include the fence marks; the injectors add those.
@@ -763,6 +847,16 @@ test('one paragraph: the quote goes after it. No kicker: no kicker line', () => 
   assert.ok(!block.includes('class="kicker"'));
 });
 
+test('the quote goes between the two paragraphs where it breaks the text best', () => {
+  const para = (n, name) => `<p>${name} ${Array.from({ length: n - 1 }, () => 'word').join(' ')}</p>`;
+  const order = (paras) => [...profile({ paras }).matchAll(/<p>(\w+) |<blockquote class="pq">/g)].map((m) => m[1] ?? 'QUOTE');
+  // 110 + 50 words, then 115: the longest run is 160. After the first paragraph it is 165.
+  assert.deepEqual(order([para(110, 'A'), para(50, 'B'), para(115, 'C')]), ['A', 'B', 'QUOTE', 'C']);
+  assert.deepEqual(order([para(120, 'A'), para(60, 'B'), para(60, 'C')]), ['A', 'QUOTE', 'B', 'C']);
+  // Two places are equal: the first one is used.
+  assert.deepEqual(order([para(80, 'A'), para(80, 'B')]), ['A', 'QUOTE', 'B']);
+});
+
 test('the fight block: corners, rounds, winner and link', () => {
   const block = fight();
   assert.ok(block.startsWith('<!-- ctrlwatch:fight:start -->\n<header class="ring">'));
@@ -829,6 +923,7 @@ Create `scripts/lib/look89-blocks.mjs`:
  */
 import { escapeHtml } from './escape.mjs';
 import { MARKS, REVIEWED_BY } from './look89.mjs';
+import { bodyWords } from './look89-text.mjs';
 
 const HOST = 'ctrl-watch.xyz';
 
@@ -845,11 +940,20 @@ const fence = ([start, end], lines) => [start, ...lines, end].join('\n');
 const goButton = (label, path) =>
   `<a class="go" href="${path}"><span>${label}</span><small>${HOST}${path}</small></a>`;
 
-// The quote goes after the first paragraph, so that it breaks the text.
+// The quote goes between two paragraphs, at the place that leaves the shortest
+// longest run of text. With one paragraph it goes after it.
 function withQuote(paras, quote, cls) {
   if (!quote) return paras;
   const q = `<blockquote class="${cls}">${escapeHtml(quote)}</blockquote>`;
-  return paras.length > 1 ? [paras[0], q, ...paras.slice(1)] : [...paras, q];
+  const words = paras.map((p) => bodyWords(p));
+  const sum = (list) => list.reduce((a, b) => a + b, 0);
+  let at = paras.length;
+  let longest = Infinity;
+  for (let i = 1; i < paras.length; i++) {
+    const run = Math.max(sum(words.slice(0, i)), sum(words.slice(i)));
+    if (run < longest) { at = i; longest = run; }
+  }
+  return [...paras.slice(0, at), q, ...paras.slice(at)];
 }
 
 /**
@@ -979,7 +1083,7 @@ export function trustHtml89(timeCapsuleLine) {
 - [ ] **Step 5: Run the test to see it pass**
 
 Run: `node --test test/look89-blocks.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 9`, `pass 9`, `fail 0`.
+Expected: `tests 10`, `pass 10`, `fail 0`.
 
 - [ ] **Step 6: Commit**
 
@@ -1004,7 +1108,7 @@ git commit -m "feat(look89): the review block, the fight block and the foot bloc
   - `io` is `{ loadReview(slug), loadFight(slug), hasCard(slug), refresh?, cardBase? }`. `loadReview` and `loadFight` return `{ data, body }` or `null`. `hasCard(slug)` says if `public/cards/<slug>.png` is there. `cardBase` is the address of the folder with the card copies; the default is `/issues/<issue.slug>/cards/`.
   - `cards` are the slugs of the cards that the blocks built in this run show. The caller copies them. A block that is already there is left as it is and adds no slug, unless `refresh` is true.
   - When `problems` is not empty, the caller writes nothing.
-- Produces: the skeleton. Its class names are the contract between the writer, `_look89.css` (Task 6), `_look89.js` (Task 7) and the gate checks (Task 10).
+- Produces: the skeleton. Its class names are the contract between the writer, `_look89.css` (Task 6), `_look89.js` (Task 7) and the gate checks (Task 10). It shows the drawn sign of decision 22 in each of the six sections of the picture rule, and a note names all 23 signs.
 
 - [ ] **Step 1: Write the skeleton**
 
@@ -1061,6 +1165,19 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
      Then put a pull quote (blockquote.pq), a box (aside.box), a picture or a heading (h3).
      The gate fails a run above 200 words. -->
 
+<!-- THE PICTURE RULE, for Press Start, Now Loading, Time Capsule, Hidden Levels, Cheat Codes
+     and Game Over: no more than about 250 words of text with no picture. The picture is a drawn sign:
+       <figure class="spot sign-NAME" aria-hidden="true"></figure>
+     Each Now Loading item, each Hidden Levels entry and each Game Over trend has one sign,
+     and one more before a paragraph when its text is above 250 words.
+     Press Start, Cheat Codes and each interview have one about every 250 words, before a paragraph.
+     Take the sign that fits the subject. Do not use one sign two times in one section
+     (in Time Capsule: not two times in one interview).
+     The gate fails a run above 350 words with no picture.
+     Signs: sign-star, sign-gear, sign-hammer, sign-bolt, sign-key, sign-pad, sign-screen,
+     sign-play, sign-camera, sign-eye, sign-robot, sign-chat, sign-mail, sign-heart, sign-cash,
+     sign-chart, sign-clock, sign-warning, sign-skull, sign-book, sign-column, sign-flask, sign-note. -->
+
 <!-- ================= PRESS START ================= -->
 <section class="sec on" id="press-start" role="tabpanel" aria-labelledby="tab-press-start">
   <header class="opener">
@@ -1072,6 +1189,7 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
       <p class="lead">THE FIRST PARAGRAPH. It gets the big first letter.</p>
       <p>THE NEXT PARAGRAPH.</p>
       <blockquote class="pq yellow">A SENTENCE FROM THE LETTER THAT A READER WOULD QUOTE.</blockquote>
+      <figure class="spot sign-hammer" aria-hidden="true"></figure>
       <p>THE NEXT PARAGRAPH.</p>
     </div>
     <!-- The painted cover goes between these two marks. A tool fills them. Leave them as they are. -->
@@ -1096,10 +1214,11 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
     <div class="opener-head"><p class="label">Current events &amp; coming up</p><h2 class="vh">Now Loading</h2></div>
     <p class="intro">ONE OR TWO SENTENCES THAT OPEN THE SECTION.</p>
   </header>
-  <!-- Six items. Put one box (a number box or a quote) after each second item. -->
+  <!-- Six items. Each one has a drawn sign. Put one box (a number box or a quote) after each second item. -->
   <div class="news">
     <article class="item">
       <span class="num">1</span><span class="tag">THE TAG</span>
+      <figure class="spot sign-cash" aria-hidden="true"></figure>
       <h3>THE HEADLINE OF THE ITEM</h3>
       <p>THE TEXT OF THE ITEM, ABOUT 120 WORDS.</p>
     </article>
@@ -1110,6 +1229,7 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
     </aside>
     <article class="item">
       <span class="num">2</span><span class="tag">THE TAG</span>
+      <figure class="spot sign-robot" aria-hidden="true"></figure>
       <h3>THE HEADLINE OF THE ITEM</h3>
       <p>THE TEXT OF THE ITEM.</p>
     </article>
@@ -1128,7 +1248,10 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
        Signs: sign-gear, sign-book, sign-star, sign-column, sign-flask, sign-note.
        A speaker tag is not a break: the break rule counts the questions and the
        answers as one run of text. Put an "On the screen" box or a pull quote
-       after each exchange, or in a long answer. -->
+       after each exchange, or in a long answer.
+       The picture rule: the frame is the first picture. After it, put a drawn sign
+       about every 250 words, before a question or an answer. Take the sign that fits
+       what the two talk about there. Not a picture of a person. -->
   <article class="interview">
     <aside class="warn"><p>⚠ SATIRICAL / FICTIONAL — FULL NAME did not participate in this Q&amp;A.</p></aside>
     <header class="tc-head">
@@ -1139,6 +1262,7 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
       <p><span class="who">C+W</span>THE QUESTION.</p>
       <p><span class="who s">NAME</span><span class="dir">[a stage direction]</span> THE ANSWER.</p>
       <aside class="box onscreen"><b>ON THE SCREEN</b>WHAT THE PERSON IS SHOWN, IN ONE OR TWO SENTENCES FROM THE INTERVIEW.</aside>
+      <figure class="spot sign-clock" aria-hidden="true"></figure>
       <p><span class="who">C+W</span>THE QUESTION.</p>
       <p><span class="who s">NAME</span>THE ANSWER.</p>
     </div>
@@ -1204,9 +1328,11 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
     <div class="opener-head"><p class="label">Small-channel discovery</p><h2 class="vh">Hidden Levels</h2></div>
     <p class="intro">ONE OR TWO SENTENCES THAT OPEN THE SECTION.</p>
   </header>
-  <!-- One article for each channel. Real channels only. One of them is Yob's pick. -->
+  <!-- One article for each channel. Real channels only. One of them is Yob's pick.
+       Each one opens with a drawn sign. -->
   <div class="levels">
     <article class="level">
+      <figure class="spot sign-gear" aria-hidden="true"></figure>
       <h3>CHANNEL NAME</h3>
       <p class="meta">~NNNK subs (third-party tracker, MONTH YEAR) · WHAT IT IS</p>
       <p class="handle">search ▶ WORDS THAT FIND THE CHANNEL</p>
@@ -1216,6 +1342,7 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
     </article>
     <article class="level pick">
       <p class="badge">YOB'S PICK</p>
+      <figure class="spot sign-key" aria-hidden="true"></figure>
       <h3>CHANNEL NAME</h3>
       <p class="meta">~NNNK subs (third-party tracker, MONTH YEAR) · WHAT IT IS</p>
       <p class="handle">search ▶ WORDS THAT FIND THE CHANNEL</p>
@@ -1237,6 +1364,7 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
     <p>A PARAGRAPH.</p>
     <blockquote class="pq">A SENTENCE FROM THE FEATURE.</blockquote>
     <h3>A SUBHEAD</h3>
+    <figure class="spot sign-eye" aria-hidden="true"></figure>
     <p>A PARAGRAPH.</p>
     <aside class="box numbox"><p class="k">THE NUMBER</p><p class="n">NN</p><p>WHAT THE NUMBER IS.</p></aside>
     <p>A PARAGRAPH.</p>
@@ -1250,10 +1378,11 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
     <div class="opener-head"><p class="label">Death of format</p><h2 class="vh">Game Over</h2></div>
     <p class="intro">ONE OR TWO SENTENCES THAT OPEN THE SECTION.</p>
   </header>
-  <!-- Five trends. Each one ends with its kill shot. -->
+  <!-- Five trends. Each one has a drawn sign and ends with its kill shot. -->
   <div class="trends">
     <article class="trend">
       <span class="num">1</span>
+      <figure class="spot sign-skull" aria-hidden="true"></figure>
       <h3>THE NAME OF THE TREND</h3>
       <p>THE TEXT, ABOUT 180 WORDS.</p>
       <blockquote class="killshot">THE KILL SHOT: ONE LINE.</blockquote>
@@ -1788,12 +1917,12 @@ git commit -m "feat(look89): the tool inject:look" -m "Co-Authored-By: Claude Fa
 - Test: `test/look89-css.test.mjs`
 
 **Interfaces:**
-- Consumes: `SECTIONS` (the test checks a colour rule and a sticker rule for each section); the class names of the skeleton (Task 4) and of the blocks (Task 3). The test also uses `fillIssue`, `subscribeHtml89`, `trustHtml89` and, from the test helper, `ISSUE`, `io`, `openIssue`, to make the page that it checks the weight of the rules on.
+- Consumes: `SECTIONS` (the test checks a colour rule and a sticker rule for each section); `SIGNS`; the skeleton (the test checks that it names each sign); the class names of the skeleton (Task 4) and of the blocks (Task 3). The test also uses `fillIssue`, `subscribeHtml89`, `trustHtml89` and, from the test helper, `ISSUE`, `io`, `openIssue`, to make the page that it checks the weight of the rules on.
 - Produces: `public/issues/_look89.css`. It styles a page only by class name and by section id. The dark look is `html.mode-terminal`. One section shows at a time only under `html.tabs-on`, a class that the script of Task 7 adds; with no script all sections show. Two CSS variables are set in the markup by the block builders and read here: `--v` (a score from 0 to 100, on `.fill` and on `.tk i`) and `--len` (the length of the longest word of a review name, on `h3.name`). The script of Task 7 sets `--len` on each `.headline` and each `.tc-name` (decision 16).
 
-A test cannot see a look. The test of this task checks what a test can know: the colours of design 4.1, the 11.5px floor, no animation, no soft shadow, a rule for each sticker, the size rules of a review name, a headline and an interview name, the font for the long-mark letters, a contrast of 4.5:1 or more for ten colour pairs in both looks, and that no rule for a bare tag beats a class rule (decision 15). The look itself is checked on screenshots in Task 11, against the mockup.
+A test cannot see a look. The test of this task checks what a test can know: the colours of design 4.1, the 11.5px floor, no animation, no soft shadow, a rule for each sticker, the size rules of a review name, a headline and an interview name, the font for the long-mark letters, a contrast of 4.5:1 or more for ten colour pairs in both looks, that no rule for a bare tag beats a class rule (decision 15), the rules of the drawn sign and a drawing for each name in `SIGNS` (decision 22), and the wide last card (decision 25). The look itself is checked on screenshots in Task 11, against the mockup.
 
-The file is a port of the style block of the mockup, with these changes: the selectors follow the skeleton; `cqw` units are `vw`; the phone rules are `@media (max-width: 720px)`; the burst shapes are four fixed `clip-path` classes; the three stickers of decision 5, the signs of decision 7 and the Yob picture of decision 6 are new.
+The file is a port of the style block of the mockup, with these changes: the selectors follow the skeleton; `cqw` units are `vw`; the phone rules are `@media (max-width: 720px)`; the burst shapes are four fixed `clip-path` classes; the three stickers of decision 5, the signs of decisions 7 and 22, the wide last card of decision 25 and the Yob picture of decision 6 are new.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -1806,10 +1935,10 @@ Create `test/look89-css.test.mjs`:
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { SECTIONS } from '../scripts/lib/look89.mjs';
+import { SECTIONS, SIGNS } from '../scripts/lib/look89.mjs';
 import { fillIssue } from '../scripts/lib/look89-fill.mjs';
 import { subscribeHtml89, trustHtml89 } from '../scripts/lib/look89-blocks.mjs';
-import { ISSUE, io, openIssue } from './helpers/look89-fixture.mjs';
+import { ISSUE, SKELETON, io, openIssue } from './helpers/look89-fixture.mjs';
 
 // The rules of the file, with the comments taken out.
 const css = readFileSync('public/issues/_look89.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -1942,6 +2071,20 @@ test('small letters get a small shadow', () => {
   // The dots of a name get smaller with the letters, below 50px.
   assert.match(css, /\.name \{[^}]*radial-gradient\(circle, rgba\(0,0,0,\.9\) min\(1\.7px, \.034em\), transparent min\(2\.2px, \.044em\)\) 0 0 \/ min\(10px, \.2em\) min\(10px, \.2em\), var\(--red\);/);
   assert.match(css, /\n  \.ad h3 \{ -webkit-text-stroke-width: 1\.2px; text-shadow: 3px 3px 0 var\(--on-color\); \}/, 'the phone rule of an ad title');
+  // A long word in a headline gets letters of about 23px on a phone. A 3px shadow fills them.
+  assert.match(css, /\.headline \{[^}]*filter: drop-shadow\(min\(4px, \.07em\) min\(4px, \.07em\) 0 var\(--shadow\)\);/);
+  assert.doesNotMatch(css, /\.headline \{[^}]*text-shadow/);
+});
+
+test('with an odd number of cards, the last card is as wide as the page', () => {
+  // Cards do not split. So five cards in two columns leave a hole as high as one card.
+  const from = css.indexOf('@media (min-width: 721px) {');
+  assert.ok(from > 0, 'one block of rules for a desktop');
+  const wide = css.slice(from, css.indexOf('\n}\n', from));
+  assert.match(wide, /\.level:last-child:nth-child\(odd\), \.trend:last-child:nth-child\(odd\) \{ column-span: all; columns: 2; column-gap: 30px; \}/);
+  // The title bar of a trend goes across both columns, and the sign stands on the top edge.
+  assert.match(wide, /\.trend:last-child:nth-child\(odd\) h3 \{ column-span: all; padding-right: 96px; \}/);
+  assert.match(wide, /\.trend:last-child:nth-child\(odd\) \.spot \{ float: none; position: absolute; right: 12px; top: -20px; width: 64px; margin: 0; \}/);
 });
 
 test('a wide Now Loading item sets its text in columns', () => {
@@ -1950,6 +2093,30 @@ test('a wide Now Loading item sets its text in columns', () => {
   assert.match(css, /\.item h3 \{[^}]*column-span: all;/);
   assert.match(css, /\.news \.numbox \{[^}]*align-self: center;/);
   assert.match(css, /\.sec > \.cols \{ margin-bottom: 24px; \}/);
+});
+
+test('the drawn sign of a text section is a small picture that the text flows round', () => {
+  // The frame of an interview and the sign of a text section take their drawing from one list.
+  assert.match(css, /\.frame::before, \.spot::before \{[^}]*mask: var\(--sign\) center \/ contain no-repeat;/);
+  assert.match(css, /\n\.spot \{ float: right;[^}]*background: var\(--yellow\);[^}]*box-shadow: 5px 5px 0 var\(--c\);/);
+  // The cards flow in columns: a sign does not go above its card (see the test of the badge).
+  assert.match(css, /\n\.spot \{[^}]*margin: 4px /);
+  // In a Now Loading item the sign stands on the top edge. The tag keeps clear of it.
+  assert.match(css, /\.item \.spot \{[^}]*position: absolute; right: 12px; top: -20px; width: 64px;/);
+  assert.match(css, /\.item \.tag \{ max-width: calc\(100% - 120px\); \}/);
+  assert.match(css, /\n  \.spot \{ width: 76px; \}/, 'the phone rule');
+});
+
+test('each sign has its drawing, and the skeleton names each sign', () => {
+  const skeleton = readFileSync(SKELETON, 'utf8');
+  assert.equal(new Set(SIGNS).size, SIGNS.length);
+  for (const name of SIGNS) {
+    assert.ok(skeleton.includes(`sign-${name}`), `the skeleton does not name sign-${name}`);
+    // The star is the drawing of a frame or a spot with no other sign.
+    if (name !== 'star') assert.ok(css.includes(`.sign-${name}::before { --sign: url("data:image/svg+xml,`), `no drawing for sign-${name}`);
+  }
+  const drawn = [...css.matchAll(/\.sign-([a-z]+)::before/g)].map((m) => m[1]);
+  assert.deepEqual(drawn.filter((name) => !SIGNS.includes(name)), [], 'a drawing that the list does not name');
 });
 
 test('the subscribe button has one arrow', () => {
@@ -2180,7 +2347,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 /* The page script writes --len on a headline and on the name above an
    interview: the letters of its longest word.
    A long word gets smaller letters. With no script a long word breaks. */
-.headline { font-size: clamp(22px, calc(var(--head-w) / (var(--len, 6) * .8)), var(--head-max)); line-height: .95; letter-spacing: -.02em; margin: 12px 0 0; color: var(--red); text-shadow: 4px 4px 0 var(--shadow); text-transform: uppercase; overflow-wrap: anywhere; }
+.headline { font-size: clamp(22px, calc(var(--head-w) / (var(--len, 6) * .8)), var(--head-max)); line-height: .95; letter-spacing: -.02em; margin: 12px 0 0; color: var(--red); filter: drop-shadow(min(4px, .07em) min(4px, .07em) 0 var(--shadow)); text-transform: uppercase; overflow-wrap: anywhere; }
 
 .st-press .a { left: 6px; top: 0; width: 150px; height: 150px; border-radius: 50%; background: var(--yellow); border: 4px solid var(--ink); }
 .st-press .b { left: 10px; top: 76px; width: 184px; padding: 10px 12px 12px; background: var(--red); color: var(--on-red); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-7deg); line-height: .95; }
@@ -2298,7 +2465,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .item { flex: 1 1 300px; columns: 300px; column-gap: 24px; background: var(--panel); border: 3px solid var(--ink); padding: 0 14px 12px; box-shadow: 6px 6px 0 var(--shadow); position: relative; }
 .item .num { position: absolute; left: -16px; top: -16px; width: 46px; height: 46px; border-radius: 50%; background: var(--c); color: var(--on-c); border: 3px solid var(--ink); display: grid; place-items: center; font-size: 22px; }
 .item .tag { display: inline-block; margin: 14px 0 0 26px; background: var(--c); color: var(--on-c); font-size: 11.5px; letter-spacing: .1em; padding: 4px 9px; transform: rotate(-1.5deg); }
-.item h3 { font-size: 21px; line-height: 1.08; margin: 10px 0 8px; column-span: all; }
+.item h3 { font-size: 21px; line-height: 1.08; margin: 16px 0 8px; column-span: all; }
 .item p { margin: 0; font-size: 15px; line-height: 1.45; }
 .item p + p { margin-top: 8px; }
 .news .numbox { flex: 0 0 250px; align-self: center; }
@@ -2311,8 +2478,9 @@ html.tabs-on .sec + .sec::before { display: none; }
 .tc-head { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; align-items: center; margin-bottom: 18px; }
 .portrait { width: 150px; }
 .frame { aspect-ratio: 1; background: var(--green); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-4deg); display: grid; place-items: center; }
-/* The drawn sign of the shelf. The default is the star. */
-.frame::before { content: ''; width: 70%; aspect-ratio: 1; background: var(--on-color);
+/* The drawn signs. The default is the star. The frame of an interview shows
+   the sign of its shelf; a text section shows small signs (.spot, part 12). */
+.frame::before, .spot::before { content: ''; width: 70%; aspect-ratio: 1; background: var(--on-color);
   --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5L61 38H96L68 59L79 93L50 72L21 93L32 59L4 38H39Z'/%3E%3C/svg%3E");
   -webkit-mask: var(--sign) center / contain no-repeat; mask: var(--sign) center / contain no-repeat; }
 .sign-gear::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M42 3h16v13l9 4 9-9 11 11-9 9 4 9h13v16H82l-4 9 9 9-11 11-9-9-9 4v13H42V82l-9-4-9 9-11-11 9-9-4-9H5V42h13l4-9-9-9 11-11 9 9 9-4zM50 36a14 14 0 1 0 0 28 14 14 0 0 0 0-28z'/%3E%3C/svg%3E"); }
@@ -2320,6 +2488,23 @@ html.tabs-on .sec + .sec::before { display: none; }
 .sign-column::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M16 8h68v11H16zM25 22h50v8H25zM29 33h10v44H29zM45 33h10v44H45zM61 33h10v44H61zM25 80h50v6H25zM14 88h72v8H14z'/%3E%3C/svg%3E"); }
 .sign-flask::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M38 6h24v8h-4v24l27 46q4 10-8 10H23q-12 0-8-10l27-46V14h-4z'/%3E%3C/svg%3E"); }
 .sign-note::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='34' cy='76' rx='16' ry='12'/%3E%3Cpath d='M43 12h8v64h-8zM43 12L84 24V44L51 34Z'/%3E%3C/svg%3E"); }
+.sign-screen::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M6 12h88v60H6zM16 22v40h68V22zM42 31v22l20-11z'/%3E%3Cpath d='M34 78h32v10H34z'/%3E%3C/svg%3E"); }
+.sign-play::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 4a46 46 0 1 0 0 92a46 46 0 1 0 0-92zM39 27v46l38-23z'/%3E%3C/svg%3E"); }
+.sign-camera::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M30 14h40v16H30z'/%3E%3Cpath fill-rule='evenodd' d='M6 28h88v58H6zM50 37a20 20 0 1 0 0 40a20 20 0 1 0 0-40zM50 47a10 10 0 1 0 0 20a10 10 0 1 0 0-20zM13 35h12v8H13z'/%3E%3C/svg%3E"); }
+.sign-eye::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M3 50Q50 4 97 50Q50 96 3 50zM50 28a22 22 0 1 0 0 44a22 22 0 1 0 0-44zM50 40a10 10 0 1 0 0 20a10 10 0 1 0 0-20z'/%3E%3C/svg%3E"); }
+.sign-robot::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M46 14h8v18h-8z'/%3E%3Cpath d='M50 2a8 8 0 1 0 0 16a8 8 0 1 0 0-16z'/%3E%3Cpath d='M6 48h12v20H6zM82 48h12v20H82z'/%3E%3Cpath fill-rule='evenodd' d='M18 30h64v56H18zM31 44h13v13H31zM56 44h13v13H56zM33 68h34v8H33z'/%3E%3C/svg%3E"); }
+.sign-chat::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M6 10h88v58H50L26 92V68H6zM24 33h11v11H24zM44.5 33h11v11h-11zM65 33h11v11H65z'/%3E%3C/svg%3E"); }
+.sign-mail::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M4 18h92v64H4zM13 27v8l37 29 37-29v-8L50 55z'/%3E%3C/svg%3E"); }
+.sign-heart::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92L12 52C-8 28 24 2 50 28C76 2 108 28 88 52z'/%3E%3C/svg%3E"); }
+.sign-cash::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M4 24h92v52H4zM50 34a16 16 0 1 0 0 32a16 16 0 1 0 0-32zM50 43a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM12 32h10v10H12zM78 58h10v10H78z'/%3E%3C/svg%3E"); }
+.sign-chart::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M8 62h20v30H8zM40 38h20v54H40zM72 10h20v82H72z'/%3E%3C/svg%3E"); }
+.sign-clock::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 4a46 46 0 1 0 0 92a46 46 0 1 0 0-92zM50 16a34 34 0 1 0 0 68a34 34 0 1 0 0-68zM45 24h10v21h19v10H45z'/%3E%3C/svg%3E"); }
+.sign-bolt::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M60 3L16 56h26L32 97L84 40H56z'/%3E%3C/svg%3E"); }
+.sign-hammer::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M8 10h62l22 16v12H70v6H8z'/%3E%3Cpath d='M34 44h18v48H34z'/%3E%3C/svg%3E"); }
+.sign-key::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M30 24a26 26 0 1 0 0 52a26 26 0 1 0 0-52zM30 39a11 11 0 1 0 0 22a11 11 0 1 0 0-22z'/%3E%3Cpath d='M52 44h44v12H52zM70 56h10v16H70zM86 56h10v11H86z'/%3E%3C/svg%3E"); }
+.sign-pad::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M35 6h30v29h29v30H65v29H35V65H6V35h29zM50 40a10 10 0 1 0 0 20a10 10 0 1 0 0-20z'/%3E%3C/svg%3E"); }
+.sign-warning::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 4L98 92H2zM45 36h10v28H45zM45 72h10v10H45z'/%3E%3C/svg%3E"); }
+.sign-skull::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 5C25 5 9 22 9 45c0 13 5 22 13 28v17h56V73c8-6 13-15 13-28C91 22 75 5 50 5zM35 36a11 11 0 1 0 0 22a11 11 0 1 0 0-22zM65 36a11 11 0 1 0 0 22a11 11 0 1 0 0-22zM50 60l-6 12h12zM38 78h5v12h-5zM57 78h5v12h-5z'/%3E%3C/svg%3E"); }
 .portrait figcaption { font-size: 12px; margin-top: 12px; }
 .tc-name { font-size: clamp(20px, calc(var(--tc-w) / (var(--len, 8) * .8)), clamp(34px, 6vw, 68px)); overflow-wrap: anywhere; line-height: .92; text-transform: uppercase; margin: 0; color: var(--green); -webkit-text-stroke: 2px var(--ink); text-shadow: 5px 5px 0 var(--shadow); }
 .tc-meta { font-style: italic; font-weight: 500; margin: 12px 0 0; font-size: 15px; }
@@ -2450,6 +2635,22 @@ html.tabs-on .sec + .sec::before { display: none; }
 .trend .num { position: absolute; left: -18px; top: -3px; width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: var(--on-red); border: 3px solid var(--ink); display: grid; place-items: center; font-size: 22px; }
 .trend h3 { margin: 0 -16px 12px; padding: 10px 14px 10px 40px; background: var(--block); color: var(--on-block); font-size: 21px; line-height: 1.05; text-transform: uppercase; }
 .killshot { margin: 4px 0 14px; background: var(--yellow); color: var(--on-color); border: 3px solid var(--ink); font-size: 16px; line-height: 1.2; padding: 10px 12px; transform: rotate(-1deg); }
+/* The spot: a small drawn sign in a text section (the picture rule, design section 6).
+   The text flows round it. It stays inside its card: a column break cuts what is above a card. */
+.spot { float: right; width: 88px; aspect-ratio: 1; display: grid; place-items: center; margin: 4px 6px 12px 16px; background: var(--yellow); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--c); transform: rotate(4deg); }
+.cols .spot { width: 104px; break-inside: avoid; }
+.trend .spot { margin-top: 8px; margin-right: 0; }
+.level:nth-of-type(even) .spot, .trend:nth-of-type(even) .spot, .item:nth-of-type(even) .spot { transform: rotate(-4deg); }
+/* In a Now Loading item the sign stands on the top edge, and the tag keeps clear of it. */
+.item .spot { float: none; position: absolute; right: 12px; top: -20px; width: 64px; margin: 0; }
+.item .tag { max-width: calc(100% - 120px); }
+/* An odd number of cards: the last card is as wide as the page, and its text is in two columns.
+   So no column ends with a hole as high as one card. */
+@media (min-width: 721px) {
+  .level:last-child:nth-child(odd), .trend:last-child:nth-child(odd) { column-span: all; columns: 2; column-gap: 30px; }
+  .trend:last-child:nth-child(odd) h3 { column-span: all; padding-right: 96px; }
+  .trend:last-child:nth-child(odd) .spot { float: none; position: absolute; right: 12px; top: -20px; width: 64px; margin: 0; }
+}
 
 /* ---------- 13. Yob's Save Point ---------- */
 .letters { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 34px; align-items: start; }
@@ -2531,7 +2732,6 @@ html.tabs-on .sec + .sec::before { display: none; }
   .sticker { transform: scale(.66); transform-origin: left top; margin-bottom: -56px; }
   .opener-head { padding-top: 8px; }
   .label { font-size: 11.5px; padding: 4px 8px; }
-  .headline { text-shadow: 3px 3px 0 var(--shadow); }
   .intro { font-size: 16.5px; margin-top: 4px; }
   .cols, .top50-table tbody, .levels, .trends { columns: 1; }
   .pq { margin-right: 4px; }
@@ -2561,6 +2761,7 @@ html.tabs-on .sec + .sec::before { display: none; }
   .top50-table tr { grid-template-columns: 46px minmax(0, 1fr) 48px 40px; column-gap: 8px; }
   .top50-table .rank { font-size: 22px; }
   .level, .trend { margin-right: 4px; }
+  .spot { width: 76px; } .cols .spot { width: 88px; } .item .spot { width: 60px; }
   .tc-head { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; } .portrait { width: 96px; }
   .tc-name { -webkit-text-stroke-width: 1.5px; text-shadow: 3px 3px 0 var(--shadow); }
   .reply { margin-left: 62px; }
@@ -2591,7 +2792,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 - [ ] **Step 4: Run the test to see it pass**
 
 Run: `node --test test/look89-css.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 20`, `pass 20`, `fail 0`.
+Expected: `tests 23`, `pass 23`, `fail 0`.
 
 - [ ] **Step 5: Commit**
 
@@ -3284,7 +3485,7 @@ Expected: no `FAIL` line. `git status` prints nothing: `_look89.css` and `_look8
 - [ ] **Step 8: Run all tests**
 
 Run: `node --test 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 206`, `pass 206`, `fail 0`.
+Expected: `tests 212`, `pass 212`, `fail 0`.
 
 - [ ] **Step 9: Commit**
 
@@ -3434,29 +3635,29 @@ git commit -m "feat(look89): the page copy of a painted cover; three optional fi
 - Test: `test/look89-checks.test.mjs`, `test/look89-pipeline.test.mjs`
 
 **Interfaces:**
-- Consumes: `SECTIONS`, `MARKS`, `SHORT_MIN`, `SHORT_MAX`, `RUN_MAX`, `YOB_ADDRESS`, `REVIEWED_BY`, `sectionHtml`, `hasLook89Attr`, `isLook89`; `textRuns`, `bodyWords`; `parseTop50(html)` from `scripts/lib/top50-parse.mjs` (it is there today; it returns `[]` when the ranks are not 1 to N with N of 40 or more); `shippedIssue`, `openIssue`, `allThere`, `ISSUE`, `words`; `withRepo`, `inject`, `issueFile`.
+- Consumes: `SECTIONS`, `MARKS`, `SHORT_MIN`, `SHORT_MAX`, `RUN_MAX`, `PICTURE_SECTIONS`, `PICTURE_MAX`, `YOB_ADDRESS`, `REVIEWED_BY`, `sectionHtml`, `hasLook89Attr`, `isLook89`; `textRuns`, `pictureRuns`, `bodyWords`; `parseTop50(html)` from `scripts/lib/top50-parse.mjs` (it is there today; it returns `[]` when the ranks are not 1 to N with N of 40 or more); `shippedIssue`, `openIssue`, `allThere`, `ISSUE`, `words`; `withRepo`, `inject`, `issueFile`.
 - Produces, from `scripts/lib/look89-checks.mjs`:
-  - `checkL1(html)` to `checkL4(html)`, `checkL5(html, ctx)`, `checkL6(html, ctx)`, `checkL7(html)` to `checkL9(html)`: each returns `string[]`, the problems. An empty list is a pass. Each problem starts with the check's name, for example `L4: `.
-  - `checkLook89(html, ctx): string[]`: all nine.
+  - `checkL1(html)` to `checkL4(html)`, `checkL5(html, ctx)`, `checkL6(html, ctx)`, `checkL7(html)` to `checkL10(html)`: each returns `string[]`, the problems. An empty list is a pass. Each problem starts with the check's name, for example `L4: `.
+  - `checkLook89(html, ctx): string[]`: all ten.
   - `lookProblems(issue, html, ctx): string[]`: what the gate runs for each published issue. It returns one `L1` problem when `issues.js` and the file do not agree on the look; `[]` for an old issue; the result of `checkLook89` for a new-look issue.
   - `ctx` is `{ exists(path): boolean }`, with `path` from the repo root, such as `public/issues/023/cards/x.png`.
 - Produces: `npm run verify` has a section "New look"; its fence check skips a new-look issue (L2 covers it); its cover check wants `public/covers/NNN-page.jpg` for a new-look issue with a `hero`. `npm run ship:issue` has the step `inject:look` after `inject:shell`.
 
-The nine checks are the table of design 7.6. L2 also fails when a mark of the old look is in a new-look file (`_shell.css`, `cw-mode-v6`, and the four fences that are skipped).
+The ten checks are the table of design 7.6. L10 is the picture rule (decision 22): it reads the six sections of `PICTURE_SECTIONS` and fails a picture run above `PICTURE_MAX` words. L2 also fails when a mark of the old look is in a new-look file (`_shell.css`, `cw-mode-v6`, and the four fences that are skipped).
 
 - [ ] **Step 1: Write the two failing tests**
 
 Create `test/look89-checks.test.mjs`:
 
 ```js
-// Each gate check L1 to L9 passes on a good new-look issue and fails on a
+// Each gate check L1 to L10 passes on a good new-look issue and fails on a
 // copy with that one fault (design section 10).
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  checkL1, checkL2, checkL3, checkL4, checkL5, checkL6, checkL7, checkL8, checkL9, checkLook89, lookProblems,
+  checkL1, checkL2, checkL3, checkL4, checkL5, checkL6, checkL7, checkL8, checkL9, checkL10, checkLook89, lookProblems,
 } from '../scripts/lib/look89-checks.mjs';
-import { MARKS } from '../scripts/lib/look89.mjs';
+import { MARKS, PICTURE_SECTIONS, sectionHtml } from '../scripts/lib/look89.mjs';
 import { ISSUE, allThere, shippedIssue, openIssue, words } from './helpers/look89-fixture.mjs';
 
 let good;
@@ -3548,9 +3749,49 @@ test('L9 fails with a table that does not parse, and with no link to the live To
   fails(checkL9(good.replace('href="/top50/"', 'href="/top-50/"')), /^L9: #high-scores has no link to \/top50\//);
 });
 
+const ITEM_TEXT = '<p>THE TEXT OF THE ITEM, ABOUT 120 WORDS.</p>';
+const quoted = (n) => `<p>${words(n)}</p><blockquote class="pq blue">A quote.</blockquote>`;
+
+test('L10 fails with more than 350 words and no picture in a text section, and names the section', () => {
+  // Three runs of 120 words with a quote after each: the break rule (L4) is met, the picture rule is not.
+  const long = good.replace(ITEM_TEXT, quoted(120) + quoted(120) + quoted(120));
+  assert.deepEqual(checkL4(long), []);
+  fails(checkL10(long), /^L10: now-loading: 3\d\d words with no picture \(limit 350\)/);
+});
+
+test('L10 passes when a drawn sign stands in the same text', () => {
+  const sign = '<figure class="spot sign-clock" aria-hidden="true"></figure>';
+  assert.deepEqual(checkL10(good.replace(ITEM_TEXT, quoted(120) + quoted(120) + sign + quoted(120))), []);
+});
+
+test('L10 is for the six text sections: an interview is long text too, a review has its card', () => {
+  const sign = '<figure class="spot sign-clock" aria-hidden="true"></figure>';
+  const question = '<p><span class="who">C+W</span>THE QUESTION.</p>';
+  const answer = '<p><span class="who s">NAME</span>THE ANSWER.</p>';
+  assert.ok(sectionHtml(good, 'time-capsule').includes(sign), 'the skeleton has a sign in its interview');
+  // 240 words above the sign and 240 words below it: two runs. With no sign: one run.
+  const long = good.replace(question, quoted(120) + quoted(120)).replace(answer, quoted(120) + quoted(120));
+  assert.notEqual(long, good);
+  assert.deepEqual(checkL10(long), []);
+  fails(checkL10(long.replace(sign, '')), /^L10: time-capsule: \d{3} words with no picture \(limit 350\)/);
+  // A letter has Yob beside it, and a review has its card: those sections have no word limit here.
+  const letter = good.replace('<p>"THE LETTER."</p>', quoted(120) + quoted(120) + quoted(120));
+  assert.notEqual(letter, good);
+  assert.deepEqual(checkL10(letter), []);
+  assert.deepEqual(PICTURE_SECTIONS.filter((id) => ['player-profiles', 'boss-fight', 'high-scores', 'save-point', 'retro-ads'].includes(id)), []);
+});
+
+test('the skeleton shows a drawn sign in each of the six text sections', () => {
+  const skeleton = openIssue();
+  for (const id of PICTURE_SECTIONS) {
+    assert.ok(sectionHtml(skeleton, id).includes('<figure class="spot sign-'), id);
+  }
+  assert.equal(PICTURE_SECTIONS.length, 6);
+});
+
 test('the skeleton that the writer copies passes the checks that need no tool', () => {
   const skeleton = openIssue();
-  assert.deepEqual([...checkL1(skeleton), ...checkL3(skeleton), ...checkL4(skeleton), ...checkL7(skeleton), ...checkL8(skeleton), ...checkL9(skeleton)], []);
+  assert.deepEqual([...checkL1(skeleton), ...checkL3(skeleton), ...checkL4(skeleton), ...checkL7(skeleton), ...checkL8(skeleton), ...checkL9(skeleton), ...checkL10(skeleton)], []);
 });
 
 test('the gate: issues.js and the file must agree on the look', () => {
@@ -3567,7 +3808,7 @@ Create `test/look89-pipeline.test.mjs`:
 
 ```js
 // The whole path of a new-look issue: the skeleton, then every injector of
-// `npm run ship:issue` in its order, then the gate checks L1 to L9.
+// `npm run ship:issue` in its order, then the gate checks L1 to L10.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -3612,15 +3853,15 @@ Create `scripts/lib/look89-checks.mjs`:
 
 ```js
 /**
- * The gate checks of a new-look issue, L1 to L9 (design section 7.6).
+ * The gate checks of a new-look issue, L1 to L10 (design section 7.6).
  * Each check takes the issue html and returns a list of problems. An empty
  * list means the check passed. `npm run verify` runs them.
  */
 import {
-  SECTIONS, MARKS, SHORT_MIN, SHORT_MAX, RUN_MAX, YOB_ADDRESS, REVIEWED_BY,
+  SECTIONS, MARKS, SHORT_MIN, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, YOB_ADDRESS, REVIEWED_BY,
   sectionHtml, hasLook89Attr, isLook89,
 } from './look89.mjs';
-import { textRuns, bodyWords } from './look89-text.mjs';
+import { textRuns, pictureRuns, bodyWords } from './look89-text.mjs';
 import { parseTop50 } from './top50-parse.mjs';
 
 const count = (html, needle) => html.split(needle).length - 1;
@@ -3782,19 +4023,32 @@ export function checkL9(html) {
   return p;
 }
 
+/** L10 — the picture rule: in a text section, no run of text above PICTURE_MAX words with no picture. */
+export function checkL10(html) {
+  const p = [];
+  for (const id of PICTURE_SECTIONS) {
+    for (const run of pictureRuns(sectionHtml(html, id) ?? '')) {
+      if (run.words > PICTURE_MAX) {
+        p.push(`L10: ${id}: ${run.words} words with no picture (limit ${PICTURE_MAX}), from "${run.startsWith}"`);
+      }
+    }
+  }
+  return p;
+}
+
 /** All the checks. `ctx.exists(path)` says if a file of the repo is there. */
 export function checkLook89(html, ctx) {
   return [
     ...checkL1(html), ...checkL2(html), ...checkL3(html), ...checkL4(html),
     ...checkL5(html, ctx), ...checkL6(html, ctx), ...checkL7(html),
-    ...checkL8(html), ...checkL9(html),
+    ...checkL8(html), ...checkL9(html), ...checkL10(html),
   ];
 }
 
 /**
  * What `npm run verify` runs for each published issue. The mark in the file
  * and the entry in issues.js must agree. An old issue then has no more
- * checks here; a new-look issue gets L1 to L9.
+ * checks here; a new-look issue gets L1 to L10.
  */
 export function lookProblems(issue, html, ctx) {
   const inFile = hasLook89Attr(html);
@@ -3809,7 +4063,7 @@ export function lookProblems(issue, html, ctx) {
 - [ ] **Step 4: Run the tests to see them pass**
 
 Run: `node --test test/look89-checks.test.mjs test/look89-pipeline.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 18`, `pass 18`, `fail 0`.
+Expected: `tests 22`, `pass 22`, `fail 0`.
 
 - [ ] **Step 5: Put the checks into the gate**
 
@@ -3823,7 +4077,7 @@ Change `scripts/verify-pipeline.mjs`:
   *  4. Template contract for issues >= #014: required section ids present and
   *     the seo fence carries the ItemList JSON-LD.
 + *  5. New look: `look: '89'` in issues.js and `data-look="89"` in the file
-+ *     agree, and a new-look issue passes the checks L1 to L9
++ *     agree, and a new-look issue passes the checks L1 to L10
 + *     (scripts/lib/look89-checks.mjs). A new-look issue has its own fence
 + *     set (L2), so check 2 skips it.
   */
@@ -3874,7 +4128,7 @@ Change `scripts/verify-pipeline.mjs`:
 +    lookOk = false;
 +  }
 +}
-+if (lookOk) ok(`${lookCount} new-look issue(s) pass the checks L1 to L9; no old issue carries the new-look mark`);
++if (lookOk) ok(`${lookCount} new-look issue(s) pass the checks L1 to L10; no old issue carries the new-look mark`);
 +
  // ---------- verdict ----------
  if (problems.length) {
@@ -3907,7 +4161,7 @@ Expected:
 
 ```
 ── New look (look: '89')
-  ✔ 0 new-look issue(s) pass the checks L1 to L9; no old issue carries the new-look mark
+  ✔ 0 new-look issue(s) pass the checks L1 to L10; no old issue carries the new-look mark
 
 ✔ verify-pipeline: all checks passed.
 ```
@@ -3919,7 +4173,7 @@ Expected: three lines, in this order: `inject:shell`, `inject:look`, `build:crea
 
 ```bash
 git add scripts/lib/look89-checks.mjs scripts/verify-pipeline.mjs scripts/ship-issue.mjs test/look89-checks.test.mjs test/look89-pipeline.test.mjs
-git commit -m "feat(look89): the gate checks L1 to L9, and the ship step" -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"
+git commit -m "feat(look89): the gate checks L1 to L10, and the ship step" -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"
 ```
 
 ---
@@ -3935,7 +4189,7 @@ git commit -m "feat(look89): the gate checks L1 to L9, and the ship step" -m "Co
 - Test: `test/look89-sample.test.mjs`
 
 **Interfaces:**
-- Consumes: `MARKS`, `SECTIONS`, `sectionHtml`; `wordCount`; `fillIssue` with `cardBase: '/look89/sample/cards/'`; `withLook89Head`; `subscribeHtml89`, `trustHtml89`; `pageCoverJpeg`; `checkLook89`; the skeleton; `public/issues/021/index.html` (read only); `public/cards/*.png`; `public/covers/018-splash.png`.
+- Consumes: `MARKS`, `SECTIONS`, `SIGNS`, `PICTURE_SECTIONS`, `sectionHtml`; `wordCount`, `pictureRuns`; `fillIssue` with `cardBase: '/look89/sample/cards/'`; `withLook89Head`; `subscribeHtml89`, `trustHtml89`; `pageCoverJpeg`; `checkLook89`; the skeleton; `public/issues/021/index.html` (read only); `public/cards/*.png`; `public/covers/018-splash.png`.
 - Produces: `npm run look:sample`, and the page at `/look89/sample/`. The page has `noindex` and a canonical link to `/issues/021/`. It is not in the sitemap, it has no visit counter, and no page links to it. It is the page the Art Director scores and the page the owner opens on a phone (design 7.7).
 
 **Temporary:** after issue #023 is live, delete `scripts/build-look-sample.mjs`, `public/look89/`, `test/fixtures/look89/`, `test/look89-sample.test.mjs` and the npm script `look:sample`.
@@ -3944,7 +4198,7 @@ Issue #021 has no painted cover. The sample shows the painted cover of #018 in t
 
 - [ ] **Step 1: Make the five fixture files**
 
-The fixtures are copies of the #021 content files with a cut mark. The rule: the leading paragraphs until there are 120 words or more above the mark; a heading between those paragraphs is dropped. The fight fixture also gets the field `pullQuote` (Task 9), with the pull quote that issue #021 prints in its Boss Fight section. The real files do not change.
+The fixtures are copies of the #021 content files with a cut mark. The rule: the leading paragraphs until there are 120 words or more above the mark; a heading between those paragraphs is dropped. The fight fixture also gets the field `pullQuote` (Task 9), with the pull quote that issue #021 prints in its Boss Fight section. One paragraph of the Grandpa Amu review has 165 words; the script cuts it in two at the end of a sentence (decision 24). The count line of that review still says 2 paragraphs, because the script counts the paragraphs of the source. The real files do not change.
 
 Save this one-time script outside the repo, as `${TMPDIR:-/tmp}/make-look89-fixtures.mjs`. It is not committed.
 
@@ -3952,12 +4206,14 @@ Save this one-time script outside the repo, as `${TMPDIR:-/tmp}/make-look89-fixt
 // One-time: copy the #021 content files into test/fixtures/look89/ with a cut mark.
 // Rule: the leading paragraphs until there are 120 words or more; a heading between them is dropped.
 // The fight also gets the pull quote that issue #021 prints in its Boss Fight section.
+// One paragraph of 165 words (Grandpa Amu) is cut in two at a sentence end, so that the pull quote can break it. No word changes.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const FILES = [
   ['reviews', 'simone-giertz'], ['reviews', 'wintergatan'], ['reviews', 'grandpa-amu'], ['reviews', 'troom-troom'],
   ['vs', 'mark-rober-vs-stuff-made-here'],
 ];
 const FIGHT_QUOTE = 'Stuff Made Here is the conscience of engineering YouTube. Mark Rober is its ambassador. The genre survives on the first and grows on the second — and only one of those jobs wins a Boss Fight.';
+const CUT_AFTER = 'before the nail got cheap.';
 const count = (s) => (s.replace(/[*_`>#\[\]()]/g, ' ').match(/[\p{L}\p{N}]+(?:['’.,:%×–-][\p{L}\p{N}]+)*/gu) ?? []).length;
 for (const [dir, slug] of FILES) {
   let src = readFileSync(`src/content/${dir}/${slug}.md`, 'utf8');
@@ -3975,7 +4231,7 @@ for (const [dir, slug] of FILES) {
   }
   mkdirSync(`test/fixtures/look89/${dir}`, { recursive: true });
   writeFileSync(`test/fixtures/look89/${dir}/${slug}.md`,
-    `${src.slice(0, end)}\n${top.join('\n\n')}\n\n<!-- more -->\n\n${blocks.slice(i).join('\n\n')}\n`);
+    `${src.slice(0, end)}\n${top.join('\n\n').replace(`${CUT_AFTER} `, `${CUT_AFTER}\n\n`)}\n\n<!-- more -->\n\n${blocks.slice(i).join('\n\n')}\n`);
   console.log(`${dir}/${slug}: ${top.length} paragraph(s), ${words} words above the mark`);
 }
 ```
@@ -4009,8 +4265,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { checkLook89 } from '../scripts/lib/look89-checks.mjs';
-import { SECTIONS, sectionHtml } from '../scripts/lib/look89.mjs';
-import { textRuns } from '../scripts/lib/look89-text.mjs';
+import { SECTIONS, SIGNS, PICTURE_SECTIONS, sectionHtml } from '../scripts/lib/look89.mjs';
+import { textRuns, pictureRuns } from '../scripts/lib/look89-text.mjs';
 
 const sample = readFileSync('public/look89/sample/index.html', 'utf8');
 const issue021 = readFileSync('public/issues/021/index.html', 'utf8');
@@ -4073,12 +4329,37 @@ test('the sample page shows each part of the design one time or more', () => {
   assert.deepEqual(above, []);
 });
 
+test('the sample page follows the picture rule: a drawn sign in each item, entry and trend, and in a long text', () => {
+  // Design section 6. A text section with no card and no table shows a picture about every 250 words.
+  for (const [id, kind, count] of [['now-loading', 'item', 6], ['hidden-levels', 'level', 5], ['game-over', 'trend', 5]]) {
+    const cards = [...sectionHtml(sample, id).matchAll(new RegExp(`<article class="${kind}[^"]*">([\\s\\S]*?)</article>`, 'g'))].map((m) => m[1]);
+    assert.equal(cards.length, count, id);
+    // One sign opens each card. A card above 250 words has one more.
+    for (const card of cards) assert.ok(/^(?:\s*<(?:span|p) class="(?:num|tag|badge)">[^<]*<\/(?:span|p)>)*\s*<figure class="spot sign-/.test(card), `${id}: a sign opens each ${kind}`);
+  }
+  for (const id of PICTURE_SECTIONS) {
+    const sec = sectionHtml(sample, id);
+    const long = pictureRuns(sec).filter((r) => r.words > 320).map((r) => `${r.words}: ${r.startsWith}`);
+    assert.deepEqual(long, [], id);
+    const signs = [...sec.matchAll(/<figure class="spot sign-([a-z]+)" aria-hidden="true"><\/figure>/g)].map((m) => m[1]);
+    assert.ok(signs.length >= 2, `${id}: ${signs.length} sign(s)`);
+    assert.deepEqual(signs.filter((name) => !SIGNS.includes(name)), [], `${id}: a sign with no drawing`);
+    // No sign two times in one section. In Time Capsule: not two times in one interview.
+    for (const part of id === 'time-capsule' ? sec.split('<article class="interview">').slice(1) : [sec]) {
+      const names = [...part.matchAll(/<figure class="spot sign-([a-z]+)"/g)].map((m) => m[1]);
+      assert.equal(new Set(names).size, names.length, `${id}: one sign two times`);
+      // An interview shows the gear of its shelf in the frame: no gear below it.
+      if (id === 'time-capsule') assert.ok(names.length >= 2 && !names.includes('gear'), `${id}: the signs of an interview`);
+    }
+  }
+});
+
 test('the sample page follows the break rule: no run of text above about 150 words', () => {
-  // Design section 6. A review comes from a content file of #021, written before the rule:
-  // one paragraph of one review has 165 words. The gate checks the reviews (L4, L5, L6).
+  // Design section 6. The reviews and the fight come from content files of #021, written
+  // before the rule; the gate checks them (L4, L5, L6).
   for (const s of SECTIONS) {
     const sec = sectionHtml(sample, s.id);
-    const limit = s.id === 'player-profiles' ? 170 : 160;
+    const limit = 160;
     const long = textRuns(sec).filter((r) => r.words > limit).map((r) => `${r.words}: ${r.startsWith}`);
     assert.deepEqual(long, [], s.id);
     const intro = plain(/<p class="intro">([\s\S]*?)<\/p>/.exec(sec)?.[1] ?? '');
@@ -4117,9 +4398,12 @@ Create `scripts/build-look-sample.mjs`:
  *   picks the quotes and writes a short intro.
  * - One number box, one "On the screen" box and five "In this issue" tiles
  *   show these parts. Their words are words of issue #021 too.
+ * - The drawn signs (the picture rule) are picked here, one list for each
+ *   text section. In a real issue the writer picks them.
  * - The cover is the painted cover of issue #018: issue #021 has none.
  * - The four reviews and the fight come from test/fixtures/look89/ (copies of
- *   the #021 content files with a cut mark). The real files do not change.
+ *   the #021 content files with a cut mark; one paragraph of 165 words is cut
+ *   in two at a sentence end). The real files do not change.
  * - The page has `noindex` and a canonical link to /issues/021/.
  *
  * TEMPORARY. After issue #023 is live, delete this script, the folder
@@ -4133,7 +4417,7 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import matter from 'gray-matter';
 import { issues } from '../src/data/issues.js';
-import { MARKS, SECTIONS, sectionHtml } from './lib/look89.mjs';
+import { MARKS, SECTIONS, SIGNS, sectionHtml } from './lib/look89.mjs';
 import { wordCount } from './lib/look89-text.mjs';
 import { fillIssue } from './lib/look89-fill.mjs';
 import { withLook89Head } from './lib/look89-shell.mjs';
@@ -4150,6 +4434,24 @@ const LIMIT = 150; // words in a row before this script adds a pull quote
 const SMALLEST = 25; // words: the smallest part of a paragraph that this script leaves before or after a quote
 const INTRO = 90; // an intro above this many words is cut: about INTRO_KEEPS words stay
 const INTRO_KEEPS = 45;
+const PICTURE_STEP = 250; // words in a row before this script adds a drawn sign to a long text
+// The drawn signs, in page order. Now Loading, Hidden Levels and Game Over: one for each item, entry and trend,
+// and one more in an entry above PICTURE_STEP words. Press Start, Cheat Codes and each interview: one for each
+// PICTURE_STEP words. Time Capsule has one line for each interview: no sign two times in one interview.
+const SIGNS_OF = {
+  'press-start': ['hammer', 'book'],
+  'now-loading': ['chart', 'warning', 'clock', 'cash', 'robot', 'mail'],
+  'time-capsule': [
+    'heart', 'book', 'star', 'warning', 'cash', 'hammer',
+    'eye', 'clock', 'warning', 'cash', 'hammer', 'star',
+    'camera', 'key', 'bolt', 'eye', 'cash',
+    'play', 'clock', 'camera', 'chart', 'heart',
+    'hammer', 'camera', 'flask', 'chat', 'clock', 'star',
+  ],
+  'hidden-levels': ['gear', 'clock', 'screen', 'hammer', 'chat', 'bolt'],
+  'cheat-codes': ['eye', 'cash', 'camera', 'chart', 'robot', 'key'],
+  'game-over': ['bolt', 'clock', 'camera', 'hammer', 'skull'],
+};
 // The number box and the "On the screen" box. Each text is a text of issue #021 (the script checks it).
 const NUMBER = { n: '8,000', what: 'qualified public watch hours in the trailing year' };
 const ON_SCREEN = 'Two thousand steel marbles, lifted and dropped onto instruments by hand-cranked wooden gears. It plays a song.';
@@ -4196,6 +4498,13 @@ function children(html) {
     re.lastIndex = c ? any.lastIndex : html.length;
   }
   return out;
+}
+
+/** The next drawn sign of a section. */
+function spot(id) {
+  const name = SIGNS_OF[id].shift();
+  if (!SIGNS.includes(name)) throw new Error(`${id}: no sign is left in SIGNS_OF, or "${name}" has no drawing`);
+  return `<figure class="spot sign-${name}" aria-hidden="true"></figure>`;
 }
 
 const text = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -4295,10 +4604,13 @@ function quoteFrom(next, after = '', before = '') {
  * A run of blocks with a pull quote wherever the text would go above LIMIT.
  * `blocks` are { inner, open } for a paragraph (`open` is its start tag, and
  * `label` is html that only its first piece gets), or { html } for a break.
+ * With `signs` (a section id), a drawn sign goes before the paragraph that
+ * would take the text above PICTURE_STEP words with no picture.
  */
-function flow(blocks, quoteClass) {
+function flow(blocks, quoteClass, signs = null) {
   const out = [];
   let run = 0;
+  let noPicture = 0; // the words of this flow since its last picture
   let above = ''; // the text of this flow that is on the page so far
   blocks.forEach((b, at) => {
     if (b.html !== undefined) { out.push(b.html); run = 0; return; }
@@ -4308,9 +4620,11 @@ function flow(blocks, quoteClass) {
     let rest = b.inner;
     let first = true;
     const put = (piece) => {
+      if (signs && noPicture > 0 && noPicture + words(piece) > PICTURE_STEP) { out.push(spot(signs)); noPicture = 0; }
       out.push(`${first ? (b.open ?? '<p>') : '<p>'}${first ? (b.label ?? '') : ''}${piece}</p>`);
       first = false;
       run += words(piece);
+      noPicture += words(piece);
       above += ` ${piece}`;
     };
     if (run > 0 && run + words(rest) > LIMIT) {
@@ -4346,7 +4660,7 @@ function splitIntro(inner) {
 }
 
 /** Old prose (p, h3, h4, .pull-quote) as new blocks. */
-function prose(html, quoteClass, { lead = false } = {}) {
+function prose(html, quoteClass, { lead = false, signs = null } = {}) {
   let first = lead;
   const blocks = [];
   for (const c of children(html)) {
@@ -4357,7 +4671,7 @@ function prose(html, quoteClass, { lead = false } = {}) {
       first = false;
     }
   }
-  return flow(blocks, quoteClass);
+  return flow(blocks, quoteClass, signs);
 }
 
 // ---------- the sections ----------
@@ -4388,7 +4702,7 @@ const mustBePrinted = (words021) => {
   const letter = kids.filter((c) => c !== sign && !text(c.inner).includes('PRESS START'));
   const html = letter.map((c) => (c.classes.includes('pull-quote') ? `<div class="pull-quote">${c.inner}</div>` : `<p>${c.inner}</p>`)).join('\n');
   body['press-start'] = [
-    '<div class="split">', '<div class="cols">', ...prose(html, 'pq yellow', { lead: true }), '</div>',
+    '<div class="split">', '<div class="cols">', ...prose(html, 'pq yellow', { lead: true, signs: 'press-start' }), '</div>',
     MARKS.cover[0], MARKS.cover[1], // the tool empties this block (issue #021 has no cover); the stand-in goes in after the tool
     '</div>',
     `<p class="sign">${sign.inner}</p>`,
@@ -4403,6 +4717,7 @@ const mustBePrinted = (words021) => {
     const words021 = one(item.inner, 'p', 'news-body');
     return [
       `<article class="item"><span class="num">${i + 1}</span><span class="tag">${one(item.inner, 'div', 'news-tag').replace(/^▶\s*/, '')}</span>`,
+      spot('now-loading'),
       `<h3>${one(item.inner, 'div', 'news-headline')}</h3>`, ...flow([{ inner: words021 }], 'pq blue'), '</article>',
       ...(text(words021).includes(`${NUMBER.n} ${NUMBER.what}`)
         ? [`<aside class="box numbox"><p class="k">THE NUMBER</p><p class="n">${NUMBER.n}</p><p>${NUMBER.what}</p></aside>`] : []),
@@ -4435,7 +4750,7 @@ const mustBePrinted = (words021) => {
       '<figure class="portrait"><div class="frame sign-gear" aria-hidden="true"></div><figcaption>The Engineers &amp; Inventors shelf.</figcaption></figure>',
       `<div><h3 class="tc-name">${one(talk.inner, 'div', 'tc-subject')}</h3><p class="tc-meta">${one(talk.inner, 'div', 'tc-meta')}</p></div>`,
       '</header>',
-      '<div class="qa cols">', ...flow(turns, 'pq green').filter(Boolean), '</div>',
+      '<div class="qa cols">', ...flow(turns, 'pq green', 'time-capsule').filter(Boolean), '</div>',
       `<blockquote class="pq green final">${one(talk.inner, 'div', 'tc-final')}</blockquote>`,
       '</article>',
     ];
@@ -4483,10 +4798,11 @@ const mustBePrinted = (words021) => {
     return [
       `<article class="level${pick ? ' pick' : ''}">`,
       ...(pick ? [`<p class="badge">${one(card.inner, 'div', 'hl-pick-badge')}</p>`] : []),
+      spot('hidden-levels'),
       `<h3>${one(card.inner, 'div', 'hl-name')}</h3>`,
       `<p class="meta">${one(card.inner, 'div', 'hl-meta')}</p>`,
       `<p class="handle">${one(card.inner, 'div', 'hl-handle')}</p>`,
-      ...prose(paras, 'pq green'),
+      ...prose(paras, 'pq green', { signs: 'hidden-levels' }),
       '</article>',
     ];
   }), '</div>'];
@@ -4496,7 +4812,7 @@ const mustBePrinted = (words021) => {
   const sec = oldSection('cheat-codes');
   headline['cheat-codes'] = titleOf(sec);
   intro['cheat-codes'] = introOf(sec);
-  body['cheat-codes'] = ['<div class="cols">', ...prose(one(sec, 'div', 'prose'), 'pq', { lead: true }), '</div>'];
+  body['cheat-codes'] = ['<div class="cols">', ...prose(one(sec, 'div', 'prose'), 'pq', { lead: true, signs: 'cheat-codes' }), '</div>'];
   tile('cheat-codes', 'Cheat Codes', headline['cheat-codes'], text(intro['cheat-codes']).split(':')[0]);
 }
 
@@ -4507,7 +4823,7 @@ const mustBePrinted = (words021) => {
   body['game-over'] = ['<div class="trends">', ...elements(sec, 'div', 'go-trend').flatMap((trend, i) => {
     const paras = children(trend.inner).filter((c) => c.tag === 'p').map((c) => `<p>${c.inner}</p>`).join('\n');
     return [
-      '<article class="trend">', `<span class="num">${i + 1}</span>`, `<h3>${one(trend.inner, 'div', 'go-title')}</h3>`,
+      '<article class="trend">', `<span class="num">${i + 1}</span>`, spot('game-over'), `<h3>${one(trend.inner, 'div', 'go-title')}</h3>`,
       ...prose(paras, 'pq'),
       `<blockquote class="killshot">${one(trend.inner, 'div', 'go-killshot')}</blockquote>`,
       '</article>',
@@ -4573,6 +4889,10 @@ const mustBePrinted = (words021) => {
       '</article>',
     ];
   }), '</div>'];
+}
+
+for (const [id, left] of Object.entries(SIGNS_OF)) {
+  if (left.length) throw new Error(`${id}: ${left.length} sign(s) of SIGNS_OF are not used: ${left.join(', ')}`);
 }
 
 // The "In this issue" tiles close Press Start, as in the skeleton.
@@ -4644,7 +4964,7 @@ Run: `npm run look:sample 2>/dev/null | tail -1`
 Expected: `+ public/look89/sample/index.html (157KB, 6 cards)`. The size can differ by a few KB.
 
 Run: `node --test test/look89-sample.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 6`, `pass 6`, `fail 0`.
+Expected: `tests 7`, `pass 7`, `fail 0`.
 
 After any later change to `_look89.css` or `_look89.js`, run `npm run look:sample` again. The last test fails until you do.
 
@@ -4779,6 +5099,11 @@ Open each PNG. Open the mockup (`docs/superpowers/specs/assets/2026-12-24-new-lo
 | No number circle and no "YOB'S PICK" badge is cut | `desktop-game-over.png`, `desktop-hidden-levels.png` |
 | On a phone the price of an ad is inside its burst, and the subscribe button shows one arrow | `phone-retro-ads.png` |
 | The foot shows the subscribe banner and the five boxes of the trust legend | the bottom of any long file |
+| Each Now Loading item has a yellow sign on its top edge, at the right; the headline is clear of it | `desktop-now-loading.png`, `phone-now-loading.png` |
+| Each Hidden Levels entry and each Game Over trend opens with a sign; the entry of Keith Fenner has a second sign | `desktop-hidden-levels.png`, `desktop-game-over.png` |
+| The fifth card of Hidden Levels and of Game Over is as wide as the page, with its text in two columns; no column ends with a hole as high as one card | `desktop-hidden-levels.png`, `desktop-game-over.png` |
+| Press Start, Cheat Codes and each interview show a sign about every 250 words; the text flows round it; no sign is cut and no sign covers text | `desktop-press-start.png`, `desktop-cheat-codes.png`, `desktop-time-capsule.png`, and the same on a phone |
+| On a phone the long headline word (FABRICATION) has clean letters: its shadow is small | `phone-cheat-codes.png` |
 
 The third and later Player Cards can show as an empty frame in a long screenshot, because the pictures load when the reader scrolls to them. That is not a fault.
 
@@ -4817,8 +5142,8 @@ Run: `node --test 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)" && npm run ve
 Expected:
 
 ```
-ℹ tests 231
-ℹ pass 231
+ℹ tests 242
+ℹ pass 242
 ℹ fail 0
 ✔ verify-pipeline: all checks passed.
 <time> [build] Complete!
@@ -4854,12 +5179,14 @@ For each of the seven points give: matches, partly, or does not match, with the 
 
 Expected: "matches" on all seven points. For a point that is "partly" or "does not match": if the cause is style, repair `_look89.css` as in Task 11 Step 7 and ask again. If the cause is the design itself, do not change the design; write the point down for the owner.
 
-**The result in the first build (2026-12-24).** The Art Director looked three times. Each time: "matches" on Paper, First view, Section identity, People and Readers; "partly" on Pictures and Short text. The faults of the first two rounds are repaired in this plan (see "How this plan was made"). The third round confirmed those repairs and found one more fault (a pull quote right above its own sentence), which is repaired too. The last words on the two open points:
+**The result in the first build (2026-12-24).** The Art Director looked four times.
 
-- **Pictures: partly, and the cause is the design.** Now Loading, Hidden Levels, Cheat Codes and Game Over have whole screens with no picture after the opener. The design has no picture part for the inside of a long text section.
-- **Short text: partly, "close to a match".** It matches when the owner accepts letters and ads in one column as an exception in the brief, and the one review paragraph of 165 words gets a break. That paragraph is in a content file of #021.
+- Rounds 1 to 3: "matches" on Paper, First view, Section identity, People and Readers; "partly" on Pictures and Short text. The faults of these rounds are repaired in this plan (see "How this plan was made"). Two points went to the owner: the design had no picture part for a long text section, and letters and ads sat in one column.
+- The owner answered both (decisions 22 to 24, and the exception in the brief).
+- Round 4: six points match. "Short text" matches. "Pictures" is "partly": the signs repaired five text sections on a desktop, but an interview had three screens with no picture, and a phone screen is too small for one sign about every 250 words.
+- The faults of round 4 are repaired too (see "Repairs after the Art Director's fourth score"). The Art Director did not score the page after these last repairs. The measurement stands in their place: about 1.2 desktop screens and about 1.5 phone screens with no picture, at most, in the six sections of the rule.
 
-Both points go to the owner in Step 4. They do not block the pull request: no old issue changes, and the first new-look issue is #023.
+One point goes to the owner in Step 4: how strict "every screen" is on a phone. It does not block the pull request: no old issue changes, and the first new-look issue is #023.
 
 - [ ] **Step 4: Stop and report to the owner**
 
@@ -4892,6 +5219,7 @@ Ask the owner to open it on a real phone, to tap three tabs, and to tap TERMINAL
 
 ## What comes after this plan
 
-- **PR 2 (design 7.8):** its own plan. Not before the robot opens the PR of #022 on 2027-01-01; merged before 2027-02-01. That plan also reads the robot's cloud prompt and checks which copy of the skills the robot reads (design 13).
+- **PR 2 (design 7.8):** its own plan. Notes for it from this build: `SKILL.md` names the picture rule and the 23 signs; an interview needs a quote or a box about every 150 words and a sign about every 250 words; no paragraph above a cut mark is longer than about 150 words; the brief says what counts as a picture.
+- **The window of PR 2:** not before the robot opens the PR of #022 on 2027-01-01; merged before 2027-02-01. That plan also reads the robot's cloud prompt and checks which copy of the skills the robot reads (design 13).
 - **Issue #023** is the first new-look issue. Done point 6 of design 10 (its PR passes the gate and the fact-check, and the owner merges it) closes the piece.
 - **After #023 is live:** delete the temporary files of Task 11.
