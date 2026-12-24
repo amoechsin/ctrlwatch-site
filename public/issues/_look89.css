@@ -200,7 +200,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .cols h3 { font-size: 21px; line-height: 1.1; text-transform: uppercase; margin: 6px 0 10px; break-after: avoid; }
 .lead { font-weight: 500; font-size: 1.08em; }
 .lead::first-letter { font-family: 'Archivo Black', Impact, 'Arial Black', sans-serif; float: left; font-size: 3.6em; line-height: .8; padding: 6px 8px 0 0; color: var(--red); text-shadow: 3px 3px 0 var(--shadow); }
-.pq { margin: 12px 6px 24px 0; column-span: all; break-inside: avoid; background: var(--pink); color: var(--on-color); font-size: clamp(17px, 2.1vw, 23px); line-height: 1.2; padding: 18px 22px; transform: rotate(-1deg); box-shadow: 7px 7px 0 var(--shadow); border: 3px solid var(--ink); }
+.pq { clear: right; margin: 12px 6px 24px 0; column-span: all; break-inside: avoid; background: var(--pink); color: var(--on-color); font-size: clamp(17px, 2.1vw, 23px); line-height: 1.2; padding: 18px 22px; transform: rotate(-1deg); box-shadow: 7px 7px 0 var(--shadow); border: 3px solid var(--ink); }
 .pq.blue { background: var(--blue); } .pq.yellow { background: var(--yellow); } .pq.green { background: var(--green); }
 .pq cite { display: block; margin-top: 8px; font: italic 700 15px 'CW Long Marks', 'Jost', Futura, system-ui, sans-serif; }
 .go { display: inline-block; text-decoration: none; background: var(--yellow); color: var(--on-color) !important; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; padding: 11px 16px; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow); margin: 6px 0 4px; }
@@ -423,6 +423,10 @@ html.tabs-on .sec + .sec::before { display: none; }
   .level:last-child:nth-child(odd), .trend:last-child:nth-child(odd) { column-span: all; columns: 2; column-gap: 30px; }
   .trend:last-child:nth-child(odd) h3 { column-span: all; padding-right: 96px; }
   .trend:last-child:nth-child(odd) .spot { float: none; position: absolute; right: 12px; top: -20px; width: 64px; margin: 0; }
+  /* The gap above the wide card is its own margin. A browser drops the bottom margin of the last card of a column,
+     so the wide card touched the card above it when the left column was the long one. */
+  .level:nth-last-child(2):nth-child(even), .trend:nth-last-child(2):nth-child(even) { margin-bottom: 0; }
+  .level:nth-last-child(2):nth-child(even) + .level, .trend:nth-last-child(2):nth-child(even) + .trend { margin-top: 32px; }
 }
 
 /* ---------- 13. Yob's Save Point ---------- */

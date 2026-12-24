@@ -78,6 +78,10 @@ test('the sample page follows the picture rule: a drawn sign in each item, entry
     // One sign opens each card. A card above 250 words has one more.
     for (const card of cards) assert.ok(/^(?:\s*<(?:span|p) class="(?:num|tag|badge)">[^<]*<\/(?:span|p)>)*\s*<figure class="spot sign-/.test(card), `${id}: a sign opens each ${kind}`);
   }
+  // Press Start ends with the sign-off and the tiles, which show no picture: the letter has a sign near its end.
+  const letter = sectionHtml(sample, 'press-start').split('<p class="sign">')[0];
+  const tail = letter.slice(letter.lastIndexOf('<figure class="spot sign-')).replace(/<blockquote[\s\S]*?<\/blockquote>/g, ' ').replace(/<[^>]+>/g, ' ');
+  assert.ok(wordCount(tail) <= 150, `press-start: ${wordCount(tail)} words below the last sign`);
   // High Scores: the first note below the chart has a sign. Yob's Save Point: a long reply has one, a letter has none.
   const notes = [...sectionHtml(sample, 'high-scores').matchAll(/<article class="note">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
   assert.ok(notes.length >= 2 && /^\s*<figure class="spot sign-/.test(notes[0]), 'high-scores: a sign opens the first note');

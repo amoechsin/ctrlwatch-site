@@ -49,13 +49,15 @@ const INTRO = 90; // an intro above this many words is cut: about INTRO_KEEPS wo
 const INTRO_KEEPS = 45;
 const PICTURE_STEP = 250; // words in a row before this script adds a drawn sign to a long text
 const REPLY_STEP = 150; // the same for a reply of Yob: it is a narrow column, so its text is long on a phone
+const CLOSING = 150; // words below the last sign of Press Start before its last paragraph gets a sign
 // The drawn signs, in page order. Now Loading, Hidden Levels and Game Over: one for each item, entry and trend,
 // and one more in an entry above PICTURE_STEP words. Press Start, Cheat Codes and each interview: one for each
 // PICTURE_STEP words. Time Capsule has one line for each interview: no sign two times in one interview.
+// Press Start: one more beside the last paragraph when the text below the last sign is above CLOSING words.
 // High Scores: the first note below the chart, and then one for each PICTURE_STEP words of the notes.
 // Yob's Save Point: one near the middle of a reply above REPLY_STEP words, and one in a long notice.
 const SIGNS_OF = {
-  'press-start': ['hammer', 'book'],
+  'press-start': ['hammer', 'book', 'camera'],
   'now-loading': ['chart', 'warning', 'clock', 'cash', 'robot', 'mail'],
   'time-capsule': [
     'heart', 'book', 'star', 'warning', 'cash', 'hammer',
@@ -266,6 +268,19 @@ function flow(blocks, quoteClass, signs = null, step = PICTURE_STEP) {
   return out;
 }
 
+/**
+ * Press Start ends with the sign-off and the tiles, and they show no picture.
+ * So the last paragraph of the letter gets a drawn sign when the text below
+ * the last sign is above CLOSING words.
+ */
+function closingSign(parts, id) {
+  const last = parts.findLastIndex((p) => p.startsWith('<p'));
+  const sign = parts.findLastIndex((p) => p.startsWith('<figure class="spot'));
+  const below = parts.slice(sign + 1).filter((p) => p.startsWith('<p')).reduce((n, p) => n + words(p), 0);
+  if (last < 0 || sign > last || below <= CLOSING) return parts;
+  return [...parts.slice(0, last), spot(id), ...parts.slice(last)];
+}
+
 /** A long intro as [its first sentences, the rest]. A short intro as [the intro, '']. */
 function splitIntro(inner) {
   if (words(inner) <= INTRO) return [inner, ''];
@@ -320,7 +335,7 @@ const mustBePrinted = (words021) => {
   const letter = kids.filter((c) => c !== sign && !text(c.inner).includes('PRESS START'));
   const html = letter.map((c) => (c.classes.includes('pull-quote') ? `<div class="pull-quote">${c.inner}</div>` : `<p>${c.inner}</p>`)).join('\n');
   body['press-start'] = [
-    '<div class="split">', '<div class="cols">', ...prose(html, 'pq yellow', { lead: true, signs: 'press-start' }), '</div>',
+    '<div class="split">', '<div class="cols">', ...closingSign(prose(html, 'pq yellow', { lead: true, signs: 'press-start' }), 'press-start'), '</div>',
     MARKS.cover[0], MARKS.cover[1], // the tool empties this block (issue #021 has no cover); the stand-in goes in after the tool
     '</div>',
     `<p class="sign">${sign.inner}</p>`,

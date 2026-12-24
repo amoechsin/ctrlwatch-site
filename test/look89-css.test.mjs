@@ -154,6 +154,14 @@ test('with an odd number of cards, the last card is as wide as the page', () => 
   // The title bar of a trend goes across both columns, and the sign stands on the top edge.
   assert.match(wide, /\.trend:last-child:nth-child\(odd\) h3 \{ column-span: all; padding-right: 96px; \}/);
   assert.match(wide, /\.trend:last-child:nth-child\(odd\) \.spot \{ float: none; position: absolute; right: 12px; top: -20px; width: 64px; margin: 0; \}/);
+  // A browser drops the bottom margin of the last card of a column. So the gap above the wide card is its own margin.
+  assert.match(wide, /\.level:nth-last-child\(2\):nth-child\(even\), \.trend:nth-last-child\(2\):nth-child\(even\) \{ margin-bottom: 0; \}/);
+  assert.match(wide, /\.level:nth-last-child\(2\):nth-child\(even\) \+ \.level, \.trend:nth-last-child\(2\):nth-child\(even\) \+ \.trend \{ margin-top: 32px; \}/);
+});
+
+test('a pull quote starts below a drawn sign', () => {
+  // The sign floats at the right. A quote that starts beside it gets narrow, and its box covers the foot of the sign.
+  assert.match(css, /\n\.pq \{ clear: right; /);
 });
 
 test('a wide Now Loading item sets its text in columns', () => {
