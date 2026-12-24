@@ -29,6 +29,12 @@ function withQuote(paras, quote, cls) {
 }
 
 /**
+ * The number of letters in the longest word of a name. The style file reads
+ * it (`--len`) to make a long name of one word fit a narrow page.
+ */
+const longestWord = (name) => Math.max(1, ...String(name).split(/\s+/).map((word) => [...word].length));
+
+/**
  * The review block of one `<article class="profile">`.
  * `data` is the frontmatter of the review file. `paras` is the short text as
  * html paragraphs. `cardSrc` is the address of the Player Card.
@@ -43,7 +49,7 @@ export function profileBlock({ slug, data, paras, kicker, issueSlug, cardSrc }) 
   return fence(MARKS.profile, [
     '<header class="p-head">',
     ...(kicker ? [`<p class="kicker">${escapeHtml(kicker)}</p>`] : []),
-    `<h3 class="name">${channel}</h3>`,
+    `<h3 class="name" style="--len:${longestWord(data.channel)}">${channel}</h3>`,
     '<div class="name-rule" aria-hidden="true"></div>',
     '</header>',
     '<div class="short cols">',

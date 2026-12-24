@@ -16,7 +16,7 @@ test('the review block matches the expected html', () => {
   assert.equal(profile(), `<!-- ctrlwatch:profile:start -->
 <header class="p-head">
 <p class="kicker">NEW ★ TOP 50 #30</p>
-<h3 class="name">Test Channel</h3>
+<h3 class="name" style="--len:7">Test Channel</h3>
 <div class="name-rule" aria-hidden="true"></div>
 </header>
 <div class="short cols">
@@ -52,6 +52,14 @@ test('the scores in the review block are the scores of the file', () => {
   }
   assert.ok(block.includes('<div class="star star-16 low"><span class="n">41<i>%</i></span>'));
   assert.ok(block.includes('<p class="stamp bad"><small>C+W VERDICT</small><span>GAME OVER</span></p>'));
+});
+
+test('the name of a review carries the length of its longest word', () => {
+  // The style file reads --len, so that a long name of one word fits a phone.
+  const len = (channel) => /<h3 class="name" style="--len:(\d+)">/.exec(profile({ data: { ...REVIEW.data, channel } }))?.[1];
+  assert.equal(len('Wintergatan'), '11');
+  assert.equal(len('Simone Giertz'), '6');
+  assert.equal(len('Tom & Jerry'), '5', 'the length is counted before the escape of "&"');
 });
 
 test('one paragraph: the quote goes after it. No kicker: no kicker line', () => {

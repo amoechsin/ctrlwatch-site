@@ -11,7 +11,7 @@ test('the review block and the fight block are filled from the content files', a
   assert.deepEqual(problems, []);
   assert.equal(count(html, MARKS.profile[0]), 1);
   assert.equal(count(html, MARKS.fight[0]), 1);
-  assert.ok(html.includes('<h3 class="name">Test Channel</h3>'));
+  assert.ok(html.includes('<h3 class="name" style="--len:7">Test Channel</h3>'));
   assert.ok(html.includes('<span class="n">87<i>%</i></span>'));
   assert.ok(html.includes('src="/issues/099/cards/test-channel.png"'));
   // Alpha has a card. Beta has none: its corner shows no picture, and that is not a fault.

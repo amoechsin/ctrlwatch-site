@@ -37,11 +37,15 @@ body { background: var(--paper); }
   background: var(--paper); color: var(--ink);
   font-family: 'Jost', Futura, system-ui, sans-serif; font-size: 16px; line-height: 1.5;
   padding: 0 34px 50px 70px;
+  /* The width a review name can fill, and its largest size. */
+  --fit-w: calc(min(100vw, 1180px) - 124px); --name-max: clamp(44px, 10.4vw, 124px);
 }
-.page a { color: inherit; }
+/* A rule for a bare tag is written with :where(), so that it has less weight
+   than the class rule of an element (test: look89-css). */
+:where(.page) a { color: inherit; }
 .page a:focus-visible, .page button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-.page figure { margin: 0; }
-.page img { max-width: 100%; height: auto; }
+:where(.page) figure { margin: 0; }
+:where(.page) img { max-width: 100%; height: auto; }
 .logo, .strap, .burst, .tabs .t, .sticker, .label, .headline, .pq, .go, .inside h3, .tile .k, .tile .h,
 .item .num, .item .tag, .item h3, .numbox .k, .numbox .n, .kicker, .name, .scorebox h4, .val, .star, .stamp,
 .bname, .nick, .ov, .vs, .rounds caption, .rounds .v, .w1, .top50-table td, .notes h3, .note h4, .tc-name, .who,
@@ -197,8 +201,8 @@ html.tabs-on .sec + .sec::before { display: none; }
 .split > .cols:only-child { grid-column: 1 / -1; }
 .cover { transform: rotate(2deg); }
 .cover img { display: block; width: 100%; border: 7px solid #fff; outline: 3px solid var(--ink); box-shadow: 9px 9px 0 var(--shadow); }
-.page figcaption { font-style: italic; font-weight: 700; font-size: 13.5px; margin-top: 14px; }
-.page figcaption::before { content: '\25B2 '; color: var(--red); font-style: normal; }
+:where(.page) figcaption { font-style: italic; font-weight: 700; font-size: 13.5px; margin-top: 14px; }
+:where(.page) figcaption::before { content: '\25B2 '; color: var(--red); font-style: normal; }
 .sign { text-align: right; font-style: italic; font-weight: 700; margin: 14px 0 0; }
 .inside { margin-top: 30px; }
 .inside h3 { display: inline-block; margin: 0 0 14px; background: var(--block); color: var(--yellow); font-size: 18px; letter-spacing: .1em; padding: 6px 14px; transform: rotate(-1.5deg); border: 2px solid var(--ink); }
@@ -256,7 +260,9 @@ html.tabs-on .sec + .sec::before { display: none; }
 .profile > .yob-says { grid-area: yob; }
 .profile > .after { grid-area: go; }
 .kicker { display: inline-block; margin: 0; background: var(--green); color: var(--on-color); font-size: 13px; letter-spacing: .08em; padding: 5px 12px; border: 2px solid var(--ink); transform: rotate(-2deg); box-shadow: 3px 3px 0 var(--shadow); }
-.name { text-transform: uppercase; font-size: clamp(44px, 10.4vw, 124px); line-height: .88; letter-spacing: -.03em; margin: 12px 0 0;
+/* --len is the length of the longest word of the name; the review block writes it.
+   A letter is about .8em wide. So a long name of one word stays whole. */
+.name { text-transform: uppercase; font-size: clamp(26px, calc(var(--fit-w) / (var(--len, 8) * .8)), var(--name-max)); line-height: .88; letter-spacing: -.03em; margin: 12px 0 0;
   background: radial-gradient(circle, rgba(0,0,0,.9) 1.7px, transparent 2.2px) 0 0 / 10px 10px, var(--red);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
   -webkit-text-stroke: 2px var(--ink); filter: drop-shadow(6px 6px 0 var(--shadow)); padding: 0 10px 10px 0; overflow-wrap: anywhere; }
@@ -349,7 +355,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .level h3 { margin: 0; font-size: 27px; line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; }
 .level .meta { margin: 8px 0 6px; font-weight: 700; font-size: 12.5px; letter-spacing: .03em; text-transform: uppercase; }
 .level .handle { display: inline-block; margin: 0 0 12px; background: var(--block); color: var(--yellow); font-size: 12px; letter-spacing: .04em; padding: 4px 9px; }
-.level p, .trend p { margin: 0 0 .8em; font-size: 15.5px; }
+:where(.level, .trend) p { margin: 0 0 .8em; font-size: 15.5px; }
 /* A quote in a card stays in the card: it does not go across both columns. */
 .level .pq, .trend .pq { column-span: none; font-size: 16.5px; padding: 12px 14px; margin: 4px 4px 16px 0; }
 .level.pick { box-shadow: 6px 6px 0 var(--pink); }
@@ -370,7 +376,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 /* Yob's reply. The box is the speech bubble. The drawing and the arrow come from --yob. */
 .reply { position: relative; margin: 26px 0 0 90px; background: var(--panel); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--green); padding: 12px 16px 14px; font-size: 15.5px; line-height: 1.45; }
 .reply::before { content: ''; position: absolute; left: -93px; top: 4px; width: 91px; height: 75px; background: var(--yob) left top / contain no-repeat; }
-.reply p { margin: 0 0 8px; }
+:where(.reply) p { margin: 0 0 8px; }
 .reply .pq { font-size: 16.5px; padding: 12px 14px; margin: 6px 4px 16px 0; }
 .punch { font-size: 19px; line-height: 1.2; }
 .yob-sign { font-weight: 700; font-style: italic; }
@@ -397,7 +403,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .ad .par { position: absolute; right: -8px; top: 14px; margin: 0; background: var(--block); color: var(--on-block); font-size: 11.5px; letter-spacing: .14em; padding: 5px 12px; transform: rotate(4deg); border: 2px solid var(--on-color); }
 .ad h3 { margin: 0; font-size: clamp(30px, 6vw, 66px); line-height: .92; color: var(--red); -webkit-text-stroke: 2px var(--on-color); text-shadow: 5px 5px 0 var(--on-color); text-transform: uppercase; overflow-wrap: anywhere; }
 .tagline { display: inline-block; margin: 14px 0 12px; background: var(--block); color: var(--yellow); font-size: clamp(13px, 1.7vw, 18px); letter-spacing: .04em; padding: 7px 12px; transform: rotate(-1deg); }
-.ad p { margin: 0 0 10px; font-weight: 500; }
+:where(.ad) p { margin: 0 0 10px; font-weight: 500; }
 .ad ul { list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 14.5px; }
 .ad li::before { content: '\2605 '; color: var(--red); }
 .ad .fine { font-size: 12px; font-weight: 500; margin: 10px 0 0; }
@@ -423,7 +429,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 
 /* ---------- 16. phone (720px and below) ---------- */
 @media (max-width: 720px) {
-  .page { padding: 0 14px 40px 26px; font-size: 16.5px; }
+  .page { padding: 0 14px 40px 26px; font-size: 16.5px; --fit-w: calc(100vw - 58px); --name-max: 16.5vw; }
   .edge { width: 14px; }
   .mast-line { font-size: 11.5px; letter-spacing: .02em; gap: 8px; }
   .mast-line .long { display: none; }
@@ -448,7 +454,7 @@ html.tabs-on .sec + .sec::before { display: none; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
   .news { padding-left: 12px; }
   .news .numbox { flex-basis: 78%; margin: 0 auto; }
-  .name { font-size: 16.5vw; -webkit-text-stroke-width: 1.5px; }
+  .name { -webkit-text-stroke-width: 1.5px; }
   /* In a review: the card, then the text, then the score box, then Yob. */
   .profile { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'card' 'text' 'score' 'yob' 'go'; grid-template-rows: none; }
   .card { width: 64%; margin: 0 auto 42px; }
@@ -472,7 +478,7 @@ html.tabs-on .sec + .sec::before { display: none; }
   .tc-name { -webkit-text-stroke-width: 1.5px; text-shadow: 3px 3px 0 var(--shadow); }
   .reply { margin-left: 62px; }
   .reply::before { left: -65px; width: 62px; height: 51px; }
-  .ad { grid-template-columns: minmax(0, 1fr); padding: 30px 16px 18px; margin: 8px 6px 0; }
+  .ad { grid-template-columns: minmax(0, 1fr); padding: 52px 16px 18px; margin: 8px 6px 0; }
   .price-wrap { width: 160px; margin: 0 auto; }
   .lg { grid-template-columns: minmax(0, 1fr); }
 }
