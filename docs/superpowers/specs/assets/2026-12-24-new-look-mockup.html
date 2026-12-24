@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<!-- The mockup of the new look ("Loud 1989") that the owner approved on 2026-12-24.
+     Reference only: the site does not serve this file. Open it in a browser as a file.
+     Design: docs/superpowers/specs/2026-12-24-new-look-design.md.
+     The pictures are read from public/cards/ and public/covers/ of this repo. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CTRL+WATCH new look: the issue page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Jost:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+  body { background: #4b4b52; font-family: system-ui, sans-serif; }
+
+  /* ---------- the bar on top (not part of the design) ---------- */
+  .bar { position: sticky; top: 0; z-index: 50; background: #17171b; color: #f2f2f2; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; border-bottom: 3px solid #000; }
+  .bar h1 { font-size: 15px; margin: 0; font-weight: 700; flex: 1 1 240px; }
+  .bar h1 small { display: block; font-weight: 400; font-size: 12.5px; color: #b9b9c2; margin-top: 2px; }
+  .seg { display: inline-flex; border: 1px solid #5a5a66; }
+  .seg button { background: #25252b; color: #ddd; border: 0; padding: 9px 13px; font: 600 13px system-ui, sans-serif; cursor: pointer; }
+  .seg button + button { border-left: 1px solid #5a5a66; }
+  .seg button.on { background: #f2f2f2; color: #111; }
+  .pick { background: #1e9e3c; color: #fff; border: 0; padding: 9px 13px; font: 700 13px system-ui, sans-serif; cursor: pointer; }
+  .pick.alt { background: #7a4b12; }
+  .pick.chosen { outline: 3px solid #ffe14a; }
+  .jump { background: #2a2a31; color: #e6e6ea; font-size: 13px; padding: 8px 16px; line-height: 1.7; }
+  .jump b { color: #ffe14a; }
+  .jump a { color: #9fd8ff; margin-right: 12px; white-space: nowrap; }
+  .stage-wrap { padding: 18px 12px 80px; }
+  .stage { container-type: inline-size; max-width: 1180px; margin: 0 auto; box-shadow: 0 8px 40px rgba(0,0,0,.45); }
+  .stage.phone { max-width: 390px; outline: 10px solid #111; }
+  .mocknote { font: 12.5px/1.4 ui-monospace, Menlo, monospace; background: #e9e6dc; color: #333; border: 1px dashed #777; padding: 6px 9px; margin: 14px 0; }
+  .stage.dark .mocknote { background: #23232e; color: #c9c9d6; border-color: #666; }
+
+  /* =====================================================================
+     THE DESIGN
+     ===================================================================== */
+  .page {
+    --red: #E5252A; --blue: #1397DD; --pink: #FF2D8E; --yellow: #FFD400; --green: #19B24B;
+    --ink: #131313; --paper: #FBF8EF; --panel: #ffffff; --block: #131313; --on-block: #ffffff;
+    --on-color: #131313; --on-red: #ffffff; --shadow: #131313; --muted: #5b574e; --rule: #131313;
+    position: relative; overflow: hidden; background: var(--paper); color: var(--ink);
+    font-family: 'Jost', 'Futura', sans-serif; font-size: 16px; line-height: 1.5; padding: 0 34px 50px 70px;
+  }
+  .stage.dark .page {
+    --red: #FF5A36; --blue: #00D8F0; --pink: #FF3DB4; --yellow: #FFE600; --green: #39FF14;
+    --ink: #E6E6EE; --paper: #0A0A12; --panel: #171724; --block: #000000; --on-block: #E6E6EE;
+    --on-color: #0A0A12; --on-red: #0A0A12; --shadow: #3d3d5c; --muted: #a0a0b6; --rule: #E6E6EE;
+  }
+  .page a { color: inherit; }
+  .ab { font-family: 'Archivo Black', sans-serif; font-weight: 400; }
+  .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 40px;
+    background:
+      radial-gradient(circle, rgba(0,0,0,.85) 1.6px, transparent 2.1px) 0 0 / 9px 9px,
+      repeating-linear-gradient(180deg, var(--red) 0 150px, var(--blue) 150px 240px, var(--yellow) 240px 290px, var(--red) 290px 330px, var(--green) 330px 420px, var(--pink) 420px 470px);
+    border-right: 3px solid var(--ink); }
+  .sh { filter: drop-shadow(5px 5px 0 var(--shadow)); }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* ---------- masthead ---------- */
+  .mast { position: relative; padding: 14px 0 6px; }
+  .mast-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 4px solid var(--rule); padding-bottom: 7px; }
+  .modes { display: inline-flex; border: 2px solid var(--ink); }
+  .modes button { font: 700 11px 'Jost', sans-serif; letter-spacing: .08em; padding: 4px 8px; border: 0; background: var(--panel); color: var(--ink); cursor: pointer; }
+  .modes button.on { background: var(--ink); color: var(--paper); }
+  .logo { font-family: 'Archivo Black', sans-serif; font-size: clamp(46px, 10.3cqw, 122px); line-height: .92; letter-spacing: -.035em; color: var(--red);
+    text-shadow: 3px 3px 0 var(--yellow), 7px 7px 0 var(--shadow); margin: 20px 0 0; transform: rotate(-1.6deg); transform-origin: left center;
+    background: linear-gradient(transparent 58%, var(--blue) 58% 88%, transparent 88%); display: inline-block; padding: 0 22px 4px 4px; }
+  .logo .plus { color: var(--ink); text-shadow: 3px 3px 0 var(--yellow); }
+  .strap { display: inline-block; background: var(--block); color: var(--yellow); font-family: 'Archivo Black', sans-serif; font-size: clamp(13px, 1.9cqw, 21px); letter-spacing: .1em; padding: 7px 16px; transform: rotate(-1.6deg) translateY(-6px); margin-left: 6px; border: 2px solid var(--ink); }
+  .burst-wrap { position: absolute; right: -8px; top: 52px; width: clamp(92px, 13cqw, 150px); transform: rotate(11deg); }
+  .burst { aspect-ratio: 1; background: var(--pink); color: var(--on-color); display: grid; place-items: center; text-align: center; font-family: 'Archivo Black', sans-serif; font-size: clamp(10px, 1.45cqw, 16px); line-height: 1.05; }
+  .burst b { display: block; font-size: 2.6em; line-height: .9; color: var(--yellow); -webkit-text-stroke: 1.5px var(--on-color); }
+
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0 0; padding: 10px 0; border-top: 4px solid var(--rule); border-bottom: 4px solid var(--rule); }
+  .tabs .t { white-space: nowrap; text-decoration: none; font-family: 'Archivo Black', sans-serif; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; padding: 7px 9px 6px; border: 2px solid var(--ink); background: var(--panel); border-top: 7px solid var(--c); }
+  .tabs .t.on { background: var(--c); color: var(--on-color); border-top-width: 2px; padding-top: 11px; transform: rotate(-3deg) translateY(-3px); box-shadow: 4px 4px 0 var(--shadow); }
+
+  /* ---------- section opener + stickers ---------- */
+  .sec { padding-top: 34px; }
+  .sec + .sec { margin-top: 46px; border-top: 8px solid var(--rule); position: relative; }
+  .sec + .sec::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 8px; background: repeating-linear-gradient(90deg, var(--c, var(--red)) 0 26px, transparent 26px 38px); }
+  .opener { display: grid; grid-template-columns: 210px 1fr; grid-template-areas: 'st head' 'st intro'; grid-template-rows: auto 1fr; column-gap: 26px; align-items: start; margin-bottom: 22px; }
+  .sticker { grid-area: st; position: relative; width: 200px; height: 186px; font-family: 'Archivo Black', sans-serif; }
+  .sticker > * { position: absolute; }
+  .opener-head { grid-area: head; padding-top: 18px; }
+  .intro { grid-area: intro; font-size: 18.5px; line-height: 1.4; font-weight: 500; max-width: 62ch; margin: 10px 0 0; }
+  .label { display: inline-block; background: var(--c, var(--red)); color: var(--on-color); font-family: 'Archivo Black', sans-serif; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px; transform: rotate(-2deg); border: 2px solid var(--ink); }
+  .headline { font-family: 'Archivo Black', sans-serif; font-size: clamp(34px, 6.2cqw, 72px); line-height: .95; letter-spacing: -.02em; margin: 12px 0 0; color: var(--red); text-shadow: 4px 4px 0 var(--shadow); text-transform: uppercase; }
+
+  .st-press .a { left: 6px; top: 0; width: 150px; height: 150px; border-radius: 50%; background: var(--yellow); border: 4px solid var(--ink); }
+  .st-press .b { left: 10px; top: 76px; width: 184px; padding: 10px 12px 12px; background: var(--red); color: var(--on-red); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-7deg); line-height: .95; }
+  .st-press .b small { display: block; font-size: 18px; letter-spacing: .1em; color: var(--yellow); }
+  .st-press .b span { font-size: 33px; white-space: nowrap; }
+
+  .st-loading .a { right: 0; top: 0; width: 0; height: 0; border-left: 70px solid transparent; border-right: 70px solid transparent; border-bottom: 122px solid var(--pink); }
+  .st-loading .b { left: 0; bottom: 4px; width: 176px; padding: 12px 12px 14px; background: var(--blue); color: var(--on-color); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(3deg); line-height: .95; }
+  .st-loading .b span { display: block; font-size: 30px; }
+  .st-loading .lbar { display: block; margin-top: 10px; height: 20px; border: 3px solid var(--on-color);
+    background: repeating-linear-gradient(90deg, transparent 0 15px, var(--blue) 15px 19px), linear-gradient(90deg, var(--yellow) 0 63%, #fff 63%); }
+
+  .st-capsule .a { left: 30px; top: 6px; width: 130px; height: 130px; background: var(--yellow); border: 4px solid var(--ink); transform: rotate(-8deg); }
+  .st-capsule .b { left: 0; top: 58px; width: 198px; height: 84px; border-radius: 60px; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-10deg); background: linear-gradient(90deg, var(--green) 0 44%, var(--panel) 44%); display: grid; grid-template-columns: 44% 56%; align-items: center; text-align: center; overflow: hidden; }
+  .st-capsule .b i { font-style: normal; font-size: 25px; color: var(--on-color); }
+  .st-capsule .b b { font-weight: 400; font-size: 19px; color: var(--ink); }
+
+  .st-disc-back { left: 0; top: 0; width: 132px; height: 132px; background: var(--blue); border: 3px solid var(--ink); }
+  .st-disc { right: 0; bottom: 0; width: 170px; height: 170px; border-radius: 50%; background: var(--yellow); border: 4px solid var(--ink); display: grid; place-content: center; text-align: center; box-shadow: 6px 6px 0 var(--shadow); }
+  .st-disc i, .st-disc b { display: block; font-style: normal; font-weight: 400; transform: rotate(-13deg); line-height: .95; }
+  .st-disc i { font-size: 34px; color: var(--on-color); text-shadow: 3px 3px 0 #fff; }
+  .st-disc b { font-size: 31px; margin-left: 14px; }
+  .st-disc b span { text-shadow: 2px 2px 0 var(--on-color); }
+  .st-disc b span:nth-child(5n+1) { color: var(--red); } .st-disc b span:nth-child(5n+2) { color: var(--blue); }
+  .st-disc b span:nth-child(5n+3) { color: var(--green); } .st-disc b span:nth-child(5n+4) { color: var(--pink); }
+  .st-disc b span:nth-child(5n) { color: var(--on-color); text-shadow: 2px 2px 0 #fff; }
+
+  .st-boss .a { left: 0; top: 24px; width: 104px; height: 132px; background: var(--red); border: 4px solid var(--ink); transform: rotate(-7deg); }
+  .st-boss .a2 { right: 0; top: 30px; width: 104px; height: 132px; background: var(--blue); border: 4px solid var(--ink); transform: rotate(7deg); }
+  .st-boss .sh { left: 18px; top: 10px; width: 164px; height: 164px; }
+  .st-boss .b { width: 100%; height: 100%; background: var(--yellow); color: var(--on-color); display: grid; place-content: center; text-align: center; line-height: .92; font-size: 30px; }
+
+  .st-scores .a { right: 4px; top: 0; width: 140px; height: 140px; border-radius: 50%; background: var(--pink); border: 4px solid var(--ink); }
+  .st-scores .bars { left: 8px; bottom: 34px; display: flex; align-items: flex-end; gap: 6px; }
+  .st-scores .bars i { width: 46px; border: 4px solid var(--ink); display: grid; place-items: start center; font-style: normal; font-size: 24px; color: var(--on-color); padding-top: 3px; }
+  .st-scores .bars i:nth-child(1) { height: 88px; background: var(--blue); }
+  .st-scores .bars i:nth-child(2) { height: 126px; background: var(--yellow); }
+  .st-scores .bars i:nth-child(3) { height: 64px; background: var(--red); color: var(--on-red); }
+  .st-scores .b { left: 0; bottom: 0; right: 14px; background: var(--block); color: var(--yellow); font-size: 17px; letter-spacing: .1em; text-align: center; padding: 7px 4px; transform: rotate(-3deg); border: 3px solid var(--ink); }
+
+  .st-yob svg { left: 0; bottom: 0; width: 124px; height: 124px; overflow: visible; }
+  .st-yob .b { right: 0; top: 0; width: 138px; background: var(--pink); color: var(--on-color); border: 4px solid var(--ink); border-radius: 18px; padding: 10px 8px; font-size: 22px; line-height: 1; text-align: center; transform: rotate(6deg); box-shadow: 5px 5px 0 var(--shadow); }
+  .st-yob .b::after { content: ''; position: absolute; left: 22px; bottom: -22px; border: 10px solid transparent; border-top-color: var(--ink); }
+
+  .st-ads .a { left: 26px; top: 18px; width: 150px; height: 150px; background: var(--block); border: 4px solid var(--ink); transform: rotate(9deg); }
+  .st-ads .sh { left: 6px; top: 0; width: 184px; height: 184px; }
+  .st-ads .b { width: 100%; height: 100%; background: var(--yellow); display: grid; place-content: center; text-align: center; line-height: .9; transform: rotate(-8deg); }
+  .st-ads .b i { display: block; font-style: normal; font-size: 26px; color: var(--red); -webkit-text-stroke: 1px var(--on-color); }
+  .st-ads .b b { display: block; font-weight: 400; font-size: 44px; color: var(--on-color); }
+
+  /* ---------- text ---------- */
+  .cols { columns: 2; column-gap: 26px; }
+  .cols p { margin: 0 0 .85em; }
+  .lead { font-weight: 500; font-size: 1.08em; }
+  .lead::first-letter { font-family: 'Archivo Black', sans-serif; float: left; font-size: 3.6em; line-height: .8; padding: 6px 8px 0 0; color: var(--red); text-shadow: 3px 3px 0 var(--shadow); }
+  .pq { margin: 12px 6px 24px 0; column-span: all; break-inside: avoid; background: var(--pink); color: var(--on-color); font-family: 'Archivo Black', sans-serif; font-size: clamp(17px, 2.1cqw, 23px); line-height: 1.2; padding: 18px 22px; transform: rotate(-1deg); box-shadow: 7px 7px 0 var(--shadow); border: 3px solid var(--ink); }
+  .pq.blue { background: var(--blue); } .pq.yellow { background: var(--yellow); } .pq.green { background: var(--green); }
+  .go { display: inline-block; text-decoration: none; background: var(--yellow); color: var(--on-color) !important; font-family: 'Archivo Black', sans-serif; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; padding: 11px 16px; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow); margin: 6px 0 4px; }
+  .go span::after { content: ' \25BA'; color: var(--red); }
+  .after { margin: 18px 0 0; }
+  .go small { display: block; font: 500 12px 'Jost', sans-serif; letter-spacing: 0; text-transform: none; }
+
+  /* ---------- Press Start ---------- */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 34px; align-items: start; }
+  figure { margin: 0; }
+  .cover { transform: rotate(2deg); }
+  .cover img { display: block; width: 100%; border: 7px solid #fff; outline: 3px solid var(--ink); box-shadow: 9px 9px 0 var(--shadow); }
+  figcaption { font-style: italic; font-weight: 700; font-size: 13.5px; margin-top: 14px; }
+  figcaption::before { content: '\25B2 '; color: var(--red); font-style: normal; }
+  .inside { margin-top: 30px; }
+  .inside h3 { display: inline-block; margin: 0 0 14px; background: var(--block); color: var(--yellow); font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 18px; letter-spacing: .1em; padding: 6px 14px; transform: rotate(-1.5deg); border: 2px solid var(--ink); }
+  .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .tile { display: block; text-decoration: none; background: var(--panel); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow); }
+  .tile:nth-child(odd) { transform: rotate(-1.2deg); } .tile:nth-child(even) { transform: rotate(1.1deg); }
+  .tile .k { display: block; background: var(--c); color: var(--on-color); font-family: 'Archivo Black', sans-serif; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-bottom: 3px solid var(--ink); }
+  .tile .h { display: block; font-family: 'Archivo Black', sans-serif; font-size: 17px; line-height: 1.08; padding: 10px 9px 4px; }
+  .tile .d { display: block; font-size: 13.5px; line-height: 1.3; padding: 0 9px 11px; }
+
+  /* ---------- Now Loading ---------- */
+  .news { display: grid; grid-template-columns: 1fr 250px 1fr; gap: 22px; align-items: start; }
+  .item { background: var(--panel); border: 3px solid var(--ink); padding: 0 14px 12px; box-shadow: 6px 6px 0 var(--shadow); position: relative; }
+  .item .num { position: absolute; left: -16px; top: -16px; width: 46px; height: 46px; border-radius: 50%; background: var(--c); color: var(--on-color); border: 3px solid var(--ink); display: grid; place-items: center; font-family: 'Archivo Black', sans-serif; font-size: 22px; }
+  .item .tag { display: inline-block; margin: 14px 0 0 26px; background: var(--c); color: var(--on-color); font-family: 'Archivo Black', sans-serif; font-size: 11.5px; letter-spacing: .1em; padding: 4px 9px; transform: rotate(-1.5deg); }
+  .item h3 { font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 21px; line-height: 1.08; margin: 10px 0 8px; }
+  .item p { margin: 0; font-size: 15px; line-height: 1.45; }
+  .numbox { background: var(--yellow); color: var(--on-color); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); padding: 12px 14px 14px; text-align: center; transform: rotate(2deg); }
+  .numbox .k { font-family: 'Archivo Black', sans-serif; font-size: 12px; letter-spacing: .14em; }
+  .numbox .n { font-family: 'Archivo Black', sans-serif; font-size: 64px; line-height: 1; color: var(--red); -webkit-text-stroke: 2px var(--on-color); text-shadow: 4px 4px 0 var(--on-color); }
+  .numbox p { margin: 8px 0 0; font-weight: 700; font-size: 14px; line-height: 1.3; }
+
+  /* ---------- Player Profiles ---------- */
+  .kicker { display: inline-block; background: var(--green); color: var(--on-color); font-family: 'Archivo Black', sans-serif; font-size: 13px; letter-spacing: .08em; padding: 5px 12px; border: 2px solid var(--ink); transform: rotate(-2deg); box-shadow: 3px 3px 0 var(--shadow); }
+  .name { font-family: 'Archivo Black', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 10.4cqw, 124px); line-height: .88; letter-spacing: -.03em; margin: 12px 0 0;
+    background: radial-gradient(circle, rgba(0,0,0,.9) 1.7px, transparent 2.2px) 0 0 / 10px 10px, var(--red);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    -webkit-text-stroke: 2px var(--ink); filter: drop-shadow(6px 6px 0 var(--shadow)); padding: 0 10px 10px 0; }
+  .name-rule { height: 16px; margin: 4px 0 20px; background: linear-gradient(90deg, var(--blue) 0 62%, var(--yellow) 62% 80%, var(--block) 80%); border: 3px solid var(--ink); }
+  .review-grid { display: grid; grid-template-columns: minmax(0, 1fr) 318px; gap: 34px; align-items: start; }
+  .facts { list-style: none; margin: 0 0 14px; padding: 0; break-inside: avoid; }
+  .facts li { font-weight: 700; font-size: 12.5px; letter-spacing: .03em; text-transform: uppercase; padding: 3px 0; border-bottom: 2px dotted var(--ink); }
+  .facts li::before { content: '\25BA'; color: var(--red); margin-right: 6px; }
+  .card { transform: rotate(2.4deg); margin: 6px 8px 0 4px; }
+  .card img { display: block; width: 100%; height: auto; border: 7px solid #fff; outline: 3px solid var(--ink); box-shadow: 9px 9px 0 var(--shadow); }
+  .scorebox { position: relative; margin-top: 30px; background: var(--block); color: var(--on-block); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--blue); padding-bottom: 14px; break-inside: avoid; }
+  .scorebox h3 { margin: 0 0 12px; background: var(--yellow); color: var(--on-color); font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 17px; letter-spacing: .1em; padding: 7px 12px; }
+  .scorebox.wide { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: center; margin-top: 8px; }
+  .scorebox.wide h3 { grid-column: 1 / -1; }
+  .scorebox.wide .row { grid-template-columns: 150px 1fr 48px; }
+  .scorebox.wide .overall { padding: 0 16px 0 8px; }
+  .row { display: grid; grid-template-columns: 1fr 74px 48px; gap: 8px; align-items: center; padding: 4px 12px; font-weight: 700; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+  .track { height: 12px; position: relative; background: #3a3a3a; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; }
+  .row:nth-child(1) .fill { background: var(--red); } .row:nth-child(2) .fill { background: var(--blue); }
+  .row:nth-child(3) .fill { background: var(--pink); } .row:nth-child(4) .fill { background: var(--green); }
+  .row:nth-child(5) .fill { background: var(--yellow); }
+  .val { font-family: 'Archivo Black', sans-serif; font-size: 16px; text-align: right; }
+  .overall { display: flex; align-items: center; gap: 12px; padding: 12px 12px 0; }
+  .star { width: 116px; aspect-ratio: 1; background: var(--red); color: var(--on-red); display: grid; place-content: center; text-align: center; font-family: 'Archivo Black', sans-serif; flex: none; }
+  .star .n { font-size: 38px; line-height: .9; } .star .n i { font-style: normal; font-size: .55em; }
+  .star .l { font-size: 10px; letter-spacing: .12em; color: var(--yellow); }
+  .stage.dark .star .l { color: var(--on-color); }
+  .stamp { background: #fff; color: #E5252A; border: 4px double #E5252A; font-family: 'Archivo Black', sans-serif; text-align: center; padding: 6px 10px; transform: rotate(-7deg); line-height: 1.05; }
+  .stamp small { display: block; font-size: 10px; letter-spacing: .16em; color: #131313; }
+  .stamp span { font-size: 20px; letter-spacing: .03em; }
+  .stamp.bad { color: #131313; border-color: #131313; background: var(--yellow); }
+  .yobsays { display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: end; margin-top: 26px; break-inside: avoid; }
+  .yobsays svg { width: 58px; height: 58px; overflow: visible; }
+  .bubble { position: relative; background: var(--panel); border: 3px solid var(--ink); border-radius: 16px; padding: 9px 12px 10px; font-size: 14.5px; line-height: 1.35; font-weight: 500; box-shadow: 4px 4px 0 var(--green); }
+  .bubble::before { content: ''; position: absolute; left: -13px; bottom: 12px; border: 7px solid transparent; border-right-color: var(--ink); }
+  .bubble b { display: block; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 11.5px; letter-spacing: .1em; color: var(--green); -webkit-text-stroke: .4px var(--ink); }
+  .also { margin-top: 40px; }
+  .also h3 { display: inline-block; margin: 0 0 18px; background: var(--block); color: var(--yellow); font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 16px; letter-spacing: .1em; padding: 6px 14px; transform: rotate(-1.5deg); border: 2px solid var(--ink); }
+  .minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+  .mini { display: grid; grid-template-columns: 118px 1fr; gap: 16px; align-items: start; }
+  .mini img { width: 100%; border: 5px solid #fff; outline: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-3deg); }
+  .mini:nth-child(even) img { transform: rotate(3deg); }
+  .mini h4 { font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 22px; line-height: 1; margin: 2px 0 6px; text-transform: uppercase; }
+  .mini .sc { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .mini .star { width: 62px; } .mini .star .n { font-size: 21px; } .mini .star .l { display: none; }
+  .mini .stamp { padding: 3px 7px; } .mini .stamp span { font-size: 13px; }
+  .mini p { margin: 0 0 4px; font-size: 14px; line-height: 1.35; }
+  .mini a { font-weight: 700; font-size: 13.5px; }
+
+  /* ---------- Boss Fight ---------- */
+  .ring { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 6px; }
+  .corner { border: 4px solid var(--ink); box-shadow: 7px 7px 0 var(--shadow); padding: 14px; display: grid; grid-template-columns: 128px 1fr; gap: 16px; align-items: center; color: var(--on-color); }
+  .corner.ca { background: var(--red); color: var(--on-red); transform: rotate(-1deg); }
+  .corner.cb { background: var(--blue); transform: rotate(1deg); }
+  .corner img { width: 100%; border: 4px solid #fff; outline: 3px solid var(--on-color); transform: rotate(-3deg); }
+  .corner.cb img { transform: rotate(3deg); }
+  .corner .bname { font-family: 'Archivo Black', sans-serif; font-size: clamp(20px, 3.1cqw, 36px); line-height: .95; text-transform: uppercase; }
+  .corner .nick { display: inline-block; margin-top: 8px; background: var(--block); color: var(--yellow); font-family: 'Archivo Black', sans-serif; font-size: 12px; letter-spacing: .12em; padding: 4px 9px; }
+  .corner .ov { display: block; margin-top: 10px; font-family: 'Archivo Black', sans-serif; font-size: 46px; line-height: 1; color: var(--yellow); -webkit-text-stroke: 2px var(--on-color); text-shadow: 3px 3px 0 var(--on-color); }
+  .vs-wrap { width: 104px; margin: 0 -22px; z-index: 2; transform: rotate(-8deg); }
+  .vs { aspect-ratio: 1; background: var(--yellow); color: var(--on-color); display: grid; place-items: center; font-family: 'Archivo Black', sans-serif; font-size: 34px; }
+  .rounds { margin: 30px 0 8px; border: 3px solid var(--ink); background: var(--panel); box-shadow: 6px 6px 0 var(--shadow); }
+  .rounds h3 { margin: 0; background: var(--block); color: var(--yellow); font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 15px; letter-spacing: .1em; padding: 7px 12px; text-align: center; }
+  .rd { display: grid; grid-template-columns: 46px 1fr 168px 1fr 46px; gap: 8px; align-items: center; padding: 7px 12px; border-top: 2px dotted var(--ink); }
+  .rd .ax { text-align: center; font-weight: 700; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; }
+  .rd .v { font-family: 'Archivo Black', sans-serif; font-size: 19px; text-align: center; }
+  .rd .v.w { background: var(--yellow); color: var(--on-color); border: 2px solid var(--ink); }
+  .rd .tk { height: 16px; position: relative; background: rgba(128,128,128,.25); border: 2px solid var(--ink); }
+  .rd .tk i { position: absolute; top: 0; bottom: 0; }
+  .rd .tk.l i { right: 0; background: var(--red); } .rd .tk.r i { left: 0; background: var(--blue); }
+  .winner { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin: 26px 0 0; }
+  .winner .w1 { background: var(--block); color: var(--yellow); font-family: 'Archivo Black', sans-serif; font-size: clamp(20px, 3.4cqw, 38px); line-height: 1; padding: 12px 18px; transform: rotate(-2deg); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--red); }
+  .winner .w1 small { display: block; font-size: 12px; letter-spacing: .16em; color: var(--on-block); margin-bottom: 4px; }
+
+  /* ---------- High Scores ---------- */
+  .chart { columns: 2; column-gap: 26px; }
+  .crow { display: grid; grid-template-columns: 54px 1fr 54px 46px; gap: 10px; align-items: center; break-inside: avoid; border-bottom: 3px solid var(--ink); padding: 6px 0; }
+  .crow .rk { font-family: 'Archivo Black', sans-serif; font-size: 26px; text-align: center; background: var(--panel); border: 3px solid var(--ink); line-height: 1.5; }
+  .crow.top .rk { background: var(--yellow); color: var(--on-color); transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--shadow); }
+  .crow .ch b { display: block; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 18px; line-height: 1.1; }
+  .crow .ch small { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .crow .scv { font-family: 'Archivo Black', sans-serif; font-size: 22px; text-align: center; background: var(--block); color: var(--on-block); padding: 4px 0; }
+  .crow .mv { font-family: 'Archivo Black', sans-serif; font-size: 13px; text-align: center; color: var(--muted); }
+  .crow.new { background: var(--green); color: var(--on-color); border: 3px solid var(--ink); padding: 6px 8px; margin-top: 10px; box-shadow: 5px 5px 0 var(--shadow); transform: rotate(-.6deg); }
+  .crow.new .ch small, .crow.new .mv { color: var(--on-color); }
+  .crow.new .mv { background: var(--yellow); border: 2px solid var(--on-color); padding: 3px 0; }
+  .gap { text-align: center; font-family: 'Archivo Black', sans-serif; letter-spacing: .3em; padding: 8px 0 0; color: var(--muted); break-inside: avoid; }
+
+  /* ---------- Time Capsule ---------- */
+  .warn { padding: 7px; background: repeating-linear-gradient(45deg, var(--yellow) 0 14px, var(--block) 14px 28px); border: 3px solid var(--ink); margin-bottom: 18px; }
+  .warn p { margin: 0; background: var(--panel); padding: 9px 14px; font-weight: 700; font-size: 14.5px; letter-spacing: .02em; }
+  .tc-head { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; margin-bottom: 18px; }
+  .portrait { width: 150px; }
+  .portrait .frame { aspect-ratio: 1; background: var(--green); color: var(--on-color); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-4deg); display: grid; place-items: center; }
+  .portrait svg { width: 70%; }
+  .portrait figcaption { font-size: 12px; margin-top: 12px; }
+  .tc-name { font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clamp(34px, 6cqw, 68px); line-height: .92; text-transform: uppercase; margin: 0; color: var(--green); -webkit-text-stroke: 2px var(--ink); text-shadow: 5px 5px 0 var(--shadow); }
+  .tc-meta { font-style: italic; font-weight: 500; margin: 12px 0 0; font-size: 15px; }
+  .qa p { margin: 0 0 .9em; }
+  .who { display: inline-block; font-family: 'Archivo Black', sans-serif; font-size: 11.5px; letter-spacing: .08em; padding: 2px 7px; margin-right: 6px; vertical-align: 2px; background: var(--block); color: var(--on-block); border: 2px solid var(--ink); }
+  .who.s { background: var(--green); color: var(--on-color); }
+  .qa .dir { font-style: italic; color: var(--muted); }
+  .onscreen { break-inside: avoid; background: var(--blue); color: var(--on-color); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow); padding: 10px 14px 12px; margin: 4px 6px 18px 0; transform: rotate(1deg); font-weight: 500; font-size: 15px; line-height: 1.4; }
+  .onscreen b { display: block; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 12px; letter-spacing: .14em; margin-bottom: 4px; }
+
+  /* ---------- Yob's Save Point ---------- */
+  .letters { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 34px; align-items: start; }
+  .letter { background: repeating-linear-gradient(180deg, transparent 0 27px, rgba(19,151,221,.35) 27px 28px), var(--panel); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); padding: 30px 18px 12px; transform: rotate(-.8deg); position: relative; line-height: 28px; font-size: 15.5px; }
+  .letter .from { position: absolute; left: 14px; top: -14px; background: var(--pink); color: var(--on-color); font-family: 'Archivo Black', sans-serif; font-size: 12.5px; letter-spacing: .06em; padding: 4px 12px; transform: rotate(-2deg); border: 2px solid var(--ink); line-height: 1.4; }
+  .letter p { margin: 0; }
+  .reply { display: grid; grid-template-columns: 74px 1fr; gap: 14px; margin-top: 26px; align-items: start; }
+  .reply svg { width: 74px; height: 74px; overflow: visible; }
+  .reply .bubble { box-shadow: 6px 6px 0 var(--green); padding: 12px 16px 14px; font-size: 15.5px; line-height: 1.45; font-weight: 400; }
+  .reply .bubble::before { bottom: auto; top: 22px; }
+  .punch { font-family: 'Archivo Black', sans-serif; font-size: 19px; line-height: 1.2; margin: 0 0 8px; }
+  .reply p { margin: 0 0 8px; }
+  .stars { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+  .stars .s5 { font-size: 26px; letter-spacing: 3px; color: var(--yellow); -webkit-text-stroke: 1.5px var(--ink); line-height: 1; }
+  .stars .s5 i { font-style: normal; color: transparent; }
+  .stars .tagl { background: var(--block); color: var(--yellow); font-family: 'Archivo Black', sans-serif; font-size: 11.5px; letter-spacing: .1em; padding: 4px 9px; transform: rotate(-2deg); }
+  .coupon { position: relative; border: 3px dashed var(--ink); background: var(--panel); padding: 18px 16px 16px; text-align: center; transform: rotate(1.4deg); }
+  .coupon::before { content: '\2702'; position: absolute; left: 10px; top: -15px; font-size: 22px; background: var(--paper); padding: 0 4px; line-height: 1; }
+  .coupon h3 { margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 30px; line-height: 1; color: var(--pink); -webkit-text-stroke: 1.5px var(--ink); text-shadow: 3px 3px 0 var(--shadow); text-transform: uppercase; }
+  .coupon p { margin: 10px 0; font-size: 14.5px; line-height: 1.35; font-weight: 500; }
+  .coupon .addr { font-family: 'Archivo Black', sans-serif; font-size: 17px; background: var(--yellow); color: var(--on-color); border: 2px solid var(--ink); padding: 5px 6px; display: block; word-break: break-all; }
+  .coupon .line { border-bottom: 2px dotted var(--ink); height: 22px; }
+  .coupon .lbl { text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 10px; }
+
+  /* ---------- Retro Ads ---------- */
+  .ad { position: relative; background: var(--yellow); color: var(--on-color); border: 4px solid var(--on-color); outline: 4px solid var(--yellow); outline-offset: 4px; padding: 26px 26px 22px; margin: 8px 8px 0; display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 20px 30px; align-items: center; }
+  .ad .par { position: absolute; right: -8px; top: 14px; background: var(--block); color: var(--on-block); font-family: 'Archivo Black', sans-serif; font-size: 11.5px; letter-spacing: .14em; padding: 5px 12px; transform: rotate(4deg); border: 2px solid var(--on-color); }
+  .ad h3 { margin: 0; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: clamp(30px, 6cqw, 66px); line-height: .92; color: var(--red); -webkit-text-stroke: 2px var(--on-color); text-shadow: 5px 5px 0 var(--on-color); text-transform: uppercase; }
+  .ad .tagline { display: inline-block; margin: 14px 0 12px; background: var(--block); color: var(--yellow); font-family: 'Archivo Black', sans-serif; font-size: clamp(13px, 1.7cqw, 18px); letter-spacing: .04em; padding: 7px 12px; transform: rotate(-1deg); }
+  .ad p { margin: 0 0 10px; font-weight: 500; }
+  .ad ul { list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 14.5px; }
+  .ad li::before { content: '\2605 '; color: var(--red); }
+  .ad .fine { font-size: 12px; font-weight: 500; margin-top: 10px; }
+  .price-wrap { transform: rotate(9deg); }
+  .price { aspect-ratio: 1; background: var(--pink); color: var(--on-color); display: grid; place-content: center; text-align: center; font-family: 'Archivo Black', sans-serif; }
+  .price b { font-weight: 400; font-size: 34px; line-height: 1; }
+  .price small { font-size: 10px; letter-spacing: .06em; display: block; padding: 0 24px; line-height: 1.15; margin-top: 4px; }
+
+  /* ---------- footer ---------- */
+  .legend { margin-top: 56px; border-top: 8px solid var(--rule); padding-top: 18px; }
+  .legend h3 { font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 18px; letter-spacing: .08em; margin: 0 0 12px; }
+  .lg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .lg div { background: var(--panel); border: 2px solid var(--ink); border-top: 8px solid var(--c); padding: 8px 10px 10px; font-size: 13.5px; line-height: 1.3; }
+  .lg b { display: block; font-family: 'Archivo Black', sans-serif; font-weight: 400; font-size: 11.5px; letter-spacing: .06em; margin-bottom: 4px; }
+
+  /* ---------- phone ---------- */
+  @container (max-width: 720px) {
+    .page { padding: 0 14px 40px 26px; font-size: 16.5px; }
+    .edge { width: 14px; }
+    .mast-line { font-size: 10px; letter-spacing: .04em; }
+    .mast-line .long { display: none; }
+    .logo { font-size: 11.3cqw; padding-right: 8px; margin-top: 16px; text-shadow: 2px 2px 0 var(--yellow), 4px 4px 0 var(--shadow); }
+    .burst-wrap { top: auto; bottom: -30px; right: -6px; width: 80px; }
+    .burst { font-size: 8.5px; }
+    .strap { font-size: 12px; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; padding: 10px 2px; margin-top: 22px; }
+    .sec { padding-top: 26px; } .sec + .sec { margin-top: 36px; }
+    .opener { grid-template-columns: 132px 1fr; grid-template-areas: 'st head' 'intro intro'; column-gap: 12px; margin-bottom: 18px; }
+    .sticker { transform: scale(.66); transform-origin: left top; margin-bottom: -56px; }
+    .opener-head { padding-top: 8px; }
+    .label { font-size: 11px; padding: 4px 8px; }
+    .headline { font-size: 9.6cqw; text-shadow: 3px 3px 0 var(--shadow); }
+    .intro { font-size: 16.5px; margin-top: 4px; }
+    .cols, .chart { columns: 1; }
+    .pq { margin-right: 4px; }
+    .split, .review-grid, .letters, .news { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .cover { width: 62%; margin: 0 auto; }
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+    .tile:last-child { grid-column: span 2; }
+    .numbox { width: 78%; margin: 0 auto; }
+    .name { font-size: 16.5cqw; -webkit-text-stroke-width: 1.5px; }
+    .left, .rail { display: contents; }
+    .card { order: 1; } .left .cols { order: 2; } .scorebox.wide { order: 3; } .yobsays { order: 4; margin-top: 4px; } .rail .mocknote { order: 5; margin: 0; }
+    .scorebox.wide { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
+    .scorebox.wide .row { grid-template-columns: 1fr 74px 48px; }
+    .scorebox.wide .overall { padding: 12px 12px 0; }
+    .card { width: 64%; margin: 0 auto; }
+    .minis { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .ring { gap: 4px; }
+    .corner { grid-template-columns: 1fr; padding: 9px; gap: 9px; text-align: center; }
+    .corner img { width: 78%; margin: 0 auto; }
+    .corner .ov { font-size: 38px; }
+    .corner .nick { font-size: 10px; padding: 3px 6px; }
+    .vs-wrap { width: 62px; margin: 0 -20px; } .vs { font-size: 20px; }
+    .rd { grid-template-columns: 30px 1fr 84px 1fr 30px; gap: 5px; padding: 7px 6px; }
+    .rd .ax { font-size: 10px; letter-spacing: 0; } .rd .v { font-size: 15px; }
+    .tc-head { grid-template-columns: 96px 1fr; gap: 14px; } .portrait { width: 96px; }
+    .tc-name { -webkit-text-stroke-width: 1.5px; text-shadow: 3px 3px 0 var(--shadow); }
+    .reply { grid-template-columns: 50px 1fr; gap: 12px; } .reply svg { width: 50px; height: 50px; }
+    .ad { grid-template-columns: minmax(0, 1fr); padding: 30px 16px 18px; margin: 8px 6px 0; }
+    .price-wrap { width: 150px; margin: 0 auto; }
+    .lg { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>The issue page in the loud 1989 look
+    <small>This is issue #021 with the new look. Scroll down. Try Phone and Dark.</small></h1>
+  <div class="seg" id="seg-view">
+    <button data-view="desktop" class="on">Desktop</button>
+    <button data-view="phone">Phone</button>
+  </div>
+  <div class="seg" id="seg-mode">
+    <button data-mode="paper" class="on">Paper</button>
+    <button data-mode="dark">Dark</button>
+  </div>
+</div>
+<div class="jump"><b>Jump to:</b>
+  <a href="#press-start">Press Start</a><a href="#now-loading">Now Loading</a><a href="#player-profiles">Player Profiles</a><a href="#boss-fight">Boss Fight</a><a href="#high-scores">High Scores</a><a href="#time-capsule">Time Capsule</a><a href="#save-point">Yob's Save Point</a><a href="#retro-ads">Retro Ads</a>
+  <br>On the real page each section is a tab. Here, 8 of the 11 sections are on one page. The grey boxes are notes for you. They are not part of the design.
+</div>
+
+<div class="stage-wrap">
+<div class="stage" id="stage">
+<div class="page">
+  <div class="edge" aria-hidden="true"></div>
+
+  <header class="mast">
+    <div class="mast-line"><span>Issue #021 · £4.99 / $6.25<span class="long"> · December 2026</span></span>
+      <span class="modes" id="modes"><button data-mode="paper" class="on">PAPER</button><button data-mode="dark">TERMINAL</button></span></div>
+    <div class="logo">CTRL<span class="plus">+</span>WATCH</div>
+    <div><div class="strap">THE MAKER ISSUE</div></div>
+    <div class="burst-wrap sh" aria-hidden="true"><div class="burst star-shape" data-points="14" data-inner="0.78"><div><b>4</b>NEW<br>REVIEWS</div></div></div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <a class="t on" style="--c:var(--red)">Press Start</a>
+    <a class="t" style="--c:var(--blue)">Now Loading</a>
+    <a class="t" style="--c:var(--green)">Time Capsule</a>
+    <a class="t" style="--c:var(--yellow)">Player Profiles</a>
+    <a class="t" style="--c:var(--red)">Boss Fight</a>
+    <a class="t" style="--c:var(--blue)">High Scores</a>
+    <a class="t" style="--c:var(--green)">Hidden Levels</a>
+    <a class="t" style="--c:var(--pink)">Cheat Codes</a>
+    <a class="t" style="--c:var(--ink)">Game Over</a>
+    <a class="t" style="--c:var(--pink)">Save Point</a>
+    <a class="t" style="--c:var(--yellow)">Retro Ads</a>
+  </nav>
+
+  <main>
+
+  <!-- ================= PRESS START ================= -->
+  <section class="sec" id="press-start" style="--c:var(--red)">
+    <div class="opener">
+      <div class="sticker st-press" aria-hidden="true"><span class="a"></span><span class="b"><small>PRESS</small><span>START &#9658;</span></span></div>
+      <div class="opener-head"><div class="label">Editor's letter</div><h2 class="headline">The Shed Came First</h2></div>
+    </div>
+    <div class="split">
+      <div class="cols">
+        <p class="lead">Before the vlog, before the explainer, before anyone said "content," YouTube made one promise that has never been improved on: here is a person making a thing, and you may watch. The maker video is the platform's oldest honest genre — older than the influencer, older than the apology, nearly as old as the cat. Twenty-one issues in, we are finally spending a whole one in the workshop.</p>
+        <p>The word of the month is fabrication, and we chose it because it refuses to pick a side. To fabricate is to make — it is the proudest word in any machine shop, stencilled on a thousand roller doors. And to fabricate is to lie.</p>
+        <blockquote class="pq yellow">One of these is the most trustworthy genre the platform has. The other is wearing its clothes.</blockquote>
+        <p>Telling them apart is this issue's whole job, and our Cheat Codes feature does it with the lights on.</p>
+      </div>
+      <figure class="cover">
+        <img src="../../../../public/covers/018-splash.png" alt="A painted magazine cover">
+        <figcaption>The painted cover of the issue goes here.</figcaption>
+        <div class="mocknote">Note: issue #021 has no painted cover. The cover of #018 stands in.</div>
+      </figure>
+    </div>
+    <div class="inside">
+      <h3>IN THIS ISSUE</h3>
+      <div class="tiles">
+        <a class="tile" href="#player-profiles" style="--c:var(--yellow)"><span class="k">Player Profiles</span><span class="h">Simone Giertz enters at #30</span><span class="d">The issue's only new seat.</span></a>
+        <a class="tile" href="#boss-fight" style="--c:var(--red)"><span class="k">Boss Fight</span><span class="h">Mark Rober vs Stuff Made Here</span><span class="d">The factory against the garage.</span></a>
+        <a class="tile" href="#time-capsule" style="--c:var(--green)"><span class="k">Time Capsule</span><span class="h">Engineers &amp; Inventors</span><span class="d">The seventh new shelf in seven issues.</span></a>
+        <a class="tile" href="#high-scores" style="--c:var(--blue)"><span class="k">High Scores</span><span class="h">The waiting room goes ten deep</span><span class="d">One entry at #30. One exit at the bottom seat.</span></a>
+        <a class="tile" href="#player-profiles" style="--c:var(--pink)"><span class="k">The negative review</span><span class="h">Troom Troom: 41. GAME OVER.</span><span class="d">On time and in the right issue.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NOW LOADING ================= -->
+  <section class="sec" id="now-loading" style="--c:var(--blue)">
+    <div class="opener">
+      <div class="sticker st-loading" aria-hidden="true"><span class="a"></span><span class="b"><span>NOW</span><span>LOADING</span><i class="lbar"></i></span></div>
+      <div class="opener-head"><div class="label">Current events &amp; coming up</div><h2 class="vh">Now Loading</h2></div>
+      <p class="intro">Six dispatches from the workshop economy. The facts are real and dated; the tone is ours; the one marked IN-WORLD is satire.</p>
+    </div>
+    <div class="news">
+      <article class="item" style="--c:var(--red)">
+        <span class="num">1</span><span class="tag" style="color:var(--on-red)">THE RULES CHANGE</span>
+        <h3>YouTube Rewrites the Partner Program: New Creators Need Double the Watch Hours From February</h3>
+        <p>Announced in August 2026, effective 1 February 2027: new applicants to the YouTube Partner Program's full ad-revenue tier will need 1,000 subscribers plus 8,000 qualified public watch hours in the trailing year — double the old 4,000 — or 20 million qualified Shorts views in 90 days. The subscriber bar doesn't move, the lower fan-funding tier stays where it was, and existing partners aren't ejected.</p>
+      </article>
+      <aside class="numbox">
+        <div class="k">THE NUMBER</div>
+        <div class="n">8,000</div>
+        <p>Qualified public watch hours a new applicant needs from 1 February 2027. The old bar: 4,000.</p>
+      </aside>
+      <article class="item" style="--c:var(--pink)">
+        <span class="num">2</span><span class="tag">THE HONESTY CLAUSE</span>
+        <h3>"Inauthentic Content" Stays Unmonetizable. Defining It Is Still the Hard Part</h3>
+        <p>In July 2026, YouTube updated — "clarified," in Tubefilter's wording — its monetization policies around what it now calls inauthentic content: the mass-produced, the repetitive, the template-stamped, with AI personas fronting money talk called out by name.</p>
+      </article>
+    </div>
+    <div class="mocknote">Note: 2 of the 6 news items are shown. Each item keeps its full length on the real page. A number box or a quote box breaks the text.</div>
+  </section>
+
+  <!-- ================= PLAYER PROFILES ================= -->
+  <section class="sec" id="player-profiles" style="--c:var(--yellow)">
+    <div class="opener">
+      <div class="sticker" aria-hidden="true"><span class="st-disc-back"></span><span class="st-disc"><i>Player</i><b><span>P</span><span>r</span><span>o</span><span>f</span><span>i</span><span>l</span><span>e</span><span>s</span></b></span></div>
+      <div class="opener-head"><div class="label">Channel reviews</div><h2 class="vh">Player Profiles</h2></div>
+      <p class="intro">Four verdicts from the workshop. The inventor who made failure the genre and then made furniture, entering the Top 50 at #30.</p>
+    </div>
+
+    <article class="review">
+      <div class="kicker">NEW ★ TOP 50 #30</div>
+      <h3 class="name">Simone Giertz</h3>
+      <div class="name-rule" aria-hidden="true"></div>
+      <div class="review-grid">
+        <div class="left">
+        <div class="cols">
+          <ul class="facts">
+            <li>Channel: Simone Giertz</li>
+            <li>Subs: ~2.9M (third-party tracker, Dec 2026)</li>
+            <li>Beat: invention / product design</li>
+            <li>Reviewed by: the C+W desk · issue #021</li>
+          </ul>
+          <p>Every maker on YouTube is afraid of one thing: the build that doesn't work. Edit around it, reshoot it, montage past it. Simone Giertz built a career out of aiming for it. The toothbrush helmet that went viral in 2015 brushed approximately no teeth. The alarm clock slapped her awake with a rubber arm. The machines of her self-declared "shitty robots" era were properly engineered — real motors, real mechanisms — to do their jobs badly, on camera, while their maker watched with the expression of a scientist whose hypothesis has been confirmed.</p>
+          <blockquote class="pq">Simone Giertz spent years building machines designed to fail — and came out the other side as the most trustworthy product designer on YouTube.</blockquote>
+          <p>The X-Factor at 93 is the persona the whole arc built: the inventor whose authority comes from documented failure. Nobody else has that credential, because nobody else spent years filming their own machines not working. When Giertz now says a chair is worth making, the claim carries the weight of every deliberately terrible robot before it.</p>
+        </div>
+        <aside class="scorebox wide">
+            <h3>Scores</h3>
+            <div class="rows">
+            <div class="row"><span>Content Quality</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">90</span></div>
+            <div class="row"><span>Consistency</span><span class="track"><span class="fill" style="width:62%"></span></span><span class="val">62</span></div>
+            <div class="row"><span>Replay Value</span><span class="track"><span class="fill" style="width:89%"></span></span><span class="val">89</span></div>
+            <div class="row"><span>Community</span><span class="track"><span class="fill" style="width:89%"></span></span><span class="val">89</span></div>
+            <div class="row"><span>X-Factor</span><span class="track"><span class="fill" style="width:93%"></span></span><span class="val">93</span></div>
+            </div>
+            <div class="overall">
+              <div class="star star-shape" data-points="16" data-inner="0.8"><div><div class="n">87<i>%</i></div><div class="l">OVERALL</div></div></div>
+              <div class="stamp"><small>C+W VERDICT</small><span>EXCELLENT</span></div>
+            </div>
+        </aside>
+        </div>
+
+        <div class="rail">
+          <figure class="card">
+            <img src="../../../../public/cards/simone-giertz.png" alt="Player Card of Simone Giertz: overall 87, EXCELLENT">
+            <figcaption>The Player Card. Five bars, one number, no mercy.</figcaption>
+          </figure>
+          <div class="yobsays">
+            <svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="34" rx="22" ry="20" style="fill:var(--green);stroke:var(--ink);stroke-width:2.5"/><ellipse cx="30" cy="22" rx="18" ry="16" style="fill:var(--green);stroke:var(--ink);stroke-width:2.5"/><ellipse cx="30" cy="30" rx="17" ry="9" style="fill:var(--green)"/><circle cx="24" cy="20" r="4.5" fill="#fff" stroke="#131313" stroke-width="1.5"/><circle cx="36" cy="20" r="4.5" fill="#fff" stroke="#131313" stroke-width="1.5"/><circle cx="25" cy="21" r="2" fill="#131313"/><circle cx="37" cy="21" r="2" fill="#131313"/><path d="M 25 29 Q 30 33 35 29" stroke="#131313" stroke-width="2.2" fill="none"/></svg>
+            <div class="bubble"><b>YOB'S SECOND OPINION</b>Robots that do not work, and she gets an 87. Yob has failed at things for years. Where is Yob's Player Card?</div>
+          </div>
+          <div class="mocknote">Note: Yob's line is a sample. I wrote it for this picture.</div>
+        </div>
+      </div>
+      <p class="after"><a class="go" href="#"><span>Read the full review</span><small>ctrl-watch.xyz/reviews/simone-giertz/</small></a></p>
+      <div class="mocknote">Note: the review in the issue is about 250 words. The full review (about 800 words) is on its own page.</div>
+    </article>
+
+    <div class="also">
+      <h3>ALSO REVIEWED IN THIS ISSUE</h3>
+      <div class="minis">
+        <div class="mini"><img src="../../../../public/cards/wintergatan.png" alt="Player Card of Wintergatan"><div><h4>Wintergatan</h4><div class="sc"><div class="star star-shape" data-points="16" data-inner="0.8"><div class="n">84<i>%</i></div></div><div class="stamp"><span>EXCELLENT</span></div></div><p>Music × Engineering</p><a href="#">Full review &#9658;</a></div></div>
+        <div class="mini"><img src="../../../../public/cards/grandpa-amu.png" alt="Player Card of Grandpa Amu"><div><h4>Grandpa Amu</h4><div class="sc"><div class="star star-shape" data-points="16" data-inner="0.8"><div class="n">82<i>%</i></div></div><div class="stamp"><span>EXCELLENT</span></div></div><p>Traditional Woodworking / Craft</p><a href="#">Full review &#9658;</a></div></div>
+        <div class="mini"><img src="../../../../public/cards/troom-troom.png" alt="Player Card of Troom Troom"><div><h4>Troom Troom</h4><div class="sc"><div class="star star-shape" data-points="16" data-inner="0.8" style="background:var(--block);color:var(--on-block)"><div class="n">41<i>%</i></div></div><div class="stamp bad"><span>GAME OVER</span></div></div><p>Craft Hacks / Content Factory</p><a href="#">Full review &#9658;</a></div></div>
+      </div>
+      <div class="mocknote">Note: on the real page, each of these three is a short review like the one above. They are small here to keep this picture short.</div>
+    </div>
+  </section>
+
+  <!-- ================= BOSS FIGHT ================= -->
+  <section class="sec" id="boss-fight" style="--c:var(--red)">
+    <div class="opener">
+      <div class="sticker st-boss" aria-hidden="true"><span class="a"></span><span class="a2"></span><span class="sh"><span class="b star-shape" data-points="12" data-inner="0.72"><span>BOSS<br>FIGHT</span></span></span></div>
+      <div class="opener-head"><div class="label">Head-to-head</div><h2 class="vh">Boss Fight</h2></div>
+      <p class="intro">Two engineers walk into the ring, and between them they own the two ends of the genre.</p>
+    </div>
+    <div class="ring">
+      <div class="corner ca"><img src="../../../../public/cards/mark-rober.png" alt="Player Card of Mark Rober"><div><div class="bname">Mark Rober</div><span class="nick">THE FACTORY</span><span class="ov">89</span></div></div>
+      <div class="vs-wrap sh" aria-hidden="true"><div class="vs star-shape" data-points="12" data-inner="0.7">VS</div></div>
+      <div class="corner cb"><img src="../../../../public/cards/stuff-made-here.png" alt="Player Card of Stuff Made Here"><div><div class="bname">Stuff Made Here</div><span class="nick">THE GARAGE</span><span class="ov">86</span></div></div>
+    </div>
+    <div class="rounds">
+      <h3>ROUND BY ROUND</h3>
+      <div class="rd"><span class="v w">96</span><span class="tk l"><i style="width:96%"></i></span><span class="ax">Content Quality</span><span class="tk r"><i style="width:92%"></i></span><span class="v">92</span></div>
+      <div class="rd"><span class="v">52</span><span class="tk l"><i style="width:52%"></i></span><span class="ax">Consistency</span><span class="tk r"><i style="width:52%"></i></span><span class="v">52</span></div>
+      <div class="rd"><span class="v w">92</span><span class="tk l"><i style="width:92%"></i></span><span class="ax">Replay Value</span><span class="tk r"><i style="width:88%"></i></span><span class="v">88</span></div>
+      <div class="rd"><span class="v w">79</span><span class="tk l"><i style="width:79%"></i></span><span class="ax">Community</span><span class="tk r"><i style="width:78%"></i></span><span class="v">78</span></div>
+      <div class="rd"><span class="v w">94</span><span class="tk l"><i style="width:94%"></i></span><span class="ax">X-Factor</span><span class="tk r"><i style="width:91%"></i></span><span class="v">91</span></div>
+    </div>
+    <div class="cols" style="margin-top:24px">
+      <p>This is a re-affirmation fight: both men walk in with standing scores, and the scores stand. What the fight decides is the Maker Issue's central question, which the scorecard alone can't: when an engineer points a camera at the work, who is the video for — the audience, or the work?</p>
+      <p>Between them, these two channels are the strongest evidence on the platform that the assumption is wrong — Wighton because he shows the work, Rober because he makes the work legible to eighty million people who never asked to see a CAD file.</p>
+      <blockquote class="pq blue">Stuff Made Here is the conscience of engineering YouTube. Mark Rober is its ambassador. The genre survives on the first and grows on the second — and only one of those jobs wins a Boss Fight.</blockquote>
+    </div>
+    <div class="winner">
+      <div class="w1"><small>THE WINNER</small>MARK ROBER · 89–86</div>
+      <a class="go" href="#"><span>Read the full fight</span><small>ctrl-watch.xyz/vs/mark-rober-vs-stuff-made-here/</small></a>
+    </div>
+  </section>
+
+  <!-- ================= HIGH SCORES ================= -->
+  <section class="sec" id="high-scores" style="--c:var(--blue)">
+    <div class="opener">
+      <div class="sticker st-scores" aria-hidden="true"><span class="a"></span><span class="bars"><i>2</i><i>1</i><i>3</i></span><span class="b">HIGH SCORES</span></div>
+      <div class="opener-head"><div class="label">The Top 50</div><h2 class="vh">High Scores</h2></div>
+      <p class="intro">The master ranking, updated for Issue #021. One entry at #30, one exit at the bottom seat — the lease finally expires — and the waiting room goes ten deep.</p>
+    </div>
+    <div class="chart">
+      <div class="crow top"><span class="rk">1</span><span class="ch"><b>3Blue1Brown</b><small>Mathematics / Education</small></span><span class="scv">96</span><span class="mv">—</span></div>
+      <div class="crow top"><span class="rk">2</span><span class="ch"><b>Kurzgesagt</b><small>Science / Animation</small></span><span class="scv">94</span><span class="mv">—</span></div>
+      <div class="crow top"><span class="rk">3</span><span class="ch"><b>Every Frame a Painting</b><small>Film Analysis</small></span><span class="scv">92</span><span class="mv">—</span></div>
+      <div class="crow"><span class="rk">4</span><span class="ch"><b>Primitive Technology</b><small>Maker / Survival</small></span><span class="scv">91</span><span class="mv">—</span></div>
+      <div class="crow"><span class="rk">5</span><span class="ch"><b>Jacob Geller</b><small>Video Games × Philosophy × Art</small></span><span class="scv">91</span><span class="mv">—</span></div>
+      <div class="crow"><span class="rk">6</span><span class="ch"><b>Adam Neely</b><small>Music Theory / Jazz Bass</small></span><span class="scv">91</span><span class="mv">—</span></div>
+      <div class="crow"><span class="rk">7</span><span class="ch"><b>CGP Grey</b><small>Education / Explainer</small></span><span class="scv">91</span><span class="mv">—</span></div>
+      <div class="crow"><span class="rk">8</span><span class="ch"><b>Lemmino</b><small>Documentary / Mystery</small></span><span class="scv">91</span><span class="mv">—</span></div>
+      <div class="crow"><span class="rk">9</span><span class="ch"><b>Jenny Nicholson</b><small>Long-form comic essay</small></span><span class="scv">91</span><span class="mv">—</span></div>
+      <div class="crow"><span class="rk">10</span><span class="ch"><b>Fireship</b><small>Technology / Programming</small></span><span class="scv">90</span><span class="mv">—</span></div>
+      <div class="gap">· · ·</div>
+      <div class="crow new"><span class="rk">30</span><span class="ch"><b>Simone Giertz</b><small>Invention / Product Design</small></span><span class="scv">87</span><span class="mv">NEW</span></div>
+    </div>
+    <div class="mocknote">Note: the real page shows all 50 rows.</div>
+    <p><a class="go" href="#"><span>See the live Top 50</span><small>ctrl-watch.xyz/top50/</small></a></p>
+  </section>
+
+  <!-- ================= TIME CAPSULE ================= -->
+  <section class="sec" id="time-capsule" style="--c:var(--green)">
+    <div class="opener">
+      <div class="sticker st-capsule" aria-hidden="true"><span class="a"></span><span class="b"><i>TIME</i><b>CAPSULE</b></span></div>
+      <div class="opener-head"><div class="label">Fictional interviews</div><h2 class="vh">Time Capsule</h2></div>
+      <p class="intro">Five people who built the world being shown the people who build on camera. Each of them watches our YouTube from inside their own century.</p>
+    </div>
+    <div class="warn"><p>⚠ SATIRICAL / FICTIONAL — Badīʿ az-Zaman al-Jazarī did not participate in this Q&amp;A.</p></div>
+    <div class="tc-head">
+      <figure class="portrait"><div class="frame"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="42" y="3" width="16" height="94"/><rect x="42" y="3" width="16" height="94" transform="rotate(45 50 50)"/><rect x="42" y="3" width="16" height="94" transform="rotate(90 50 50)"/><rect x="42" y="3" width="16" height="94" transform="rotate(135 50 50)"/><circle cx="50" cy="50" r="35"/></g><circle cx="50" cy="50" r="14" style="fill:var(--yellow)"/></svg></div><figcaption>The Engineers &amp; Inventors shelf.</figcaption></figure>
+      <div><h3 class="tc-name">Ismail al-Jazari</h3><p class="tc-meta">c. 1136–1206 · chief engineer to the Artuqid court · responding from the palace workshop at Diyarbakır, c. 1205, the great book nearly finished</p></div>
+    </div>
+    <div class="cols qa">
+      <p><span class="who">C+W</span>Master al-Jazari, you've spent twenty-five years building machines for a court — clocks, fountains, automata — and you're finishing a book that explains how every one of them works. We'd like to show you what machine-building looks like eight centuries on.</p>
+      <p><span class="who s">AL-JAZARI</span><span class="dir">[he sets down a reed pen with great care, on a page half-filled with a diagram of a pump]</span> Eight centuries. Then first tell me what survived. Not which machines — machines are mortal, water warps the wood and pride warps the maker. Tell me whether the explaining survived.</p>
+      <aside class="onscreen"><b>ON THE SCREEN</b>A machine a Swedish musician built. Two thousand steel marbles, lifted and dropped onto instruments by hand-cranked wooden gears. It plays a song.</aside>
+      <p><span class="who s">AL-JAZARI</span><span class="dir">[he watches the whole thing without one word]</span> I built a boat. For the king's drinking parties — a boat that floated on the palace pool with four musicians upon it, a machine in each. Flute, harp, drum. The guests would wager on whether the drummer was alive. This man's machine is my boat with the hull removed so you can see the water.</p>
+      <blockquote class="pq green">We hid the works, because the court paid for wonder and wonder dies of explanation. He shows the works, and look: the wonder survives it.</blockquote>
+    </div>
+    <div class="mocknote">Note: the interview keeps its full length on the real page. A box or a quote breaks the text about each 150 words. The frame shows a drawn sign of the shelf. It does not show a photo of a person.</div>
+  </section>
+
+  <!-- ================= YOB'S SAVE POINT ================= -->
+  <section class="sec" id="save-point" style="--c:var(--pink)">
+    <div class="opener">
+      <div class="sticker st-yob" aria-hidden="true">
+        <svg viewBox="0 0 60 60"><ellipse cx="30" cy="34" rx="22" ry="20" style="fill:var(--green);stroke:var(--ink);stroke-width:2"/><ellipse cx="30" cy="22" rx="18" ry="16" style="fill:var(--green);stroke:var(--ink);stroke-width:2"/><ellipse cx="30" cy="30" rx="17" ry="9" style="fill:var(--green)"/><circle cx="24" cy="20" r="4.5" fill="#fff" stroke="#131313" stroke-width="1.2"/><circle cx="36" cy="20" r="4.5" fill="#fff" stroke="#131313" stroke-width="1.2"/><circle cx="25" cy="21" r="2" fill="#131313"/><circle cx="37" cy="21" r="2" fill="#131313"/><path d="M 25 29 Q 30 33 35 29" stroke="#131313" stroke-width="1.8" fill="none"/></svg>
+        <span class="b">YOB'S<br>SAVE<br>POINT</span></div>
+      <div class="opener-head"><div class="label">Reader letters</div><h2 class="vh">Yob's Save Point</h2></div>
+      <p class="intro">Month five of the real inbox, and Yob has news: MAIL. Thirteen pieces of it. Genuine reader letters: still nil. The letters that follow are dramatized, same as every issue before. — Yob</p>
+    </div>
+    <div class="letters">
+      <div>
+        <div class="letter"><span class="from">FROM: Halvorsen — Tromsø, Norway</span>
+          <p>"Fifth letter. The polar night has begun, which is appropriate, because I have found another dark spot. Your Hidden Levels section. You print 'approximately 130,000, December, tracker' and call it honesty. A machinist would call it a reading taken with a warm micrometer. Concede that 'flagged as unverified' and 'verified' are not the same word."</p></div>
+        <div class="reply">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="34" rx="22" ry="20" style="fill:var(--green);stroke:var(--ink);stroke-width:2.5"/><ellipse cx="30" cy="22" rx="18" ry="16" style="fill:var(--green);stroke:var(--ink);stroke-width:2.5"/><ellipse cx="30" cy="30" rx="17" ry="9" style="fill:var(--green)"/><circle cx="24" cy="20" r="4.5" fill="#fff" stroke="#131313" stroke-width="1.5"/><circle cx="36" cy="20" r="4.5" fill="#fff" stroke="#131313" stroke-width="1.5"/><circle cx="25" cy="21" r="2" fill="#131313"/><circle cx="37" cy="21" r="2" fill="#131313"/><path d="M 25 29 Q 30 33 35 29" stroke="#131313" stroke-width="2.2" fill="none"/></svg>
+          <div class="bubble">
+            <p class="punch">Halvorsen. Eleven years in a fabrication shop — of course you were. Four letters of fattening Yob up and the fifth one arrives with a micrometer in it.</p>
+            <p>The warm micrometer line was magnificent and Yob will be stealing it for the next time someone else deserves it. But the fifth concession stays in the drawer, mate. — Yob</p>
+            <div class="stars"><span class="s5">★★★<i>★★</i></span><span class="tagl">THE HOUSE HOLDS ONE</span></div>
+          </div>
+        </div>
+        <div class="mocknote">Note: Yob's first lines are big and bold. The rest of his reply follows in normal text. The words do not change.</div>
+      </div>
+      <aside class="coupon">
+        <h3>Write to Yob</h3>
+        <p>First genuine letter to the address below prints the moment it exists, badged like a relic.</p>
+        <a class="addr" href="#">yob@ctrl-watch.xyz</a>
+        <div class="lbl">Dear Yob, you are wrong about</div><div class="line"></div><div class="line"></div>
+        <div class="lbl">Review this channel next</div><div class="line"></div>
+        <p style="margin-bottom:0"><a class="go" href="#"><span>Send it</span></a></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= RETRO ADS ================= -->
+  <section class="sec" id="retro-ads" style="--c:var(--yellow)">
+    <div class="opener">
+      <div class="sticker st-ads" aria-hidden="true"><span class="a"></span><span class="sh"><span class="b star-shape" data-points="18" data-inner="0.84"><span><i>RETRO</i><b>ADS</b></span></span></span></div>
+      <div class="opener-head"><div class="label">Advertisement</div><h2 class="vh">Retro Ads</h2></div>
+      <p class="intro">Brought to you by the fabrication economy, which manufactures everything except the thing on camera.</p>
+    </div>
+    <div class="ad">
+      <span class="par">PARODY AD</span>
+      <div>
+        <h3>The Montage Machine™</h3>
+        <div class="tagline">400 HOURS IN. 40 SECONDS OUT. NOBODY ASKS QUESTIONS.</div>
+        <p>Four months of fitting, sanding, swearing and starting over — who has the runtime? Feed your raw workshop footage into THE MONTAGE MACHINE™ and receive a flawless forty-second ascent from raw timber to finished heirloom, scored to tasteful acoustic guitar.</p>
+        <ul>
+          <li>Jump-Cut Confidence™ — cuts on every mallet strike</li>
+          <li>Acoustic Inevitability™ soundtrack pack</li>
+          <li>One-Take Illusion Mode — seventeen takes enter, one leaves</li>
+        </ul>
+        <p class="fine">*THE MONTAGE MACHINE™ compresses time, not skill.</p>
+      </div>
+      <div class="price-wrap sh"><div class="price star-shape" data-points="16" data-inner="0.8"><div><b>£89.99</b><small>TIME NOT INCLUDED, IMPLIED</small></div></div></div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="legend">
+    <h3>WHAT'S REAL HERE</h3>
+    <div class="lg">
+      <div style="--c:var(--yellow)"><b>REVIEWS · TOP 50 · BOSS FIGHTS</b>Real channels. Real scores. Real opinions.</div>
+      <div style="--c:var(--green)"><b>TIME CAPSULE</b>Fiction. The dead did not sit for interviews.</div>
+      <div style="--c:var(--pink)"><b>LETTERS &amp; STAFF</b>Dramatized. Yob is a green blob.</div>
+      <div style="--c:var(--blue)"><b>NOW LOADING · RETRO ADS</b>Satire.</div>
+      <div style="--c:var(--red)"><b>HIDDEN LEVELS (#001–#016)</b>Fictional channels. Real small-channel picks from #017 onward.</div>
+    </div>
+  </footer>
+</div>
+</div>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  function star(el) {
+    var n = Number(el.dataset.points || 14), inner = Number(el.dataset.inner || 0.78), pts = [];
+    for (var i = 0; i < n * 2; i++) {
+      var r = (i % 2 ? inner : 1) * 50, a = Math.PI * i / n - Math.PI / 2;
+      pts.push((50 + r * Math.cos(a)).toFixed(2) + '% ' + (50 + r * Math.sin(a)).toFixed(2) + '%');
+    }
+    el.style.clipPath = 'polygon(' + pts.join(',') + ')';
+  }
+  document.querySelectorAll('.star-shape').forEach(star);
+  function set(view, mode) {
+    if (view) { stage.classList.toggle('phone', view === 'phone');
+      document.querySelectorAll('#seg-view button').forEach(function (b) { b.classList.toggle('on', b.dataset.view === view); }); }
+    if (mode) { stage.classList.toggle('dark', mode === 'dark');
+      document.querySelectorAll('[data-mode]').forEach(function (b) { b.classList.toggle('on', b.dataset.mode === mode); }); }
+  }
+  document.querySelectorAll('#seg-view button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.view, null); }); });
+  document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { set(null, b.dataset.mode); }); });
+  document.querySelectorAll('.pick').forEach(function (b) { b.addEventListener('click', function () {
+    document.querySelectorAll('.pick').forEach(function (x) { x.classList.remove('chosen'); }); b.classList.add('chosen'); }); });
+  var h = (location.hash || '').slice(1).split('.');
+  if (h[0] === 'paper' || h[0] === 'dark') {
+    set(h[1] === 'phone' ? 'phone' : 'desktop', h[0]);
+    if (h[2]) { var el = document.getElementById(h[2]); if (el) { document.documentElement.style.scrollBehavior = 'auto'; el.scrollIntoView(); } }
+  }
+})();
+</script>
+</body>
+</html>
