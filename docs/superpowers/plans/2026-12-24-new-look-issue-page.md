@@ -53,7 +53,7 @@ This plan is **PR 1** of design section 11: sections 7.1 to 7.7. It can merge at
 
 ## How this plan was made
 
-All the code in this plan was written and run in a private copy of the repo at commit `1155c21` before the plan was written. In that copy: `node --test` gave 211 tests, 211 pass (231 after the three sets of repairs below, and 242 after the owner's two answers and the fourth score); `npm run verify` passed; `npm run build` passed; after all the injectors ran, no file of an old issue changed. The sample page was looked at in headless Chrome at 1280×800 and 390×844, in paper and in dark.
+All the code in this plan was written and run in a private copy of the repo at commit `1155c21` before the plan was written. In that copy: `node --test` gave 211 tests, 211 pass (231 after the three sets of repairs below, 242 after the owner's two answers and the fourth score, and 246 after the owner's answer on the phone limit and the fifth score); `npm run verify` passed; `npm run build` passed; after all the injectors ran, no file of an old issue changed. The sample page was looked at in headless Chrome at 1280×800 and 390×844, in paper and in dark.
 
 Then the plan was replayed in a second fresh copy, task by task, in the order below: each test failed before its code and passed after it, with the counts this plan gives.
 
@@ -105,6 +105,16 @@ Three points were not repaired then, because the cause was the design. They went
 
 Measured on the sample page after these repairs, in the six sections of the picture rule: the longest stretch with no picture is about 1.2 screens on a desktop (1280×800) and about 1.5 screens on a phone (390×844).
 
+**After the owner's answer on the phone limit (2026-12-24, D-050).** The owner's answer: on a phone, a new-look issue shows no more than about one and a half screens with no picture; the rule for a desktop stays. The measurement above was for six sections only. A second measurement of all eleven sections, on full-length phone pictures, found two places above the limit: the notes below the chart in High Scores (1.8 screens) and Yob's Save Point (four stretches, up to 1.9 screens: a reply of Yob is a narrow column, so 250 words are more than two screens there). Both are repaired in the code of this plan (decision 26): the picture rule and L10 now cover eight sections. After the repair the longest stretch on a phone is 1.55 screens (Player Profiles: from the card to the score box) and 1.51 (one Hidden Levels entry); High Scores is at 0.9 and Yob's Save Point at 1.3.
+
+**Repairs after the Art Director's fifth score (2026-12-25).** The fifth score, on full-length phone pictures: six points match. "Pictures" was "partly", now because of a desktop: the end of Press Start had 1.2 screens with no picture. On a phone the rule of D-050 is met, if the ranking chart counts as a picture. Three faults are repaired in the code of this plan (decision 27):
+
+1. Press Start ends with the sign-off and the tiles, which show no picture. Its last paragraph now gets a sign when the text below the last sign is above about 150 words.
+2. A pull quote that came right after a sign started beside it: the quote got narrow, or its box covered the foot of the sign (two interviews and the notice of Yob, on a desktop). A pull quote now starts below a sign.
+3. In Hidden Levels the wide last card touched the card above it. The gap above the wide card is now its own margin.
+
+Measured after these repairs: on a desktop the longest stretch with no picture is 1.08 screens (Now Loading) and 1.05 (Hidden Levels); Press Start is at 0.8. On a phone nothing changed: 1.55 at most. No sign is covered or squeezed by a quote, on a desktop and on a phone. One fault stays: in Hidden Levels the right column ends about half a screen above the wide card, because a card does not split.
+
 Three points stay open:
 
 - **How strict is "every screen" on a phone?** Point 2 of the brief says "every screen of editorial content shows at least one picture". A phone screen holds 100 to 130 words. So a sign about every 250 words cannot put a picture on every phone screen. This is a question for the owner (Task 12 Step 4).
@@ -139,10 +149,12 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 18. **Letters with a long mark (ā ē ī ō ū) come from a font of the device.** Jost does not have them. The font face `CW Long Marks` names local fonts only, and its `unicode-range` holds those ten letters only. So no other letter changes, and no font file is added.
 19. **A speaker tag is not a break.** The gate counts the questions and the answers of an interview as one run of text. So an interview needs a pull quote or an "On the screen" box about every 150 words. The note in the skeleton says so. The rule for the robot is part of PR 2.
 20. **A pull quote inside an interview stays in its column.** Design 4.3 puts a pull quote across both columns, and an article does that. An interview has a quote about every 150 words; across both columns, those quotes cut the interview into many short pieces of two columns.
-22. **The drawn sign, and the picture rule (owner, 2026-12-24).** A text section with no card and no table gets small pictures: `<figure class="spot sign-NAME" aria-hidden="true"></figure>`, a yellow tilted block with a black sign and a hard shadow in the section colour. The 23 names are in `SIGNS` (`scripts/lib/look89.mjs`); with no sign class the block shows a star. One in each Now Loading item (on the top edge, at the right), each Hidden Levels entry and each Game Over trend (inside the card, at the right; the text flows round it), and one more before a paragraph when the text of an entry or a trend is above 250 words. In Press Start, in Cheat Codes and in each interview one about every 250 words, before a paragraph; the text flows round it. In an interview the frame at its head is the first picture, and no sign shows a person. The gate check L10 fails a run of text above 350 words with no picture in those six sections (`PICTURE_SECTIONS`). A picture is a `figure`, an `img`, an `svg` or a sticker. The writer does not use one sign two times in one section; in Time Capsule, not two times in one interview.
+22. **The drawn sign, and the picture rule (owner, 2026-12-24).** A text section with no card and no table gets small pictures: `<figure class="spot sign-NAME" aria-hidden="true"></figure>`, a yellow tilted block with a black sign and a hard shadow in the section colour. The 23 names are in `SIGNS` (`scripts/lib/look89.mjs`); with no sign class the block shows a star. One in each Now Loading item (on the top edge, at the right), each Hidden Levels entry and each Game Over trend (inside the card, at the right; the text flows round it), and one more before a paragraph when the text of an entry or a trend is above 250 words. In Press Start, in Cheat Codes and in each interview one about every 250 words, before a paragraph; the text flows round it. In an interview the frame at its head is the first picture, and no sign shows a person. The gate check L10 fails a run of text above 350 words with no picture in those six sections (`PICTURE_SECTIONS`; eight sections after decision 26). A picture is a `figure`, an `img`, an `svg` or a sticker (and the start of a reply of Yob, after decision 26). The writer does not use one sign two times in one section; in Time Capsule, not two times in one interview.
 23. **The pull quote of a block stands where it helps most.** The review block and the fight block put the quote between the two paragraphs that leave the shortest long run of text. With one paragraph the quote goes after it. Before, the quote was always after the first paragraph, and a long second paragraph had no break.
 24. **One paragraph of a fixture is cut in two.** The copy of the Grandpa Amu review for the sample has a paragraph of 165 words. The fixture script cuts it in two after the sentence that ends with "before the nail got cheap." No word changes, and the real content file does not change. For issue #023 the writing rule of PR 2 does this work: no paragraph above the cut mark is longer than about 150 words.
 25. **With an odd number of cards, the last card is as wide as the page.** Hidden Levels and Game Over show their cards in two columns, and a card does not split. So five cards left a hole as high as one card. On a desktop the last card of an odd number now goes across both columns, with its text in two columns. In such a Game Over card the title bar goes across both columns and the sign stands on the top edge, as in a Now Loading item. These rules are in one `@media (min-width: 721px)` block.
+26. **The picture rule covers High Scores and Yob's Save Point too (after the owner's answer D-050, 2026-12-24).** `PICTURE_SECTIONS` has eight ids. High Scores: the first note below the chart has a sign, and then a note has one when the notes since the last sign are above 250 words; L10 does not count the text of the chart, because a table is a break. Yob's Save Point: a reply of Yob above about 150 words has one sign near its middle, a reply above about 300 words has two, and a notice above 250 words has one; a letter has no sign. The style file draws Yob's face at the top of each reply, so `reply` is in `PICTURE_CLASSES`: for L10 a reply starts with a picture. In a note, a reply and a notice the sign is 72px (60px on a phone), and the box is `display: flow-root` so that it holds the sign. The sample script has `REPLY_STEP = 150` beside `PICTURE_STEP = 250`. The other three sections have their own pictures: the Player Cards, the round-by-round bars, the price stars.
+27. **Three repairs after the fifth score (2026-12-25).** (a) `closingSign` in the sample script: the last paragraph of Press Start gets a sign when the text below the last sign is above `CLOSING = 150` words; the skeleton note says the same to the writer. (b) `.pq { clear: right; }`: a pull quote starts below a drawn sign. (c) In the block of rules for a desktop: the card before a wide last card has no bottom margin, and the wide card has a top margin of 32px. A browser drops the bottom margin of the last card of a column, so the old gap was there only when the right column was the long one.
 21. **A wide Now Loading item sets its text in columns.** An item has `columns: 300px`: a card of the usual width keeps one column, and the last item of a row, which grows to the full row, gets two or three. Its heading goes across the columns. No markup changes.
 
 ## File map
@@ -165,7 +177,7 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 | `public/look89/sample/` | new, temporary | The sample page, its six card copies and its cover |
 | `test/fixtures/look89/` | new, temporary | Copies of the four review files and the fight file of #021, with cut marks |
 | `test/helpers/look89-fixture.mjs`, `test/helpers/look89-repo.mjs` | new | Test data, and a throwaway copy of the tools |
-| `test/look89-*.test.mjs`, `test/cover-page.test.mjs` | new | 118 tests in 12 files |
+| `test/look89-*.test.mjs`, `test/cover-page.test.mjs` | new | 122 tests in 12 files |
 | `scripts/inject-issue-shell.mjs` | changed | A new-look issue gets its own head tags |
 | `scripts/inject-issue-subscribe.mjs`, `scripts/inject-issue-trust.mjs` | changed | The same words, with class names, for a new-look issue |
 | `scripts/inject-issue-top50link.mjs`, `-reviewlinks.mjs`, `-vslinks.mjs`, `-tabhash.mjs` | changed | Skip a new-look issue |
@@ -175,7 +187,7 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 | `src/content.config.ts` | changed | Three optional fields of a fight |
 | `package.json`, `package-lock.json` | changed | Two scripts and one dev dependency |
 
-`node --test` runs every `.mjs` file under `test/`. So the two helper files each count as one passing test. The total goes from 122 to 242: 118 new tests and 2 helper files.
+`node --test` runs every `.mjs` file under `test/`. So the two helper files each count as one passing test. The total goes from 122 to 246: 122 new tests and 2 helper files.
 
 ---
 
@@ -217,7 +229,7 @@ If the count is not 122, the base has moved. Read the new tests before you go on
   - `SECTIONS`: an array of 11 `{ id, tab, c, sticker }`, in page order
   - `MARKS`: `{ profile: [start, end], fight: [start, end], cover: [start, end] }`, each a pair of HTML comments
   - `CUT_MARK = '<!-- more -->'`, `SHORT_MIN = 120`, `SHORT_MAX = 320`, `RUN_MAX = 200`
-  - `PICTURE_SECTIONS`: the ids of the six sections of the picture rule; `PICTURE_MAX = 350`; `SIGNS`: the 23 names of the drawn signs
+  - `PICTURE_SECTIONS`: the ids of the eight sections of the picture rule; `PICTURE_MAX = 350`; `SIGNS`: the 23 names of the drawn signs
   - `YOB_ADDRESS = 'yob@ctrl-watch.xyz'`, `REVIEWED_BY = 'Reviewed by: the C+W desk'`
   - `isLook89(issue): boolean`, `hasLook89Attr(html): boolean`, `sectionHtml(html, id): string | null`
 - Produces, from `scripts/lib/look89-text.mjs`:
@@ -388,12 +400,18 @@ export const SHORT_MAX = 320;
 export const RUN_MAX = 200;
 
 /**
- * The picture rule. A text section with no card and no table shows a drawn
- * sign (`<figure class="spot sign-NAME">`) about every 250 words. The gate
+ * The picture rule. A text section shows a drawn sign
+ * (`<figure class="spot sign-NAME">`) about every 250 words. The gate
  * accepts PICTURE_MAX words of text with no picture. An interview is long
- * text too: the frame at its head is its first picture.
+ * text too: the frame at its head is its first picture. In High Scores the
+ * rule is for the notes below the chart: the text of a table is not counted.
+ * In Yob's Save Point a reply opens with Yob's face, which the style file
+ * draws: the start of a reply is a picture for this count (look89-text.mjs).
+ * A review and a fight have their cards, and an ad has its price star.
  */
-export const PICTURE_SECTIONS = ['press-start', 'now-loading', 'time-capsule', 'hidden-levels', 'cheat-codes', 'game-over'];
+export const PICTURE_SECTIONS = [
+  'press-start', 'now-loading', 'time-capsule', 'high-scores', 'hidden-levels', 'cheat-codes', 'game-over', 'save-point',
+];
 export const PICTURE_MAX = 350;
 /** The drawn signs of `public/issues/_look89.css`. The first six are the shelves of Time Capsule. */
 export const SIGNS = [
@@ -452,8 +470,9 @@ export const BREAK_CLASSES = new Set([
 ]);
 
 // A drawn sign, a Player Card and a cover are figures. A sticker is a block of the opener.
+// A reply of Yob opens with Yob's face: the style file draws it at the top of each `.reply`.
 export const PICTURE_TAGS = new Set(['figure', 'img', 'svg']);
-export const PICTURE_CLASSES = new Set(['sticker']);
+export const PICTURE_CLASSES = new Set(['sticker', 'reply']);
 
 export function wordCount(text) {
   const t = String(text).replace(/&[a-z#0-9]+;/gi, ' ').trim();
@@ -1108,7 +1127,7 @@ git commit -m "feat(look89): the review block, the fight block and the foot bloc
   - `io` is `{ loadReview(slug), loadFight(slug), hasCard(slug), refresh?, cardBase? }`. `loadReview` and `loadFight` return `{ data, body }` or `null`. `hasCard(slug)` says if `public/cards/<slug>.png` is there. `cardBase` is the address of the folder with the card copies; the default is `/issues/<issue.slug>/cards/`.
   - `cards` are the slugs of the cards that the blocks built in this run show. The caller copies them. A block that is already there is left as it is and adds no slug, unless `refresh` is true.
   - When `problems` is not empty, the caller writes nothing.
-- Produces: the skeleton. Its class names are the contract between the writer, `_look89.css` (Task 6), `_look89.js` (Task 7) and the gate checks (Task 10). It shows the drawn sign of decision 22 in each of the six sections of the picture rule, and a note names all 23 signs.
+- Produces: the skeleton. Its class names are the contract between the writer, `_look89.css` (Task 6), `_look89.js` (Task 7) and the gate checks (Task 10). It shows the drawn sign of decision 22 in each of the eight sections of the picture rule (decision 26), and a note names all 23 signs.
 
 - [ ] **Step 1: Write the skeleton**
 
@@ -1165,15 +1184,24 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
      Then put a pull quote (blockquote.pq), a box (aside.box), a picture or a heading (h3).
      The gate fails a run above 200 words. -->
 
-<!-- THE PICTURE RULE, for Press Start, Now Loading, Time Capsule, Hidden Levels, Cheat Codes
-     and Game Over: no more than about 250 words of text with no picture. The picture is a drawn sign:
+<!-- THE PICTURE RULE, for Press Start, Now Loading, Time Capsule, High Scores, Hidden Levels,
+     Cheat Codes, Game Over and Yob's Save Point: no more than about 250 words of text with no
+     picture. On a phone, that is no more than about one and a half screens. The picture is a drawn sign:
        <figure class="spot sign-NAME" aria-hidden="true"></figure>
      Each Now Loading item, each Hidden Levels entry and each Game Over trend has one sign,
      and one more before a paragraph when its text is above 250 words.
      Press Start, Cheat Codes and each interview have one about every 250 words, before a paragraph.
+     Press Start has one more beside its last paragraph, when the text below the last sign is above
+     about 150 words: the sign-off and the tiles below the letter show no picture.
+     High Scores: the first note below the chart has one sign. After it, a note has one when
+     the notes since the last sign are above 250 words.
+     Yob's Save Point: a reply of Yob above about 150 words has one sign near its middle, and a
+     reply above about 300 words has two. A reply is a narrow column, so its text is long on a
+     phone. A notice above 250 words has one. A letter has no sign.
      Take the sign that fits the subject. Do not use one sign two times in one section
      (in Time Capsule: not two times in one interview).
-     The gate fails a run above 350 words with no picture.
+     The gate fails a run above 350 words with no picture. For the gate, a reply of Yob starts
+     with a picture (Yob's face), and the text of the chart is not counted.
      Signs: sign-star, sign-gear, sign-hammer, sign-bolt, sign-key, sign-pad, sign-screen,
      sign-play, sign-camera, sign-eye, sign-robot, sign-chat, sign-mail, sign-heart, sign-cash,
      sign-chart, sign-clock, sign-warning, sign-skull, sign-book, sign-column, sign-flask, sign-note. -->
@@ -1317,7 +1345,7 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
   <!-- One note for each movement that needs a reason. -->
   <div class="notes">
     <h3>NOTABLE MOVEMENTS</h3>
-    <article class="note"><h4>CHANNEL — NEW AT #NN (SCORE)</h4><p>THE REASON, IN A SHORT PARAGRAPH.</p></article>
+    <article class="note"><figure class="spot sign-star" aria-hidden="true"></figure><h4>CHANNEL — NEW AT #NN (SCORE)</h4><p>THE REASON, IN A SHORT PARAGRAPH.</p></article>
   </div>
 </section>
 
@@ -1407,11 +1435,15 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
         <div class="paper"><p>"THE LETTER."</p></div>
         <div class="reply">
           <p class="punch">THE FIRST ONE TO THREE SENTENCES OF YOB'S REPLY.</p>
+          <p>THE NEXT PART OF THE REPLY.</p>
+          <!-- The drawn sign of a reply above about 150 words, near its middle. Delete it in a short reply. -->
+          <figure class="spot sign-mail" aria-hidden="true"></figure>
           <p>THE REST OF THE REPLY. <span class="yob-sign">— Yob</span></p>
           <p class="stars"><span class="s5">★★★<i>★★</i></span><span class="tagl">THE VERDICT TAG</span></p>
         </div>
       </article>
-      <!-- Optional: one notice from Yob, such as the state of the inbox. Delete it if there is none. -->
+      <!-- Optional: one notice from Yob, such as the state of the inbox. Delete it if there is none.
+           A notice above 250 words has one drawn sign, before a paragraph. -->
       <div class="notice"><h3>THE TITLE OF THE NOTICE</h3><p>THE TEXT OF THE NOTICE.</p></div>
     </div>
     <!-- The coupon. Keep the address and both links. -->
@@ -2085,6 +2117,14 @@ test('with an odd number of cards, the last card is as wide as the page', () => 
   // The title bar of a trend goes across both columns, and the sign stands on the top edge.
   assert.match(wide, /\.trend:last-child:nth-child\(odd\) h3 \{ column-span: all; padding-right: 96px; \}/);
   assert.match(wide, /\.trend:last-child:nth-child\(odd\) \.spot \{ float: none; position: absolute; right: 12px; top: -20px; width: 64px; margin: 0; \}/);
+  // A browser drops the bottom margin of the last card of a column. So the gap above the wide card is its own margin.
+  assert.match(wide, /\.level:nth-last-child\(2\):nth-child\(even\), \.trend:nth-last-child\(2\):nth-child\(even\) \{ margin-bottom: 0; \}/);
+  assert.match(wide, /\.level:nth-last-child\(2\):nth-child\(even\) \+ \.level, \.trend:nth-last-child\(2\):nth-child\(even\) \+ \.trend \{ margin-top: 32px; \}/);
+});
+
+test('a pull quote starts below a drawn sign', () => {
+  // The sign floats at the right. A quote that starts beside it gets narrow, and its box covers the foot of the sign.
+  assert.match(css, /\n\.pq \{ clear: right; /);
 });
 
 test('a wide Now Loading item sets its text in columns', () => {
@@ -2105,6 +2145,15 @@ test('the drawn sign of a text section is a small picture that the text flows ro
   assert.match(css, /\.item \.spot \{[^}]*position: absolute; right: 12px; top: -20px; width: 64px;/);
   assert.match(css, /\.item \.tag \{ max-width: calc\(100% - 120px\); \}/);
   assert.match(css, /\n  \.spot \{ width: 76px; \}/, 'the phone rule');
+});
+
+test('a sign in a narrow box is small, and the box holds it', () => {
+  // A note below the chart, a reply of Yob and a notice are narrow: the text keeps room beside the sign.
+  assert.match(css, /\.note \.spot, \.reply \.spot, \.notice \.spot \{ width: 72px; margin: 2px 2px 10px 14px; \}/);
+  // The sign floats. A box that is a block of its own grows to hold it, so the sign does not hang out below.
+  assert.match(css, /\.note, \.reply, \.notice \{ display: flow-root; \}/);
+  const phone = css.slice(css.indexOf('@media (max-width: 720px) {'));
+  assert.match(phone, /\.item \.spot, \.note \.spot, \.reply \.spot, \.notice \.spot \{ width: 60px; \}/);
 });
 
 test('each sign has its drawing, and the skeleton names each sign', () => {
@@ -2430,7 +2479,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .cols h3 { font-size: 21px; line-height: 1.1; text-transform: uppercase; margin: 6px 0 10px; break-after: avoid; }
 .lead { font-weight: 500; font-size: 1.08em; }
 .lead::first-letter { font-family: 'Archivo Black', Impact, 'Arial Black', sans-serif; float: left; font-size: 3.6em; line-height: .8; padding: 6px 8px 0 0; color: var(--red); text-shadow: 3px 3px 0 var(--shadow); }
-.pq { margin: 12px 6px 24px 0; column-span: all; break-inside: avoid; background: var(--pink); color: var(--on-color); font-size: clamp(17px, 2.1vw, 23px); line-height: 1.2; padding: 18px 22px; transform: rotate(-1deg); box-shadow: 7px 7px 0 var(--shadow); border: 3px solid var(--ink); }
+.pq { clear: right; margin: 12px 6px 24px 0; column-span: all; break-inside: avoid; background: var(--pink); color: var(--on-color); font-size: clamp(17px, 2.1vw, 23px); line-height: 1.2; padding: 18px 22px; transform: rotate(-1deg); box-shadow: 7px 7px 0 var(--shadow); border: 3px solid var(--ink); }
 .pq.blue { background: var(--blue); } .pq.yellow { background: var(--yellow); } .pq.green { background: var(--green); }
 .pq cite { display: block; margin-top: 8px; font: italic 700 15px 'CW Long Marks', 'Jost', Futura, system-ui, sans-serif; }
 .go { display: inline-block; text-decoration: none; background: var(--yellow); color: var(--on-color) !important; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; padding: 11px 16px; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow); margin: 6px 0 4px; }
@@ -2644,12 +2693,19 @@ html.tabs-on .sec + .sec::before { display: none; }
 /* In a Now Loading item the sign stands on the top edge, and the tag keeps clear of it. */
 .item .spot { float: none; position: absolute; right: 12px; top: -20px; width: 64px; margin: 0; }
 .item .tag { max-width: calc(100% - 120px); }
+/* In a narrow box the sign is small: a note below the chart, a reply of Yob, a notice. The box holds its sign. */
+.note, .reply, .notice { display: flow-root; }
+.note .spot, .reply .spot, .notice .spot { width: 72px; margin: 2px 2px 10px 14px; }
 /* An odd number of cards: the last card is as wide as the page, and its text is in two columns.
    So no column ends with a hole as high as one card. */
 @media (min-width: 721px) {
   .level:last-child:nth-child(odd), .trend:last-child:nth-child(odd) { column-span: all; columns: 2; column-gap: 30px; }
   .trend:last-child:nth-child(odd) h3 { column-span: all; padding-right: 96px; }
   .trend:last-child:nth-child(odd) .spot { float: none; position: absolute; right: 12px; top: -20px; width: 64px; margin: 0; }
+  /* The gap above the wide card is its own margin. A browser drops the bottom margin of the last card of a column,
+     so the wide card touched the card above it when the left column was the long one. */
+  .level:nth-last-child(2):nth-child(even), .trend:nth-last-child(2):nth-child(even) { margin-bottom: 0; }
+  .level:nth-last-child(2):nth-child(even) + .level, .trend:nth-last-child(2):nth-child(even) + .trend { margin-top: 32px; }
 }
 
 /* ---------- 13. Yob's Save Point ---------- */
@@ -2761,7 +2817,7 @@ html.tabs-on .sec + .sec::before { display: none; }
   .top50-table tr { grid-template-columns: 46px minmax(0, 1fr) 48px 40px; column-gap: 8px; }
   .top50-table .rank { font-size: 22px; }
   .level, .trend { margin-right: 4px; }
-  .spot { width: 76px; } .cols .spot { width: 88px; } .item .spot { width: 60px; }
+  .spot { width: 76px; } .cols .spot { width: 88px; } .item .spot, .note .spot, .reply .spot, .notice .spot { width: 60px; }
   .tc-head { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; } .portrait { width: 96px; }
   .tc-name { -webkit-text-stroke-width: 1.5px; text-shadow: 3px 3px 0 var(--shadow); }
   .reply { margin-left: 62px; }
@@ -2792,7 +2848,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 - [ ] **Step 4: Run the test to see it pass**
 
 Run: `node --test test/look89-css.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 23`, `pass 23`, `fail 0`.
+Expected: `tests 25`, `pass 25`, `fail 0`.
 
 - [ ] **Step 5: Commit**
 
@@ -3485,7 +3541,7 @@ Expected: no `FAIL` line. `git status` prints nothing: `_look89.css` and `_look8
 - [ ] **Step 8: Run all tests**
 
 Run: `node --test 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 212`, `pass 212`, `fail 0`.
+Expected: `tests 214`, `pass 214`, `fail 0`.
 
 - [ ] **Step 9: Commit**
 
@@ -3643,7 +3699,7 @@ git commit -m "feat(look89): the page copy of a painted cover; three optional fi
   - `ctx` is `{ exists(path): boolean }`, with `path` from the repo root, such as `public/issues/023/cards/x.png`.
 - Produces: `npm run verify` has a section "New look"; its fence check skips a new-look issue (L2 covers it); its cover check wants `public/covers/NNN-page.jpg` for a new-look issue with a `hero`. `npm run ship:issue` has the step `inject:look` after `inject:shell`.
 
-The ten checks are the table of design 7.6. L10 is the picture rule (decision 22): it reads the six sections of `PICTURE_SECTIONS` and fails a picture run above `PICTURE_MAX` words. L2 also fails when a mark of the old look is in a new-look file (`_shell.css`, `cw-mode-v6`, and the four fences that are skipped).
+The ten checks are the table of design 7.6. L10 is the picture rule (decisions 22 and 26): it reads the eight sections of `PICTURE_SECTIONS` and fails a picture run above `PICTURE_MAX` words. L2 also fails when a mark of the old look is in a new-look file (`_shell.css`, `cw-mode-v6`, and the four fences that are skipped).
 
 - [ ] **Step 1: Write the two failing tests**
 
@@ -3764,7 +3820,7 @@ test('L10 passes when a drawn sign stands in the same text', () => {
   assert.deepEqual(checkL10(good.replace(ITEM_TEXT, quoted(120) + quoted(120) + sign + quoted(120))), []);
 });
 
-test('L10 is for the six text sections: an interview is long text too, a review has its card', () => {
+test('L10 is for the eight text sections: an interview is long text too, a review has its card', () => {
   const sign = '<figure class="spot sign-clock" aria-hidden="true"></figure>';
   const question = '<p><span class="who">C+W</span>THE QUESTION.</p>';
   const answer = '<p><span class="who s">NAME</span>THE ANSWER.</p>';
@@ -3774,19 +3830,50 @@ test('L10 is for the six text sections: an interview is long text too, a review 
   assert.notEqual(long, good);
   assert.deepEqual(checkL10(long), []);
   fails(checkL10(long.replace(sign, '')), /^L10: time-capsule: \d{3} words with no picture \(limit 350\)/);
-  // A letter has Yob beside it, and a review has its card: those sections have no word limit here.
-  const letter = good.replace('<p>"THE LETTER."</p>', quoted(120) + quoted(120) + quoted(120));
-  assert.notEqual(letter, good);
-  assert.deepEqual(checkL10(letter), []);
-  assert.deepEqual(PICTURE_SECTIONS.filter((id) => ['player-profiles', 'boss-fight', 'high-scores', 'save-point', 'retro-ads'].includes(id)), []);
+  // A review and a fight have their cards, and an ad has its price star: those sections have no word limit here.
+  assert.deepEqual(PICTURE_SECTIONS.filter((id) => ['player-profiles', 'boss-fight', 'retro-ads'].includes(id)), []);
 });
 
-test('the skeleton shows a drawn sign in each of the six text sections', () => {
+test('L10 in High Scores: the notes below the chart need a sign, and the text of the chart is not counted', () => {
+  const sign = '<figure class="spot sign-star" aria-hidden="true"></figure>';
+  const reason = '<p>THE REASON, IN A SHORT PARAGRAPH.</p>';
+  assert.ok(sectionHtml(good, 'high-scores').includes(sign), 'the skeleton has a sign in its first note');
+  // The chart of the fixture has more than 350 words in its rows when each row is long: that is no fault.
+  const chart = good.replace(/<td class="genre">[^<]*<\/td>/g, `<td class="genre">${words(60)}</td>`);
+  assert.notEqual(chart, good);
+  assert.deepEqual(checkL10(chart), []);
+  // 240 words in the note, below its sign: no fault. 480 words with no sign: a fault.
+  const long = good.replace(reason, quoted(120) + quoted(120));
+  assert.notEqual(long, good);
+  assert.deepEqual(checkL10(long), []);
+  const longer = good.replace(sign, '').replace(reason, quoted(120) + quoted(120) + quoted(120) + quoted(120));
+  fails(checkL10(longer), /^L10: high-scores: \d{3} words with no picture \(limit 350\)/);
+});
+
+test('L10 in Yob\'s Save Point: a reply starts with Yob\'s face, and a long reply needs a sign', () => {
+  const sign = '<figure class="spot sign-mail" aria-hidden="true"></figure>';
+  const letter = '<p>"THE LETTER."</p>';
+  const next = '<p>THE NEXT PART OF THE REPLY.</p>';
+  const rest = '<p>THE REST OF THE REPLY. <span class="yob-sign">— Yob</span></p>';
+  assert.ok(sectionHtml(good, 'save-point').includes(sign), 'the skeleton has a sign in its reply');
+  // 240 words in the letter and 240 words in the first part of the reply: Yob's face stands between them.
+  const two = good.replace(letter, quoted(120) + quoted(120)).replace(next, quoted(120) + quoted(120));
+  assert.notEqual(two, good);
+  assert.deepEqual(checkL10(two), []);
+  // 240 words above the sign of the reply and 240 words below it: two runs. With no sign: one run.
+  const long = good.replace(next, quoted(120) + quoted(120)).replace(rest, quoted(120) + quoted(120));
+  assert.deepEqual(checkL10(long), []);
+  fails(checkL10(long.replace(sign, '')), /^L10: save-point: \d{3} words with no picture \(limit 350\)/);
+  // A letter of 360 words has no picture in it.
+  fails(checkL10(good.replace(letter, quoted(120) + quoted(120) + quoted(120))), /^L10: save-point: 3\d\d words with no picture/);
+});
+
+test('the skeleton shows a drawn sign in each of the eight text sections', () => {
   const skeleton = openIssue();
   for (const id of PICTURE_SECTIONS) {
     assert.ok(sectionHtml(skeleton, id).includes('<figure class="spot sign-'), id);
   }
-  assert.equal(PICTURE_SECTIONS.length, 6);
+  assert.equal(PICTURE_SECTIONS.length, 8);
 });
 
 test('the skeleton that the writer copies passes the checks that need no tool', () => {
@@ -4063,7 +4150,7 @@ export function lookProblems(issue, html, ctx) {
 - [ ] **Step 4: Run the tests to see them pass**
 
 Run: `node --test test/look89-checks.test.mjs test/look89-pipeline.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 22`, `pass 22`, `fail 0`.
+Expected: `tests 24`, `pass 24`, `fail 0`.
 
 - [ ] **Step 5: Put the checks into the gate**
 
@@ -4266,7 +4353,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { checkLook89 } from '../scripts/lib/look89-checks.mjs';
 import { SECTIONS, SIGNS, PICTURE_SECTIONS, sectionHtml } from '../scripts/lib/look89.mjs';
-import { textRuns, pictureRuns } from '../scripts/lib/look89-text.mjs';
+import { textRuns, pictureRuns, wordCount } from '../scripts/lib/look89-text.mjs';
 
 const sample = readFileSync('public/look89/sample/index.html', 'utf8');
 const issue021 = readFileSync('public/issues/021/index.html', 'utf8');
@@ -4336,6 +4423,23 @@ test('the sample page follows the picture rule: a drawn sign in each item, entry
     assert.equal(cards.length, count, id);
     // One sign opens each card. A card above 250 words has one more.
     for (const card of cards) assert.ok(/^(?:\s*<(?:span|p) class="(?:num|tag|badge)">[^<]*<\/(?:span|p)>)*\s*<figure class="spot sign-/.test(card), `${id}: a sign opens each ${kind}`);
+  }
+  // Press Start ends with the sign-off and the tiles, which show no picture: the letter has a sign near its end.
+  const letter = sectionHtml(sample, 'press-start').split('<p class="sign">')[0];
+  const tail = letter.slice(letter.lastIndexOf('<figure class="spot sign-')).replace(/<blockquote[\s\S]*?<\/blockquote>/g, ' ').replace(/<[^>]+>/g, ' ');
+  assert.ok(wordCount(tail) <= 150, `press-start: ${wordCount(tail)} words below the last sign`);
+  // High Scores: the first note below the chart has a sign. Yob's Save Point: a long reply has one, a letter has none.
+  const notes = [...sectionHtml(sample, 'high-scores').matchAll(/<article class="note">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+  assert.ok(notes.length >= 2 && /^\s*<figure class="spot sign-/.test(notes[0]), 'high-scores: a sign opens the first note');
+  const mail = sectionHtml(sample, 'save-point');
+  for (const paper of [...mail.matchAll(/<div class="paper">([\s\S]*?)<\/div>/g)].map((m) => m[1])) {
+    assert.ok(!paper.includes('class="spot'), 'save-point: a letter has no sign');
+  }
+  for (const reply of mail.split('<div class="reply">').slice(1).map((part) => part.split('<p class="stars">')[0].split('</article>')[0])) {
+    const n = wordCount(reply.replace(/<blockquote[\s\S]*?<\/blockquote>/g, ' ').replace(/<[^>]+>/g, ' '));
+    const signs = (reply.match(/<figure class="spot sign-/g) ?? []).length;
+    if (n > 200) assert.ok(signs >= 1, `save-point: a reply of ${n} words has no sign`);
+    if (n <= 120) assert.equal(signs, 0, `save-point: a reply of ${n} words has a sign`);
   }
   for (const id of PICTURE_SECTIONS) {
     const sec = sectionHtml(sample, id);
@@ -4435,11 +4539,16 @@ const SMALLEST = 25; // words: the smallest part of a paragraph that this script
 const INTRO = 90; // an intro above this many words is cut: about INTRO_KEEPS words stay
 const INTRO_KEEPS = 45;
 const PICTURE_STEP = 250; // words in a row before this script adds a drawn sign to a long text
+const REPLY_STEP = 150; // the same for a reply of Yob: it is a narrow column, so its text is long on a phone
+const CLOSING = 150; // words below the last sign of Press Start before its last paragraph gets a sign
 // The drawn signs, in page order. Now Loading, Hidden Levels and Game Over: one for each item, entry and trend,
 // and one more in an entry above PICTURE_STEP words. Press Start, Cheat Codes and each interview: one for each
 // PICTURE_STEP words. Time Capsule has one line for each interview: no sign two times in one interview.
+// Press Start: one more beside the last paragraph when the text below the last sign is above CLOSING words.
+// High Scores: the first note below the chart, and then one for each PICTURE_STEP words of the notes.
+// Yob's Save Point: one near the middle of a reply above REPLY_STEP words, and one in a long notice.
 const SIGNS_OF = {
-  'press-start': ['hammer', 'book'],
+  'press-start': ['hammer', 'book', 'camera'],
   'now-loading': ['chart', 'warning', 'clock', 'cash', 'robot', 'mail'],
   'time-capsule': [
     'heart', 'book', 'star', 'warning', 'cash', 'hammer',
@@ -4448,9 +4557,11 @@ const SIGNS_OF = {
     'play', 'clock', 'camera', 'chart', 'heart',
     'hammer', 'camera', 'flask', 'chat', 'clock', 'star',
   ],
+  'high-scores': ['star', 'clock'],
   'hidden-levels': ['gear', 'clock', 'screen', 'hammer', 'chat', 'bolt'],
   'cheat-codes': ['eye', 'cash', 'camera', 'chart', 'robot', 'key'],
   'game-over': ['bolt', 'clock', 'camera', 'hammer', 'skull'],
+  'save-point': ['mail', 'gear', 'star', 'column', 'heart', 'hammer', 'eye', 'chat'],
 };
 // The number box and the "On the screen" box. Each text is a text of issue #021 (the script checks it).
 const NUMBER = { n: '8,000', what: 'qualified public watch hours in the trailing year' };
@@ -4605,9 +4716,9 @@ function quoteFrom(next, after = '', before = '') {
  * `blocks` are { inner, open } for a paragraph (`open` is its start tag, and
  * `label` is html that only its first piece gets), or { html } for a break.
  * With `signs` (a section id), a drawn sign goes before the paragraph that
- * would take the text above PICTURE_STEP words with no picture.
+ * would take the text above `step` words with no picture.
  */
-function flow(blocks, quoteClass, signs = null) {
+function flow(blocks, quoteClass, signs = null, step = PICTURE_STEP) {
   const out = [];
   let run = 0;
   let noPicture = 0; // the words of this flow since its last picture
@@ -4620,7 +4731,7 @@ function flow(blocks, quoteClass, signs = null) {
     let rest = b.inner;
     let first = true;
     const put = (piece) => {
-      if (signs && noPicture > 0 && noPicture + words(piece) > PICTURE_STEP) { out.push(spot(signs)); noPicture = 0; }
+      if (signs && noPicture > 0 && noPicture + words(piece) > step) { out.push(spot(signs)); noPicture = 0; }
       out.push(`${first ? (b.open ?? '<p>') : '<p>'}${first ? (b.label ?? '') : ''}${piece}</p>`);
       first = false;
       run += words(piece);
@@ -4646,6 +4757,19 @@ function flow(blocks, quoteClass, signs = null) {
     }
   });
   return out;
+}
+
+/**
+ * Press Start ends with the sign-off and the tiles, and they show no picture.
+ * So the last paragraph of the letter gets a drawn sign when the text below
+ * the last sign is above CLOSING words.
+ */
+function closingSign(parts, id) {
+  const last = parts.findLastIndex((p) => p.startsWith('<p'));
+  const sign = parts.findLastIndex((p) => p.startsWith('<figure class="spot'));
+  const below = parts.slice(sign + 1).filter((p) => p.startsWith('<p')).reduce((n, p) => n + words(p), 0);
+  if (last < 0 || sign > last || below <= CLOSING) return parts;
+  return [...parts.slice(0, last), spot(id), ...parts.slice(last)];
 }
 
 /** A long intro as [its first sentences, the rest]. A short intro as [the intro, '']. */
@@ -4702,7 +4826,7 @@ const mustBePrinted = (words021) => {
   const letter = kids.filter((c) => c !== sign && !text(c.inner).includes('PRESS START'));
   const html = letter.map((c) => (c.classes.includes('pull-quote') ? `<div class="pull-quote">${c.inner}</div>` : `<p>${c.inner}</p>`)).join('\n');
   body['press-start'] = [
-    '<div class="split">', '<div class="cols">', ...prose(html, 'pq yellow', { lead: true, signs: 'press-start' }), '</div>',
+    '<div class="split">', '<div class="cols">', ...closingSign(prose(html, 'pq yellow', { lead: true, signs: 'press-start' }), 'press-start'), '</div>',
     MARKS.cover[0], MARKS.cover[1], // the tool empties this block (issue #021 has no cover); the stand-in goes in after the tool
     '</div>',
     `<p class="sign">${sign.inner}</p>`,
@@ -4775,6 +4899,7 @@ const mustBePrinted = (words021) => {
   const sec = oldSection('high-scores');
   intro['high-scores'] = introOf(sec);
   const notes = children(one(sec, 'div', 'prose'));
+  let noPicture = Infinity; // the words of the notes since the last drawn sign: the first note has one
   body['high-scores'] = [
     /<table class="top50-table">[\s\S]*?<\/table>/.exec(sec)[0],
     '<p class="after"><a class="go" href="/top50/"><span>See the live Top 50</span><small>ctrl-watch.xyz/top50/</small></a></p>',
@@ -4782,7 +4907,10 @@ const mustBePrinted = (words021) => {
     `<h3>${notes.find((c) => c.tag === 'h4').inner}</h3>`,
     ...notes.filter((c) => c.tag === 'p').flatMap((c) => {
       const head = /^<strong>([\s\S]*?)<\/strong>\s*/.exec(c.inner);
-      return ['<article class="note">', `<h4>${head[1]}</h4>`, ...flow([{ inner: c.inner.slice(head[0].length) }], 'pq blue'), '</article>'];
+      const rest = c.inner.slice(head[0].length);
+      const sign = noPicture + words(rest) > PICTURE_STEP;
+      noPicture = sign ? words(rest) : noPicture + words(rest);
+      return ['<article class="note">', ...(sign ? [spot('high-scores')] : []), `<h4>${head[1]}</h4>`, ...flow([{ inner: rest }], 'pq blue'), '</article>'];
     }),
     '</div>',
   ];
@@ -4835,7 +4963,7 @@ const mustBePrinted = (words021) => {
   const sec = oldSection('save-point');
   const [short, rest] = splitIntro(one(sec, 'div', 'yob-text').replace(/<span style="[^"]*">([\s\S]*?)<\/span>/g, '$1'));
   intro['save-point'] = short;
-  const yobOpens = rest ? ['<article class="letter">', '<div class="reply">', ...flow([{ inner: rest }], 'pq'), '</div>', '</article>'] : [];
+  const yobOpens = rest ? ['<article class="letter">', '<div class="reply">', ...flow([{ inner: rest }], 'pq', 'save-point', REPLY_STEP), '</div>', '</article>'] : [];
   const letters = elements(sec, 'div', 'letter').flatMap((letter) => {
     const reply = one(letter.inner, 'div', 'yob-reply').replace(/<span style="[^"]*">([\s\S]*?)<\/span>/g, '$1');
     // The big lines: the first sentences of the reply, up to three, until there are 12 words.
@@ -4851,7 +4979,7 @@ const mustBePrinted = (words021) => {
       '<div class="paper">', ...flow([{ inner: one(letter.inner, 'div', 'letter-body') }], 'pq'), '</div>',
       '<div class="reply">',
       `<p class="punch">${reply.slice(0, cut).trim()}</p>`,
-      ...flow([{ inner: reply.slice(cut).trim() }], 'pq'),
+      ...flow([{ inner: reply.slice(cut).trim() }], 'pq', 'save-point', REPLY_STEP),
       `<p class="stars"><span class="s5">${'★'.repeat(full)}<i>${'★'.repeat(empty)}</i></span><span class="tagl">${one(letter.inner, 'span', 'verdict-tag')}</span></p>`,
       '</div>',
       '</article>',
@@ -4861,7 +4989,7 @@ const mustBePrinted = (words021) => {
   const announceParas = children(announce).filter((c) => c.tag === 'p').map((c) => `<p>${noStyle(c.inner)}</p>`).join('\n');
   body['save-point'] = [
     '<div class="letters">', '<div class="mail">', ...yobOpens, ...letters,
-    '<div class="notice">', `<h3>${text(/<h4>([\s\S]*?)<\/h4>/.exec(announce)[1]).replace(/▌/g, '').trim()}</h3>`, ...prose(announceParas, 'pq'), '</div>',
+    '<div class="notice">', `<h3>${text(/<h4>([\s\S]*?)<\/h4>/.exec(announce)[1]).replace(/▌/g, '').trim()}</h3>`, ...prose(announceParas, 'pq', { signs: 'save-point' }), '</div>',
     '</div>',
     '<aside class="coupon">', '<h3>Write to Yob</h3>', '<p>Letters go to the address below.</p>',
     '<a class="addr" href="mailto:yob@ctrl-watch.xyz">yob@ctrl-watch.xyz</a>',
@@ -5029,11 +5157,17 @@ try {
   if (opt.full) {
     const m = await send('Page.getLayoutMetrics');
     const s = m.result.cssContentSize;
-    clip = { x: 0, y: 0, width: s.width, height: Math.min(s.height, Number(opt.max ?? 6000)), scale: 1 };
+    // --y=N starts the picture N css px below the top of the page. Past the end of the page: no picture, exit code 3.
+    const y = Number(opt.y ?? 0);
+    const h = Math.min(s.height - y, Number(opt.max ?? 6000));
+    if (h <= 0) process.exitCode = 3;
+    else clip = { x: 0, y, width: s.width, height: h, scale: 1 };
   }
-  const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !!opt.full, ...(clip ? { clip } : {}) });
-  writeFileSync(out, Buffer.from(shot.result.data, 'base64'));
-  console.log('wrote', out);
+  if (process.exitCode !== 3) {
+    const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !!opt.full, ...(clip ? { clip } : {}) });
+    writeFileSync(out, Buffer.from(shot.result.data, 'base64'));
+    console.log('wrote', out);
+  }
   ws.close();
 } finally {
   chrome.kill('SIGKILL');
@@ -5142,8 +5276,8 @@ Run: `node --test 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)" && npm run ve
 Expected:
 
 ```
-ℹ tests 242
-ℹ pass 242
+ℹ tests 246
+ℹ pass 246
 ℹ fail 0
 ✔ verify-pipeline: all checks passed.
 <time> [build] Complete!
@@ -5179,14 +5313,16 @@ For each of the seven points give: matches, partly, or does not match, with the 
 
 Expected: "matches" on all seven points. For a point that is "partly" or "does not match": if the cause is style, repair `_look89.css` as in Task 11 Step 7 and ask again. If the cause is the design itself, do not change the design; write the point down for the owner.
 
-**The result in the first build (2026-12-24).** The Art Director looked four times.
+**The result in the first build (2026-12-24 and 2026-12-25).** The Art Director looked five times.
 
 - Rounds 1 to 3: "matches" on Paper, First view, Section identity, People and Readers; "partly" on Pictures and Short text. The faults of these rounds are repaired in this plan (see "How this plan was made"). Two points went to the owner: the design had no picture part for a long text section, and letters and ads sat in one column.
 - The owner answered both (decisions 22 to 24, and the exception in the brief).
 - Round 4: six points match. "Short text" matches. "Pictures" is "partly": the signs repaired five text sections on a desktop, but an interview had three screens with no picture, and a phone screen is too small for one sign about every 250 words.
-- The faults of round 4 are repaired too (see "Repairs after the Art Director's fourth score"). The Art Director did not score the page after these last repairs. The measurement stands in their place: about 1.2 desktop screens and about 1.5 phone screens with no picture, at most, in the six sections of the rule.
+- The faults of round 4 are repaired too (see "Repairs after the Art Director's fourth score"). One point went to the owner: how strict "every screen" is on a phone. The owner's answer: no more than about one and a half screens (D-050). A measurement of all eleven sections then found High Scores and Yob's Save Point above that limit; both got drawn signs (decision 26).
+- Round 5, on full-length phone pictures: six points match. "Pictures" is "partly": on a phone the rule is met if the ranking chart counts as a picture; on a desktop the end of Press Start had 1.2 screens with no picture. The Art Director named three faults and said that with those repaired, and with the chart counted, it would score "matches".
+- The three faults are repaired (decision 27). The Art Director did not score the page after these last repairs. The measurement stands in their place: at most 1.08 desktop screens and 1.55 phone screens with no picture.
 
-One point goes to the owner in Step 4: how strict "every screen" is on a phone. It does not block the pull request: no old issue changes, and the first new-look issue is #023.
+One point goes to the owner: does the ranking chart count as a picture (Q-044)? It does not block the pull request: no old issue changes, and the first new-look issue is #023.
 
 - [ ] **Step 4: Stop and report to the owner**
 
@@ -5219,7 +5355,7 @@ Ask the owner to open it on a real phone, to tap three tabs, and to tap TERMINAL
 
 ## What comes after this plan
 
-- **PR 2 (design 7.8):** its own plan. Notes for it from this build: `SKILL.md` names the picture rule and the 23 signs; an interview needs a quote or a box about every 150 words and a sign about every 250 words; no paragraph above a cut mark is longer than about 150 words; the brief says what counts as a picture.
+- **PR 2 (design 7.8):** its own plan. Notes for it from this build: `SKILL.md` names the picture rule, its eight sections and the 23 signs; an interview needs a quote or a box about every 150 words and a sign about every 250 words; a reply of Yob above about 150 words needs a sign near its middle, and the first note below the chart needs one; no paragraph above a cut mark is longer than about 150 words; the brief says what counts as a picture.
 - **The window of PR 2:** not before the robot opens the PR of #022 on 2027-01-01; merged before 2027-02-01. That plan also reads the robot's cloud prompt and checks which copy of the skills the robot reads (design 13).
 - **Issue #023** is the first new-look issue. Done point 6 of design 10 (its PR passes the gate and the fact-check, and the owner merges it) closes the piece.
 - **After #023 is live:** delete the temporary files of Task 11.

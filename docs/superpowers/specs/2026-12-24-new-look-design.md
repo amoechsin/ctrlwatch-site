@@ -1,7 +1,7 @@
 # CTRL+WATCH New Look — Design, piece 1: the issue page
 
 **Date:** 2026-12-24
-**Status:** Design approved section by section by the owner on 2026-12-24 (the look, then the build list). Sections 7.1 to 7.7 are built on the branch `design/new-look-1989` (plan: `docs/superpowers/plans/2026-12-24-new-look-issue-page.md`). Two answers of the owner came after the build, on 2026-12-24: the drawn signs in the text sections (D-048) and the one column of letters and ads (D-049).
+**Status:** Design approved section by section by the owner on 2026-12-24 (the look, then the build list). Sections 7.1 to 7.7 are built on the branch `design/new-look-1989` (plan: `docs/superpowers/plans/2026-12-24-new-look-issue-page.md`). Three answers of the owner came after the build, on 2026-12-24: the drawn signs in the text sections (D-048), the one column of letters and ads (D-049), and the limit of the picture rule on a phone (D-050).
 **Next step:** the owner opens the sample page on a real phone. Then the plan of PR 2 (section 7.8).
 
 ---
@@ -26,6 +26,7 @@ Today an issue is a dark page with one long text column and 0 pictures. On 2026-
 | 2026-12-24 | The build list of section 7. | this file |
 | 2026-12-24 | After the build: a text section with no card and no table shows small drawn signs, and the gate counts the words with no picture. | D-048; sections 4.3, 6 and 7.6 |
 | 2026-12-24 | After the build: reader letters and parody ads stay in one column on a desktop. The checklist of the brief names this exception. | D-049; section 7.8 |
+| 2026-12-24 | After the build: on a phone, a page shows no more than about one and a half screens with no picture. The checklist of the brief says so. | D-050; sections 6 and 7.6 |
 
 The owner saw these choices in the mockup and accepted them:
 
@@ -102,7 +103,7 @@ Rules:
 | Text columns | Two columns on a desktop, one on a phone. Text blocks never tilt. Labels and boxes tilt at most 3 degrees. |
 | Pull quote | A tilted colour block with a hard shadow, across both columns. |
 | Boxes | A number box, an "On the screen" box, a facts list. Each one breaks a run of text. |
-| Drawn sign | A small yellow block with a black drawn sign and a hard shadow in the colour of the section, tilted. 23 signs: a gear, a hammer, a clock, a camera and others. One in each Now Loading item, each Hidden Levels entry and each Game Over trend; one about every 250 words in Press Start, in Cheat Codes and in each interview, where the text flows round it. |
+| Drawn sign | A small yellow block with a black drawn sign and a hard shadow in the colour of the section, tilted. 23 signs: a gear, a hammer, a clock, a camera and others. One in each Now Loading item, each Hidden Levels entry and each Game Over trend; one about every 250 words in Press Start, in Cheat Codes and in each interview, where the text flows round it. A smaller one in the first note below the chart, near the middle of a long reply of Yob, and in a long notice. A pull quote starts below a sign, not beside it. |
 | Review block | Kicker, the channel name in huge red letters with dots, facts, the short text, a pull quote, the score box, the Player Card, Yob's second opinion, a button to the full review. |
 | Score box | A black box: five coloured bars, the overall number in a red star, the verdict as a stamp. |
 | Fight block | Two corners (red and blue) with the Player Cards, a "VS" burst, a round-by-round table, the short text, the winner, a button to the full fight. |
@@ -225,7 +226,7 @@ Length rules for #023 and later. "Same" means the rule of today's skill.
 - **Total:** about 14,000 to 19,000 words (today: 17,000 to 22,000).
 - **Slack in the gate:** the writing rule for a review and a fight is 200 to 300 words. The gate accepts 120 to 320.
 - **The break rule:** in every section, no run of text is longer than about 150 words without a pull quote, a box, a picture or a heading. The gate fails a run above 200 words.
-- **The picture rule (D-048):** in Press Start, Now Loading, Time Capsule, Hidden Levels, Cheat Codes and Game Over, no run of text is longer than about 250 words without a picture. The picture is a drawn sign of 4.3. In an interview the frame at its head is the first picture, and no sign shows a person. The gate fails a run above 350 words. The other five sections have their own pictures: the Player Cards, the chart, Yob, the price bursts. Measured on the sample page: in the six sections the longest stretch with no picture is about 1.2 screens on a desktop (1280×800) and about 1.5 screens on a phone (390×844). How strict point 2 of the brief is on a phone is an open question for the owner.
+- **The picture rule (D-048, D-050):** in Press Start, Now Loading, Time Capsule, High Scores, Hidden Levels, Cheat Codes, Game Over and Yob's Save Point, no run of text is longer than about 250 words without a picture. The picture is a drawn sign of 4.3. In an interview the frame at its head is the first picture, and no sign shows a person. Press Start has one more sign beside its last paragraph when the text below the last sign is above about 150 words: the sign-off and the tiles below the letter show no picture. In High Scores the rule is for the notes below the chart: the first note has a sign. In Yob's Save Point a reply is a narrow column, so its text is long on a phone: a reply above about 150 words has one sign near its middle, and a reply above about 300 words has two. A letter has no sign. The gate fails a run above 350 words. For the gate, a reply of Yob starts with a picture (Yob's face), and the text of the chart is not counted. The other three sections have their own pictures: the Player Cards, the round-by-round bars, the price bursts. On a phone, the owner's limit is about one and a half screens with no picture (D-050); the rule for a desktop is a picture on every screen. Measured on the sample page: the longest stretch with no picture is about 1.1 screens on a desktop (1280×800; Now Loading at 1.08 and Hidden Levels at 1.05) and about 1.5 screens on a phone (390×844; the longest are Player Profiles at 1.55 and Hidden Levels at 1.51). The measure counts the ranking chart as a picture; if the owner agrees is an open question (Q-044). High Scores and Yob's Save Point came into the rule after the owner's answer: the first measure had left them out, and on a phone they showed up to 1.9 screens with no picture.
 - **The file-size rule of today** (140KB or more) goes away. The file has no style code, so its size says nothing.
 
 ### One text, one home
@@ -328,7 +329,7 @@ For an old issue the checks stay as they are. For an issue with `look: '89'`:
 | L7 | `#save-point` has the coupon with `mailto:yob@ctrl-watch.xyz`. | 7 Readers |
 | L8 | Each parody ad has the "PARODY AD" label. Each interview has the fiction warning. | honest labels |
 | L9 | The ranking table parses to 40 rows or more (the check of today). `#high-scores` links to `/top50/`. | — |
-| L10 | In Press Start, Now Loading, Time Capsule, Hidden Levels, Cheat Codes and Game Over: no run of text above 350 words without a picture (6, the picture rule). | 2 Pictures |
+| L10 | In Press Start, Now Loading, Time Capsule, High Scores, Hidden Levels, Cheat Codes, Game Over and Yob's Save Point: no run of text above 350 words without a picture (6, the picture rule). A reply of Yob starts with a picture; the text of the chart is not counted. | 2 Pictures |
 
 The gate cannot see a screen. Whether each screen shows a picture, and whether the page looks like 1989, stays the Art Director's judgment from screenshots.
 
