@@ -67,7 +67,7 @@ function cardNode(c, rank, total) {
               txt(c.categoryLabel, { fontSize: '22px', color: c.accent, letterSpacing: '0.08em' }),
             ], { justifyContent: 'space-between' }),
             // name
-            txt(c.channel.toUpperCase(), { fontSize: '40px', color: '#FFFFFF', marginTop: '14px', marginBottom: '20px' }),
+            txt(c.cardName.toUpperCase(), { fontSize: '40px', color: '#FFFFFF', marginTop: '14px', marginBottom: '20px' }),
             // emblem panel
             row([emblemNode(c.motif)], { justifyContent: 'center', alignItems: 'center', background: '#05050B', border: '4px solid #2A2A3A', padding: '24px', marginBottom: '20px' }),
             // ribbon
@@ -118,7 +118,7 @@ function ogNode(c, rank, total) {
                 style: { display: 'flex', flexDirection: 'column', flex: 1, paddingLeft: '48px', justifyContent: 'center' },
                 children: [
                   txt('CTRL+WATCH · PLAYER PROFILE', { fontSize: '18px', color: '#39FF14', letterSpacing: '0.12em', marginBottom: '16px' }),
-                  txt(c.channel, { fontSize: '52px', color: '#FFFFFF', marginBottom: '8px' }),
+                  txt(c.cardName, { fontSize: '52px', color: '#FFFFFF', marginBottom: '8px' }),
                   txt(`No ${pad3(rank)} / ${pad3(total)} · ${c.categoryLabel}`, { fontSize: '20px', color: '#9090A0', marginBottom: '28px' }),
                   ...AXES.map(([label, key]) => row([
                     txt(label, { width: '150px', fontSize: '18px', color: '#9090A0' }),
