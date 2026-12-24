@@ -118,6 +118,11 @@ const bossFights = defineCollection({
     slugB: z.string().optional(),
     category: z.string(),
     winner: z.enum(['A', 'B']),
+    // New look (#023+): shown in the fight block of the issue. All optional.
+    pullQuote: z.string().optional(),
+    // A short name for each corner, such as "THE FACTORY".
+    nickA: z.string().optional(),
+    nickB: z.string().optional(),
     scoresA: fiveAxis,
     scoresB: fiveAxis,
     description: z.string().max(155),
