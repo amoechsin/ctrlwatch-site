@@ -53,7 +53,7 @@ This plan is **PR 1** of design section 11: sections 7.1 to 7.7. It can merge at
 
 ## How this plan was made
 
-All the code in this plan was written and run in a private copy of the repo at commit `1155c21` before the plan was written. In that copy: `node --test` gave 211 tests, 211 pass (214 after the repairs below); `npm run verify` passed; `npm run build` passed; after all the injectors ran, no file of an old issue changed. The sample page was looked at in headless Chrome at 1280×800 and 390×844, in paper and in dark.
+All the code in this plan was written and run in a private copy of the repo at commit `1155c21` before the plan was written. In that copy: `node --test` gave 211 tests, 211 pass (231 after the three sets of repairs below); `npm run verify` passed; `npm run build` passed; after all the injectors ran, no file of an old issue changed. The sample page was looked at in headless Chrome at 1280×800 and 390×844, in paper and in dark.
 
 Then the plan was replayed in a second fresh copy, task by task, in the order below: each test failed before its code and passed after it, with the counts this plan gives.
 
@@ -62,6 +62,33 @@ Then the plan was replayed in a second fresh copy, task by task, in the order be
 1. A Player Card covered the first line of the facts list. The cause: the rule `.page figure` had more weight than the rule `.card`, so the card lost its margin. Rules for a bare tag are now written with `:where()` (decision 15).
 2. A long name of one word broke in the middle ("WINTERG / ATAN"). The name now carries the length of its longest word, and the style file makes the letters fit (decision 14).
 3. The title of a parody ad ran under the "PARODY AD" label and under its tagline. The cause was the same as in repair 1 (`.ad p` beat `.tagline`), plus too little room above the title on a phone.
+
+**Repairs after the Art Director's first score (2026-12-24).** The Art Director scored the first sample page. Five points matched; "Pictures" and "Short text" were "partly". The faults below were confirmed by a picture or by a measurement in the browser. Each is repaired in the code of this plan, with a test where a test can know:
+
+1. A long word went off a phone screen: "FABRICATION" in a headline, "BUCKMINSTER" in the name above an interview. The page script now writes the length of the longest word on the tag, and the style file makes the letters fit (decision 16).
+2. A link to a section hid the masthead. The page now stays at the top (decision 17). On a phone the tab of the open section was off the screen; the tab bar now scrolls to it.
+3. The letters ā ē ī ō ū were drawn in a wrong shape, because Jost does not have them. A font of the reader's device now draws those letters only (decision 18).
+4. Three colour pairs were below 4.5:1: the small line on the Press Start sticker, the label on a low star, and Yob's label in a review. A test now computes ten colour pairs in both looks.
+5. The gate counted a speaker tag as a break, so an interview of any length passed the break rule. A speaker tag is not a break now (decision 19).
+6. Small style faults: a number circle and the "YOB'S PICK" badge were cut at a column break; a price went out of its burst on a phone; three sticker words touched the edge of their block; the subscribe button showed two arrows on a phone; on a very small phone (320px) the verdict stamp went off the screen.
+7. The sample page had runs of text up to 190 words, long section intros and an empty cover slot. It now follows the 150-word rule and shows each part of the design (decisions 11 and 20).
+
+**Repairs after the Art Director's second score (2026-12-24).** The second score was the same: five points matched; "Pictures" and "Short text" were "partly". It listed more faults. Each fault below was confirmed by a picture, and is repaired in the code of this plan, with a test where a test can know:
+
+1. A tile in "In this issue" had a white label on yellow, green or pink. The cause: a tile took its section colour from the section it links to, and its label colour from Press Start, where it stands. Each colour rule now sets both colours.
+2. A mark and its text had no space between them ("★Jump-Cut", "▲Stand-in"). In CSS a space after an escape ends the escape. Yob's sign-off stood against the last word of a reply.
+3. On a phone a 6px shadow and the full-size dots filled the small letters of a long review name, and the shadow filled an ad title. Below 50px a name now gets a smaller shadow and smaller dots; an ad title gets a 3px shadow on a phone.
+4. The rest of a long intro stood against the first box of its section.
+5. The "On the screen" box and a pull quote showed the same sentence, so it was on the page three times. Some pull quotes stood right above their own sentence. The sample builder now takes a quote from the second good sentence of the text below it, or from the text around it, and uses each quote one time.
+6. The fight had a run of 173 words. The fight fixture now carries the pull quote that issue #021 prints in its Boss Fight section.
+7. The last Now Loading item filled the full row with one column of text. A wide item now sets its text in columns (decision 21). The number box sits in the vertical middle of its row.
+
+These points are not repaired. Each one goes to the owner (Task 12 Step 4):
+
+- **Pictures.** A long text section shows a picture only at its top. The design has no picture part for the inside of such a section.
+- **Letters and ads in one column on a desktop.** That is the layout of the design and of the mockup.
+- **One paragraph of 165 words in a review.** The words come from a content file of #021, written before the rule. The gate limit is 200.
+- **On a phone the burst covers the foot of the last letter of the logo.** With less overlap the burst touches a tab.
 
 So each "Expected" line below is an observed result. If your result is different, stop and find out why. Do not change a test to make it pass.
 
@@ -81,11 +108,17 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 8. **Now Loading wraps:** three items in a row on a desktop when there is no box between them.
 9. **Hidden Levels and Game Over** show their entries as cards in two columns.
 10. **Two optional parts in the skeleton** that issue #021 needs: a heading in the High Scores notes, and one "notice" box from Yob in Save Point.
-11. **The sample page adds its own pull quotes.** Issue #021 was written before the break rule. Where a run of its text is above 190 words, the sample builder puts in a pull quote that repeats a sentence of the same text. No word is new. In a real issue the writer picks the quotes.
+11. **The sample page follows the break rule with the words of issue #021 only.** Issue #021 was written before the rule. Where a run of its text would go above 150 words, the sample builder puts in a pull quote that repeats one whole sentence of the same text. It does not use a sentence that has a stage direction in it, and a quote does not stand right above or right below its own sentence. A section intro above 90 words is cut at the end of a sentence, and the rest opens the section. The builder also adds one number box, one "On the screen" box and five "In this issue" tiles, each made of words that issue #021 prints, and the cover of #018 as a stand-in cover. No word is new. In a real issue the writer picks the quotes and writes the boxes.
 12. **`@astrojs/markdown-remark` is pinned to `6.3.10`,** the version that Astro 5.17.3 uses. When Astro is upgraded, set it to the version `npm ls @astrojs/markdown-remark` shows under `astro`.
 13. **One entry point for the gate:** `lookProblems(issue, html, ctx)`. `npm run verify` calls it for every published issue.
 14. **A review name fits the page.** The review block writes the length of the longest word of the name on the name tag: `<h3 class="name" style="--len:11">`. The style file sets the letter size from it, so a long name of one word gets smaller letters and stays whole. The size is never below 26px.
 15. **A rule for a bare tag inside a block is written with `:where()`**, for example `:where(.ad) p`. Then it has less weight than the class rule of an element, such as `.tagline`. A test reads the skeleton with its blocks filled and fails when a rule such as `.ad p` beats a class rule.
+16. **A headline and the name above an interview fit the page.** The page script writes `--len`, the length of the longest word, on each `.headline` and each `.tc-name`. The style file sets the letter size from it. With no script a long word breaks (`overflow-wrap: anywhere`). The grid column beside a sticker or a portrait is `minmax(0, 1fr)`: a column of plain `1fr` grows as wide as its longest word, and that pushed the text off a phone screen.
+17. **A link to a section leaves the page at the top.** `/issues/NNN/#high-scores` shows the High Scores section with the masthead and the tabs in view (brief point 3, the first view). A tap on a tab brings the tab bar into view. A link to a part inside a section scrolls to that part. On a phone the tab bar scrolls sideways to the tab of the open section, and one more time when the fonts are loaded, because the tabs change width then.
+18. **Letters with a long mark (ā ē ī ō ū) come from a font of the device.** Jost does not have them. The font face `CW Long Marks` names local fonts only, and its `unicode-range` holds those ten letters only. So no other letter changes, and no font file is added.
+19. **A speaker tag is not a break.** The gate counts the questions and the answers of an interview as one run of text. So an interview needs a pull quote or an "On the screen" box about every 150 words. The note in the skeleton says so. The rule for the robot is part of PR 2.
+20. **A pull quote inside an interview stays in its column.** Design 4.3 puts a pull quote across both columns, and an article does that. An interview has a quote about every 150 words; across both columns, those quotes cut the interview into many short pieces of two columns.
+21. **A wide Now Loading item sets its text in columns.** An item has `columns: 300px`: a card of the usual width keeps one column, and the last item of a row, which grows to the full row, gets two or three. Its heading goes across the columns. No markup changes.
 
 ## File map
 
@@ -107,7 +140,7 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 | `public/look89/sample/` | new, temporary | The sample page, its six card copies and its cover |
 | `test/fixtures/look89/` | new, temporary | Copies of the four review files and the fight file of #021, with cut marks |
 | `test/helpers/look89-fixture.mjs`, `test/helpers/look89-repo.mjs` | new | Test data, and a throwaway copy of the tools |
-| `test/look89-*.test.mjs`, `test/cover-page.test.mjs` | new | 90 tests in 12 files |
+| `test/look89-*.test.mjs`, `test/cover-page.test.mjs` | new | 107 tests in 12 files |
 | `scripts/inject-issue-shell.mjs` | changed | A new-look issue gets its own head tags |
 | `scripts/inject-issue-subscribe.mjs`, `scripts/inject-issue-trust.mjs` | changed | The same words, with class names, for a new-look issue |
 | `scripts/inject-issue-top50link.mjs`, `-reviewlinks.mjs`, `-vslinks.mjs`, `-tabhash.mjs` | changed | Skip a new-look issue |
@@ -203,13 +236,20 @@ test('each break of the skeleton ends a run', () => {
     '<h3>Head</h3>', '<aside class="box numbox"><p>8,000 hours</p></aside>',
     '<figure class="card"><img src="x.png" alt="a card"><figcaption>cap</figcaption></figure>',
     '<ul class="facts"><li>one</li></ul>', '<table><tr><td>1</td></tr></table>',
-    '<span class="who">C+W</span>', '<p class="punch">Big bold line.</p>',
+    '<p class="punch">Big bold line.</p>',
     '<p class="from">FROM: A reader</p>', '<a class="go" href="/top50/"><span>Go</span></a>',
   ];
   for (const b of breaks) {
     const runs = textRuns(`<p>${words(50)}</p>${b}<p>${words(60)}</p>`);
     assert.deepEqual(runs.map((r) => r.words), [50, 60], `no break at ${b}`);
   }
+});
+
+test('a speaker tag does not end a run: an interview needs a quote or a box', () => {
+  // Design section 6: a break is a pull quote, a box, a picture or a heading.
+  const html = `<p><span class="who">C+W</span>${words(40)}</p><p><span class="who s">NAME</span>${words(100)}</p>` +
+    `<aside class="box onscreen"><b>ON THE SCREEN</b>${words(20)}</aside><p><span class="who">C+W</span>${words(30)}</p>`;
+  assert.deepEqual(textRuns(html).map((r) => r.words), [142, 31]);
 });
 
 test('an inline element does not end a run', () => {
@@ -323,6 +363,9 @@ Create `scripts/lib/look89-text.mjs`:
  * A run is the body text between two breaks. A break is a pull quote, a box,
  * a picture, a heading or a label: an element whose tag is in BREAK_TAGS or
  * that has a class of BREAK_CLASSES. The text inside a break is not body text.
+ *
+ * The speaker tag of an interview (.who) is not a break: an interview needs a
+ * pull quote or a box as each other section does (design section 6).
  */
 
 const VOID = new Set(['br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'col']);
@@ -334,7 +377,7 @@ export const BREAK_TAGS = new Set([
 
 // Labels of the skeleton that are not one of the tags above.
 export const BREAK_CLASSES = new Set([
-  'who', 'tag', 'num', 'from', 'kicker', 'label', 'par', 'punch', 'stars',
+  'tag', 'num', 'from', 'kicker', 'label', 'par', 'punch', 'stars',
   'stamp', 'go', 'tagline', 'price', 'badge', 'meta', 'handle', 'w1',
 ]);
 
@@ -394,7 +437,7 @@ export const bodyWords = (html) => textRuns(html).reduce((n, r) => n + r.words, 
 - [ ] **Step 4: Run the test to see it pass**
 
 Run: `node --test test/look89-text.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 10`, `pass 10`, `fail 0`.
+Expected: `tests 11`, `pass 11`, `fail 0`.
 
 - [ ] **Step 5: Commit**
 
@@ -1082,7 +1125,10 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
   </header>
   <!-- One article for each interview. The warning is the first thing in it.
        The frame shows a drawn sign of the shelf, not a picture of a person.
-       Signs: sign-gear, sign-book, sign-star, sign-column, sign-flask, sign-note. -->
+       Signs: sign-gear, sign-book, sign-star, sign-column, sign-flask, sign-note.
+       A speaker tag is not a break: the break rule counts the questions and the
+       answers as one run of text. Put an "On the screen" box or a pull quote
+       after each exchange, or in a long answer. -->
   <article class="interview">
     <aside class="warn"><p>⚠ SATIRICAL / FICTIONAL — FULL NAME did not participate in this Q&amp;A.</p></aside>
     <header class="tc-head">
@@ -1743,9 +1789,9 @@ git commit -m "feat(look89): the tool inject:look" -m "Co-Authored-By: Claude Fa
 
 **Interfaces:**
 - Consumes: `SECTIONS` (the test checks a colour rule and a sticker rule for each section); the class names of the skeleton (Task 4) and of the blocks (Task 3). The test also uses `fillIssue`, `subscribeHtml89`, `trustHtml89` and, from the test helper, `ISSUE`, `io`, `openIssue`, to make the page that it checks the weight of the rules on.
-- Produces: `public/issues/_look89.css`. It styles a page only by class name and by section id. The dark look is `html.mode-terminal`. One section shows at a time only under `html.tabs-on`, a class that the script of Task 7 adds; with no script all sections show. Two CSS variables are set in the markup by the block builders and read here: `--v` (a score from 0 to 100, on `.fill` and on `.tk i`) and `--len` (the length of the longest word of a review name, on `h3.name`).
+- Produces: `public/issues/_look89.css`. It styles a page only by class name and by section id. The dark look is `html.mode-terminal`. One section shows at a time only under `html.tabs-on`, a class that the script of Task 7 adds; with no script all sections show. Two CSS variables are set in the markup by the block builders and read here: `--v` (a score from 0 to 100, on `.fill` and on `.tk i`) and `--len` (the length of the longest word of a review name, on `h3.name`). The script of Task 7 sets `--len` on each `.headline` and each `.tc-name` (decision 16).
 
-A test cannot see a look. The test of this task checks what a test can know: the colours of design 4.1, the 11.5px floor, no animation, no soft shadow, a rule for each sticker, the size rule of a review name, and that no rule for a bare tag beats a class rule (decision 15). The look itself is checked on screenshots in Task 11, against the mockup.
+A test cannot see a look. The test of this task checks what a test can know: the colours of design 4.1, the 11.5px floor, no animation, no soft shadow, a rule for each sticker, the size rules of a review name, a headline and an interview name, the font for the long-mark letters, a contrast of 4.5:1 or more for ten colour pairs in both looks, and that no rule for a bare tag beats a class rule (decision 15). The look itself is checked on screenshots in Task 11, against the mockup.
 
 The file is a port of the style block of the mockup, with these changes: the selectors follow the skeleton; `cqw` units are `vw`; the phone rules are `@media (max-width: 720px)`; the burst shapes are four fixed `clip-path` classes; the three stickers of decision 5, the signs of decision 7 and the Yob picture of decision 6 are new.
 
@@ -1833,6 +1879,117 @@ test('the size of a review name follows the length of its longest word', () => {
   // smaller letters and stays whole; it is never smaller than 26px.
   assert.match(css, /\.name \{[^}]*font-size: clamp\(26px, calc\(var\(--fit-w\) \/ \(var\(--len, 8\) \* \.8\)\), var\(--name-max\)\);/);
   assert.equal([...css.matchAll(/--fit-w: /g)].length, 2, 'one page width for a desktop and one for a phone');
+});
+
+test('the name above an interview follows the length of its longest word', () => {
+  // The page script writes --len on the name too. "Buckminster" went off a
+  // phone screen: a grid column of `1fr` is as wide as its longest word.
+  assert.match(css, /\.tc-name \{[^}]*font-size: clamp\(20px, calc\(var\(--tc-w\) \/ \(var\(--len, 8\) \* \.8\)\), clamp\(34px, 6vw, 68px\)\);/);
+  assert.match(css, /\.tc-name \{[^}]*overflow-wrap: anywhere;/);
+  assert.equal([...css.matchAll(/--tc-w: /g)].length, 2, 'one name width for a desktop and one for a phone');
+  const heads = [...css.matchAll(/\.tc-head \{[^}]*grid-template-columns: ([^;]+);/g)].map((m) => m[1]);
+  assert.deepEqual(heads, ['150px minmax(0, 1fr)', '96px minmax(0, 1fr)']);
+});
+
+test('the size of a headline follows the length of its longest word', () => {
+  // The page script writes --len on a headline. A long word gets smaller
+  // letters. With no script the word breaks. No letter leaves the page.
+  assert.match(css, /\.headline \{[^}]*font-size: clamp\(22px, calc\(var\(--head-w\) \/ \(var\(--len, 6\) \* \.8\)\), var\(--head-max\)\);/);
+  assert.match(css, /\.headline \{[^}]*overflow-wrap: anywhere;/);
+  assert.equal([...css.matchAll(/--head-w: /g)].length, 2, 'one headline width for a desktop and one for a phone');
+  // The text column of an opener can get narrower than its longest word.
+  assert.equal([...css.matchAll(/\.opener \{[^}]*grid-template-columns: \d+px minmax\(0, 1fr\);/g)].length, 2);
+});
+
+test('a part that sticks out of a card does not go above the card', () => {
+  // The cards flow in columns. The part of a number or of a badge that is
+  // above its card goes to the foot of the column before.
+  const top = (selector) => Number(new RegExp(`(?:^|\\n)${selector} \\{[^}]*\\btop: (-?[\\d.]+)px`).exec(css)?.[1]);
+  assert.ok(top('\\.trend \\.num') >= -3, 'the number of a trend (the edge of the card is 3px)');
+  assert.ok(top('\\.badge') >= -12, "Yob's pick badge (the colour bar of the card is 12px)");
+});
+
+test('the letters with a long mark do not come from Jost', () => {
+  // Jost draws the mark of ā ē ī ō ū beside the letter. A font of the device draws these ten letters.
+  const face = /@font-face \{([^}]*)\}/.exec(css)?.[1] ?? '';
+  assert.match(face, /font-family: 'CW Long Marks';/);
+  assert.match(face, /unicode-range: U\+0100-0101, U\+0112-0113, U\+012A-012B, U\+014C-014D, U\+016A-016B, U\+02BB-02BF;/);
+  assert.ok(/local\(/.test(face) && !/url\(/.test(face), 'no file loads for these letters');
+  const uses = [...css.matchAll(/[^;{}]*'Jost'[^;}]*/g)].map((m) => m[0].trim());
+  assert.ok(uses.length >= 4, `only ${uses.length} rules name Jost`);
+  for (const use of uses) assert.match(use, /'CW Long Marks', 'Jost'/, use);
+});
+
+test('a tab or a tile takes the label colour of its own section', () => {
+  // A tile inside Press Start links to another section. It took the white
+  // label colour of Press Start on its own yellow, green or pink.
+  const rules = [...css.matchAll(/^#[a-z-]+,[^{]*\[href="#[a-z-]+"\] \{([^}]*)\}/gm)].map((m) => m[1]);
+  assert.equal(rules.length, 6);
+  for (const body of rules) assert.match(body, /--c: var\(--[a-z]+\); --on-c: var\(--[a-z-]+\);/);
+});
+
+test('a mark before a text keeps its space', () => {
+  // In CSS a space after an escape ends the escape: '\25B2 ' is a mark with no space.
+  assert.doesNotMatch(css, /content: '\\[0-9A-Fa-f]{1,6} '/);
+  assert.match(css, /figcaption::before \{ content: '\\25B2' ' ';/);
+  assert.match(css, /\.ad li::before \{ content: '\\2605' ' ';/);
+  assert.match(css, /\.yob-sign \{[^}]*margin-left: \.25em;/);
+});
+
+test('small letters get a small shadow', () => {
+  // A 6px shadow under a 38px name on a phone fills the letters.
+  assert.match(css, /\.name \{[^}]*filter: drop-shadow\(min\(6px, \.1em\) min\(6px, \.1em\) 0 var\(--shadow\)\);/);
+  // The dots of a name get smaller with the letters, below 50px.
+  assert.match(css, /\.name \{[^}]*radial-gradient\(circle, rgba\(0,0,0,\.9\) min\(1\.7px, \.034em\), transparent min\(2\.2px, \.044em\)\) 0 0 \/ min\(10px, \.2em\) min\(10px, \.2em\), var\(--red\);/);
+  assert.match(css, /\n  \.ad h3 \{ -webkit-text-stroke-width: 1\.2px; text-shadow: 3px 3px 0 var\(--on-color\); \}/, 'the phone rule of an ad title');
+});
+
+test('a wide Now Loading item sets its text in columns', () => {
+  // The last item of a row grows to the full row. One column of text across the page is hard to read.
+  assert.match(css, /\.item \{[^}]*columns: 300px;/);
+  assert.match(css, /\.item h3 \{[^}]*column-span: all;/);
+  assert.match(css, /\.news \.numbox \{[^}]*align-self: center;/);
+  assert.match(css, /\.sec > \.cols \{ margin-bottom: 24px; \}/);
+});
+
+test('the subscribe button has one arrow', () => {
+  // The words of the button have an arrow. The arrow that a button adds is off.
+  assert.match(css, /\.subscribe \.go span::after \{ content: none; \}/);
+});
+
+test('a deep link to a section leaves the page at the top', () => {
+  // The browser scrolls to the section that the address names. This margin
+  // stops that scroll at the top of the page, so the masthead stays in view.
+  assert.match(css, /html\.tabs-on \.sec \{ scroll-margin-top: 100000px; \}/);
+});
+
+// ---------- Contrast (design section 4: small text on a colour block is above 4.5:1) ----------
+const lum = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a, b) => {
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+test('small text has a contrast above 4.5:1, on paper and in the dark look', () => {
+  // The colour of the text, then the colour behind it.
+  const PAIRS = [
+    ['on-red', 'red'], ['on-color', 'blue'], ['on-color', 'pink'], ['on-color', 'yellow'], ['on-color', 'green'],
+    ['on-block', 'block'], ['yellow', 'block'], ['ink', 'panel'], ['ink', 'paper'], ['muted', 'paper'],
+  ];
+  for (const [look, text] of [['paper', block(':root')], ['dark', block('html.mode-terminal')]]) {
+    for (const [fg, bg] of PAIRS) {
+      const r = ratio(token(text, fg), token(text, bg));
+      assert.ok(r > 4.5, `${look}: --${fg} on --${bg} is ${r.toFixed(2)}:1`);
+    }
+  }
+  // Three small labels had a pair that is not in the list: green on white, and yellow on red (two times).
+  assert.match(css, /\.yob-says::before \{[^}]*background: var\(--green\); color: var\(--on-color\);/);
+  assert.ok(!/\.star \.l[^{]*\{[^}]*color:/.test(css), 'the label in the star takes the colour of the star');
+  assert.match(css, /\.st-press \.b small \{[^}]*color: var\(--on-red\);/);
 });
 
 // ---------- The weight of a rule ----------
@@ -1926,25 +2083,34 @@ html.mode-terminal {
   --yob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 73 60'%3E%3Cg fill='%2339FF14' stroke='%23E6E6EE' stroke-width='2.5'%3E%3Cellipse cx='30' cy='34' rx='22' ry='20'/%3E%3Cellipse cx='30' cy='22' rx='18' ry='16'/%3E%3C/g%3E%3Cellipse cx='30' cy='30' rx='17' ry='9' fill='%2339FF14'/%3E%3Cg fill='%23fff' stroke='%23131313' stroke-width='1.5'%3E%3Ccircle cx='24' cy='20' r='4.5'/%3E%3Ccircle cx='36' cy='20' r='4.5'/%3E%3C/g%3E%3Ccircle cx='25' cy='21' r='2' fill='%23131313'/%3E%3Ccircle cx='37' cy='21' r='2' fill='%23131313'/%3E%3Cpath d='M25 29Q30 33 35 29' stroke='%23131313' stroke-width='2.2' fill='none'/%3E%3Cpath d='M73 36L62 44L73 52Z' fill='%23E6E6EE'/%3E%3C/svg%3E");
 }
 
-/* The colour of each section (design 4.4). A tab and a tile take the colour of the section they link to. */
+/* The colour of each section (design 4.4). A tab and a tile take the colour of the section they link to.
+   Each rule sets the label colour too: a tile inside Press Start must not take the white of Press Start. */
 #press-start, #boss-fight, [href="#press-start"], [href="#boss-fight"] { --c: var(--red); --on-c: var(--on-red); }
-#now-loading, #high-scores, [href="#now-loading"], [href="#high-scores"] { --c: var(--blue); }
-#time-capsule, #hidden-levels, [href="#time-capsule"], [href="#hidden-levels"] { --c: var(--green); }
-#player-profiles, #retro-ads, [href="#player-profiles"], [href="#retro-ads"] { --c: var(--yellow); }
-#cheat-codes, #save-point, [href="#cheat-codes"], [href="#save-point"] { --c: var(--pink); }
+#now-loading, #high-scores, [href="#now-loading"], [href="#high-scores"] { --c: var(--blue); --on-c: var(--on-color); }
+#time-capsule, #hidden-levels, [href="#time-capsule"], [href="#hidden-levels"] { --c: var(--green); --on-c: var(--on-color); }
+#player-profiles, #retro-ads, [href="#player-profiles"], [href="#retro-ads"] { --c: var(--yellow); --on-c: var(--on-color); }
+#cheat-codes, #save-point, [href="#cheat-codes"], [href="#save-point"] { --c: var(--pink); --on-c: var(--on-color); }
 #game-over, [href="#game-over"] { --c: var(--ink); --on-c: var(--paper); }
 
 /* ---------- 2. base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--paper); }
+/* Jost draws the long mark of ā ē ī ō ū beside the letter. These ten letters,
+   and the small half-ring marks of a name such as Badīʿ, come from a font of
+   the device. No file loads for this rule. */
+@font-face { font-family: 'CW Long Marks'; src: local('Roboto'), local('Helvetica Neue'), local('Arial'), local('Noto Sans'), local('DejaVu Sans'); unicode-range: U+0100-0101, U+0112-0113, U+012A-012B, U+014C-014D, U+016A-016B, U+02BB-02BF; }
 .page {
   position: relative; overflow: hidden; max-width: 1180px; margin: 0 auto;
   background: var(--paper); color: var(--ink);
-  font-family: 'Jost', Futura, system-ui, sans-serif; font-size: 16px; line-height: 1.5;
+  font-family: 'CW Long Marks', 'Jost', Futura, system-ui, sans-serif; font-size: 16px; line-height: 1.5;
   padding: 0 34px 50px 70px;
   /* The width a review name can fill, and its largest size. */
   --fit-w: calc(min(100vw, 1180px) - 124px); --name-max: clamp(44px, 10.4vw, 124px);
+  /* The same for a headline: the column beside the sticker. */
+  --head-w: calc(min(100vw, 1180px) - 344px); --head-max: clamp(34px, 6.2vw, 72px);
+  /* The same for the name above an interview: the column beside the portrait. */
+  --tc-w: calc(min(100vw, 1180px) - 276px);
 }
 /* A rule for a bare tag is written with :where(), so that it has less weight
    than the class rule of an element (test: look89-css). */
@@ -1979,7 +2145,7 @@ body { background: var(--paper); }
 .site { margin-left: auto; }
 .site a { margin-left: 12px; }
 .modes { display: inline-flex; border: 2px solid var(--ink); }
-.modes button { font: 700 11.5px 'Jost', Futura, system-ui, sans-serif; letter-spacing: .08em; padding: 4px 8px; border: 0; background: var(--panel); color: var(--ink); cursor: pointer; }
+.modes button { font: 700 11.5px 'CW Long Marks', 'Jost', Futura, system-ui, sans-serif; letter-spacing: .08em; padding: 4px 8px; border: 0; background: var(--panel); color: var(--ink); cursor: pointer; }
 .modes button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .logo { font-size: clamp(46px, 10.3vw, 122px); line-height: .92; letter-spacing: -.035em; color: var(--red);
   text-shadow: 3px 3px 0 var(--yellow), 7px 7px 0 var(--shadow); margin: 20px 0 0; transform: rotate(-1.6deg); transform-origin: left center;
@@ -1997,27 +2163,33 @@ body { background: var(--paper); }
 /* ---------- 4. sections, openers, stickers ---------- */
 /* With the script, one section shows at a time. With no script, all of them show. */
 html.tabs-on .sec:not(.on) { display: none; }
+/* The browser scrolls to the section that the address names. This margin stops
+   that scroll at the top of the page: the masthead stays in the first view. */
+html.tabs-on .sec { scroll-margin-top: 100000px; }
 .sec { padding-top: 34px; }
 .sec + .sec { margin-top: 46px; border-top: 8px solid var(--rule); position: relative; }
 .sec + .sec::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 8px; background: repeating-linear-gradient(90deg, var(--c) 0 26px, transparent 26px 38px); }
 html.tabs-on .sec + .sec { margin-top: 0; border-top: 0; }
 html.tabs-on .sec + .sec::before { display: none; }
-.opener { display: grid; grid-template-columns: 210px 1fr; grid-template-areas: 'st head' 'st intro'; grid-template-rows: auto 1fr; column-gap: 26px; align-items: start; margin-bottom: 22px; }
+.opener { display: grid; grid-template-columns: 210px minmax(0, 1fr); grid-template-areas: 'st head' 'st intro'; grid-template-rows: auto 1fr; column-gap: 26px; align-items: start; margin-bottom: 22px; }
 .sticker { grid-area: st; position: relative; width: 200px; height: 186px; }
 .sticker > * { position: absolute; }
 .opener-head { grid-area: head; padding-top: 18px; }
 .intro { grid-area: intro; font-size: 18.5px; line-height: 1.4; font-weight: 500; max-width: 62ch; margin: 10px 0 0; }
 .label { display: inline-block; margin: 0; background: var(--c); color: var(--on-c); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px; transform: rotate(-2deg); border: 2px solid var(--ink); }
-.headline { font-size: clamp(34px, 6.2vw, 72px); line-height: .95; letter-spacing: -.02em; margin: 12px 0 0; color: var(--red); text-shadow: 4px 4px 0 var(--shadow); text-transform: uppercase; }
+/* The page script writes --len on a headline and on the name above an
+   interview: the letters of its longest word.
+   A long word gets smaller letters. With no script a long word breaks. */
+.headline { font-size: clamp(22px, calc(var(--head-w) / (var(--len, 6) * .8)), var(--head-max)); line-height: .95; letter-spacing: -.02em; margin: 12px 0 0; color: var(--red); text-shadow: 4px 4px 0 var(--shadow); text-transform: uppercase; overflow-wrap: anywhere; }
 
 .st-press .a { left: 6px; top: 0; width: 150px; height: 150px; border-radius: 50%; background: var(--yellow); border: 4px solid var(--ink); }
 .st-press .b { left: 10px; top: 76px; width: 184px; padding: 10px 12px 12px; background: var(--red); color: var(--on-red); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-7deg); line-height: .95; }
-.st-press .b small { display: block; font-size: 18px; letter-spacing: .1em; color: var(--yellow); }
+.st-press .b small { display: block; font-size: 18px; letter-spacing: .1em; color: var(--on-red); }
 .st-press .b span { font-size: 33px; white-space: nowrap; }
 
 .st-loading .a { right: 0; top: 0; width: 0; height: 0; border-left: 70px solid transparent; border-right: 70px solid transparent; border-bottom: 122px solid var(--pink); }
 .st-loading .b { left: 0; bottom: 4px; width: 176px; padding: 12px 12px 14px; background: var(--blue); color: var(--on-color); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(3deg); line-height: .95; }
-.st-loading .b span { display: block; font-size: 30px; }
+.st-loading .b span { display: block; font-size: 27px; }
 .st-loading .lbar { display: block; margin-top: 10px; height: 20px; border: 3px solid var(--on-color);
   background: repeating-linear-gradient(90deg, transparent 0 15px, var(--blue) 15px 19px), linear-gradient(90deg, var(--yellow) 0 63%, #fff 63%); }
 
@@ -2052,14 +2224,14 @@ html.tabs-on .sec + .sec::before { display: none; }
 .st-levels .a { right: 0; top: 0; width: 126px; height: 126px; background: var(--blue); border: 4px solid var(--ink); transform: rotate(8deg); }
 .st-levels .b { left: 0; top: 40px; width: 172px; padding: 12px 12px 14px; background: var(--green); color: var(--on-color); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-5deg); line-height: .95; }
 .st-levels .b i { display: block; font-style: normal; font-size: 22px; letter-spacing: .08em; }
-.st-levels .b b { display: block; font-weight: 400; font-size: 35px; }
+.st-levels .b b { display: block; font-weight: 400; font-size: 32px; }
 .st-levels .key { right: 6px; bottom: 0; width: 66px; height: 66px; border-radius: 50%; background: var(--yellow); border: 4px solid var(--ink); }
 .st-levels .key::before { content: ''; position: absolute; left: 50%; top: 9px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #131313; }
 .st-levels .key::after { content: ''; position: absolute; left: 50%; top: 24px; width: 24px; height: 26px; margin-left: -12px; background: #131313; clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%); }
 
 .st-cheats .b { left: 0; top: 0; width: 170px; padding: 12px 12px 14px; background: var(--pink); color: var(--on-color); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-4deg); line-height: .95; }
 .st-cheats .b i { display: block; font-style: normal; font-size: 24px; letter-spacing: .06em; }
-.st-cheats .b b { display: block; font-weight: 400; font-size: 38px; }
+.st-cheats .b b { display: block; font-weight: 400; font-size: 34px; }
 .st-cheats .keys { right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(2, 40px); gap: 4px; transform: rotate(5deg); }
 .st-cheats .keys i { font-style: normal; display: grid; place-items: center; background: var(--panel); color: var(--ink); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--shadow); font-size: 15px; }
 .st-cheats .keys i:nth-child(1) { grid-column: 2; grid-row: 1; background: var(--yellow); color: var(--on-color); }
@@ -2085,16 +2257,18 @@ html.tabs-on .sec + .sec::before { display: none; }
 
 /* ---------- 5. text, pull quotes, boxes, buttons ---------- */
 .cols { columns: 2; column-gap: 26px; }
+/* The rest of a long intro is a block of columns right above the first box of the section. */
+.sec > .cols { margin-bottom: 24px; }
 .cols p { margin: 0 0 .85em; }
 .cols h3 { font-size: 21px; line-height: 1.1; text-transform: uppercase; margin: 6px 0 10px; break-after: avoid; }
 .lead { font-weight: 500; font-size: 1.08em; }
 .lead::first-letter { font-family: 'Archivo Black', Impact, 'Arial Black', sans-serif; float: left; font-size: 3.6em; line-height: .8; padding: 6px 8px 0 0; color: var(--red); text-shadow: 3px 3px 0 var(--shadow); }
 .pq { margin: 12px 6px 24px 0; column-span: all; break-inside: avoid; background: var(--pink); color: var(--on-color); font-size: clamp(17px, 2.1vw, 23px); line-height: 1.2; padding: 18px 22px; transform: rotate(-1deg); box-shadow: 7px 7px 0 var(--shadow); border: 3px solid var(--ink); }
 .pq.blue { background: var(--blue); } .pq.yellow { background: var(--yellow); } .pq.green { background: var(--green); }
-.pq cite { display: block; margin-top: 8px; font: italic 700 15px 'Jost', Futura, system-ui, sans-serif; }
+.pq cite { display: block; margin-top: 8px; font: italic 700 15px 'CW Long Marks', 'Jost', Futura, system-ui, sans-serif; }
 .go { display: inline-block; text-decoration: none; background: var(--yellow); color: var(--on-color) !important; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; padding: 11px 16px; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow); margin: 6px 0 4px; }
 .go span::after { content: ' \25BA'; color: var(--red); }
-.go small { display: block; font: 500 12px 'Jost', Futura, system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+.go small { display: block; font: 500 12px 'CW Long Marks', 'Jost', Futura, system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
 .after { margin: 18px 0 0; }
 .numbox { background: var(--yellow); color: var(--on-color); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); padding: 12px 14px 14px; text-align: center; transform: rotate(2deg); break-inside: avoid; }
 .numbox .k { margin: 0; font-size: 12px; letter-spacing: .14em; }
@@ -2108,7 +2282,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .cover { transform: rotate(2deg); }
 .cover img { display: block; width: 100%; border: 7px solid #fff; outline: 3px solid var(--ink); box-shadow: 9px 9px 0 var(--shadow); }
 :where(.page) figcaption { font-style: italic; font-weight: 700; font-size: 13.5px; margin-top: 14px; }
-:where(.page) figcaption::before { content: '\25B2 '; color: var(--red); font-style: normal; }
+:where(.page) figcaption::before { content: '\25B2' ' '; color: var(--red); font-style: normal; }
 .sign { text-align: right; font-style: italic; font-weight: 700; margin: 14px 0 0; }
 .inside { margin-top: 30px; }
 .inside h3 { display: inline-block; margin: 0 0 14px; background: var(--block); color: var(--yellow); font-size: 18px; letter-spacing: .1em; padding: 6px 14px; transform: rotate(-1.5deg); border: 2px solid var(--ink); }
@@ -2121,18 +2295,20 @@ html.tabs-on .sec + .sec::before { display: none; }
 
 /* ---------- 7. Now Loading ---------- */
 .news { display: flex; flex-wrap: wrap; gap: 30px 26px; align-items: flex-start; padding-left: 16px; }
-.item { flex: 1 1 300px; background: var(--panel); border: 3px solid var(--ink); padding: 0 14px 12px; box-shadow: 6px 6px 0 var(--shadow); position: relative; }
+.item { flex: 1 1 300px; columns: 300px; column-gap: 24px; background: var(--panel); border: 3px solid var(--ink); padding: 0 14px 12px; box-shadow: 6px 6px 0 var(--shadow); position: relative; }
 .item .num { position: absolute; left: -16px; top: -16px; width: 46px; height: 46px; border-radius: 50%; background: var(--c); color: var(--on-c); border: 3px solid var(--ink); display: grid; place-items: center; font-size: 22px; }
 .item .tag { display: inline-block; margin: 14px 0 0 26px; background: var(--c); color: var(--on-c); font-size: 11.5px; letter-spacing: .1em; padding: 4px 9px; transform: rotate(-1.5deg); }
-.item h3 { font-size: 21px; line-height: 1.08; margin: 10px 0 8px; }
+.item h3 { font-size: 21px; line-height: 1.08; margin: 10px 0 8px; column-span: all; }
 .item p { margin: 0; font-size: 15px; line-height: 1.45; }
-.news .numbox { flex: 0 0 250px; }
+.item p + p { margin-top: 8px; }
+.news .numbox { flex: 0 0 250px; align-self: center; }
+.item .pq { column-span: none; font-size: 16.5px; padding: 12px 14px; margin: 12px 4px 14px 0; }
 
 /* ---------- 8. Time Capsule ---------- */
 .interview + .interview { margin-top: 50px; }
 .warn { padding: 7px; background: repeating-linear-gradient(45deg, var(--yellow) 0 14px, var(--block) 14px 28px); border: 3px solid var(--ink); margin-bottom: 18px; }
 .warn p { margin: 0; background: var(--panel); padding: 9px 14px; font-weight: 700; font-size: 14.5px; letter-spacing: .02em; }
-.tc-head { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; margin-bottom: 18px; }
+.tc-head { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; align-items: center; margin-bottom: 18px; }
 .portrait { width: 150px; }
 .frame { aspect-ratio: 1; background: var(--green); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-4deg); display: grid; place-items: center; }
 /* The drawn sign of the shelf. The default is the star. */
@@ -2145,7 +2321,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .sign-flask::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M38 6h24v8h-4v24l27 46q4 10-8 10H23q-12 0-8-10l27-46V14h-4z'/%3E%3C/svg%3E"); }
 .sign-note::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='34' cy='76' rx='16' ry='12'/%3E%3Cpath d='M43 12h8v64h-8zM43 12L84 24V44L51 34Z'/%3E%3C/svg%3E"); }
 .portrait figcaption { font-size: 12px; margin-top: 12px; }
-.tc-name { font-size: clamp(34px, 6vw, 68px); line-height: .92; text-transform: uppercase; margin: 0; color: var(--green); -webkit-text-stroke: 2px var(--ink); text-shadow: 5px 5px 0 var(--shadow); }
+.tc-name { font-size: clamp(20px, calc(var(--tc-w) / (var(--len, 8) * .8)), clamp(34px, 6vw, 68px)); overflow-wrap: anywhere; line-height: .92; text-transform: uppercase; margin: 0; color: var(--green); -webkit-text-stroke: 2px var(--ink); text-shadow: 5px 5px 0 var(--shadow); }
 .tc-meta { font-style: italic; font-weight: 500; margin: 12px 0 0; font-size: 15px; }
 .qa p { margin: 0 0 .9em; }
 .who { display: inline-block; font-size: 11.5px; letter-spacing: .08em; padding: 2px 7px; margin-right: 6px; vertical-align: 2px; background: var(--block); color: var(--on-block); border: 2px solid var(--ink); }
@@ -2153,6 +2329,8 @@ html.tabs-on .sec + .sec::before { display: none; }
 .dir { font-style: italic; color: var(--muted); }
 .onscreen { break-inside: avoid; background: var(--blue); color: var(--on-color); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow); padding: 10px 14px 12px; margin: 4px 6px 18px 0; transform: rotate(1deg); font-weight: 500; font-size: 15px; line-height: 1.4; }
 .onscreen b { display: block; font-size: 12px; letter-spacing: .14em; margin-bottom: 4px; }
+/* A quote in an interview stays in its column, as a box does. The last quote of an interview is below the columns. */
+.qa .pq { column-span: none; font-size: 17px; padding: 12px 14px; margin: 6px 6px 18px 0; }
 .pq.final { margin-top: 20px; }
 
 /* ---------- 9. Player Profiles: the review block ---------- */
@@ -2169,9 +2347,9 @@ html.tabs-on .sec + .sec::before { display: none; }
 /* --len is the length of the longest word of the name; the review block writes it.
    A letter is about .8em wide. So a long name of one word stays whole. */
 .name { text-transform: uppercase; font-size: clamp(26px, calc(var(--fit-w) / (var(--len, 8) * .8)), var(--name-max)); line-height: .88; letter-spacing: -.03em; margin: 12px 0 0;
-  background: radial-gradient(circle, rgba(0,0,0,.9) 1.7px, transparent 2.2px) 0 0 / 10px 10px, var(--red);
+  background: radial-gradient(circle, rgba(0,0,0,.9) min(1.7px, .034em), transparent min(2.2px, .044em)) 0 0 / min(10px, .2em) min(10px, .2em), var(--red);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
-  -webkit-text-stroke: 2px var(--ink); filter: drop-shadow(6px 6px 0 var(--shadow)); padding: 0 10px 10px 0; overflow-wrap: anywhere; }
+  -webkit-text-stroke: 2px var(--ink); filter: drop-shadow(min(6px, .1em) min(6px, .1em) 0 var(--shadow)); padding: 0 10px 10px 0; overflow-wrap: anywhere; }
 .name-rule { height: 16px; margin: 4px 0 20px; background: linear-gradient(90deg, var(--blue) 0 62%, var(--yellow) 62% 80%, var(--block) 80%); border: 3px solid var(--ink); }
 .facts { list-style: none; margin: 0 0 14px; padding: 0; break-inside: avoid; }
 .facts li { font-weight: 700; font-size: 12.5px; letter-spacing: .03em; text-transform: uppercase; padding: 3px 0; border-bottom: 2px dotted var(--ink); }
@@ -2190,9 +2368,8 @@ html.tabs-on .sec + .sec::before { display: none; }
 .overall { display: flex; align-items: center; gap: 12px; padding: 0 16px 0 8px; }
 .star { width: 116px; aspect-ratio: 1; background: var(--red); color: var(--on-red); display: grid; place-content: center; text-align: center; flex: none; }
 .star .n { font-size: 38px; line-height: .9; } .star .n i { font-style: normal; font-size: .55em; }
-.star .l { font-size: 11.5px; letter-spacing: .08em; color: var(--yellow); }
+.star .l { font-size: 11.5px; letter-spacing: .08em; }
 .star.low { background: var(--yellow); color: var(--on-color); }
-.star.low .l, html.mode-terminal .star .l { color: var(--on-color); }
 .stamp { margin: 0; background: #fff; color: #E5252A; border: 4px double #E5252A; text-align: center; padding: 6px 10px; transform: rotate(-7deg); line-height: 1.05; }
 .stamp small { display: block; font-size: 11.5px; letter-spacing: .1em; color: #131313; }
 .stamp span { font-size: 20px; letter-spacing: .03em; }
@@ -2200,7 +2377,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 
 /* Yob's second opinion. The paragraph is the speech bubble. The drawing and the arrow come from --yob. */
 .yob-says { position: relative; max-width: 620px; margin: 30px 0 0 72px; background: var(--panel); border: 3px solid var(--ink); border-radius: 16px; padding: 9px 12px 10px; font-size: 14.5px; line-height: 1.35; font-weight: 500; box-shadow: 4px 4px 0 var(--green); }
-.yob-says::before { content: "YOB'S SECOND OPINION"; display: block; font-size: 11.5px; letter-spacing: .1em; color: var(--green); -webkit-text-stroke: .4px var(--ink); }
+.yob-says::before { content: "YOB'S SECOND OPINION"; display: table; margin: 1px 0 6px; padding: 2px 7px; background: var(--green); color: var(--on-color); font-size: 11.5px; letter-spacing: .1em; }
 .yob-says::after { content: ''; position: absolute; left: -75px; bottom: -3px; width: 73px; height: 60px; background: var(--yob) left bottom / contain no-repeat; }
 
 /* ---------- 10. Boss Fight: the fight block ---------- */
@@ -2239,7 +2416,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .top50-table .rank { grid-area: rk; font-size: 26px; text-align: center; background: var(--panel); border: 3px solid var(--ink); line-height: 1.5; }
 .top50-table .top3 .rank { background: var(--yellow); color: var(--on-color); transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--shadow); }
 .top50-table td:nth-child(2) { grid-area: ch; font-size: 18px; line-height: 1.1; align-self: end; overflow-wrap: anywhere; }
-.top50-table .genre { grid-area: ge; align-self: start; font: 500 12.5px 'Jost', Futura, system-ui, sans-serif; color: var(--muted); }
+.top50-table .genre { grid-area: ge; align-self: start; font: 500 12.5px 'CW Long Marks', 'Jost', Futura, system-ui, sans-serif; color: var(--muted); }
 .top50-table .score { grid-area: sc; font-size: 22px; text-align: center; background: var(--block); color: var(--on-block); padding: 4px 0; }
 .top50-table .movement { grid-area: mv; font-size: 13px; text-align: center; color: var(--muted); }
 .top50-table .mv-up { background: var(--green); color: var(--on-color); border: 2px solid var(--ink); padding: 3px 0; }
@@ -2264,11 +2441,13 @@ html.tabs-on .sec + .sec::before { display: none; }
 :where(.level, .trend) p { margin: 0 0 .8em; font-size: 15.5px; }
 /* A quote in a card stays in the card: it does not go across both columns. */
 .level .pq, .trend .pq { column-span: none; font-size: 16.5px; padding: 12px 14px; margin: 4px 4px 16px 0; }
-.level.pick { box-shadow: 6px 6px 0 var(--pink); }
-.badge { position: absolute; right: -10px; top: -26px; margin: 0; background: var(--pink); color: var(--on-color); font-size: 12.5px; letter-spacing: .1em; padding: 5px 11px; border: 2px solid var(--ink); transform: rotate(3deg); box-shadow: 3px 3px 0 var(--shadow); }
+/* The badge and the number of a trend stay inside the top edge of their card:
+   a column break cuts the part of a card that is above it. */
+.level.pick { box-shadow: 6px 6px 0 var(--pink); padding-top: 26px; }
+.badge { position: absolute; right: -10px; top: -12px; margin: 0; background: var(--pink); color: var(--on-color); font-size: 12.5px; letter-spacing: .1em; padding: 5px 11px; border: 2px solid var(--ink); transform: rotate(3deg); box-shadow: 3px 3px 0 var(--shadow); }
 .level .badge { font-size: 12.5px; margin: 0; }
 .trend { padding-top: 0; margin-left: 16px; }
-.trend .num { position: absolute; left: -18px; top: -16px; width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: var(--on-red); border: 3px solid var(--ink); display: grid; place-items: center; font-size: 22px; }
+.trend .num { position: absolute; left: -18px; top: -3px; width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: var(--on-red); border: 3px solid var(--ink); display: grid; place-items: center; font-size: 22px; }
 .trend h3 { margin: 0 -16px 12px; padding: 10px 14px 10px 40px; background: var(--block); color: var(--on-block); font-size: 21px; line-height: 1.05; text-transform: uppercase; }
 .killshot { margin: 4px 0 14px; background: var(--yellow); color: var(--on-color); border: 3px solid var(--ink); font-size: 16px; line-height: 1.2; padding: 10px 12px; transform: rotate(-1deg); }
 
@@ -2285,7 +2464,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 :where(.reply) p { margin: 0 0 8px; }
 .reply .pq { font-size: 16.5px; padding: 12px 14px; margin: 6px 4px 16px 0; }
 .punch { font-size: 19px; line-height: 1.2; }
-.yob-sign { font-weight: 700; font-style: italic; }
+.yob-sign { font-weight: 700; font-style: italic; margin-left: .25em; }
 .stars { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 0; }
 .s5 { font-size: 26px; letter-spacing: 3px; color: var(--yellow); -webkit-text-stroke: 1.5px var(--ink); line-height: 1; }
 .s5 i { font-style: normal; color: transparent; }
@@ -2311,7 +2490,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .tagline { display: inline-block; margin: 14px 0 12px; background: var(--block); color: var(--yellow); font-size: clamp(13px, 1.7vw, 18px); letter-spacing: .04em; padding: 7px 12px; transform: rotate(-1deg); }
 :where(.ad) p { margin: 0 0 10px; font-weight: 500; }
 .ad ul { list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 14.5px; }
-.ad li::before { content: '\2605 '; color: var(--red); }
+.ad li::before { content: '\2605' ' '; color: var(--red); }
 .ad .fine { font-size: 12px; font-weight: 500; margin: 10px 0 0; }
 .price-wrap { transform: rotate(9deg); }
 .price { aspect-ratio: 1; margin: 0; background: var(--pink); color: var(--on-color); display: grid; place-content: center; text-align: center; }
@@ -2322,6 +2501,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .subscribe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 60px; background: var(--block); color: var(--on-block); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--pink); padding: 16px 20px; }
 .subscribe h3 { margin: 0; color: var(--yellow); font-size: 22px; line-height: 1; }
 .subscribe p { margin: 0; flex: 1 1 280px; font-weight: 500; }
+.subscribe .go span::after { content: none; }
 .foot { display: flex; flex-direction: column; }
 .legend { margin-top: 40px; border-top: 8px solid var(--rule); padding-top: 18px; }
 .legend h3 { font-size: 18px; letter-spacing: .08em; margin: 0 0 12px; }
@@ -2335,23 +2515,23 @@ html.tabs-on .sec + .sec::before { display: none; }
 
 /* ---------- 16. phone (720px and below) ---------- */
 @media (max-width: 720px) {
-  .page { padding: 0 14px 40px 26px; font-size: 16.5px; --fit-w: calc(100vw - 58px); --name-max: 16.5vw; }
+  .page { padding: 0 14px 40px 26px; font-size: 16.5px; --fit-w: calc(100vw - 58px); --name-max: 16.5vw; --head-w: calc(100vw - 187px); --head-max: 9.6vw; --tc-w: calc(100vw - 150px); }
   .edge { width: 14px; }
   .mast-line { font-size: 11.5px; letter-spacing: .02em; gap: 8px; }
   .mast-line .long { display: none; }
   .site a { margin-left: 6px; }
   .logo { font-size: 11.3vw; padding-right: 8px; margin-top: 16px; text-shadow: 2px 2px 0 var(--yellow), 4px 4px 0 var(--shadow); }
-  .burst-wrap { top: auto; bottom: -34px; right: -10px; width: 92px; }
+  .burst-wrap { top: auto; bottom: -26px; right: -10px; width: 92px; }
   .burst { font-size: 11.5px; line-height: 1; }
   .burst b { font-size: 2.2em; }
   .strap { font-size: 12px; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; padding: 10px 2px; margin-top: 22px; }
   .sec { padding-top: 26px; } .sec + .sec { margin-top: 36px; }
-  .opener { grid-template-columns: 132px 1fr; grid-template-areas: 'st head' 'intro intro'; column-gap: 12px; margin-bottom: 18px; }
+  .opener { grid-template-columns: 132px minmax(0, 1fr); grid-template-areas: 'st head' 'intro intro'; column-gap: 12px; margin-bottom: 18px; }
   .sticker { transform: scale(.66); transform-origin: left top; margin-bottom: -56px; }
   .opener-head { padding-top: 8px; }
   .label { font-size: 11.5px; padding: 4px 8px; }
-  .headline { font-size: 9.6vw; text-shadow: 3px 3px 0 var(--shadow); }
+  .headline { text-shadow: 3px 3px 0 var(--shadow); }
   .intro { font-size: 16.5px; margin-top: 4px; }
   .cols, .top50-table tbody, .levels, .trends { columns: 1; }
   .pq { margin-right: 4px; }
@@ -2361,12 +2541,13 @@ html.tabs-on .sec + .sec::before { display: none; }
   .news { padding-left: 12px; }
   .news .numbox { flex-basis: 78%; margin: 0 auto; }
   .name { -webkit-text-stroke-width: 1.5px; }
+  .ad h3 { -webkit-text-stroke-width: 1.2px; text-shadow: 3px 3px 0 var(--on-color); }
   /* In a review: the card, then the text, then the score box, then Yob. */
   .profile { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'card' 'text' 'score' 'yob' 'go'; grid-template-rows: none; }
   .card { width: 64%; margin: 0 auto 42px; }
   .scorebox { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
   .row { grid-template-columns: 1fr 74px 48px; }
-  .overall { padding: 12px 12px 0; }
+  .overall { padding: 12px 12px 0; flex-wrap: wrap; }
   .yob-says { margin-left: 62px; }
   .yob-says::after { left: -65px; width: 62px; height: 51px; }
   .ring { gap: 4px; }
@@ -2380,12 +2561,13 @@ html.tabs-on .sec + .sec::before { display: none; }
   .top50-table tr { grid-template-columns: 46px minmax(0, 1fr) 48px 40px; column-gap: 8px; }
   .top50-table .rank { font-size: 22px; }
   .level, .trend { margin-right: 4px; }
-  .tc-head { grid-template-columns: 96px 1fr; gap: 14px; } .portrait { width: 96px; }
+  .tc-head { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; } .portrait { width: 96px; }
   .tc-name { -webkit-text-stroke-width: 1.5px; text-shadow: 3px 3px 0 var(--shadow); }
   .reply { margin-left: 62px; }
   .reply::before { left: -65px; width: 62px; height: 51px; }
   .ad { grid-template-columns: minmax(0, 1fr); padding: 52px 16px 18px; margin: 8px 6px 0; }
   .price-wrap { width: 160px; margin: 0 auto; }
+  .price b { font-size: 28px; }
   .lg { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -2409,7 +2591,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 - [ ] **Step 4: Run the test to see it pass**
 
 Run: `node --test test/look89-css.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 9`, `pass 9`, `fail 0`.
+Expected: `tests 20`, `pass 20`, `fail 0`.
 
 - [ ] **Step 5: Commit**
 
@@ -2434,7 +2616,7 @@ git commit -m "feat(look89): the style file of the new look" -m "Co-Authored-By:
   - `MODE_SCRIPT_V7`: the `<script>…</script>` tag that goes in `<head>`. It reads `ctrlwatch_mode` from `localStorage` (and moves an old value from `sessionStorage`); with `terminal` it adds `html.mode-terminal`; with nothing or `print` it adds nothing.
   - `look89CssLink(hash)`, `look89JsTag(hash)`: the two tags, with `?v=<hash>`
   - `withLook89Head(html, cssHash, jsHash): string | null`: takes out old copies of the three tags and puts the three tags just before `</head>`. A second call with the same hashes returns the same text. It returns `null` when the file has no `</head>`.
-- Produces: `public/issues/_look89.js`. It adds `html.tabs-on`; shows the section named by the hash, or the section that holds the element named by the hash; with no hash or an unknown hash it shows the first section, writes nothing to the URL and does not scroll; arrow keys, Home and End move between tabs; the mode buttons set or remove `html.mode-terminal`, write `ctrlwatch_mode` to both stores and set `aria-pressed`.
+- Produces: `public/issues/_look89.js`. It adds `html.tabs-on`; shows the section named by the hash, or the section that holds the element named by the hash; with no hash or an unknown hash it shows the first section, writes nothing to the URL and does not scroll; a link to a section leaves the page at the top, and a link to a part inside a section scrolls to that part (decision 17); on a phone it scrolls the tab bar to the tab of the open section; it writes `--len` on each `.headline` and each `.tc-name` (decision 16); arrow keys, Home and End move between tabs; the mode buttons set or remove `html.mode-terminal`, write `ctrlwatch_mode` to both stores and set `aria-pressed`.
 
 The test runs the script in `node:vm` with a small fake browser, in the style of `test/tabhash.test.mjs`.
 
@@ -2476,11 +2658,14 @@ test('a file with no </head> gives null', () => {
 });
 
 // ---- a small fake browser ----
-function element({ id = '', classes = [], attrs = {}, section = null } = {}) {
+function element({ id = '', classes = [], attrs = {}, section = null, text = '', rect = null } = {}) {
   const cls = new Set(classes);
   const handlers = {};
+  const props = {};
   return {
-    id, attrs: { ...attrs }, scrolls: 0, handlers,
+    id, attrs: { ...attrs }, scrolls: 0, handlers, textContent: text,
+    style: { props, setProperty: (n, v) => { props[n] = String(v); } },
+    getBoundingClientRect: () => rect ?? { left: 0, width: 0 },
     classList: {
       add: (c) => cls.add(c), remove: (c) => cls.delete(c), contains: (c) => cls.has(c),
       toggle: (c, on = !cls.has(c)) => { if (on) cls.add(c); else cls.delete(c); return on; },
@@ -2496,21 +2681,27 @@ function element({ id = '', classes = [], attrs = {}, section = null } = {}) {
   };
 }
 
-function load({ hash = '', stored = null, sessionStored = null } = {}) {
+function load({ hash = '', stored = null, sessionStored = null, phone = false } = {}) {
   const store = (first) => {
     const map = new Map(first === null ? [] : [['ctrlwatch_mode', first]]);
     return { getItem: (k) => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)), map };
   };
   const root = element();
   const secs = IDS.map((id) => element({ id, classes: ['sec'] }));
-  const tabs = IDS.map((id) => element({ attrs: { 'aria-controls': id, href: `#${id}` } }));
-  const bar = element();
+  // On a phone the tab bar is 350px wide and its four tabs are 1,200px: it scrolls sideways.
+  const tabs = IDS.map((id, i) => element({ attrs: { 'aria-controls': id, href: `#${id}` }, rect: { left: 26 + i * 300, width: 280 } }));
+  const bar = Object.assign(element({ rect: { left: 26, width: 350 } }), phone
+    ? { scrollWidth: 1200, clientWidth: 350, scrollLeft: 0 }
+    : { scrollWidth: 1200, clientWidth: 1200, scrollLeft: 0 });
+  const heads = [element({ text: 'The Shed Came First' }), element({ text: '\n  Fabrication\n' })];
   const card = element({ id: 'card-1', section: secs[2] }); // a part inside High Scores
   const buttons = ['print', 'terminal'].map((m) => element({ attrs: { 'data-mode': m } }));
-  const win = element();
+  const win = Object.assign(element(), { scrolledTo: null, scrollTo(x, y) { this.scrolledTo = [x, y]; } });
+  // The page fonts load after the script runs. `fontsLoaded()` is the moment they are ready.
+  const waiting = [];
   const document = {
-    documentElement: root, activeElement: null,
-    querySelectorAll: (sel) => ({ '.sec': secs, '.tabs .t': tabs, '.modes button': buttons })[sel] ?? [],
+    documentElement: root, activeElement: null, fonts: { ready: { then: (fn) => { waiting.push(fn); } } },
+    querySelectorAll: (sel) => ({ '.sec': secs, '.tabs .t': tabs, '.modes button': buttons, '.headline, .tc-name': heads })[sel] ?? [],
     querySelector: (sel) => (sel === '.tabs' ? bar : null),
     getElementById: (id) => [...secs, card].find((e) => e.id === id) ?? null,
   };
@@ -2521,7 +2712,8 @@ function load({ hash = '', stored = null, sessionStored = null } = {}) {
   vm.runInNewContext(MODE_JS, ctx);
   vm.runInNewContext(PAGE_JS, ctx);
   const on = () => secs.filter((s) => s.has('on')).map((s) => s.id);
-  return { ...ctx, root, secs, tabs, bar, card, buttons, win, on };
+  const fontsLoaded = () => waiting.forEach((fn) => fn());
+  return { ...ctx, root, secs, tabs, bar, card, buttons, win, heads, on, fontsLoaded };
 }
 
 for (const [stored, dark] of [[null, false], ['print', false], ['terminal', true]]) {
@@ -2556,17 +2748,40 @@ test('tabs: a plain address shows Press Start, writes no hash and does not scrol
   assert.deepEqual(page.on(), ['press-start']);
   assert.equal(page.location.hash, '');
   assert.equal(page.bar.scrolls, 0);
+  assert.equal(page.win.scrolledTo, null);
   assert.equal(page.root.has('tabs-on'), true);
   assert.equal(page.tabs[0].attrs['aria-selected'], 'true');
   assert.equal(page.tabs[1].attrs['aria-selected'], 'false');
 });
 
-test('tabs: a deep link shows its section and brings the tab bar into view', () => {
+test('tabs: a deep link shows its section and leaves the page at the top', () => {
+  // The masthead and the tabs are in the first view (point 3 of the 1989 checklist).
   const page = load({ hash: '#high-scores' });
   assert.deepEqual(page.on(), ['high-scores']);
   assert.equal(page.location.hash, '#high-scores');
-  assert.equal(page.bar.scrolls, 1);
+  assert.deepEqual(page.win.scrolledTo, [0, 0]);
+  assert.equal(page.bar.scrolls, 0);
   assert.equal(page.tabs[2].has('on'), true);
+});
+
+test('tabs: on a phone the tab bar scrolls sideways to the active tab', () => {
+  const page = load({ hash: '#high-scores', phone: true });
+  // The tab starts 600px from the start of the bar and is 280px wide: it goes to the middle of the 350px.
+  assert.equal(page.bar.scrollLeft, 600 - (350 - 280) / 2);
+  assert.equal(load({ hash: '#high-scores' }).bar.scrollLeft, 0, 'a bar that shows all its tabs does not scroll');
+});
+
+test('tabs: the tab bar goes to the active tab again when the fonts are loaded', () => {
+  // The page font is wider than the font that shows first: each tab moves when it loads.
+  const page = load({ hash: '#high-scores', phone: true });
+  page.bar.scrollLeft = 0;
+  page.fontsLoaded();
+  assert.equal(page.bar.scrollLeft, 600 - (350 - 280) / 2);
+});
+
+test('headlines and interview names: each one gets the length of its longest word', () => {
+  const page = load();
+  assert.deepEqual(page.heads.map((h) => h.style.props['--len']), ['5', '11']);
 });
 
 test('tabs: a hash that names a part inside a section shows that section and scrolls to the part', () => {
@@ -2585,8 +2800,10 @@ test('tabs: a hash that names nothing shows Press Start', () => {
 test('tabs: a click (hashchange), then back to the plain address', () => {
   const page = load();
   page.location.hash = '#retro-ads';
-  page.win.fire('hashchange');
+  page.win.fire('hashchange', { type: 'hashchange' });
   assert.deepEqual(page.on(), ['retro-ads']);
+  assert.equal(page.bar.scrolls, 1, 'a click on a tab brings the tab bar into view');
+  assert.equal(page.win.scrolledTo, null);
   page.location.hash = '';
   page.win.fire('hashchange');
   assert.deepEqual(page.on(), ['press-start']);
@@ -2672,6 +2889,23 @@ Create `public/issues/_look89.js`:
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs .t'));
   var bar = document.querySelector('.tabs');
 
+  // The style file sets the size of a headline, and of the name above an
+  // interview, from --len: the letters of its longest word.
+  Array.prototype.forEach.call(document.querySelectorAll('.headline, .tc-name'), function (h) {
+    var len = 1;
+    h.textContent.trim().split(/\s+/).forEach(function (word) { if (word.length > len) len = word.length; });
+    h.style.setProperty('--len', len);
+  });
+
+  // On a phone the tab bar scrolls sideways. This brings a tab to the middle of the bar.
+  function reveal(tab) {
+    if (!(bar.scrollWidth > bar.clientWidth)) return;
+    var b = bar.getBoundingClientRect();
+    var t = tab.getBoundingClientRect();
+    bar.scrollLeft += t.left - b.left - (b.width - t.width) / 2;
+  }
+
+  var active = null;
   function show(id) {
     secs.forEach(function (s) { s.classList.toggle('on', s.id === id); });
     tabs.forEach(function (t) {
@@ -2679,13 +2913,16 @@ Create `public/issues/_look89.js`:
       t.classList.toggle('on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.setAttribute('tabindex', on ? '0' : '-1');
+      if (on) { active = t; reveal(t); }
     });
   }
 
   // Show the section that the address names. The hash can also name a part
   // inside a section. With no hash, or a hash that names nothing: the first
   // section, no scroll, and nothing is written to the address.
-  function route() {
+  // `first` is true when the page opens. Then a section stays at the top of the
+  // page, with the masthead in view. After a click the tab bar comes into view.
+  function route(first) {
     var id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
     var target = id ? document.getElementById(id) : null;
@@ -2693,12 +2930,16 @@ Create `public/issues/_look89.js`:
     if (target) sec = target.classList.contains('sec') ? target : target.closest('.sec');
     if (!sec) { show(secs[0].id); return; }
     show(sec.id);
-    (target === sec ? bar : target).scrollIntoView();
+    if (target !== sec) target.scrollIntoView();
+    else if (first === true) window.scrollTo(0, 0);
+    else bar.scrollIntoView();
   }
 
   if (secs.length && bar) {
     root.classList.add('tabs-on');
-    route();
+    route(true);
+    // The page font is wider than the font that shows first. When it is loaded the tabs are in their place.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (active) reveal(active); });
     // A click on a tab is a plain link to "#id". The browser writes the hash
     // and the history entry; this shows the section. Back and forward come
     // here too.
@@ -2744,7 +2985,7 @@ Create `public/issues/_look89.js`:
 - [ ] **Step 5: Run the test to see it pass**
 
 Run: `node --test test/look89-shell.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 14`, `pass 14`, `fail 0`.
+Expected: `tests 17`, `pass 17`, `fail 0`.
 
 - [ ] **Step 6: Commit**
 
@@ -3043,7 +3284,7 @@ Expected: no `FAIL` line. `git status` prints nothing: `_look89.css` and `_look8
 - [ ] **Step 8: Run all tests**
 
 Run: `node --test 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 191`, `pass 191`, `fail 0`.
+Expected: `tests 206`, `pass 206`, `fail 0`.
 
 - [ ] **Step 9: Commit**
 
@@ -3703,21 +3944,24 @@ Issue #021 has no painted cover. The sample shows the painted cover of #018 in t
 
 - [ ] **Step 1: Make the five fixture files**
 
-The fixtures are copies of the #021 content files with a cut mark. The rule: the leading paragraphs until there are 120 words or more above the mark; a heading between those paragraphs is dropped. The real files do not change.
+The fixtures are copies of the #021 content files with a cut mark. The rule: the leading paragraphs until there are 120 words or more above the mark; a heading between those paragraphs is dropped. The fight fixture also gets the field `pullQuote` (Task 9), with the pull quote that issue #021 prints in its Boss Fight section. The real files do not change.
 
 Save this one-time script outside the repo, as `${TMPDIR:-/tmp}/make-look89-fixtures.mjs`. It is not committed.
 
 ```js
 // One-time: copy the #021 content files into test/fixtures/look89/ with a cut mark.
 // Rule: the leading paragraphs until there are 120 words or more; a heading between them is dropped.
+// The fight also gets the pull quote that issue #021 prints in its Boss Fight section.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const FILES = [
   ['reviews', 'simone-giertz'], ['reviews', 'wintergatan'], ['reviews', 'grandpa-amu'], ['reviews', 'troom-troom'],
   ['vs', 'mark-rober-vs-stuff-made-here'],
 ];
+const FIGHT_QUOTE = 'Stuff Made Here is the conscience of engineering YouTube. Mark Rober is its ambassador. The genre survives on the first and grows on the second — and only one of those jobs wins a Boss Fight.';
 const count = (s) => (s.replace(/[*_`>#\[\]()]/g, ' ').match(/[\p{L}\p{N}]+(?:['’.,:%×–-][\p{L}\p{N}]+)*/gu) ?? []).length;
 for (const [dir, slug] of FILES) {
-  const src = readFileSync(`src/content/${dir}/${slug}.md`, 'utf8');
+  let src = readFileSync(`src/content/${dir}/${slug}.md`, 'utf8');
+  if (dir === 'vs') src = src.replace('originatingIssue: "#021"\n', `originatingIssue: "#021"\npullQuote: "${FIGHT_QUOTE}"\n`);
   const end = src.indexOf('\n---', 3) + 4;
   const blocks = src.slice(end).trim().split(/\n{2,}/);
   const top = [];
@@ -3766,6 +4010,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { checkLook89 } from '../scripts/lib/look89-checks.mjs';
 import { SECTIONS, sectionHtml } from '../scripts/lib/look89.mjs';
+import { textRuns } from '../scripts/lib/look89-text.mjs';
 
 const sample = readFileSync('public/look89/sample/index.html', 'utf8');
 const issue021 = readFileSync('public/issues/021/index.html', 'utf8');
@@ -3793,13 +4038,51 @@ test('the text of the sample page is text of issue #021', () => {
     const sec = sectionHtml(sample, s.id);
     const paras = [...sec.matchAll(/<(p|blockquote|h3|h4|li)\b([^>]*)>([\s\S]*?)<\/\1>/g)]
       // Not checked: the fixed labels of the skeleton, and the price burst (its " · " is taken out).
-      .filter((m) => !/class="(?:label|intro|par|lbl|send|after|stars|price)\b/.test(m[2]))
+      .filter((m) => !/class="(?:label|intro|par|lbl|send|after|stars|price|k)\b/.test(m[2]))
       .map((m) => plain(m[3].replace(/<span class="who[^"]*">[\s\S]*?<\/span>/, '')));
     assert.ok(paras.length > 0, s.id);
     for (const text of paras) {
-      if (!text || /^(WritetoYob|Lettersgototheaddressbelow\.)$/.test(text)) continue;
+      if (!text || /^(WritetoYob|Lettersgototheaddressbelow\.|INTHISISSUE)$/.test(text)) continue;
       assert.ok(printed.includes(text), `${s.id}: not in issue #021: "${text.slice(0, 90)}"`);
     }
+  }
+});
+
+test('the sample page shows each part of the design one time or more', () => {
+  // A part that the page does not show is a part that nobody saw on a phone.
+  const parts = {
+    'the stand-in cover': '<figure class="cover"><img src="/look89/sample/cover.jpg"',
+    'the "In this issue" tiles': '<a class="tile" href="#',
+    'a number box': '<aside class="box numbox">',
+    'an "On the screen" box': '<aside class="box onscreen">',
+    'a pull quote': '<blockquote class="pq',
+    'a pull quote in the fight': '<blockquote class="pq blue">Stuff Made Here is the conscience',
+    'the coupon': '<aside class="coupon">',
+  };
+  for (const [name, mark] of Object.entries(parts)) assert.ok(sample.includes(mark), name);
+  assert.ok(existsSync('public/look89/sample/cover.jpg'));
+  const box = /<aside class="box onscreen"><b>ON THE SCREEN<\/b>([\s\S]*?)<\/aside>/.exec(sample)[1];
+  assert.ok(plain(issue021).includes(plain(box)), 'the words in the "On the screen" box are words of issue #021');
+  // The box shows its sentence. A pull quote with the same sentence shows it a third time.
+  const quotes = [...sample.matchAll(/<blockquote class="pq[^"]*">([\s\S]*?)<\/blockquote>/g)].map((m) => plain(m[1]));
+  assert.deepEqual(quotes.filter((q) => plain(box).includes(q)), []);
+  assert.equal(new Set(quotes).size, quotes.length, 'a pull quote is on the page two times');
+  // A quote that stands right above its own sentence reads as a printing fault.
+  const above = [...sample.matchAll(/<blockquote class="pq[^"]*">([\s\S]*?)<\/blockquote>\s*<p[^>]*>(?:<span class="who[^"]*">[\s\S]*?<\/span>)?\s*([\s\S]*?)<\/p>/g)]
+    .filter((m) => plain(m[2]).startsWith(plain(m[1]))).map((m) => plain(m[1]));
+  assert.deepEqual(above, []);
+});
+
+test('the sample page follows the break rule: no run of text above about 150 words', () => {
+  // Design section 6. A review comes from a content file of #021, written before the rule:
+  // one paragraph of one review has 165 words. The gate checks the reviews (L4, L5, L6).
+  for (const s of SECTIONS) {
+    const sec = sectionHtml(sample, s.id);
+    const limit = s.id === 'player-profiles' ? 170 : 160;
+    const long = textRuns(sec).filter((r) => r.words > limit).map((r) => `${r.words}: ${r.startsWith}`);
+    assert.deepEqual(long, [], s.id);
+    const intro = plain(/<p class="intro">([\s\S]*?)<\/p>/.exec(sec)?.[1] ?? '');
+    assert.ok(intro.length < 600, `${s.id}: the intro is long`);
   }
 });
 
@@ -3827,8 +4110,14 @@ Create `scripts/build-look-sample.mjs`:
  * (design section 7.7). It is the content of issue #021 in the skeleton.
  *
  * - The words come from public/issues/021/index.html. No word is changed.
- *   Where a run of text is above 190 words, this script adds a pull quote:
- *   a sentence of the same text. In a real issue the writer picks the quotes.
+ *   Issue #021 was written before the break rule (design section 6). So:
+ *   where a run of text is above 150 words, this script adds a pull quote, a
+ *   sentence of the same text; and an intro above 90 words keeps its first
+ *   sentences, and the rest opens the section. In a real issue the writer
+ *   picks the quotes and writes a short intro.
+ * - One number box, one "On the screen" box and five "In this issue" tiles
+ *   show these parts. Their words are words of issue #021 too.
+ * - The cover is the painted cover of issue #018: issue #021 has none.
  * - The four reviews and the fight come from test/fixtures/look89/ (copies of
  *   the #021 content files with a cut mark). The real files do not change.
  * - The page has `noindex` and a canonical link to /issues/021/.
@@ -3857,7 +4146,14 @@ const FIXTURES = 'test/fixtures/look89';
 const OUT = 'public/look89/sample';
 const REVIEWS = ['simone-giertz', 'wintergatan', 'grandpa-amu', 'troom-troom'];
 const FIGHT = 'mark-rober-vs-stuff-made-here';
-const LIMIT = 190; // words in a row before this script adds a pull quote
+const LIMIT = 150; // words in a row before this script adds a pull quote
+const SMALLEST = 25; // words: the smallest part of a paragraph that this script leaves before or after a quote
+const INTRO = 90; // an intro above this many words is cut: about INTRO_KEEPS words stay
+const INTRO_KEEPS = 45;
+// The number box and the "On the screen" box. Each text is a text of issue #021 (the script checks it).
+const NUMBER = { n: '8,000', what: 'qualified public watch hours in the trailing year' };
+const ON_SCREEN = 'Two thousand steel marbles, lifted and dropped onto instruments by hand-cranked wooden gears. It plays a song.';
+const COVER = '<figure class="cover"><img src="/look89/sample/cover.jpg" width="720" height="960" alt="The painted cover of CTRL+WATCH issue #018"><figcaption>Stand-in: the painted cover of issue #018. Issue #021 has no painted cover.</figcaption></figure>';
 const YOB_SAMPLE = "This is a sample page. In a real issue, Yob's second opinion goes here.";
 
 // ---------- small html helpers ----------
@@ -3948,17 +4244,51 @@ function pieces(inner, limit = LIMIT) {
   return out.filter(Boolean);
 }
 
-/** A sentence of `inner` to print as a pull quote: the first one with 8 words or more. */
-function quoteFrom(inner) {
-  const clean = inner.replace(/<span class="(?:who|who s|dir|yob-sign)">[\s\S]*?<\/span>/g, '').trim();
-  const ends = [...sentenceEnds(clean), clean.length];
-  let from = 0;
-  for (const end of ends) {
-    const sentence = text(clean.slice(from, end));
-    if (wordCount(sentence) >= 8) return sentence;
-    from = end;
+/**
+ * The sentences of `inner` that can stand as a pull quote: 8 to 40 words, a
+ * whole sentence. A stage direction is not a word of the speaker: the text is
+ * cut at each direction, and only a whole sentence of a part is used.
+ * `first` and `last` say that the sentence opens or closes the text.
+ */
+function quotable(inner) {
+  const clean = inner.replace(/<span class="(?:who|who s|yob-sign)">[\s\S]*?<\/span>/g, '').trim();
+  const all = [];
+  for (const part of clean.split(/<span class="dir">[\s\S]*?<\/span>/)) {
+    let from = 0;
+    for (const end of [...sentenceEnds(part), part.length]) {
+      const sentence = text(part.slice(from, end));
+      from = end;
+      if (!sentence) continue;
+      const n = wordCount(sentence);
+      // The "On the screen" box shows its own sentence: a quote does not show it one more time.
+      const good = n >= 8 && n <= 40 && /^["“‘]?[A-Z0-9]/.test(sentence) && /[.!?]["”’]?$/.test(sentence) && !ON_SCREEN.includes(sentence);
+      all.push({ sentence, good, first: all.length === 0, last: false });
+    }
   }
-  return text(clean.slice(0, ends[0]));
+  if (all.length) all[all.length - 1].last = true;
+  return all.filter((x) => x.good && !quoted.has(x.sentence));
+}
+const quoted = new Set();
+
+/**
+ * The pull quote for a break above the text `next`. A quote must not stand
+ * right above or right below its own sentence. So the order is: the second
+ * good sentence of `next`; a sentence of `after` (the text that follows
+ * `next`); a sentence of `before` (the text above the break) that does not
+ * close it. Each quote is used one time.
+ */
+function quoteFrom(next, after = '', before = '') {
+  const here = quotable(next);
+  const above = quotable(before);
+  const pick = here[1]
+    ?? here.find((x) => !x.first)
+    ?? quotable(after)[0]
+    ?? above.filter((x) => !x.last).pop()
+    ?? here[0]
+    ?? above.pop();
+  if (!pick) throw new Error(`no sentence for a pull quote near: ${text(next).slice(0, 60)}`);
+  quoted.add(pick.sentence);
+  return pick.sentence;
 }
 
 /**
@@ -3969,20 +4299,50 @@ function quoteFrom(inner) {
 function flow(blocks, quoteClass) {
   const out = [];
   let run = 0;
-  for (const b of blocks) {
-    if (b.html !== undefined) { out.push(b.html); run = 0; continue; }
-    pieces(b.inner).forEach((piece, i) => {
-      const w = words(piece);
-      if (run > 0 && run + w > LIMIT) {
-        // The quote is html text of the issue with its tags taken out: it needs no escaping.
-        out.push(`<blockquote class="${quoteClass}">${quoteFrom(piece)}</blockquote>`);
-        run = 0;
+  let above = ''; // the text of this flow that is on the page so far
+  blocks.forEach((b, at) => {
+    if (b.html !== undefined) { out.push(b.html); run = 0; return; }
+    const after = blocks.slice(at + 1).find((x) => x.inner !== undefined)?.inner ?? '';
+    // The quote is html text of the issue with its tags taken out: it needs no escaping.
+    const quote = (next) => { out.push(`<blockquote class="${quoteClass}">${quoteFrom(next, after, above)}</blockquote>`); run = 0; };
+    let rest = b.inner;
+    let first = true;
+    const put = (piece) => {
+      out.push(`${first ? (b.open ?? '<p>') : '<p>'}${first ? (b.label ?? '') : ''}${piece}</p>`);
+      first = false;
+      run += words(piece);
+      above += ` ${piece}`;
+    };
+    if (run > 0 && run + words(rest) > LIMIT) {
+      // The paragraph does not fit in the run. Its first sentences fill the run, then comes the quote.
+      let cut = 0;
+      for (const end of sentenceEnds(rest)) {
+        if (run + words(rest.slice(0, end)) > LIMIT) break;
+        cut = end;
       }
-      out.push(`${i === 0 ? (b.open ?? '<p>') : '<p>'}${i === 0 ? (b.label ?? '') : ''}${piece}</p>`);
-      run += w;
-    });
-  }
+      if (cut && words(rest.slice(0, cut)) >= SMALLEST && words(rest.slice(cut)) >= SMALLEST) {
+        put(rest.slice(0, cut).trim());
+        rest = rest.slice(cut).trim();
+      }
+      quote(rest);
+    }
+    for (const piece of pieces(rest)) {
+      if (run > 0 && run + words(piece) > LIMIT) quote(piece);
+      put(piece);
+    }
+  });
   return out;
+}
+
+/** A long intro as [its first sentences, the rest]. A short intro as [the intro, '']. */
+function splitIntro(inner) {
+  if (words(inner) <= INTRO) return [inner, ''];
+  let cut = 0;
+  for (const end of sentenceEnds(inner)) {
+    if (cut && words(inner.slice(0, end)) > INTRO_KEEPS) break;
+    cut = end;
+  }
+  return cut ? [inner.slice(0, cut).trim(), inner.slice(cut).trim()] : [inner, ''];
 }
 
 /** Old prose (p, h3, h4, .pull-quote) as new blocks. */
@@ -4011,6 +4371,14 @@ const titleOf = (sec) => text(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(header(sec))?.[1]
 const body = {};
 const intro = {};
 const headline = {};
+const tiles = [];
+const tile = (id, name, head, line) =>
+  tiles.push(`<a class="tile" href="#${id}"><span class="k">${name}</span><span class="h">${text(head)}</span><span class="d">${text(line)}</span></a>`);
+/** The rest of a long intro, as the text that opens the section. */
+const opening = (rest, quoteClass) => (rest ? ['<div class="cols">', ...prose(`<p>${rest}</p>`, quoteClass), '</div>'] : []);
+const mustBePrinted = (words021) => {
+  if (!text(old).includes(words021)) throw new Error(`Not a text of issue #021: "${words021}"`);
+};
 
 { // Press Start
   const sec = oldSection('press-start');
@@ -4021,9 +4389,7 @@ const headline = {};
   const html = letter.map((c) => (c.classes.includes('pull-quote') ? `<div class="pull-quote">${c.inner}</div>` : `<p>${c.inner}</p>`)).join('\n');
   body['press-start'] = [
     '<div class="split">', '<div class="cols">', ...prose(html, 'pq yellow', { lead: true }), '</div>',
-    MARKS.cover[0],
-    '<figure class="cover"><img src="/look89/sample/cover.jpg" width="720" height="960" alt="The painted cover of CTRL+WATCH issue #018"><figcaption>Stand-in: the painted cover of issue #018. Issue #021 has no painted cover.</figcaption></figure>',
-    MARKS.cover[1],
+    MARKS.cover[0], MARKS.cover[1], // the tool empties this block (issue #021 has no cover); the stand-in goes in after the tool
     '</div>',
     `<p class="sign">${sign.inner}</p>`,
   ];
@@ -4032,22 +4398,36 @@ const headline = {};
 { // Now Loading
   const sec = oldSection('now-loading');
   intro['now-loading'] = introOf(sec);
-  body['now-loading'] = ['<div class="news">', ...elements(sec, 'div', 'news-item').map((item, i) =>
-    `<article class="item"><span class="num">${i + 1}</span><span class="tag">${one(item.inner, 'div', 'news-tag').replace(/^▶\s*/, '')}</span>` +
-    `<h3>${one(item.inner, 'div', 'news-headline')}</h3><p>${one(item.inner, 'p', 'news-body')}</p></article>`), '</div>'];
+  mustBePrinted(`${NUMBER.n} ${NUMBER.what}`);
+  body['now-loading'] = ['<div class="news">', ...elements(sec, 'div', 'news-item').flatMap((item, i) => {
+    const words021 = one(item.inner, 'p', 'news-body');
+    return [
+      `<article class="item"><span class="num">${i + 1}</span><span class="tag">${one(item.inner, 'div', 'news-tag').replace(/^▶\s*/, '')}</span>`,
+      `<h3>${one(item.inner, 'div', 'news-headline')}</h3>`, ...flow([{ inner: words021 }], 'pq blue'), '</article>',
+      ...(text(words021).includes(`${NUMBER.n} ${NUMBER.what}`)
+        ? [`<aside class="box numbox"><p class="k">THE NUMBER</p><p class="n">${NUMBER.n}</p><p>${NUMBER.what}</p></aside>`] : []),
+    ];
+  }), '</div>'];
 }
 
 { // Time Capsule
   const sec = oldSection('time-capsule');
-  intro['time-capsule'] = introOf(sec);
-  body['time-capsule'] = elements(sec, 'div', 'tc-interview').flatMap((talk) => {
+  const [short, rest] = splitIntro(introOf(sec));
+  intro['time-capsule'] = short;
+  mustBePrinted(ON_SCREEN);
+  const talks = elements(sec, 'div', 'tc-interview');
+  tile('time-capsule', 'Time Capsule', one(talks[0].inner, 'div', 'tc-subject'), text(one(talks[0].inner, 'div', 'tc-meta')).split(' · ').slice(0, 2).join(' · '));
+  body['time-capsule'] = [...opening(rest, 'pq green'), ...talks.flatMap((talk) => {
+    // A speaker tag is not a break: the turns of a talk are one run of text.
     const turns = elements(talk.inner, 'div', 'tc-exchange').map((x) => {
       const speaker = elements(x.inner, 'div', 'tc-speaker')[0];
       const line = one(x.inner, 'div', 'tc-line').replace(/<span class="tc-stage">/g, '<span class="dir">');
       const who = `<span class="who${speaker.classes.includes('tc-subj') ? ' s' : ''}">${speaker.inner}</span>`;
-      // The speaker tag is a break, so each turn starts a new run.
-      return [{ html: '' }, { inner: line, label: who }];
-    }).flat();
+      return { inner: line, label: who };
+    });
+    // The box goes after the answer to the question that has its words.
+    const shown = turns.findIndex((t) => text(t.inner).includes(ON_SCREEN));
+    if (shown !== -1) turns.splice(shown + 2, 0, { html: `<aside class="box onscreen"><b>ON THE SCREEN</b>${ON_SCREEN}</aside>` });
     return [
       '<article class="interview">',
       `<aside class="warn"><p>${one(talk.inner, 'div', 'tc-disclaimer')}</p></aside>`,
@@ -4059,7 +4439,7 @@ const headline = {};
       `<blockquote class="pq green final">${one(talk.inner, 'div', 'tc-final')}</blockquote>`,
       '</article>',
     ];
-  });
+  })];
 }
 
 { // Player Profiles and Boss Fight: open blocks, as the writer leaves them
@@ -4071,6 +4451,9 @@ const headline = {};
   const fight = oldSection('boss-fight');
   intro['boss-fight'] = one(fight, 'div', 'bf-subtitle');
   body['boss-fight'] = [`<article class="fight" data-slug="${FIGHT}"></article>`];
+  tile('player-profiles', 'Player Profiles', one(sec, 'span', 'channel-name'), kickers[0]);
+  const [fighters, category] = text(intro['boss-fight']).split(' · ');
+  tile('boss-fight', 'Boss Fight', fighters, category);
 }
 
 { // High Scores
@@ -4092,8 +4475,9 @@ const headline = {};
 
 { // Hidden Levels
   const sec = oldSection('hidden-levels');
-  intro['hidden-levels'] = introOf(sec);
-  body['hidden-levels'] = ['<div class="levels">', ...elements(sec, 'div', 'hl-card').flatMap((card) => {
+  const [short, rest] = splitIntro(introOf(sec));
+  intro['hidden-levels'] = short;
+  body['hidden-levels'] = [...opening(rest, 'pq green'), '<div class="levels">', ...elements(sec, 'div', 'hl-card').flatMap((card) => {
     const pick = card.classes.includes('yobs-pick');
     const paras = children(card.inner).filter((c) => c.tag === 'p').map((c) => `<p>${c.inner}</p>`).join('\n');
     return [
@@ -4113,11 +4497,13 @@ const headline = {};
   headline['cheat-codes'] = titleOf(sec);
   intro['cheat-codes'] = introOf(sec);
   body['cheat-codes'] = ['<div class="cols">', ...prose(one(sec, 'div', 'prose'), 'pq', { lead: true }), '</div>'];
+  tile('cheat-codes', 'Cheat Codes', headline['cheat-codes'], text(intro['cheat-codes']).split(':')[0]);
 }
 
 { // Game Over
   const sec = oldSection('game-over');
   intro['game-over'] = introOf(sec);
+  tile('game-over', 'Game Over', one(elements(sec, 'div', 'go-trend')[0].inner, 'div', 'go-title'), intro['game-over']);
   body['game-over'] = ['<div class="trends">', ...elements(sec, 'div', 'go-trend').flatMap((trend, i) => {
     const paras = children(trend.inner).filter((c) => c.tag === 'p').map((c) => `<p>${c.inner}</p>`).join('\n');
     return [
@@ -4131,7 +4517,9 @@ const headline = {};
 
 { // Yob's Save Point
   const sec = oldSection('save-point');
-  intro['save-point'] = one(sec, 'div', 'yob-text');
+  const [short, rest] = splitIntro(one(sec, 'div', 'yob-text').replace(/<span style="[^"]*">([\s\S]*?)<\/span>/g, '$1'));
+  intro['save-point'] = short;
+  const yobOpens = rest ? ['<article class="letter">', '<div class="reply">', ...flow([{ inner: rest }], 'pq'), '</div>', '</article>'] : [];
   const letters = elements(sec, 'div', 'letter').flatMap((letter) => {
     const reply = one(letter.inner, 'div', 'yob-reply').replace(/<span style="[^"]*">([\s\S]*?)<\/span>/g, '$1');
     // The big lines: the first sentences of the reply, up to three, until there are 12 words.
@@ -4156,7 +4544,7 @@ const headline = {};
   const announce = one(sec, 'div', 'yob-announce');
   const announceParas = children(announce).filter((c) => c.tag === 'p').map((c) => `<p>${noStyle(c.inner)}</p>`).join('\n');
   body['save-point'] = [
-    '<div class="letters">', '<div class="mail">', ...letters,
+    '<div class="letters">', '<div class="mail">', ...yobOpens, ...letters,
     '<div class="notice">', `<h3>${text(/<h4>([\s\S]*?)<\/h4>/.exec(announce)[1]).replace(/▌/g, '').trim()}</h3>`, ...prose(announceParas, 'pq'), '</div>',
     '</div>',
     '<aside class="coupon">', '<h3>Write to Yob</h3>', '<p>Letters go to the address below.</p>',
@@ -4186,6 +4574,9 @@ const headline = {};
     ];
   }), '</div>'];
 }
+
+// The "In this issue" tiles close Press Start, as in the skeleton.
+body['press-start'].push('<nav class="inside" aria-label="In this issue">', '<h3>IN THIS ISSUE</h3>', '<div class="tiles">', ...tiles, '</div>', '</nav>');
 
 // ---------- the page ----------
 
@@ -4228,7 +4619,9 @@ if (filled.problems.length) {
 }
 
 const hash = async (name) => createHash('md5').update(await readFile(`public/issues/${name}`)).digest('hex').slice(0, 8);
-page = withLook89Head(filled.html, await hash('_look89.css'), await hash('_look89.js'))
+const emptyCover = `${MARKS.cover[0]}\n${MARKS.cover[1]}`;
+if (!filled.html.includes(emptyCover)) throw new Error('The cover block of the sample is not empty after the fill.');
+page = withLook89Head(filled.html.replace(emptyCover, `${MARKS.cover[0]}\n${COVER}\n${MARKS.cover[1]}`), await hash('_look89.css'), await hash('_look89.js'))
   .replace('<footer class="foot">', `<!-- ctrlwatch:subscribe:start -->\n${subscribeHtml89()}\n<!-- ctrlwatch:subscribe:end -->\n<footer class="foot">`)
   .replace('</footer>', `<!-- ctrlwatch:trust:start -->\n${trustHtml89('Fiction. The dead did not sit for interviews.')}\n<!-- ctrlwatch:trust:end -->\n</footer>`);
 
@@ -4248,12 +4641,12 @@ In `package.json`, add one line after the line `"inject:look": "node scripts/inj
 - [ ] **Step 5: Build the sample and run the test**
 
 Run: `npm run look:sample 2>/dev/null | tail -1`
-Expected: `+ public/look89/sample/index.html (148KB, 6 cards)`. The size can differ by a few KB.
+Expected: `+ public/look89/sample/index.html (157KB, 6 cards)`. The size can differ by a few KB.
 
 Run: `node --test test/look89-sample.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 4`, `pass 4`, `fail 0`.
+Expected: `tests 6`, `pass 6`, `fail 0`.
 
-After any later change to `_look89.css` or `_look89.js`, run `npm run look:sample` again. The fourth test fails until you do.
+After any later change to `_look89.css` or `_look89.js`, run `npm run look:sample` again. The last test fails until you do.
 
 - [ ] **Step 6: Take the screenshots**
 
@@ -4336,7 +4729,7 @@ python3 -m http.server 8765 --directory public --bind 127.0.0.1 > /dev/null 2>&1
 echo $! > "${TMPDIR:-/tmp}/cw-http.pid"
 ```
 
-Take the four first-view screenshots, and one long screenshot of each section:
+Take the four first-view screenshots, and one long screenshot of each section. A link to a section leaves the page at the top (decision 17), so each long screenshot starts with the masthead:
 
 ```bash
 S="${TMPDIR:-/tmp}/cw-look89"; mkdir -p "$S"; U=http://127.0.0.1:8765/look89/sample/
@@ -4345,8 +4738,8 @@ node "${TMPDIR:-/tmp}/cw-shot.mjs" "$S/desktop-dark.png"  "$U" --w=1280 --h=800 
 node "${TMPDIR:-/tmp}/cw-shot.mjs" "$S/phone-paper.png"   "$U" --w=390 --h=844 --mobile
 node "${TMPDIR:-/tmp}/cw-shot.mjs" "$S/phone-dark.png"    "$U" --w=390 --h=844 --mobile --mode=terminal
 for id in press-start now-loading time-capsule player-profiles boss-fight high-scores hidden-levels cheat-codes game-over save-point retro-ads; do
-  node "${TMPDIR:-/tmp}/cw-shot.mjs" "$S/desktop-$id.png" "$U#$id" --w=1280 --h=800 --full --max=3000 --wait=2500
-  node "${TMPDIR:-/tmp}/cw-shot.mjs" "$S/phone-$id.png"   "$U#$id" --w=390 --h=844 --mobile --full --max=3000 --wait=2500
+  node "${TMPDIR:-/tmp}/cw-shot.mjs" "$S/desktop-$id.png" "$U#$id" --w=1280 --h=3400 --wait=2500
+  node "${TMPDIR:-/tmp}/cw-shot.mjs" "$S/phone-$id.png"   "$U#$id" --w=390 --h=3400 --mobile --wait=2500
 done
 ```
 
@@ -4374,6 +4767,17 @@ Open each PNG. Open the mockup (`docs/superpowers/specs/assets/2026-12-24-new-lo
 | On a phone the Player Card is in the middle, and the facts list below it is clear | `phone-player-profiles.png` |
 | On a phone a long name of one word is whole, on one line (WINTERGATAN) | `phone-player-profiles.png` |
 | On a phone the title of an ad is clear of the "PARODY AD" label and of the tagline | `phone-retro-ads.png` |
+| Each "In this issue" tile has a label that is easy to read, in paper and in dark | `desktop-press-start.png`, and the same in dark |
+| The fight shows a blue pull quote between its two paragraphs | `desktop-boss-fight.png` |
+| The last Now Loading item sets its text in columns; the number box is in the middle of its row | `desktop-now-loading.png` |
+| A mark has a space before its text ("★ Jump-Cut", "▲ Stand-in") | `desktop-retro-ads.png`, `desktop-press-start.png` |
+| A long screenshot of a section starts with the masthead and the tabs; on a phone the tab of that section is in view | every `phone-*.png` |
+| On a phone a long word of a headline is whole (FABRICATION), and so is a long name above an interview | `phone-cheat-codes.png`, `phone-time-capsule.png` |
+| Press Start shows the cover with its caption, and five "In this issue" tiles | `desktop-press-start.png` |
+| Now Loading shows the yellow number box; the first interview shows the blue "On the screen" box; a quote in an interview stays inside its column | `desktop-now-loading.png`, `desktop-time-capsule.png` |
+| The name in the warning line of the first interview shows its long-mark letters in a clean shape | `phone-time-capsule.png` |
+| No number circle and no "YOB'S PICK" badge is cut | `desktop-game-over.png`, `desktop-hidden-levels.png` |
+| On a phone the price of an ad is inside its burst, and the subscribe button shows one arrow | `phone-retro-ads.png` |
 | The foot shows the subscribe banner and the five boxes of the trust legend | the bottom of any long file |
 
 The third and later Player Cards can show as an empty frame in a long screenshot, because the pictures load when the reader scrolls to them. That is not a fault.
@@ -4413,8 +4817,8 @@ Run: `node --test 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)" && npm run ve
 Expected:
 
 ```
-ℹ tests 214
-ℹ pass 214
+ℹ tests 231
+ℹ pass 231
 ℹ fail 0
 ✔ verify-pipeline: all checks passed.
 <time> [build] Complete!
@@ -4450,11 +4854,19 @@ For each of the seven points give: matches, partly, or does not match, with the 
 
 Expected: "matches" on all seven points. For a point that is "partly" or "does not match": if the cause is style, repair `_look89.css` as in Task 11 Step 7 and ask again. If the cause is the design itself, do not change the design; write the point down for the owner.
 
+**The result in the first build (2026-12-24).** The Art Director looked three times. Each time: "matches" on Paper, First view, Section identity, People and Readers; "partly" on Pictures and Short text. The faults of the first two rounds are repaired in this plan (see "How this plan was made"). The third round confirmed those repairs and found one more fault (a pull quote right above its own sentence), which is repaired too. The last words on the two open points:
+
+- **Pictures: partly, and the cause is the design.** Now Loading, Hidden Levels, Cheat Codes and Game Over have whole screens with no picture after the opener. The design has no picture part for the inside of a long text section.
+- **Short text: partly, "close to a match".** It matches when the owner accepts letters and ads in one column as an exception in the brief, and the one review paragraph of 165 words gets a break. That paragraph is in a content file of #021.
+
+Both points go to the owner in Step 4. They do not block the pull request: no old issue changes, and the first new-look issue is #023.
+
 - [ ] **Step 4: Stop and report to the owner**
 
 Do not push. Tell the owner, in a few short lines:
 
 - what is built, and the results of Steps 1 to 3;
+- each point that the Art Director did not score as "matches", with two options at most and a pick;
 - that the branch `design/new-look-1989` is not pushed;
 - that the next two actions need the owner's word: push the branch, and open the pull request.
 
