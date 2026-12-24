@@ -112,17 +112,29 @@ test('L10 passes when a drawn sign stands in the same text', () => {
   assert.deepEqual(checkL10(good.replace(ITEM_TEXT, quoted(120) + quoted(120) + sign + quoted(120))), []);
 });
 
-test('L10 is for the five text sections: an interview has its own pictures', () => {
-  const long = good.replace('<p><span class="who">C+W</span>THE QUESTION.</p>', quoted(120) + quoted(120) + quoted(120));
+test('L10 is for the six text sections: an interview is long text too, a review has its card', () => {
+  const sign = '<figure class="spot sign-clock" aria-hidden="true"></figure>';
+  const question = '<p><span class="who">C+W</span>THE QUESTION.</p>';
+  const answer = '<p><span class="who s">NAME</span>THE ANSWER.</p>';
+  assert.ok(sectionHtml(good, 'time-capsule').includes(sign), 'the skeleton has a sign in its interview');
+  // 240 words above the sign and 240 words below it: two runs. With no sign: one run.
+  const long = good.replace(question, quoted(120) + quoted(120)).replace(answer, quoted(120) + quoted(120));
+  assert.notEqual(long, good);
   assert.deepEqual(checkL10(long), []);
+  fails(checkL10(long.replace(sign, '')), /^L10: time-capsule: \d{3} words with no picture \(limit 350\)/);
+  // A letter has Yob beside it, and a review has its card: those sections have no word limit here.
+  const letter = good.replace('<p>"THE LETTER."</p>', quoted(120) + quoted(120) + quoted(120));
+  assert.notEqual(letter, good);
+  assert.deepEqual(checkL10(letter), []);
+  assert.deepEqual(PICTURE_SECTIONS.filter((id) => ['player-profiles', 'boss-fight', 'high-scores', 'save-point', 'retro-ads'].includes(id)), []);
 });
 
-test('the skeleton shows a drawn sign in each of the five text sections', () => {
+test('the skeleton shows a drawn sign in each of the six text sections', () => {
   const skeleton = openIssue();
   for (const id of PICTURE_SECTIONS) {
     assert.ok(sectionHtml(skeleton, id).includes('<figure class="spot sign-'), id);
   }
-  assert.equal(PICTURE_SECTIONS.length, 5);
+  assert.equal(PICTURE_SECTIONS.length, 6);
 });
 
 test('the skeleton that the writer copies passes the checks that need no tool', () => {

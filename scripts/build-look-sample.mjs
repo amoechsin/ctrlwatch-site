@@ -48,12 +48,20 @@ const SMALLEST = 25; // words: the smallest part of a paragraph that this script
 const INTRO = 90; // an intro above this many words is cut: about INTRO_KEEPS words stay
 const INTRO_KEEPS = 45;
 const PICTURE_STEP = 250; // words in a row before this script adds a drawn sign to a long text
-// The drawn signs, in page order. Now Loading, Hidden Levels and Game Over: one for each item, entry and trend.
-// Press Start and Cheat Codes: one for each PICTURE_STEP words.
+// The drawn signs, in page order. Now Loading, Hidden Levels and Game Over: one for each item, entry and trend,
+// and one more in an entry above PICTURE_STEP words. Press Start, Cheat Codes and each interview: one for each
+// PICTURE_STEP words. Time Capsule has one line for each interview: no sign two times in one interview.
 const SIGNS_OF = {
-  'press-start': ['hammer', 'screen'],
+  'press-start': ['hammer', 'book'],
   'now-loading': ['chart', 'warning', 'clock', 'cash', 'robot', 'mail'],
-  'hidden-levels': ['gear', 'screen', 'hammer', 'chat', 'bolt'],
+  'time-capsule': [
+    'heart', 'book', 'star', 'warning', 'cash', 'hammer',
+    'eye', 'clock', 'warning', 'cash', 'hammer', 'star',
+    'camera', 'key', 'bolt', 'eye', 'cash',
+    'play', 'clock', 'camera', 'chart', 'heart',
+    'hammer', 'camera', 'flask', 'chat', 'clock', 'star',
+  ],
+  'hidden-levels': ['gear', 'clock', 'screen', 'hammer', 'chat', 'bolt'],
   'cheat-codes': ['eye', 'cash', 'camera', 'chart', 'robot', 'key'],
   'game-over': ['bolt', 'clock', 'camera', 'hammer', 'skull'],
 };
@@ -355,7 +363,7 @@ const mustBePrinted = (words021) => {
       '<figure class="portrait"><div class="frame sign-gear" aria-hidden="true"></div><figcaption>The Engineers &amp; Inventors shelf.</figcaption></figure>',
       `<div><h3 class="tc-name">${one(talk.inner, 'div', 'tc-subject')}</h3><p class="tc-meta">${one(talk.inner, 'div', 'tc-meta')}</p></div>`,
       '</header>',
-      '<div class="qa cols">', ...flow(turns, 'pq green').filter(Boolean), '</div>',
+      '<div class="qa cols">', ...flow(turns, 'pq green', 'time-capsule').filter(Boolean), '</div>',
       `<blockquote class="pq green final">${one(talk.inner, 'div', 'tc-final')}</blockquote>`,
       '</article>',
     ];
@@ -407,7 +415,7 @@ const mustBePrinted = (words021) => {
       `<h3>${one(card.inner, 'div', 'hl-name')}</h3>`,
       `<p class="meta">${one(card.inner, 'div', 'hl-meta')}</p>`,
       `<p class="handle">${one(card.inner, 'div', 'hl-handle')}</p>`,
-      ...prose(paras, 'pq green'),
+      ...prose(paras, 'pq green', { signs: 'hidden-levels' }),
       '</article>',
     ];
   }), '</div>'];

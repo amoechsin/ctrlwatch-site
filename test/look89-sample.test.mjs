@@ -75,7 +75,8 @@ test('the sample page follows the picture rule: a drawn sign in each item, entry
   for (const [id, kind, count] of [['now-loading', 'item', 6], ['hidden-levels', 'level', 5], ['game-over', 'trend', 5]]) {
     const cards = [...sectionHtml(sample, id).matchAll(new RegExp(`<article class="${kind}[^"]*">([\\s\\S]*?)</article>`, 'g'))].map((m) => m[1]);
     assert.equal(cards.length, count, id);
-    for (const card of cards) assert.equal(card.split('<figure class="spot sign-').length - 1, 1, `${id}: one sign in each ${kind}`);
+    // One sign opens each card. A card above 250 words has one more.
+    for (const card of cards) assert.ok(/^(?:\s*<(?:span|p) class="(?:num|tag|badge)">[^<]*<\/(?:span|p)>)*\s*<figure class="spot sign-/.test(card), `${id}: a sign opens each ${kind}`);
   }
   for (const id of PICTURE_SECTIONS) {
     const sec = sectionHtml(sample, id);
@@ -84,7 +85,13 @@ test('the sample page follows the picture rule: a drawn sign in each item, entry
     const signs = [...sec.matchAll(/<figure class="spot sign-([a-z]+)" aria-hidden="true"><\/figure>/g)].map((m) => m[1]);
     assert.ok(signs.length >= 2, `${id}: ${signs.length} sign(s)`);
     assert.deepEqual(signs.filter((name) => !SIGNS.includes(name)), [], `${id}: a sign with no drawing`);
-    assert.equal(new Set(signs).size, signs.length, `${id}: one sign two times`);
+    // No sign two times in one section. In Time Capsule: not two times in one interview.
+    for (const part of id === 'time-capsule' ? sec.split('<article class="interview">').slice(1) : [sec]) {
+      const names = [...part.matchAll(/<figure class="spot sign-([a-z]+)"/g)].map((m) => m[1]);
+      assert.equal(new Set(names).size, names.length, `${id}: one sign two times`);
+      // An interview shows the gear of its shelf in the frame: no gear below it.
+      if (id === 'time-capsule') assert.ok(names.length >= 2 && !names.includes('gear'), `${id}: the signs of an interview`);
+    }
   }
 });
 

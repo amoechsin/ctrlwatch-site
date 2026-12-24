@@ -140,6 +140,20 @@ test('small letters get a small shadow', () => {
   // The dots of a name get smaller with the letters, below 50px.
   assert.match(css, /\.name \{[^}]*radial-gradient\(circle, rgba\(0,0,0,\.9\) min\(1\.7px, \.034em\), transparent min\(2\.2px, \.044em\)\) 0 0 \/ min\(10px, \.2em\) min\(10px, \.2em\), var\(--red\);/);
   assert.match(css, /\n  \.ad h3 \{ -webkit-text-stroke-width: 1\.2px; text-shadow: 3px 3px 0 var\(--on-color\); \}/, 'the phone rule of an ad title');
+  // A long word in a headline gets letters of about 23px on a phone. A 3px shadow fills them.
+  assert.match(css, /\.headline \{[^}]*filter: drop-shadow\(min\(4px, \.07em\) min\(4px, \.07em\) 0 var\(--shadow\)\);/);
+  assert.doesNotMatch(css, /\.headline \{[^}]*text-shadow/);
+});
+
+test('with an odd number of cards, the last card is as wide as the page', () => {
+  // Cards do not split. So five cards in two columns leave a hole as high as one card.
+  const from = css.indexOf('@media (min-width: 721px) {');
+  assert.ok(from > 0, 'one block of rules for a desktop');
+  const wide = css.slice(from, css.indexOf('\n}\n', from));
+  assert.match(wide, /\.level:last-child:nth-child\(odd\), \.trend:last-child:nth-child\(odd\) \{ column-span: all; columns: 2; column-gap: 30px; \}/);
+  // The title bar of a trend goes across both columns, and the sign stands on the top edge.
+  assert.match(wide, /\.trend:last-child:nth-child\(odd\) h3 \{ column-span: all; padding-right: 96px; \}/);
+  assert.match(wide, /\.trend:last-child:nth-child\(odd\) \.spot \{ float: none; position: absolute; right: 12px; top: -20px; width: 64px; margin: 0; \}/);
 });
 
 test('a wide Now Loading item sets its text in columns', () => {
