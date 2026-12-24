@@ -53,9 +53,15 @@ This plan is **PR 1** of design section 11: sections 7.1 to 7.7. It can merge at
 
 ## How this plan was made
 
-All the code in this plan was written and run in a private copy of the repo at commit `1155c21` before the plan was written. In that copy: `node --test` gave 211 tests, 211 pass; `npm run verify` passed; `npm run build` passed; after all the injectors ran, no file of an old issue changed. The sample page was looked at in headless Chrome at 1280×800 and 390×844, in paper and in dark.
+All the code in this plan was written and run in a private copy of the repo at commit `1155c21` before the plan was written. In that copy: `node --test` gave 211 tests, 211 pass (214 after the repairs below); `npm run verify` passed; `npm run build` passed; after all the injectors ran, no file of an old issue changed. The sample page was looked at in headless Chrome at 1280×800 and 390×844, in paper and in dark.
 
 Then the plan was replayed in a second fresh copy, task by task, in the order below: each test failed before its code and passed after it, with the counts this plan gives.
+
+**Three repairs from the first build (2026-12-24).** The phone screenshots of the built sample page showed three faults. Each is repaired in the code of this plan, with a test:
+
+1. A Player Card covered the first line of the facts list. The cause: the rule `.page figure` had more weight than the rule `.card`, so the card lost its margin. Rules for a bare tag are now written with `:where()` (decision 15).
+2. A long name of one word broke in the middle ("WINTERG / ATAN"). The name now carries the length of its longest word, and the style file makes the letters fit (decision 14).
+3. The title of a parody ad ran under the "PARODY AD" label and under its tagline. The cause was the same as in repair 1 (`.ad p` beat `.tagline`), plus too little room above the title on a phone.
 
 So each "Expected" line below is an observed result. If your result is different, stop and find out why. Do not change a test to make it pass.
 
@@ -78,6 +84,8 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 11. **The sample page adds its own pull quotes.** Issue #021 was written before the break rule. Where a run of its text is above 190 words, the sample builder puts in a pull quote that repeats a sentence of the same text. No word is new. In a real issue the writer picks the quotes.
 12. **`@astrojs/markdown-remark` is pinned to `6.3.10`,** the version that Astro 5.17.3 uses. When Astro is upgraded, set it to the version `npm ls @astrojs/markdown-remark` shows under `astro`.
 13. **One entry point for the gate:** `lookProblems(issue, html, ctx)`. `npm run verify` calls it for every published issue.
+14. **A review name fits the page.** The review block writes the length of the longest word of the name on the name tag: `<h3 class="name" style="--len:11">`. The style file sets the letter size from it, so a long name of one word gets smaller letters and stays whole. The size is never below 26px.
+15. **A rule for a bare tag inside a block is written with `:where()`**, for example `:where(.ad) p`. Then it has less weight than the class rule of an element, such as `.tagline`. A test reads the skeleton with its blocks filled and fails when a rule such as `.ad p` beats a class rule.
 
 ## File map
 
@@ -99,7 +107,7 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 | `public/look89/sample/` | new, temporary | The sample page, its six card copies and its cover |
 | `test/fixtures/look89/` | new, temporary | Copies of the four review files and the fight file of #021, with cut marks |
 | `test/helpers/look89-fixture.mjs`, `test/helpers/look89-repo.mjs` | new | Test data, and a throwaway copy of the tools |
-| `test/look89-*.test.mjs`, `test/cover-page.test.mjs` | new | 87 tests in 12 files |
+| `test/look89-*.test.mjs`, `test/cover-page.test.mjs` | new | 90 tests in 12 files |
 | `scripts/inject-issue-shell.mjs` | changed | A new-look issue gets its own head tags |
 | `scripts/inject-issue-subscribe.mjs`, `scripts/inject-issue-trust.mjs` | changed | The same words, with class names, for a new-look issue |
 | `scripts/inject-issue-top50link.mjs`, `-reviewlinks.mjs`, `-vslinks.mjs`, `-tabhash.mjs` | changed | Skip a new-look issue |
@@ -109,7 +117,7 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 | `src/content.config.ts` | changed | Three optional fields of a fight |
 | `package.json`, `package-lock.json` | changed | Two scripts and one dev dependency |
 
-`node --test` runs every `.mjs` file under `test/`. So the two helper files each count as one passing test. The total goes from 122 to 211: 87 new tests and 2 helper files.
+`node --test` runs every `.mjs` file under `test/`. So the two helper files each count as one passing test. The total goes from 122 to 214: 90 new tests and 2 helper files.
 
 ---
 
@@ -554,7 +562,7 @@ git commit -m "feat(look89): the cut mark and the short text above it" -m "Co-Au
 **Interfaces:**
 - Consumes: `MARKS`, `REVIEWED_BY` from `scripts/lib/look89.mjs`; `escapeHtml(text)` from `scripts/lib/escape.mjs` (it is there today; it escapes `& < > "`).
 - Produces, from `scripts/lib/look89-blocks.mjs` (each returns one HTML string):
-  - `profileBlock({ slug, data, paras, kicker, issueSlug, cardSrc })`: the fenced review block. `data` is the frontmatter of a review file (`channel`, `dateline`, `axes`, `overall`, `verdict`, `pullQuote`). `paras` is the result of `shortParagraphs`. `cardSrc` is the address of the card copy.
+  - `profileBlock({ slug, data, paras, kicker, issueSlug, cardSrc })`: the fenced review block. `data` is the frontmatter of a review file (`channel`, `dateline`, `axes`, `overall`, `verdict`, `pullQuote`). `paras` is the result of `shortParagraphs`. `cardSrc` is the address of the card copy. The name tag carries `style="--len:N"`, the length of the longest word of the name (decision 14).
   - `fightBlock({ slug, data, paras, cardA, cardB })`: the fenced fight block. `data` is the frontmatter of a fight file (`channelA`, `channelB`, `scoresA`, `scoresB`, `winner`, and the optional `pullQuote`, `nickA`, `nickB`). `cardA` or `cardB` is `null` when that fighter has no Player Card.
   - `coverBlock(issue)`: the fenced cover. With no `issue.hero` it is the two marks with nothing between them.
   - `subscribeHtml89()`, `trustHtml89(timeCapsuleLine)`: the subscribe banner and the trust legend with class names and no colour. They do not include the fence marks; the injectors add those.
@@ -660,7 +668,7 @@ test('the review block matches the expected html', () => {
   assert.equal(profile(), `<!-- ctrlwatch:profile:start -->
 <header class="p-head">
 <p class="kicker">NEW ★ TOP 50 #30</p>
-<h3 class="name">Test Channel</h3>
+<h3 class="name" style="--len:7">Test Channel</h3>
 <div class="name-rule" aria-hidden="true"></div>
 </header>
 <div class="short cols">
@@ -696,6 +704,14 @@ test('the scores in the review block are the scores of the file', () => {
   }
   assert.ok(block.includes('<div class="star star-16 low"><span class="n">41<i>%</i></span>'));
   assert.ok(block.includes('<p class="stamp bad"><small>C+W VERDICT</small><span>GAME OVER</span></p>'));
+});
+
+test('the name of a review carries the length of its longest word', () => {
+  // The style file reads --len, so that a long name of one word fits a phone.
+  const len = (channel) => /<h3 class="name" style="--len:(\d+)">/.exec(profile({ data: { ...REVIEW.data, channel } }))?.[1];
+  assert.equal(len('Wintergatan'), '11');
+  assert.equal(len('Simone Giertz'), '6');
+  assert.equal(len('Tom & Jerry'), '5', 'the length is counted before the escape of "&"');
 });
 
 test('one paragraph: the quote goes after it. No kicker: no kicker line', () => {
@@ -794,6 +810,12 @@ function withQuote(paras, quote, cls) {
 }
 
 /**
+ * The number of letters in the longest word of a name. The style file reads
+ * it (`--len`) to make a long name of one word fit a narrow page.
+ */
+const longestWord = (name) => Math.max(1, ...String(name).split(/\s+/).map((word) => [...word].length));
+
+/**
  * The review block of one `<article class="profile">`.
  * `data` is the frontmatter of the review file. `paras` is the short text as
  * html paragraphs. `cardSrc` is the address of the Player Card.
@@ -808,7 +830,7 @@ export function profileBlock({ slug, data, paras, kicker, issueSlug, cardSrc }) 
   return fence(MARKS.profile, [
     '<header class="p-head">',
     ...(kicker ? [`<p class="kicker">${escapeHtml(kicker)}</p>`] : []),
-    `<h3 class="name">${channel}</h3>`,
+    `<h3 class="name" style="--len:${longestWord(data.channel)}">${channel}</h3>`,
     '<div class="name-rule" aria-hidden="true"></div>',
     '</header>',
     '<div class="short cols">',
@@ -914,7 +936,7 @@ export function trustHtml89(timeCapsuleLine) {
 - [ ] **Step 5: Run the test to see it pass**
 
 Run: `node --test test/look89-blocks.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 8`, `pass 8`, `fail 0`.
+Expected: `tests 9`, `pass 9`, `fail 0`.
 
 - [ ] **Step 6: Commit**
 
@@ -1283,7 +1305,7 @@ test('the review block and the fight block are filled from the content files', a
   assert.deepEqual(problems, []);
   assert.equal(count(html, MARKS.profile[0]), 1);
   assert.equal(count(html, MARKS.fight[0]), 1);
-  assert.ok(html.includes('<h3 class="name">Test Channel</h3>'));
+  assert.ok(html.includes('<h3 class="name" style="--len:7">Test Channel</h3>'));
   assert.ok(html.includes('<span class="n">87<i>%</i></span>'));
   assert.ok(html.includes('src="/issues/099/cards/test-channel.png"'));
   // Alpha has a card. Beta has none: its corner shows no picture, and that is not a fault.
@@ -1720,10 +1742,10 @@ git commit -m "feat(look89): the tool inject:look" -m "Co-Authored-By: Claude Fa
 - Test: `test/look89-css.test.mjs`
 
 **Interfaces:**
-- Consumes: `SECTIONS` (the test checks a colour rule and a sticker rule for each section); the class names of the skeleton (Task 4) and of the blocks (Task 3).
-- Produces: `public/issues/_look89.css`. It styles a page only by class name and by section id. The dark look is `html.mode-terminal`. One section shows at a time only under `html.tabs-on`, a class that the script of Task 7 adds; with no script all sections show. Two CSS variables are set in the markup by the block builders and read here: `--v` (a score from 0 to 100, on `.fill` and on `.tk i`).
+- Consumes: `SECTIONS` (the test checks a colour rule and a sticker rule for each section); the class names of the skeleton (Task 4) and of the blocks (Task 3). The test also uses `fillIssue`, `subscribeHtml89`, `trustHtml89` and, from the test helper, `ISSUE`, `io`, `openIssue`, to make the page that it checks the weight of the rules on.
+- Produces: `public/issues/_look89.css`. It styles a page only by class name and by section id. The dark look is `html.mode-terminal`. One section shows at a time only under `html.tabs-on`, a class that the script of Task 7 adds; with no script all sections show. Two CSS variables are set in the markup by the block builders and read here: `--v` (a score from 0 to 100, on `.fill` and on `.tk i`) and `--len` (the length of the longest word of a review name, on `h3.name`).
 
-A test cannot see a look. The test of this task checks what a test can know: the colours of design 4.1, the 11.5px floor, no animation, no soft shadow, a rule for each sticker. The look itself is checked on screenshots in Task 11, against the mockup.
+A test cannot see a look. The test of this task checks what a test can know: the colours of design 4.1, the 11.5px floor, no animation, no soft shadow, a rule for each sticker, the size rule of a review name, and that no rule for a bare tag beats a class rule (decision 15). The look itself is checked on screenshots in Task 11, against the mockup.
 
 The file is a port of the style block of the mockup, with these changes: the selectors follow the skeleton; `cqw` units are `vw`; the phone rules are `@media (max-width: 720px)`; the burst shapes are four fixed `clip-path` classes; the three stickers of decision 5, the signs of decision 7 and the Yob picture of decision 6 are new.
 
@@ -1739,6 +1761,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { SECTIONS } from '../scripts/lib/look89.mjs';
+import { fillIssue } from '../scripts/lib/look89-fill.mjs';
+import { subscribeHtml89, trustHtml89 } from '../scripts/lib/look89-blocks.mjs';
+import { ISSUE, io, openIssue } from './helpers/look89-fixture.mjs';
 
 // The rules of the file, with the comments taken out.
 const css = readFileSync('public/issues/_look89.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -1802,6 +1827,71 @@ test('the look has no animation, no glow and no rule for an old issue', () => {
   }
   assert.ok(!/section-panel|mode-print|tc-interview|hl-card/.test(css), 'a class of the old look');
 });
+
+test('the size of a review name follows the length of its longest word', () => {
+  // The review block writes --len on the name. A long name of one word gets
+  // smaller letters and stays whole; it is never smaller than 26px.
+  assert.match(css, /\.name \{[^}]*font-size: clamp\(26px, calc\(var\(--fit-w\) \/ \(var\(--len, 8\) \* \.8\)\), var\(--name-max\)\);/);
+  assert.equal([...css.matchAll(/--fit-w: /g)].length, 2, 'one page width for a desktop and one for a phone');
+});
+
+// ---------- The weight of a rule ----------
+// `.ad p` has more weight than `.tagline`. So a `p.tagline` inside `.ad` gets
+// the margin of `.ad p`, and its own margin is lost. The file writes such a
+// rule as `:where(.ad) p`, which has less weight than a class rule.
+
+const VOID = new Set(['img', 'br', 'hr', 'meta', 'link', 'input']);
+
+/** Each element of `html`: its tag, its classes, and the classes of the elements round it. */
+function elements(html) {
+  const out = [];
+  const stack = [];
+  for (const m of html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<(\/)?([a-z][a-z0-9]*)\b([^>]*)>/gi)) {
+    const tag = m[2].toLowerCase();
+    if (m[1]) {
+      while (stack.length && stack.pop().tag !== tag);
+      continue;
+    }
+    const classes = (/\bclass="([^"]*)"/.exec(m[3])?.[1] ?? '').split(/\s+/).filter(Boolean);
+    out.push({ tag, classes, around: stack.flatMap((s) => s.classes) });
+    if (!VOID.has(tag)) stack.push({ tag, classes });
+  }
+  return out;
+}
+
+/** The rules of the file: one entry for each selector, with the names of its properties. */
+const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(([, selectors, body]) => {
+  const props = [...body.matchAll(/(?:^|;)\s*([a-z-]+):/g)].map((p) => p[1]);
+  return selectors.split(',').map((s) => ({ selector: s.trim(), props }));
+});
+
+test('a rule for a bare tag inside a block does not beat the class rule of an element', async () => {
+  // The page a writer makes: the skeleton with its blocks filled, and the two foot blocks.
+  const { html: page } = await fillIssue(openIssue(), ISSUE, io());
+  const html = `${page}<div class="page">${subscribeHtml89()}${trustHtml89('Fiction.')}</div>`;
+
+  const own = new Map(); // class -> the properties of its rule `.class`
+  const inside = []; // the rules `.block tag`
+  for (const r of rules) {
+    let m;
+    if ((m = /^\.([\w-]+)$/.exec(r.selector))) own.set(m[1], [...(own.get(m[1]) ?? []), ...r.props]);
+    else if ((m = /^\.([\w-]+) ([a-z][a-z0-9]*)$/.exec(r.selector))) inside.push({ block: m[1], tag: m[2], props: r.props });
+  }
+  assert.ok(own.size > 100 && elements(html).length > 300, 'the test reads the rules and the page');
+
+  const clashes = new Set();
+  for (const el of elements(html)) {
+    for (const rule of inside) {
+      if (rule.tag !== el.tag || !el.around.includes(rule.block)) continue;
+      for (const cls of el.classes) {
+        for (const prop of rule.props) {
+          if ((own.get(cls) ?? []).includes(prop)) clashes.add(`.${rule.block} ${rule.tag} beats .${cls} (${prop})`);
+        }
+      }
+    }
+  }
+  assert.deepEqual([...clashes].sort(), []);
+});
 ```
 
 - [ ] **Step 2: Run the test to see it fail**
@@ -1853,11 +1943,15 @@ body { background: var(--paper); }
   background: var(--paper); color: var(--ink);
   font-family: 'Jost', Futura, system-ui, sans-serif; font-size: 16px; line-height: 1.5;
   padding: 0 34px 50px 70px;
+  /* The width a review name can fill, and its largest size. */
+  --fit-w: calc(min(100vw, 1180px) - 124px); --name-max: clamp(44px, 10.4vw, 124px);
 }
-.page a { color: inherit; }
+/* A rule for a bare tag is written with :where(), so that it has less weight
+   than the class rule of an element (test: look89-css). */
+:where(.page) a { color: inherit; }
 .page a:focus-visible, .page button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-.page figure { margin: 0; }
-.page img { max-width: 100%; height: auto; }
+:where(.page) figure { margin: 0; }
+:where(.page) img { max-width: 100%; height: auto; }
 .logo, .strap, .burst, .tabs .t, .sticker, .label, .headline, .pq, .go, .inside h3, .tile .k, .tile .h,
 .item .num, .item .tag, .item h3, .numbox .k, .numbox .n, .kicker, .name, .scorebox h4, .val, .star, .stamp,
 .bname, .nick, .ov, .vs, .rounds caption, .rounds .v, .w1, .top50-table td, .notes h3, .note h4, .tc-name, .who,
@@ -2013,8 +2107,8 @@ html.tabs-on .sec + .sec::before { display: none; }
 .split > .cols:only-child { grid-column: 1 / -1; }
 .cover { transform: rotate(2deg); }
 .cover img { display: block; width: 100%; border: 7px solid #fff; outline: 3px solid var(--ink); box-shadow: 9px 9px 0 var(--shadow); }
-.page figcaption { font-style: italic; font-weight: 700; font-size: 13.5px; margin-top: 14px; }
-.page figcaption::before { content: '\25B2 '; color: var(--red); font-style: normal; }
+:where(.page) figcaption { font-style: italic; font-weight: 700; font-size: 13.5px; margin-top: 14px; }
+:where(.page) figcaption::before { content: '\25B2 '; color: var(--red); font-style: normal; }
 .sign { text-align: right; font-style: italic; font-weight: 700; margin: 14px 0 0; }
 .inside { margin-top: 30px; }
 .inside h3 { display: inline-block; margin: 0 0 14px; background: var(--block); color: var(--yellow); font-size: 18px; letter-spacing: .1em; padding: 6px 14px; transform: rotate(-1.5deg); border: 2px solid var(--ink); }
@@ -2072,7 +2166,9 @@ html.tabs-on .sec + .sec::before { display: none; }
 .profile > .yob-says { grid-area: yob; }
 .profile > .after { grid-area: go; }
 .kicker { display: inline-block; margin: 0; background: var(--green); color: var(--on-color); font-size: 13px; letter-spacing: .08em; padding: 5px 12px; border: 2px solid var(--ink); transform: rotate(-2deg); box-shadow: 3px 3px 0 var(--shadow); }
-.name { text-transform: uppercase; font-size: clamp(44px, 10.4vw, 124px); line-height: .88; letter-spacing: -.03em; margin: 12px 0 0;
+/* --len is the length of the longest word of the name; the review block writes it.
+   A letter is about .8em wide. So a long name of one word stays whole. */
+.name { text-transform: uppercase; font-size: clamp(26px, calc(var(--fit-w) / (var(--len, 8) * .8)), var(--name-max)); line-height: .88; letter-spacing: -.03em; margin: 12px 0 0;
   background: radial-gradient(circle, rgba(0,0,0,.9) 1.7px, transparent 2.2px) 0 0 / 10px 10px, var(--red);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
   -webkit-text-stroke: 2px var(--ink); filter: drop-shadow(6px 6px 0 var(--shadow)); padding: 0 10px 10px 0; overflow-wrap: anywhere; }
@@ -2165,7 +2261,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .level h3 { margin: 0; font-size: 27px; line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; }
 .level .meta { margin: 8px 0 6px; font-weight: 700; font-size: 12.5px; letter-spacing: .03em; text-transform: uppercase; }
 .level .handle { display: inline-block; margin: 0 0 12px; background: var(--block); color: var(--yellow); font-size: 12px; letter-spacing: .04em; padding: 4px 9px; }
-.level p, .trend p { margin: 0 0 .8em; font-size: 15.5px; }
+:where(.level, .trend) p { margin: 0 0 .8em; font-size: 15.5px; }
 /* A quote in a card stays in the card: it does not go across both columns. */
 .level .pq, .trend .pq { column-span: none; font-size: 16.5px; padding: 12px 14px; margin: 4px 4px 16px 0; }
 .level.pick { box-shadow: 6px 6px 0 var(--pink); }
@@ -2186,7 +2282,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 /* Yob's reply. The box is the speech bubble. The drawing and the arrow come from --yob. */
 .reply { position: relative; margin: 26px 0 0 90px; background: var(--panel); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--green); padding: 12px 16px 14px; font-size: 15.5px; line-height: 1.45; }
 .reply::before { content: ''; position: absolute; left: -93px; top: 4px; width: 91px; height: 75px; background: var(--yob) left top / contain no-repeat; }
-.reply p { margin: 0 0 8px; }
+:where(.reply) p { margin: 0 0 8px; }
 .reply .pq { font-size: 16.5px; padding: 12px 14px; margin: 6px 4px 16px 0; }
 .punch { font-size: 19px; line-height: 1.2; }
 .yob-sign { font-weight: 700; font-style: italic; }
@@ -2213,7 +2309,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .ad .par { position: absolute; right: -8px; top: 14px; margin: 0; background: var(--block); color: var(--on-block); font-size: 11.5px; letter-spacing: .14em; padding: 5px 12px; transform: rotate(4deg); border: 2px solid var(--on-color); }
 .ad h3 { margin: 0; font-size: clamp(30px, 6vw, 66px); line-height: .92; color: var(--red); -webkit-text-stroke: 2px var(--on-color); text-shadow: 5px 5px 0 var(--on-color); text-transform: uppercase; overflow-wrap: anywhere; }
 .tagline { display: inline-block; margin: 14px 0 12px; background: var(--block); color: var(--yellow); font-size: clamp(13px, 1.7vw, 18px); letter-spacing: .04em; padding: 7px 12px; transform: rotate(-1deg); }
-.ad p { margin: 0 0 10px; font-weight: 500; }
+:where(.ad) p { margin: 0 0 10px; font-weight: 500; }
 .ad ul { list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 14.5px; }
 .ad li::before { content: '\2605 '; color: var(--red); }
 .ad .fine { font-size: 12px; font-weight: 500; margin: 10px 0 0; }
@@ -2239,7 +2335,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 
 /* ---------- 16. phone (720px and below) ---------- */
 @media (max-width: 720px) {
-  .page { padding: 0 14px 40px 26px; font-size: 16.5px; }
+  .page { padding: 0 14px 40px 26px; font-size: 16.5px; --fit-w: calc(100vw - 58px); --name-max: 16.5vw; }
   .edge { width: 14px; }
   .mast-line { font-size: 11.5px; letter-spacing: .02em; gap: 8px; }
   .mast-line .long { display: none; }
@@ -2264,7 +2360,7 @@ html.tabs-on .sec + .sec::before { display: none; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
   .news { padding-left: 12px; }
   .news .numbox { flex-basis: 78%; margin: 0 auto; }
-  .name { font-size: 16.5vw; -webkit-text-stroke-width: 1.5px; }
+  .name { -webkit-text-stroke-width: 1.5px; }
   /* In a review: the card, then the text, then the score box, then Yob. */
   .profile { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'card' 'text' 'score' 'yob' 'go'; grid-template-rows: none; }
   .card { width: 64%; margin: 0 auto 42px; }
@@ -2288,7 +2384,7 @@ html.tabs-on .sec + .sec::before { display: none; }
   .tc-name { -webkit-text-stroke-width: 1.5px; text-shadow: 3px 3px 0 var(--shadow); }
   .reply { margin-left: 62px; }
   .reply::before { left: -65px; width: 62px; height: 51px; }
-  .ad { grid-template-columns: minmax(0, 1fr); padding: 30px 16px 18px; margin: 8px 6px 0; }
+  .ad { grid-template-columns: minmax(0, 1fr); padding: 52px 16px 18px; margin: 8px 6px 0; }
   .price-wrap { width: 160px; margin: 0 auto; }
   .lg { grid-template-columns: minmax(0, 1fr); }
 }
@@ -2313,7 +2409,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 - [ ] **Step 4: Run the test to see it pass**
 
 Run: `node --test test/look89-css.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 7`, `pass 7`, `fail 0`.
+Expected: `tests 9`, `pass 9`, `fail 0`.
 
 - [ ] **Step 5: Commit**
 
@@ -2947,7 +3043,7 @@ Expected: no `FAIL` line. `git status` prints nothing: `_look89.css` and `_look8
 - [ ] **Step 8: Run all tests**
 
 Run: `node --test 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 188`, `pass 188`, `fail 0`.
+Expected: `tests 191`, `pass 191`, `fail 0`.
 
 - [ ] **Step 9: Commit**
 
@@ -4275,6 +4371,9 @@ Open each PNG. Open the mockup (`docs/superpowers/specs/assets/2026-12-24-new-lo
 | A letter is on lined paper; Yob's reply is a bubble with his drawing; the first lines are big; the stars and the verdict tag show; the coupon has a dashed edge | `desktop-save-point.png` |
 | Each ad is a yellow box with the "PARODY AD" label and a pink price burst | `desktop-retro-ads.png` |
 | A pull quote in a Hidden Levels card or a Game Over card stays inside its card | `desktop-hidden-levels.png`, `desktop-game-over.png` |
+| On a phone the Player Card is in the middle, and the facts list below it is clear | `phone-player-profiles.png` |
+| On a phone a long name of one word is whole, on one line (WINTERGATAN) | `phone-player-profiles.png` |
+| On a phone the title of an ad is clear of the "PARODY AD" label and of the tagline | `phone-retro-ads.png` |
 | The foot shows the subscribe banner and the five boxes of the trust legend | the bottom of any long file |
 
 The third and later Player Cards can show as an empty frame in a long screenshot, because the pictures load when the reader scrolls to them. That is not a fault.
@@ -4314,8 +4413,8 @@ Run: `node --test 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)" && npm run ve
 Expected:
 
 ```
-ℹ tests 211
-ℹ pass 211
+ℹ tests 214
+ℹ pass 214
 ℹ fail 0
 ✔ verify-pipeline: all checks passed.
 <time> [build] Complete!
