@@ -30,11 +30,7 @@ The result is: **serious media criticism delivered through the most unexpected p
 
 Before selecting any figure, cross-reference the tracker's **TIME CAPSULE SUBJECTS — COMPLETE LIST** (the authoritative roster of every figure used so far) and its **SAFE TO USE** / pool-warning block. Do NOT rely on a list inlined here — roughly six fresh figures are consumed every issue, so any enumeration in this skill is stale within one issue. Read the used list from the tracker every single time.
 
-**Critical pool state (as of Post-#014 — verify the live count in the tracker):** the figure pool is nearly exhausted, and this is now a structural constraint on issue planning, not a footnote.
-- **Comedy: EXHAUSTED. Film/TV: EXHAUSTED. Sport/Activism/Polymaths: EXHAUSTED. Journalism/Politics: EXHAUSTED.**
-- **Arts/Literature: ~1 remaining** (Virginia Woolf). **Science/Philosophy: ~1 remaining** (Alan Turing).
-- **Music: ~4 remaining** (Lennon, Joplin, Hendrix, Mitchell) — a PROTECTED reserve; propose only for a music-adjacent issue.
-- **Total ≈ 6 figures.** Six fresh subjects for a general-theme issue is no longer possible from the existing pool. Surface this at proposal stage and pick a path: (a) expand into new categories (visual artists, architects, athletes, non-Western historical figures, inventors/engineers); (b) draw the music reserve only if the issue is music-adjacent; or (c) run 4–5 subjects instead of 6.
+**Pool state: read the live count in the tracker.** No count is kept here. The legacy pool is close to empty, and this is a structural constraint on issue planning, not a footnote. Six fresh subjects for a general-theme issue are not possible from the legacy pool. Surface this at proposal stage and pick a path: (a) open a new themed shelf or extend an opened one (the tracker lists the shelves and the names left on them); (b) draw the music reserve only if the issue is music-adjacent; or (c) run 4–5 subjects instead of 6.
 
 If a figure appears anywhere in the tracker's used list: **do not use them.**
 

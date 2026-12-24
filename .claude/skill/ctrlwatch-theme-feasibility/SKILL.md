@@ -59,18 +59,14 @@ Cross-check the proposed theme against the tracker's **ISSUES ARCHIVE**. Themes 
 
 ### Dimension 2 — Time Capsule Pool Viability
 
-This is the most important constraint, and as of Post-#014 it is the usual blocker.
+This is the most important constraint, and it is the usual blocker.
 
-**Read the tracker's TIME CAPSULE — SAFE TO USE list and pool-warning block for the live counts.** Snapshot as of Post-#014 (verify, do not trust this verbatim):
-- **Comedy: EXHAUSTED. Film/TV: EXHAUSTED. Sport/Activism/Polymaths: EXHAUSTED. Journalism/Politics: EXHAUSTED.**
-- **Arts/Literature: ~1** (Virginia Woolf). **Science/Philosophy: ~1** (Alan Turing).
-- **Music: ~4** (Lennon, Joplin, Hendrix, Mitchell) — PROTECTED reserve, music-adjacent issues only.
-- **Total ≈ 6 figures.**
+**Read the tracker's TIME CAPSULE — SAFE TO USE list and pool-warning block for the live counts.** No snapshot is kept here: a snapshot is stale within one issue. The legacy pool is close to empty, and the music figures are a PROTECTED reserve for a music-adjacent issue. Most themes therefore need a new themed shelf, or an opened shelf that still has names on it; the tracker lists both.
 
 **Viability test:** can the proposed theme credibly support its Time Capsule slate from the remaining pool?
 - A theme wants at least **8 eligible subjects** to be Green (you want options, not exactly enough).
 - Fewer than 8 → Amber. Fewer than the slate size → Red.
-- **Reality check Post-#014:** with ≈6 figures left across two near-empty categories plus a protected music reserve, almost no general-theme issue clears Green on the existing pool. Expect to recommend one of: expand into new figure categories (visual artists, architects, athletes, non-Western historical figures, inventors/engineers); draw the music reserve only if music-adjacent; or run a reduced slate of 4–5 subjects. Surface this explicitly.
+- **Reality check:** with the legacy pool close to empty (read the count in the tracker) plus a protected music reserve, almost no general-theme issue clears Green on the existing pool. Expect to recommend one of: expand into new figure categories (visual artists, architects, athletes, non-Western historical figures, inventors/engineers); draw the music reserve only if music-adjacent; or run a reduced slate of 4–5 subjects. Surface this explicitly.
 
 **Music pool warning:** hold the remaining music figures as a block for a music-adjacent issue. Never spend them on a non-music theme.
 
@@ -80,18 +76,7 @@ This is the most important constraint, and as of Post-#014 it is the usual block
 
 Can the theme support a natural, non-forced Boss Fight from the available matchup pool?
 
-**Read the tracker's BOSS FIGHTS — SAFE TO USE list.** Snapshot of currently-safe matchups as of Post-#014 (verify against the tracker — and note every channel that has already fought is retired from future Boss Fights):
-- Dunkey vs Girlfriend Reviews
-- Adam Savage vs Colin Furze
-- Johnny Harris vs Vox
-- Adam Ragusea vs Ethan Chlebowski (cooking science)
-- Townsends vs Tasting History (historical cooking — both ranked)
-- NileRed vs Nile Blue (chemistry siblings)
-- Mrwhosetheboss vs Dave2D (global tech review)
-- Stuff Made Here vs Mark Rober (engineer-creator)
-- exurb1a vs Like Stories of Old (philosophical video essay)
-
-(Kurzgesagt vs TED-Ed and Sam O'Nella vs Oversimplified are now USED — do not propose them.)
+**Read the tracker's "Boss Fight Matchups — SAFE TO USE" list.** No snapshot is kept here. Every channel that has already fought is retired from future Boss Fights: check both channels of a pairing against the tracker's BOSS FIGHTS — COMPLETE LIST table before you propose it.
 
 **Viability test:** does at least one safe matchup connect naturally to the theme? A forced connection (a cooking matchup for a Politics issue) is worse than none — it reads as filler. If no safe matchup fits, flag that the issue needs a new matchup from not-yet-reviewed channels, or a looser thematic bridge with editorial justification.
 
@@ -101,12 +86,7 @@ Can the theme support a natural, non-forced Boss Fight from the available matchu
 
 Some themes fulfil outstanding commitments; some defer them further. Both outcomes need naming.
 
-**Read the tracker's NOTES & FLAGS → Outstanding Editorial Commitments and the most recent Editorial Commitments — Status Update table.** Snapshot of binding commitments as of Post-#014 (verify):
-- **Mandatory negative review by #015** — counter at 2, no further deferral.
-- **Non-English Player Profile every issue** — standing, no skips.
-- **Sub-200K-subscriber Player Profile by #015** — Yob's in-print promise to reader K.
-- **Indian comedy / Hindi-language profile by #016 or #017** — promised to Priya M.
-- **Further Brazilian coverage** (Choque de Cultura / Hermes e Renato) — Marco T. priority, candidate for #016.
+**Read the tracker's NOTES & FLAGS → Outstanding Editorial Commitments and the most recent Editorial Commitments — Status Update table.** No snapshot is kept here: the commitments change every issue. Two of them are standing rules: a non-English Player Profile every issue, and a negative review (below 70) every 2–3 issues.
 
 **Assessment questions:**
 - Does the proposed theme fulfil one or more outstanding commitments?

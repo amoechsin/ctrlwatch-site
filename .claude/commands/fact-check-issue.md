@@ -51,7 +51,7 @@ The Standards Editor is at level 1 or higher in `docs/team/authority.md`: its fi
 
 1. Save the JSON list as `<scratchpad>/fixes-<NNN>.json`.
 2. `npm run fix:apply -- <scratchpad>/fixes-<NNN>.json --root <worktree> --dry`, then the same command without `--dry`. On a mismatch, read the printed text again, correct the entry, and run it again. Nothing is written until every entry matches.
-3. If the tracker changed and `public/issues/<NNN>/CTRLWATCH_Continuity_Tracker_VERIFIED_Post<NNN>.md` was a byte copy of it before your change (`cmp`), copy the tracker over it again. That snapshot is public.
+3. If the tracker changed and `public/issues/<NNN>/CTRLWATCH_Continuity_Tracker_VERIFIED_Post<NNN>.md` was a byte copy of it before your change (`cmp`), copy the tracker over it again. That snapshot is public. Only issues #014 to #021 have one; never create one (D-039).
 4. In the working copy: `npm run build:creators && npm run build:search`. If the only change in `src/data/creators.json` or `public/search-index.json` is the `generatedAt` line, restore that file with `git checkout -- <file>`.
 5. In the working copy: `npm run verify && npm test && npm run build`. All three must pass. If one fails, stop, keep the working copy, and report the failure with its output.
 
