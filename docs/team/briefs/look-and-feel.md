@@ -48,7 +48,7 @@ Measured on issue #021 on 2026-12-02. The first view was read again on 2026-12-2
 You score a page against these seven points. Each is a yes or a no, with evidence. A page **matches** when every point that applies to it is a yes.
 
 1. **Paper:** the page background is light and the body text is dark.
-2. **Pictures:** every screen of editorial content shows at least one picture.
+2. **Pictures:** every screen of editorial content shows at least one picture. On a phone (owner, 2026-12-24, D-050): a new-look issue shows no more than about one and a half screens with no picture. The rule for a desktop stays.
 3. **First view:** the masthead and the section navigation are in the first view, on a desktop and on a phone.
 4. **Section identity:** each section has its own logo or colour block, not one shared style.
 5. **Short text:** body text sits in two or more columns on a desktop, and no block runs past about 150 words without a picture, a box or a pull quote. Exception (owner, 2026-12-24, D-049): reader letters and parody ads sit in one column on a desktop. Each letter and each ad is a box of its own, as in the mockup that the owner approved.
