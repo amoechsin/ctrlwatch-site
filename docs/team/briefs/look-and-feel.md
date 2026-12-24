@@ -51,7 +51,7 @@ You score a page against these seven points. Each is a yes or a no, with evidenc
 2. **Pictures:** every screen of editorial content shows at least one picture.
 3. **First view:** the masthead and the section navigation are in the first view, on a desktop and on a phone.
 4. **Section identity:** each section has its own logo or colour block, not one shared style.
-5. **Short text:** body text sits in two or more columns on a desktop, and no block runs past about 150 words without a picture, a box or a pull quote.
+5. **Short text:** body text sits in two or more columns on a desktop, and no block runs past about 150 words without a picture, a box or a pull quote. Exception (owner, 2026-12-24, D-049): reader letters and parody ads sit in one column on a desktop. Each letter and each ad is a box of its own, as in the mockup that the owner approved.
 6. **People:** a review shows who reviewed it.
 7. **Readers:** the page shows one way for a reader to take part.
 
