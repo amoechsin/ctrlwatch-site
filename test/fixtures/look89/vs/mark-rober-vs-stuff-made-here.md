@@ -21,6 +21,7 @@ scoresB:
   overall: 86
 description: "Mark Rober vs Stuff Made Here: the factory against the garage. Rober takes it 89–86 — and the fight is really about what an engineering video is for."
 originatingIssue: "#021"
+pullQuote: "Stuff Made Here is the conscience of engineering YouTube. Mark Rober is its ambassador. The genre survives on the first and grows on the second — and only one of those jobs wins a Boss Fight."
 related:
   - jacob-geller-vs-jenny-nicholson
   - ai-explained-vs-two-minute-papers

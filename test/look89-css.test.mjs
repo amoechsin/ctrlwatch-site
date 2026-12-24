@@ -111,11 +111,41 @@ test('the letters with a long mark do not come from Jost', () => {
   // Jost draws the mark of ā ē ī ō ū beside the letter. A font of the device draws these ten letters.
   const face = /@font-face \{([^}]*)\}/.exec(css)?.[1] ?? '';
   assert.match(face, /font-family: 'CW Long Marks';/);
-  assert.match(face, /unicode-range: U\+0100-0101, U\+0112-0113, U\+012A-012B, U\+014C-014D, U\+016A-016B;/);
+  assert.match(face, /unicode-range: U\+0100-0101, U\+0112-0113, U\+012A-012B, U\+014C-014D, U\+016A-016B, U\+02BB-02BF;/);
   assert.ok(/local\(/.test(face) && !/url\(/.test(face), 'no file loads for these letters');
   const uses = [...css.matchAll(/[^;{}]*'Jost'[^;}]*/g)].map((m) => m[0].trim());
   assert.ok(uses.length >= 4, `only ${uses.length} rules name Jost`);
   for (const use of uses) assert.match(use, /'CW Long Marks', 'Jost'/, use);
+});
+
+test('a tab or a tile takes the label colour of its own section', () => {
+  // A tile inside Press Start links to another section. It took the white
+  // label colour of Press Start on its own yellow, green or pink.
+  const rules = [...css.matchAll(/^#[a-z-]+,[^{]*\[href="#[a-z-]+"\] \{([^}]*)\}/gm)].map((m) => m[1]);
+  assert.equal(rules.length, 6);
+  for (const body of rules) assert.match(body, /--c: var\(--[a-z]+\); --on-c: var\(--[a-z-]+\);/);
+});
+
+test('a mark before a text keeps its space', () => {
+  // In CSS a space after an escape ends the escape: '\25B2 ' is a mark with no space.
+  assert.doesNotMatch(css, /content: '\\[0-9A-Fa-f]{1,6} '/);
+  assert.match(css, /figcaption::before \{ content: '\\25B2' ' ';/);
+  assert.match(css, /\.ad li::before \{ content: '\\2605' ' ';/);
+  assert.match(css, /\.yob-sign \{[^}]*margin-left: \.25em;/);
+});
+
+test('small letters get a small shadow', () => {
+  // A 6px shadow under a 38px name on a phone fills the letters.
+  assert.match(css, /\.name \{[^}]*filter: drop-shadow\(min\(6px, \.1em\) min\(6px, \.1em\) 0 var\(--shadow\)\);/);
+  assert.match(css, /\n  \.ad h3 \{ -webkit-text-stroke-width: 1\.2px; text-shadow: 3px 3px 0 var\(--on-color\); \}/, 'the phone rule of an ad title');
+});
+
+test('a wide Now Loading item sets its text in columns', () => {
+  // The last item of a row grows to the full row. One column of text across the page is hard to read.
+  assert.match(css, /\.item \{[^}]*columns: 300px;/);
+  assert.match(css, /\.item h3 \{[^}]*column-span: all;/);
+  assert.match(css, /\.news \.numbox \{[^}]*align-self: center;/);
+  assert.match(css, /\.sec > \.cols \{ margin-bottom: 24px; \}/);
 });
 
 test('the subscribe button has one arrow', () => {

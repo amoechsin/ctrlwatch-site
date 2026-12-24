@@ -153,7 +153,8 @@ function quoteFrom(inner) {
       const sentence = text(part.slice(from, end));
       from = end;
       const n = wordCount(sentence);
-      if (n >= 8 && n <= 40 && /^["“‘]?[A-Z0-9]/.test(sentence) && /[.!?]["”’]?$/.test(sentence)) good.push(sentence);
+      // The "On the screen" box shows its own sentence: a quote does not show it one more time.
+      if (n >= 8 && n <= 40 && /^["“‘]?[A-Z0-9]/.test(sentence) && /[.!?]["”’]?$/.test(sentence) && !ON_SCREEN.includes(sentence)) good.push(sentence);
     }
   }
   return good[1] ?? good[0] ?? text(clean.slice(0, sentenceEnds(clean)[0] ?? clean.length));

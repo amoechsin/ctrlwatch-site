@@ -20,21 +20,23 @@ html.mode-terminal {
   --yob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 73 60'%3E%3Cg fill='%2339FF14' stroke='%23E6E6EE' stroke-width='2.5'%3E%3Cellipse cx='30' cy='34' rx='22' ry='20'/%3E%3Cellipse cx='30' cy='22' rx='18' ry='16'/%3E%3C/g%3E%3Cellipse cx='30' cy='30' rx='17' ry='9' fill='%2339FF14'/%3E%3Cg fill='%23fff' stroke='%23131313' stroke-width='1.5'%3E%3Ccircle cx='24' cy='20' r='4.5'/%3E%3Ccircle cx='36' cy='20' r='4.5'/%3E%3C/g%3E%3Ccircle cx='25' cy='21' r='2' fill='%23131313'/%3E%3Ccircle cx='37' cy='21' r='2' fill='%23131313'/%3E%3Cpath d='M25 29Q30 33 35 29' stroke='%23131313' stroke-width='2.2' fill='none'/%3E%3Cpath d='M73 36L62 44L73 52Z' fill='%23E6E6EE'/%3E%3C/svg%3E");
 }
 
-/* The colour of each section (design 4.4). A tab and a tile take the colour of the section they link to. */
+/* The colour of each section (design 4.4). A tab and a tile take the colour of the section they link to.
+   Each rule sets the label colour too: a tile inside Press Start must not take the white of Press Start. */
 #press-start, #boss-fight, [href="#press-start"], [href="#boss-fight"] { --c: var(--red); --on-c: var(--on-red); }
-#now-loading, #high-scores, [href="#now-loading"], [href="#high-scores"] { --c: var(--blue); }
-#time-capsule, #hidden-levels, [href="#time-capsule"], [href="#hidden-levels"] { --c: var(--green); }
-#player-profiles, #retro-ads, [href="#player-profiles"], [href="#retro-ads"] { --c: var(--yellow); }
-#cheat-codes, #save-point, [href="#cheat-codes"], [href="#save-point"] { --c: var(--pink); }
+#now-loading, #high-scores, [href="#now-loading"], [href="#high-scores"] { --c: var(--blue); --on-c: var(--on-color); }
+#time-capsule, #hidden-levels, [href="#time-capsule"], [href="#hidden-levels"] { --c: var(--green); --on-c: var(--on-color); }
+#player-profiles, #retro-ads, [href="#player-profiles"], [href="#retro-ads"] { --c: var(--yellow); --on-c: var(--on-color); }
+#cheat-codes, #save-point, [href="#cheat-codes"], [href="#save-point"] { --c: var(--pink); --on-c: var(--on-color); }
 #game-over, [href="#game-over"] { --c: var(--ink); --on-c: var(--paper); }
 
 /* ---------- 2. base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--paper); }
-/* Jost draws the long mark of ā ē ī ō ū beside the letter. These ten letters
-   come from a font of the device. No file loads for this rule. */
-@font-face { font-family: 'CW Long Marks'; src: local('Roboto'), local('Helvetica Neue'), local('Arial'), local('Noto Sans'), local('DejaVu Sans'); unicode-range: U+0100-0101, U+0112-0113, U+012A-012B, U+014C-014D, U+016A-016B; }
+/* Jost draws the long mark of ā ē ī ō ū beside the letter. These ten letters,
+   and the small half-ring marks of a name such as Badīʿ, come from a font of
+   the device. No file loads for this rule. */
+@font-face { font-family: 'CW Long Marks'; src: local('Roboto'), local('Helvetica Neue'), local('Arial'), local('Noto Sans'), local('DejaVu Sans'); unicode-range: U+0100-0101, U+0112-0113, U+012A-012B, U+014C-014D, U+016A-016B, U+02BB-02BF; }
 .page {
   position: relative; overflow: hidden; max-width: 1180px; margin: 0 auto;
   background: var(--paper); color: var(--ink);
@@ -192,6 +194,8 @@ html.tabs-on .sec + .sec::before { display: none; }
 
 /* ---------- 5. text, pull quotes, boxes, buttons ---------- */
 .cols { columns: 2; column-gap: 26px; }
+/* The rest of a long intro is a block of columns right above the first box of the section. */
+.sec > .cols { margin-bottom: 24px; }
 .cols p { margin: 0 0 .85em; }
 .cols h3 { font-size: 21px; line-height: 1.1; text-transform: uppercase; margin: 6px 0 10px; break-after: avoid; }
 .lead { font-weight: 500; font-size: 1.08em; }
@@ -215,7 +219,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .cover { transform: rotate(2deg); }
 .cover img { display: block; width: 100%; border: 7px solid #fff; outline: 3px solid var(--ink); box-shadow: 9px 9px 0 var(--shadow); }
 :where(.page) figcaption { font-style: italic; font-weight: 700; font-size: 13.5px; margin-top: 14px; }
-:where(.page) figcaption::before { content: '\25B2 '; color: var(--red); font-style: normal; }
+:where(.page) figcaption::before { content: '\25B2' ' '; color: var(--red); font-style: normal; }
 .sign { text-align: right; font-style: italic; font-weight: 700; margin: 14px 0 0; }
 .inside { margin-top: 30px; }
 .inside h3 { display: inline-block; margin: 0 0 14px; background: var(--block); color: var(--yellow); font-size: 18px; letter-spacing: .1em; padding: 6px 14px; transform: rotate(-1.5deg); border: 2px solid var(--ink); }
@@ -228,13 +232,14 @@ html.tabs-on .sec + .sec::before { display: none; }
 
 /* ---------- 7. Now Loading ---------- */
 .news { display: flex; flex-wrap: wrap; gap: 30px 26px; align-items: flex-start; padding-left: 16px; }
-.item { flex: 1 1 300px; background: var(--panel); border: 3px solid var(--ink); padding: 0 14px 12px; box-shadow: 6px 6px 0 var(--shadow); position: relative; }
+.item { flex: 1 1 300px; columns: 300px; column-gap: 24px; background: var(--panel); border: 3px solid var(--ink); padding: 0 14px 12px; box-shadow: 6px 6px 0 var(--shadow); position: relative; }
 .item .num { position: absolute; left: -16px; top: -16px; width: 46px; height: 46px; border-radius: 50%; background: var(--c); color: var(--on-c); border: 3px solid var(--ink); display: grid; place-items: center; font-size: 22px; }
 .item .tag { display: inline-block; margin: 14px 0 0 26px; background: var(--c); color: var(--on-c); font-size: 11.5px; letter-spacing: .1em; padding: 4px 9px; transform: rotate(-1.5deg); }
-.item h3 { font-size: 21px; line-height: 1.08; margin: 10px 0 8px; }
+.item h3 { font-size: 21px; line-height: 1.08; margin: 10px 0 8px; column-span: all; }
 .item p { margin: 0; font-size: 15px; line-height: 1.45; }
-.news .numbox { flex: 0 0 250px; }
-.item .pq { font-size: 16.5px; padding: 12px 14px; margin: 12px 4px 14px 0; }
+.item p + p { margin-top: 8px; }
+.news .numbox { flex: 0 0 250px; align-self: center; }
+.item .pq { column-span: none; font-size: 16.5px; padding: 12px 14px; margin: 12px 4px 14px 0; }
 
 /* ---------- 8. Time Capsule ---------- */
 .interview + .interview { margin-top: 50px; }
@@ -281,7 +286,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .name { text-transform: uppercase; font-size: clamp(26px, calc(var(--fit-w) / (var(--len, 8) * .8)), var(--name-max)); line-height: .88; letter-spacing: -.03em; margin: 12px 0 0;
   background: radial-gradient(circle, rgba(0,0,0,.9) 1.7px, transparent 2.2px) 0 0 / 10px 10px, var(--red);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
-  -webkit-text-stroke: 2px var(--ink); filter: drop-shadow(6px 6px 0 var(--shadow)); padding: 0 10px 10px 0; overflow-wrap: anywhere; }
+  -webkit-text-stroke: 2px var(--ink); filter: drop-shadow(min(6px, .1em) min(6px, .1em) 0 var(--shadow)); padding: 0 10px 10px 0; overflow-wrap: anywhere; }
 .name-rule { height: 16px; margin: 4px 0 20px; background: linear-gradient(90deg, var(--blue) 0 62%, var(--yellow) 62% 80%, var(--block) 80%); border: 3px solid var(--ink); }
 .facts { list-style: none; margin: 0 0 14px; padding: 0; break-inside: avoid; }
 .facts li { font-weight: 700; font-size: 12.5px; letter-spacing: .03em; text-transform: uppercase; padding: 3px 0; border-bottom: 2px dotted var(--ink); }
@@ -396,7 +401,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 :where(.reply) p { margin: 0 0 8px; }
 .reply .pq { font-size: 16.5px; padding: 12px 14px; margin: 6px 4px 16px 0; }
 .punch { font-size: 19px; line-height: 1.2; }
-.yob-sign { font-weight: 700; font-style: italic; }
+.yob-sign { font-weight: 700; font-style: italic; margin-left: .25em; }
 .stars { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 0; }
 .s5 { font-size: 26px; letter-spacing: 3px; color: var(--yellow); -webkit-text-stroke: 1.5px var(--ink); line-height: 1; }
 .s5 i { font-style: normal; color: transparent; }
@@ -422,7 +427,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .tagline { display: inline-block; margin: 14px 0 12px; background: var(--block); color: var(--yellow); font-size: clamp(13px, 1.7vw, 18px); letter-spacing: .04em; padding: 7px 12px; transform: rotate(-1deg); }
 :where(.ad) p { margin: 0 0 10px; font-weight: 500; }
 .ad ul { list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 14.5px; }
-.ad li::before { content: '\2605 '; color: var(--red); }
+.ad li::before { content: '\2605' ' '; color: var(--red); }
 .ad .fine { font-size: 12px; font-weight: 500; margin: 10px 0 0; }
 .price-wrap { transform: rotate(9deg); }
 .price { aspect-ratio: 1; margin: 0; background: var(--pink); color: var(--on-color); display: grid; place-content: center; text-align: center; }
@@ -473,6 +478,7 @@ html.tabs-on .sec + .sec::before { display: none; }
   .news { padding-left: 12px; }
   .news .numbox { flex-basis: 78%; margin: 0 auto; }
   .name { -webkit-text-stroke-width: 1.5px; }
+  .ad h3 { -webkit-text-stroke-width: 1.2px; text-shadow: 3px 3px 0 var(--on-color); }
   /* In a review: the card, then the text, then the score box, then Yob. */
   .profile { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'card' 'text' 'score' 'yob' 'go'; grid-template-rows: none; }
   .card { width: 64%; margin: 0 auto 42px; }

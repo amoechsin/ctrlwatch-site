@@ -53,19 +53,25 @@ test('the sample page shows each part of the design one time or more', () => {
     'a number box': '<aside class="box numbox">',
     'an "On the screen" box': '<aside class="box onscreen">',
     'a pull quote': '<blockquote class="pq',
+    'a pull quote in the fight': '<blockquote class="pq blue">Stuff Made Here is the conscience',
     'the coupon': '<aside class="coupon">',
   };
   for (const [name, mark] of Object.entries(parts)) assert.ok(sample.includes(mark), name);
   assert.ok(existsSync('public/look89/sample/cover.jpg'));
   const box = /<aside class="box onscreen"><b>ON THE SCREEN<\/b>([\s\S]*?)<\/aside>/.exec(sample)[1];
   assert.ok(plain(issue021).includes(plain(box)), 'the words in the "On the screen" box are words of issue #021');
+  // The box shows its sentence. A pull quote with the same sentence shows it a third time.
+  const quotes = [...sample.matchAll(/<blockquote class="pq[^"]*">([\s\S]*?)<\/blockquote>/g)].map((m) => plain(m[1]));
+  assert.deepEqual(quotes.filter((q) => plain(box).includes(q)), []);
 });
 
 test('the sample page follows the break rule: no run of text above about 150 words', () => {
-  // Design section 6. The reviews and the fight come from the content files: the gate checks them (L4, L5, L6).
-  for (const s of SECTIONS.filter((x) => !['player-profiles', 'boss-fight'].includes(x.id))) {
+  // Design section 6. A review comes from a content file of #021, written before the rule:
+  // one paragraph of one review has 165 words. The gate checks the reviews (L4, L5, L6).
+  for (const s of SECTIONS) {
     const sec = sectionHtml(sample, s.id);
-    const long = textRuns(sec).filter((r) => r.words > 160).map((r) => `${r.words}: ${r.startsWith}`);
+    const limit = s.id === 'player-profiles' ? 170 : 160;
+    const long = textRuns(sec).filter((r) => r.words > limit).map((r) => `${r.words}: ${r.startsWith}`);
     assert.deepEqual(long, [], s.id);
     const intro = plain(/<p class="intro">([\s\S]*?)<\/p>/.exec(sec)?.[1] ?? '');
     assert.ok(intro.length < 600, `${s.id}: the intro is long`);
