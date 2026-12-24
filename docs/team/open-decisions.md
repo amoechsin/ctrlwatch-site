@@ -173,3 +173,14 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - If silent: The seat can raise the same false alarm again.
 - Ask again: 2026-12-28
 - Evidence: 2026-12-23: the seat reported "3 of 3 keys missing" on 2026-12-07, and the GoatCounter key was in `.env` the whole time (see D-038, which was Q-009). Its counting rule, the date of the ship commit, would show November 2026 as covered and September 2026 as empty; both are wrong. In this run the seat counted by the merge date and said so.
+
+## Q-045 · Repair the two Player Cards that print empty boxes in place of a name?
+- Opened: 2026-12-25
+- Seat: Art Director
+- Risk: low
+- A: Yes. A card prints the Latin part of the name only ("GRANDPA AMU", "AL-DAHEEH"). The review page keeps the full name. It is a small change in the card tool and a new run of `npm run cards`, in a pull request of its own.
+- B: Yes, with a font. The card tool gets a font for Chinese and Arabic letters, so the card prints the full name. Font files go into the repo.
+- Pick: A
+- If silent: The two cards stay as they are on the live site.
+- Ask again: 2026-12-30
+- Evidence: 2026-12-25, the Art Director's sixth score of the new-look sample page, then looked at by the session: `public/cards/grandpa-amu.png` and `public/cards/grandpa-amu-og.png` print four empty boxes in place of the Chinese name, and `public/cards/al-daheeh.png` prints six in place of the Arabic name. The names come from the `channel` field of `src/content/reviews/grandpa-amu.md` and `src/content/reviews/al-daheeh.md`; no other review has a name with letters outside Latin. The card files are on `main` from commit `657182a` (2026-12-01); the live file `/cards/grandpa-amu.png` has the same size as the file in the repo. The fault is not a part of PR #18: the new-look page shows the card file as it is.
