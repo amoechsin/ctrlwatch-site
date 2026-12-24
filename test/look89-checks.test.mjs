@@ -112,7 +112,7 @@ test('L10 passes when a drawn sign stands in the same text', () => {
   assert.deepEqual(checkL10(good.replace(ITEM_TEXT, quoted(120) + quoted(120) + sign + quoted(120))), []);
 });
 
-test('L10 is for the six text sections: an interview is long text too, a review has its card', () => {
+test('L10 is for the eight text sections: an interview is long text too, a review has its card', () => {
   const sign = '<figure class="spot sign-clock" aria-hidden="true"></figure>';
   const question = '<p><span class="who">C+W</span>THE QUESTION.</p>';
   const answer = '<p><span class="who s">NAME</span>THE ANSWER.</p>';
@@ -122,19 +122,50 @@ test('L10 is for the six text sections: an interview is long text too, a review 
   assert.notEqual(long, good);
   assert.deepEqual(checkL10(long), []);
   fails(checkL10(long.replace(sign, '')), /^L10: time-capsule: \d{3} words with no picture \(limit 350\)/);
-  // A letter has Yob beside it, and a review has its card: those sections have no word limit here.
-  const letter = good.replace('<p>"THE LETTER."</p>', quoted(120) + quoted(120) + quoted(120));
-  assert.notEqual(letter, good);
-  assert.deepEqual(checkL10(letter), []);
-  assert.deepEqual(PICTURE_SECTIONS.filter((id) => ['player-profiles', 'boss-fight', 'high-scores', 'save-point', 'retro-ads'].includes(id)), []);
+  // A review and a fight have their cards, and an ad has its price star: those sections have no word limit here.
+  assert.deepEqual(PICTURE_SECTIONS.filter((id) => ['player-profiles', 'boss-fight', 'retro-ads'].includes(id)), []);
 });
 
-test('the skeleton shows a drawn sign in each of the six text sections', () => {
+test('L10 in High Scores: the notes below the chart need a sign, and the text of the chart is not counted', () => {
+  const sign = '<figure class="spot sign-star" aria-hidden="true"></figure>';
+  const reason = '<p>THE REASON, IN A SHORT PARAGRAPH.</p>';
+  assert.ok(sectionHtml(good, 'high-scores').includes(sign), 'the skeleton has a sign in its first note');
+  // The chart of the fixture has more than 350 words in its rows when each row is long: that is no fault.
+  const chart = good.replace(/<td class="genre">[^<]*<\/td>/g, `<td class="genre">${words(60)}</td>`);
+  assert.notEqual(chart, good);
+  assert.deepEqual(checkL10(chart), []);
+  // 240 words in the note, below its sign: no fault. 480 words with no sign: a fault.
+  const long = good.replace(reason, quoted(120) + quoted(120));
+  assert.notEqual(long, good);
+  assert.deepEqual(checkL10(long), []);
+  const longer = good.replace(sign, '').replace(reason, quoted(120) + quoted(120) + quoted(120) + quoted(120));
+  fails(checkL10(longer), /^L10: high-scores: \d{3} words with no picture \(limit 350\)/);
+});
+
+test('L10 in Yob\'s Save Point: a reply starts with Yob\'s face, and a long reply needs a sign', () => {
+  const sign = '<figure class="spot sign-mail" aria-hidden="true"></figure>';
+  const letter = '<p>"THE LETTER."</p>';
+  const next = '<p>THE NEXT PART OF THE REPLY.</p>';
+  const rest = '<p>THE REST OF THE REPLY. <span class="yob-sign">— Yob</span></p>';
+  assert.ok(sectionHtml(good, 'save-point').includes(sign), 'the skeleton has a sign in its reply');
+  // 240 words in the letter and 240 words in the first part of the reply: Yob's face stands between them.
+  const two = good.replace(letter, quoted(120) + quoted(120)).replace(next, quoted(120) + quoted(120));
+  assert.notEqual(two, good);
+  assert.deepEqual(checkL10(two), []);
+  // 240 words above the sign of the reply and 240 words below it: two runs. With no sign: one run.
+  const long = good.replace(next, quoted(120) + quoted(120)).replace(rest, quoted(120) + quoted(120));
+  assert.deepEqual(checkL10(long), []);
+  fails(checkL10(long.replace(sign, '')), /^L10: save-point: \d{3} words with no picture \(limit 350\)/);
+  // A letter of 360 words has no picture in it.
+  fails(checkL10(good.replace(letter, quoted(120) + quoted(120) + quoted(120))), /^L10: save-point: 3\d\d words with no picture/);
+});
+
+test('the skeleton shows a drawn sign in each of the eight text sections', () => {
   const skeleton = openIssue();
   for (const id of PICTURE_SECTIONS) {
     assert.ok(sectionHtml(skeleton, id).includes('<figure class="spot sign-'), id);
   }
-  assert.equal(PICTURE_SECTIONS.length, 6);
+  assert.equal(PICTURE_SECTIONS.length, 8);
 });
 
 test('the skeleton that the writer copies passes the checks that need no tool', () => {

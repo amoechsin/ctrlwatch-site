@@ -414,6 +414,9 @@ html.tabs-on .sec + .sec::before { display: none; }
 /* In a Now Loading item the sign stands on the top edge, and the tag keeps clear of it. */
 .item .spot { float: none; position: absolute; right: 12px; top: -20px; width: 64px; margin: 0; }
 .item .tag { max-width: calc(100% - 120px); }
+/* In a narrow box the sign is small: a note below the chart, a reply of Yob, a notice. The box holds its sign. */
+.note, .reply, .notice { display: flow-root; }
+.note .spot, .reply .spot, .notice .spot { width: 72px; margin: 2px 2px 10px 14px; }
 /* An odd number of cards: the last card is as wide as the page, and its text is in two columns.
    So no column ends with a hole as high as one card. */
 @media (min-width: 721px) {
@@ -531,7 +534,7 @@ html.tabs-on .sec + .sec::before { display: none; }
   .top50-table tr { grid-template-columns: 46px minmax(0, 1fr) 48px 40px; column-gap: 8px; }
   .top50-table .rank { font-size: 22px; }
   .level, .trend { margin-right: 4px; }
-  .spot { width: 76px; } .cols .spot { width: 88px; } .item .spot { width: 60px; }
+  .spot { width: 76px; } .cols .spot { width: 88px; } .item .spot, .note .spot, .reply .spot, .notice .spot { width: 60px; }
   .tc-head { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; } .portrait { width: 96px; }
   .tc-name { -webkit-text-stroke-width: 1.5px; text-shadow: 3px 3px 0 var(--shadow); }
   .reply { margin-left: 62px; }

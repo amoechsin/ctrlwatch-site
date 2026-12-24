@@ -27,8 +27,9 @@ export const BREAK_CLASSES = new Set([
 ]);
 
 // A drawn sign, a Player Card and a cover are figures. A sticker is a block of the opener.
+// A reply of Yob opens with Yob's face: the style file draws it at the top of each `.reply`.
 export const PICTURE_TAGS = new Set(['figure', 'img', 'svg']);
-export const PICTURE_CLASSES = new Set(['sticker']);
+export const PICTURE_CLASSES = new Set(['sticker', 'reply']);
 
 export function wordCount(text) {
   const t = String(text).replace(/&[a-z#0-9]+;/gi, ' ').trim();

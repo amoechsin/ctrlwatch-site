@@ -176,6 +176,15 @@ test('the drawn sign of a text section is a small picture that the text flows ro
   assert.match(css, /\n  \.spot \{ width: 76px; \}/, 'the phone rule');
 });
 
+test('a sign in a narrow box is small, and the box holds it', () => {
+  // A note below the chart, a reply of Yob and a notice are narrow: the text keeps room beside the sign.
+  assert.match(css, /\.note \.spot, \.reply \.spot, \.notice \.spot \{ width: 72px; margin: 2px 2px 10px 14px; \}/);
+  // The sign floats. A box that is a block of its own grows to hold it, so the sign does not hang out below.
+  assert.match(css, /\.note, \.reply, \.notice \{ display: flow-root; \}/);
+  const phone = css.slice(css.indexOf('@media (max-width: 720px) {'));
+  assert.match(phone, /\.item \.spot, \.note \.spot, \.reply \.spot, \.notice \.spot \{ width: 60px; \}/);
+});
+
 test('each sign has its drawing, and the skeleton names each sign', () => {
   const skeleton = readFileSync(SKELETON, 'utf8');
   assert.equal(new Set(SIGNS).size, SIGNS.length);

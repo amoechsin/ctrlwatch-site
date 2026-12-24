@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { checkLook89 } from '../scripts/lib/look89-checks.mjs';
 import { SECTIONS, SIGNS, PICTURE_SECTIONS, sectionHtml } from '../scripts/lib/look89.mjs';
-import { textRuns, pictureRuns } from '../scripts/lib/look89-text.mjs';
+import { textRuns, pictureRuns, wordCount } from '../scripts/lib/look89-text.mjs';
 
 const sample = readFileSync('public/look89/sample/index.html', 'utf8');
 const issue021 = readFileSync('public/issues/021/index.html', 'utf8');
@@ -77,6 +77,19 @@ test('the sample page follows the picture rule: a drawn sign in each item, entry
     assert.equal(cards.length, count, id);
     // One sign opens each card. A card above 250 words has one more.
     for (const card of cards) assert.ok(/^(?:\s*<(?:span|p) class="(?:num|tag|badge)">[^<]*<\/(?:span|p)>)*\s*<figure class="spot sign-/.test(card), `${id}: a sign opens each ${kind}`);
+  }
+  // High Scores: the first note below the chart has a sign. Yob's Save Point: a long reply has one, a letter has none.
+  const notes = [...sectionHtml(sample, 'high-scores').matchAll(/<article class="note">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+  assert.ok(notes.length >= 2 && /^\s*<figure class="spot sign-/.test(notes[0]), 'high-scores: a sign opens the first note');
+  const mail = sectionHtml(sample, 'save-point');
+  for (const paper of [...mail.matchAll(/<div class="paper">([\s\S]*?)<\/div>/g)].map((m) => m[1])) {
+    assert.ok(!paper.includes('class="spot'), 'save-point: a letter has no sign');
+  }
+  for (const reply of mail.split('<div class="reply">').slice(1).map((part) => part.split('<p class="stars">')[0].split('</article>')[0])) {
+    const n = wordCount(reply.replace(/<blockquote[\s\S]*?<\/blockquote>/g, ' ').replace(/<[^>]+>/g, ' '));
+    const signs = (reply.match(/<figure class="spot sign-/g) ?? []).length;
+    if (n > 200) assert.ok(signs >= 1, `save-point: a reply of ${n} words has no sign`);
+    if (n <= 120) assert.equal(signs, 0, `save-point: a reply of ${n} words has a sign`);
   }
   for (const id of PICTURE_SECTIONS) {
     const sec = sectionHtml(sample, id);

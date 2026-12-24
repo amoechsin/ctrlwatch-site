@@ -48,15 +48,22 @@
      Then put a pull quote (blockquote.pq), a box (aside.box), a picture or a heading (h3).
      The gate fails a run above 200 words. -->
 
-<!-- THE PICTURE RULE, for Press Start, Now Loading, Time Capsule, Hidden Levels, Cheat Codes
-     and Game Over: no more than about 250 words of text with no picture. The picture is a drawn sign:
+<!-- THE PICTURE RULE, for Press Start, Now Loading, Time Capsule, High Scores, Hidden Levels,
+     Cheat Codes, Game Over and Yob's Save Point: no more than about 250 words of text with no
+     picture. On a phone, that is no more than about one and a half screens. The picture is a drawn sign:
        <figure class="spot sign-NAME" aria-hidden="true"></figure>
      Each Now Loading item, each Hidden Levels entry and each Game Over trend has one sign,
      and one more before a paragraph when its text is above 250 words.
      Press Start, Cheat Codes and each interview have one about every 250 words, before a paragraph.
+     High Scores: the first note below the chart has one sign. After it, a note has one when
+     the notes since the last sign are above 250 words.
+     Yob's Save Point: a reply of Yob above about 150 words has one sign near its middle, and a
+     reply above about 300 words has two. A reply is a narrow column, so its text is long on a
+     phone. A notice above 250 words has one. A letter has no sign.
      Take the sign that fits the subject. Do not use one sign two times in one section
      (in Time Capsule: not two times in one interview).
-     The gate fails a run above 350 words with no picture.
+     The gate fails a run above 350 words with no picture. For the gate, a reply of Yob starts
+     with a picture (Yob's face), and the text of the chart is not counted.
      Signs: sign-star, sign-gear, sign-hammer, sign-bolt, sign-key, sign-pad, sign-screen,
      sign-play, sign-camera, sign-eye, sign-robot, sign-chat, sign-mail, sign-heart, sign-cash,
      sign-chart, sign-clock, sign-warning, sign-skull, sign-book, sign-column, sign-flask, sign-note. -->
@@ -200,7 +207,7 @@
   <!-- One note for each movement that needs a reason. -->
   <div class="notes">
     <h3>NOTABLE MOVEMENTS</h3>
-    <article class="note"><h4>CHANNEL — NEW AT #NN (SCORE)</h4><p>THE REASON, IN A SHORT PARAGRAPH.</p></article>
+    <article class="note"><figure class="spot sign-star" aria-hidden="true"></figure><h4>CHANNEL — NEW AT #NN (SCORE)</h4><p>THE REASON, IN A SHORT PARAGRAPH.</p></article>
   </div>
 </section>
 
@@ -290,11 +297,15 @@
         <div class="paper"><p>"THE LETTER."</p></div>
         <div class="reply">
           <p class="punch">THE FIRST ONE TO THREE SENTENCES OF YOB'S REPLY.</p>
+          <p>THE NEXT PART OF THE REPLY.</p>
+          <!-- The drawn sign of a reply above about 150 words, near its middle. Delete it in a short reply. -->
+          <figure class="spot sign-mail" aria-hidden="true"></figure>
           <p>THE REST OF THE REPLY. <span class="yob-sign">— Yob</span></p>
           <p class="stars"><span class="s5">★★★<i>★★</i></span><span class="tagl">THE VERDICT TAG</span></p>
         </div>
       </article>
-      <!-- Optional: one notice from Yob, such as the state of the inbox. Delete it if there is none. -->
+      <!-- Optional: one notice from Yob, such as the state of the inbox. Delete it if there is none.
+           A notice above 250 words has one drawn sign, before a paragraph. -->
       <div class="notice"><h3>THE TITLE OF THE NOTICE</h3><p>THE TEXT OF THE NOTICE.</p></div>
     </div>
     <!-- The coupon. Keep the address and both links. -->

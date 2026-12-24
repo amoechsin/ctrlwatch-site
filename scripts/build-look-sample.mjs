@@ -48,9 +48,12 @@ const SMALLEST = 25; // words: the smallest part of a paragraph that this script
 const INTRO = 90; // an intro above this many words is cut: about INTRO_KEEPS words stay
 const INTRO_KEEPS = 45;
 const PICTURE_STEP = 250; // words in a row before this script adds a drawn sign to a long text
+const REPLY_STEP = 150; // the same for a reply of Yob: it is a narrow column, so its text is long on a phone
 // The drawn signs, in page order. Now Loading, Hidden Levels and Game Over: one for each item, entry and trend,
 // and one more in an entry above PICTURE_STEP words. Press Start, Cheat Codes and each interview: one for each
 // PICTURE_STEP words. Time Capsule has one line for each interview: no sign two times in one interview.
+// High Scores: the first note below the chart, and then one for each PICTURE_STEP words of the notes.
+// Yob's Save Point: one near the middle of a reply above REPLY_STEP words, and one in a long notice.
 const SIGNS_OF = {
   'press-start': ['hammer', 'book'],
   'now-loading': ['chart', 'warning', 'clock', 'cash', 'robot', 'mail'],
@@ -61,9 +64,11 @@ const SIGNS_OF = {
     'play', 'clock', 'camera', 'chart', 'heart',
     'hammer', 'camera', 'flask', 'chat', 'clock', 'star',
   ],
+  'high-scores': ['star', 'clock'],
   'hidden-levels': ['gear', 'clock', 'screen', 'hammer', 'chat', 'bolt'],
   'cheat-codes': ['eye', 'cash', 'camera', 'chart', 'robot', 'key'],
   'game-over': ['bolt', 'clock', 'camera', 'hammer', 'skull'],
+  'save-point': ['mail', 'gear', 'star', 'column', 'heart', 'hammer', 'eye', 'chat'],
 };
 // The number box and the "On the screen" box. Each text is a text of issue #021 (the script checks it).
 const NUMBER = { n: '8,000', what: 'qualified public watch hours in the trailing year' };
@@ -218,9 +223,9 @@ function quoteFrom(next, after = '', before = '') {
  * `blocks` are { inner, open } for a paragraph (`open` is its start tag, and
  * `label` is html that only its first piece gets), or { html } for a break.
  * With `signs` (a section id), a drawn sign goes before the paragraph that
- * would take the text above PICTURE_STEP words with no picture.
+ * would take the text above `step` words with no picture.
  */
-function flow(blocks, quoteClass, signs = null) {
+function flow(blocks, quoteClass, signs = null, step = PICTURE_STEP) {
   const out = [];
   let run = 0;
   let noPicture = 0; // the words of this flow since its last picture
@@ -233,7 +238,7 @@ function flow(blocks, quoteClass, signs = null) {
     let rest = b.inner;
     let first = true;
     const put = (piece) => {
-      if (signs && noPicture > 0 && noPicture + words(piece) > PICTURE_STEP) { out.push(spot(signs)); noPicture = 0; }
+      if (signs && noPicture > 0 && noPicture + words(piece) > step) { out.push(spot(signs)); noPicture = 0; }
       out.push(`${first ? (b.open ?? '<p>') : '<p>'}${first ? (b.label ?? '') : ''}${piece}</p>`);
       first = false;
       run += words(piece);
@@ -388,6 +393,7 @@ const mustBePrinted = (words021) => {
   const sec = oldSection('high-scores');
   intro['high-scores'] = introOf(sec);
   const notes = children(one(sec, 'div', 'prose'));
+  let noPicture = Infinity; // the words of the notes since the last drawn sign: the first note has one
   body['high-scores'] = [
     /<table class="top50-table">[\s\S]*?<\/table>/.exec(sec)[0],
     '<p class="after"><a class="go" href="/top50/"><span>See the live Top 50</span><small>ctrl-watch.xyz/top50/</small></a></p>',
@@ -395,7 +401,10 @@ const mustBePrinted = (words021) => {
     `<h3>${notes.find((c) => c.tag === 'h4').inner}</h3>`,
     ...notes.filter((c) => c.tag === 'p').flatMap((c) => {
       const head = /^<strong>([\s\S]*?)<\/strong>\s*/.exec(c.inner);
-      return ['<article class="note">', `<h4>${head[1]}</h4>`, ...flow([{ inner: c.inner.slice(head[0].length) }], 'pq blue'), '</article>'];
+      const rest = c.inner.slice(head[0].length);
+      const sign = noPicture + words(rest) > PICTURE_STEP;
+      noPicture = sign ? words(rest) : noPicture + words(rest);
+      return ['<article class="note">', ...(sign ? [spot('high-scores')] : []), `<h4>${head[1]}</h4>`, ...flow([{ inner: rest }], 'pq blue'), '</article>'];
     }),
     '</div>',
   ];
@@ -448,7 +457,7 @@ const mustBePrinted = (words021) => {
   const sec = oldSection('save-point');
   const [short, rest] = splitIntro(one(sec, 'div', 'yob-text').replace(/<span style="[^"]*">([\s\S]*?)<\/span>/g, '$1'));
   intro['save-point'] = short;
-  const yobOpens = rest ? ['<article class="letter">', '<div class="reply">', ...flow([{ inner: rest }], 'pq'), '</div>', '</article>'] : [];
+  const yobOpens = rest ? ['<article class="letter">', '<div class="reply">', ...flow([{ inner: rest }], 'pq', 'save-point', REPLY_STEP), '</div>', '</article>'] : [];
   const letters = elements(sec, 'div', 'letter').flatMap((letter) => {
     const reply = one(letter.inner, 'div', 'yob-reply').replace(/<span style="[^"]*">([\s\S]*?)<\/span>/g, '$1');
     // The big lines: the first sentences of the reply, up to three, until there are 12 words.
@@ -464,7 +473,7 @@ const mustBePrinted = (words021) => {
       '<div class="paper">', ...flow([{ inner: one(letter.inner, 'div', 'letter-body') }], 'pq'), '</div>',
       '<div class="reply">',
       `<p class="punch">${reply.slice(0, cut).trim()}</p>`,
-      ...flow([{ inner: reply.slice(cut).trim() }], 'pq'),
+      ...flow([{ inner: reply.slice(cut).trim() }], 'pq', 'save-point', REPLY_STEP),
       `<p class="stars"><span class="s5">${'★'.repeat(full)}<i>${'★'.repeat(empty)}</i></span><span class="tagl">${one(letter.inner, 'span', 'verdict-tag')}</span></p>`,
       '</div>',
       '</article>',
@@ -474,7 +483,7 @@ const mustBePrinted = (words021) => {
   const announceParas = children(announce).filter((c) => c.tag === 'p').map((c) => `<p>${noStyle(c.inner)}</p>`).join('\n');
   body['save-point'] = [
     '<div class="letters">', '<div class="mail">', ...yobOpens, ...letters,
-    '<div class="notice">', `<h3>${text(/<h4>([\s\S]*?)<\/h4>/.exec(announce)[1]).replace(/▌/g, '').trim()}</h3>`, ...prose(announceParas, 'pq'), '</div>',
+    '<div class="notice">', `<h3>${text(/<h4>([\s\S]*?)<\/h4>/.exec(announce)[1]).replace(/▌/g, '').trim()}</h3>`, ...prose(announceParas, 'pq', { signs: 'save-point' }), '</div>',
     '</div>',
     '<aside class="coupon">', '<h3>Write to Yob</h3>', '<p>Letters go to the address below.</p>',
     '<a class="addr" href="mailto:yob@ctrl-watch.xyz">yob@ctrl-watch.xyz</a>',

@@ -36,12 +36,18 @@ export const SHORT_MAX = 320;
 export const RUN_MAX = 200;
 
 /**
- * The picture rule. A text section with no card and no table shows a drawn
- * sign (`<figure class="spot sign-NAME">`) about every 250 words. The gate
+ * The picture rule. A text section shows a drawn sign
+ * (`<figure class="spot sign-NAME">`) about every 250 words. The gate
  * accepts PICTURE_MAX words of text with no picture. An interview is long
- * text too: the frame at its head is its first picture.
+ * text too: the frame at its head is its first picture. In High Scores the
+ * rule is for the notes below the chart: the text of a table is not counted.
+ * In Yob's Save Point a reply opens with Yob's face, which the style file
+ * draws: the start of a reply is a picture for this count (look89-text.mjs).
+ * A review and a fight have their cards, and an ad has its price star.
  */
-export const PICTURE_SECTIONS = ['press-start', 'now-loading', 'time-capsule', 'hidden-levels', 'cheat-codes', 'game-over'];
+export const PICTURE_SECTIONS = [
+  'press-start', 'now-loading', 'time-capsule', 'high-scores', 'hidden-levels', 'cheat-codes', 'game-over', 'save-point',
+];
 export const PICTURE_MAX = 350;
 /** The drawn signs of `public/issues/_look89.css`. The first six are the shelves of Time Capsule. */
 export const SIGNS = [
