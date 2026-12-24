@@ -227,3 +227,8 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Date: 2026-12-24
 - Decided by: owner
 - Source: session of 2026-12-24, message "use your pick for Q-037, then start the new-look design". Was Q-037, answer A. No plan for the new look uses a thumbnail or a screenshot of a YouTube video. The pictures are the magazine's own: Player Cards, painted covers, drawn art. The design of the new look starts in the same session (job 4 of Task 10 of `docs/superpowers/plans/2026-12-23-team-step-2.md`).
+
+## D-046 · Bright paper is the main look of the magazine
+- Date: 2026-12-24
+- Decided by: owner
+- Source: session of 2026-12-24, answer "a" to question 1 of the new-look design. Was Q-036, answer A. The 1989 look on bright paper becomes the look that a new visitor gets. The dark terminal stays as a button. A reader who already chose a mode keeps it. This changes a locked rule of `PLATFORM_BRIEF.md` (Terminal is the default); the plan of the new look changes that file, not this entry. No live page changes yet: the change goes live only through the design and the plan of the new look, after the owner approves them and after a check on a real phone. Issue #022 keeps the template of today; the first issue with the new look is #023.

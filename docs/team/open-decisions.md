@@ -119,17 +119,6 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-28
 - Evidence: 2026-12-23: the site promises "One email per issue" (`src/components/Footer.astro:13`). The public archive `https://buttondown.com/ctrlwatch/archive/` says that no email is published, and its RSS feed has 0 items; the Product Director and the Chief of Staff both read it. The form is live since 2026-07-03, and issues #018 to #021 came after it. An email kept out of the archive would not show: the Buttondown account settles it.
 
-## Q-036 · Make `[MAGAZINE]` the default look for new visitors?
-- Opened: 2026-12-23
-- Seat: Art Director
-- Risk: medium
-- A: Yes, after its two faults are fixed and the pages are checked on a real phone. `[TERMINAL]` stays as a button. A reader who already chose a mode keeps it.
-- B: No. Dark stays the default.
-- Pick: A
-- If silent: Dark stays.
-- Ask again: 2026-12-28
-- Evidence: 2026-12-23: 0 of 3 pages match the 1989 checklist, and point 1 (light paper) is "no" on all three. `[MAGAZINE]` mode gives cream paper on every page type. It has two faults, read from the CSS and not seen on a screen: the axis scores of the Player Card turn dark on a dark card (`src/components/PlayerCard.astro:47,57`), and the injected link boxes in issues keep neon colours on cream. `PLATFORM_BRIEF.md` sets Terminal as the default. This mode gives the paper, not the loud colour of the reference.
-
 ## Q-038 · Print a dated update on the hbomberguy lines now, or wait for issue #022?
 - Opened: 2026-12-23
 - Seat: Standards Editor
