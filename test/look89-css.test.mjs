@@ -137,6 +137,8 @@ test('a mark before a text keeps its space', () => {
 test('small letters get a small shadow', () => {
   // A 6px shadow under a 38px name on a phone fills the letters.
   assert.match(css, /\.name \{[^}]*filter: drop-shadow\(min\(6px, \.1em\) min\(6px, \.1em\) 0 var\(--shadow\)\);/);
+  // The dots of a name get smaller with the letters, below 50px.
+  assert.match(css, /\.name \{[^}]*radial-gradient\(circle, rgba\(0,0,0,\.9\) min\(1\.7px, \.034em\), transparent min\(2\.2px, \.044em\)\) 0 0 \/ min\(10px, \.2em\) min\(10px, \.2em\), var\(--red\);/);
   assert.match(css, /\n  \.ad h3 \{ -webkit-text-stroke-width: 1\.2px; text-shadow: 3px 3px 0 var\(--on-color\); \}/, 'the phone rule of an ad title');
 });
 

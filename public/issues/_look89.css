@@ -284,7 +284,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 /* --len is the length of the longest word of the name; the review block writes it.
    A letter is about .8em wide. So a long name of one word stays whole. */
 .name { text-transform: uppercase; font-size: clamp(26px, calc(var(--fit-w) / (var(--len, 8) * .8)), var(--name-max)); line-height: .88; letter-spacing: -.03em; margin: 12px 0 0;
-  background: radial-gradient(circle, rgba(0,0,0,.9) 1.7px, transparent 2.2px) 0 0 / 10px 10px, var(--red);
+  background: radial-gradient(circle, rgba(0,0,0,.9) min(1.7px, .034em), transparent min(2.2px, .044em)) 0 0 / min(10px, .2em) min(10px, .2em), var(--red);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
   -webkit-text-stroke: 2px var(--ink); filter: drop-shadow(min(6px, .1em) min(6px, .1em) 0 var(--shadow)); padding: 0 10px 10px 0; overflow-wrap: anywhere; }
 .name-rule { height: 16px; margin: 4px 0 20px; background: linear-gradient(90deg, var(--blue) 0 62%, var(--yellow) 62% 80%, var(--block) 80%); border: 3px solid var(--ink); }

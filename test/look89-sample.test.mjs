@@ -63,6 +63,11 @@ test('the sample page shows each part of the design one time or more', () => {
   // The box shows its sentence. A pull quote with the same sentence shows it a third time.
   const quotes = [...sample.matchAll(/<blockquote class="pq[^"]*">([\s\S]*?)<\/blockquote>/g)].map((m) => plain(m[1]));
   assert.deepEqual(quotes.filter((q) => plain(box).includes(q)), []);
+  assert.equal(new Set(quotes).size, quotes.length, 'a pull quote is on the page two times');
+  // A quote that stands right above its own sentence reads as a printing fault.
+  const above = [...sample.matchAll(/<blockquote class="pq[^"]*">([\s\S]*?)<\/blockquote>\s*<p[^>]*>(?:<span class="who[^"]*">[\s\S]*?<\/span>)?\s*([\s\S]*?)<\/p>/g)]
+    .filter((m) => plain(m[2]).startsWith(plain(m[1]))).map((m) => plain(m[1]));
+  assert.deepEqual(above, []);
 });
 
 test('the sample page follows the break rule: no run of text above about 150 words', () => {

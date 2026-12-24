@@ -139,25 +139,50 @@ function pieces(inner, limit = LIMIT) {
 }
 
 /**
- * A sentence of `inner` to print as a pull quote: one with 8 to 40 words. The
- * second such sentence is used if there is one, so that the quote is not the
- * line right below it. A stage direction is not a word of the speaker: the
- * text is cut at each direction, and only a whole sentence of a part is used.
+ * The sentences of `inner` that can stand as a pull quote: 8 to 40 words, a
+ * whole sentence. A stage direction is not a word of the speaker: the text is
+ * cut at each direction, and only a whole sentence of a part is used.
+ * `first` and `last` say that the sentence opens or closes the text.
  */
-function quoteFrom(inner) {
+function quotable(inner) {
   const clean = inner.replace(/<span class="(?:who|who s|yob-sign)">[\s\S]*?<\/span>/g, '').trim();
-  const good = [];
+  const all = [];
   for (const part of clean.split(/<span class="dir">[\s\S]*?<\/span>/)) {
     let from = 0;
     for (const end of [...sentenceEnds(part), part.length]) {
       const sentence = text(part.slice(from, end));
       from = end;
+      if (!sentence) continue;
       const n = wordCount(sentence);
       // The "On the screen" box shows its own sentence: a quote does not show it one more time.
-      if (n >= 8 && n <= 40 && /^["“‘]?[A-Z0-9]/.test(sentence) && /[.!?]["”’]?$/.test(sentence) && !ON_SCREEN.includes(sentence)) good.push(sentence);
+      const good = n >= 8 && n <= 40 && /^["“‘]?[A-Z0-9]/.test(sentence) && /[.!?]["”’]?$/.test(sentence) && !ON_SCREEN.includes(sentence);
+      all.push({ sentence, good, first: all.length === 0, last: false });
     }
   }
-  return good[1] ?? good[0] ?? text(clean.slice(0, sentenceEnds(clean)[0] ?? clean.length));
+  if (all.length) all[all.length - 1].last = true;
+  return all.filter((x) => x.good && !quoted.has(x.sentence));
+}
+const quoted = new Set();
+
+/**
+ * The pull quote for a break above the text `next`. A quote must not stand
+ * right above or right below its own sentence. So the order is: the second
+ * good sentence of `next`; a sentence of `after` (the text that follows
+ * `next`); a sentence of `before` (the text above the break) that does not
+ * close it. Each quote is used one time.
+ */
+function quoteFrom(next, after = '', before = '') {
+  const here = quotable(next);
+  const above = quotable(before);
+  const pick = here[1]
+    ?? here.find((x) => !x.first)
+    ?? quotable(after)[0]
+    ?? above.filter((x) => !x.last).pop()
+    ?? here[0]
+    ?? above.pop();
+  if (!pick) throw new Error(`no sentence for a pull quote near: ${text(next).slice(0, 60)}`);
+  quoted.add(pick.sentence);
+  return pick.sentence;
 }
 
 /**
@@ -168,16 +193,19 @@ function quoteFrom(inner) {
 function flow(blocks, quoteClass) {
   const out = [];
   let run = 0;
-  // The quote is html text of the issue with its tags taken out: it needs no escaping.
-  const quote = (next) => { out.push(`<blockquote class="${quoteClass}">${quoteFrom(next)}</blockquote>`); run = 0; };
-  for (const b of blocks) {
-    if (b.html !== undefined) { out.push(b.html); run = 0; continue; }
+  let above = ''; // the text of this flow that is on the page so far
+  blocks.forEach((b, at) => {
+    if (b.html !== undefined) { out.push(b.html); run = 0; return; }
+    const after = blocks.slice(at + 1).find((x) => x.inner !== undefined)?.inner ?? '';
+    // The quote is html text of the issue with its tags taken out: it needs no escaping.
+    const quote = (next) => { out.push(`<blockquote class="${quoteClass}">${quoteFrom(next, after, above)}</blockquote>`); run = 0; };
     let rest = b.inner;
     let first = true;
     const put = (piece) => {
       out.push(`${first ? (b.open ?? '<p>') : '<p>'}${first ? (b.label ?? '') : ''}${piece}</p>`);
       first = false;
       run += words(piece);
+      above += ` ${piece}`;
     };
     if (run > 0 && run + words(rest) > LIMIT) {
       // The paragraph does not fit in the run. Its first sentences fill the run, then comes the quote.
@@ -196,7 +224,7 @@ function flow(blocks, quoteClass) {
       if (run > 0 && run + words(piece) > LIMIT) quote(piece);
       put(piece);
     }
-  }
+  });
   return out;
 }
 
