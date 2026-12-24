@@ -1,11 +1,11 @@
-// Each gate check L1 to L9 passes on a good new-look issue and fails on a
+// Each gate check L1 to L10 passes on a good new-look issue and fails on a
 // copy with that one fault (design section 10).
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  checkL1, checkL2, checkL3, checkL4, checkL5, checkL6, checkL7, checkL8, checkL9, checkLook89, lookProblems,
+  checkL1, checkL2, checkL3, checkL4, checkL5, checkL6, checkL7, checkL8, checkL9, checkL10, checkLook89, lookProblems,
 } from '../scripts/lib/look89-checks.mjs';
-import { MARKS } from '../scripts/lib/look89.mjs';
+import { MARKS, PICTURE_SECTIONS, sectionHtml } from '../scripts/lib/look89.mjs';
 import { ISSUE, allThere, shippedIssue, openIssue, words } from './helpers/look89-fixture.mjs';
 
 let good;
@@ -97,9 +97,37 @@ test('L9 fails with a table that does not parse, and with no link to the live To
   fails(checkL9(good.replace('href="/top50/"', 'href="/top-50/"')), /^L9: #high-scores has no link to \/top50\//);
 });
 
+const ITEM_TEXT = '<p>THE TEXT OF THE ITEM, ABOUT 120 WORDS.</p>';
+const quoted = (n) => `<p>${words(n)}</p><blockquote class="pq blue">A quote.</blockquote>`;
+
+test('L10 fails with more than 350 words and no picture in a text section, and names the section', () => {
+  // Three runs of 120 words with a quote after each: the break rule (L4) is met, the picture rule is not.
+  const long = good.replace(ITEM_TEXT, quoted(120) + quoted(120) + quoted(120));
+  assert.deepEqual(checkL4(long), []);
+  fails(checkL10(long), /^L10: now-loading: 3\d\d words with no picture \(limit 350\)/);
+});
+
+test('L10 passes when a drawn sign stands in the same text', () => {
+  const sign = '<figure class="spot sign-clock" aria-hidden="true"></figure>';
+  assert.deepEqual(checkL10(good.replace(ITEM_TEXT, quoted(120) + quoted(120) + sign + quoted(120))), []);
+});
+
+test('L10 is for the five text sections: an interview has its own pictures', () => {
+  const long = good.replace('<p><span class="who">C+W</span>THE QUESTION.</p>', quoted(120) + quoted(120) + quoted(120));
+  assert.deepEqual(checkL10(long), []);
+});
+
+test('the skeleton shows a drawn sign in each of the five text sections', () => {
+  const skeleton = openIssue();
+  for (const id of PICTURE_SECTIONS) {
+    assert.ok(sectionHtml(skeleton, id).includes('<figure class="spot sign-'), id);
+  }
+  assert.equal(PICTURE_SECTIONS.length, 5);
+});
+
 test('the skeleton that the writer copies passes the checks that need no tool', () => {
   const skeleton = openIssue();
-  assert.deepEqual([...checkL1(skeleton), ...checkL3(skeleton), ...checkL4(skeleton), ...checkL7(skeleton), ...checkL8(skeleton), ...checkL9(skeleton)], []);
+  assert.deepEqual([...checkL1(skeleton), ...checkL3(skeleton), ...checkL4(skeleton), ...checkL7(skeleton), ...checkL8(skeleton), ...checkL9(skeleton), ...checkL10(skeleton)], []);
 });
 
 test('the gate: issues.js and the file must agree on the look', () => {

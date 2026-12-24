@@ -11,9 +11,12 @@
  *   picks the quotes and writes a short intro.
  * - One number box, one "On the screen" box and five "In this issue" tiles
  *   show these parts. Their words are words of issue #021 too.
+ * - The drawn signs (the picture rule) are picked here, one list for each
+ *   text section. In a real issue the writer picks them.
  * - The cover is the painted cover of issue #018: issue #021 has none.
  * - The four reviews and the fight come from test/fixtures/look89/ (copies of
- *   the #021 content files with a cut mark). The real files do not change.
+ *   the #021 content files with a cut mark; one paragraph of 165 words is cut
+ *   in two at a sentence end). The real files do not change.
  * - The page has `noindex` and a canonical link to /issues/021/.
  *
  * TEMPORARY. After issue #023 is live, delete this script, the folder
@@ -27,7 +30,7 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import matter from 'gray-matter';
 import { issues } from '../src/data/issues.js';
-import { MARKS, SECTIONS, sectionHtml } from './lib/look89.mjs';
+import { MARKS, SECTIONS, SIGNS, sectionHtml } from './lib/look89.mjs';
 import { wordCount } from './lib/look89-text.mjs';
 import { fillIssue } from './lib/look89-fill.mjs';
 import { withLook89Head } from './lib/look89-shell.mjs';
@@ -44,6 +47,16 @@ const LIMIT = 150; // words in a row before this script adds a pull quote
 const SMALLEST = 25; // words: the smallest part of a paragraph that this script leaves before or after a quote
 const INTRO = 90; // an intro above this many words is cut: about INTRO_KEEPS words stay
 const INTRO_KEEPS = 45;
+const PICTURE_STEP = 250; // words in a row before this script adds a drawn sign to a long text
+// The drawn signs, in page order. Now Loading, Hidden Levels and Game Over: one for each item, entry and trend.
+// Press Start and Cheat Codes: one for each PICTURE_STEP words.
+const SIGNS_OF = {
+  'press-start': ['hammer', 'screen'],
+  'now-loading': ['chart', 'warning', 'clock', 'cash', 'robot', 'mail'],
+  'hidden-levels': ['gear', 'screen', 'hammer', 'chat', 'bolt'],
+  'cheat-codes': ['eye', 'cash', 'camera', 'chart', 'robot', 'key'],
+  'game-over': ['bolt', 'clock', 'camera', 'hammer', 'skull'],
+};
 // The number box and the "On the screen" box. Each text is a text of issue #021 (the script checks it).
 const NUMBER = { n: '8,000', what: 'qualified public watch hours in the trailing year' };
 const ON_SCREEN = 'Two thousand steel marbles, lifted and dropped onto instruments by hand-cranked wooden gears. It plays a song.';
@@ -90,6 +103,13 @@ function children(html) {
     re.lastIndex = c ? any.lastIndex : html.length;
   }
   return out;
+}
+
+/** The next drawn sign of a section. */
+function spot(id) {
+  const name = SIGNS_OF[id].shift();
+  if (!SIGNS.includes(name)) throw new Error(`${id}: no sign is left in SIGNS_OF, or "${name}" has no drawing`);
+  return `<figure class="spot sign-${name}" aria-hidden="true"></figure>`;
 }
 
 const text = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -189,10 +209,13 @@ function quoteFrom(next, after = '', before = '') {
  * A run of blocks with a pull quote wherever the text would go above LIMIT.
  * `blocks` are { inner, open } for a paragraph (`open` is its start tag, and
  * `label` is html that only its first piece gets), or { html } for a break.
+ * With `signs` (a section id), a drawn sign goes before the paragraph that
+ * would take the text above PICTURE_STEP words with no picture.
  */
-function flow(blocks, quoteClass) {
+function flow(blocks, quoteClass, signs = null) {
   const out = [];
   let run = 0;
+  let noPicture = 0; // the words of this flow since its last picture
   let above = ''; // the text of this flow that is on the page so far
   blocks.forEach((b, at) => {
     if (b.html !== undefined) { out.push(b.html); run = 0; return; }
@@ -202,9 +225,11 @@ function flow(blocks, quoteClass) {
     let rest = b.inner;
     let first = true;
     const put = (piece) => {
+      if (signs && noPicture > 0 && noPicture + words(piece) > PICTURE_STEP) { out.push(spot(signs)); noPicture = 0; }
       out.push(`${first ? (b.open ?? '<p>') : '<p>'}${first ? (b.label ?? '') : ''}${piece}</p>`);
       first = false;
       run += words(piece);
+      noPicture += words(piece);
       above += ` ${piece}`;
     };
     if (run > 0 && run + words(rest) > LIMIT) {
@@ -240,7 +265,7 @@ function splitIntro(inner) {
 }
 
 /** Old prose (p, h3, h4, .pull-quote) as new blocks. */
-function prose(html, quoteClass, { lead = false } = {}) {
+function prose(html, quoteClass, { lead = false, signs = null } = {}) {
   let first = lead;
   const blocks = [];
   for (const c of children(html)) {
@@ -251,7 +276,7 @@ function prose(html, quoteClass, { lead = false } = {}) {
       first = false;
     }
   }
-  return flow(blocks, quoteClass);
+  return flow(blocks, quoteClass, signs);
 }
 
 // ---------- the sections ----------
@@ -282,7 +307,7 @@ const mustBePrinted = (words021) => {
   const letter = kids.filter((c) => c !== sign && !text(c.inner).includes('PRESS START'));
   const html = letter.map((c) => (c.classes.includes('pull-quote') ? `<div class="pull-quote">${c.inner}</div>` : `<p>${c.inner}</p>`)).join('\n');
   body['press-start'] = [
-    '<div class="split">', '<div class="cols">', ...prose(html, 'pq yellow', { lead: true }), '</div>',
+    '<div class="split">', '<div class="cols">', ...prose(html, 'pq yellow', { lead: true, signs: 'press-start' }), '</div>',
     MARKS.cover[0], MARKS.cover[1], // the tool empties this block (issue #021 has no cover); the stand-in goes in after the tool
     '</div>',
     `<p class="sign">${sign.inner}</p>`,
@@ -297,6 +322,7 @@ const mustBePrinted = (words021) => {
     const words021 = one(item.inner, 'p', 'news-body');
     return [
       `<article class="item"><span class="num">${i + 1}</span><span class="tag">${one(item.inner, 'div', 'news-tag').replace(/^▶\s*/, '')}</span>`,
+      spot('now-loading'),
       `<h3>${one(item.inner, 'div', 'news-headline')}</h3>`, ...flow([{ inner: words021 }], 'pq blue'), '</article>',
       ...(text(words021).includes(`${NUMBER.n} ${NUMBER.what}`)
         ? [`<aside class="box numbox"><p class="k">THE NUMBER</p><p class="n">${NUMBER.n}</p><p>${NUMBER.what}</p></aside>`] : []),
@@ -377,6 +403,7 @@ const mustBePrinted = (words021) => {
     return [
       `<article class="level${pick ? ' pick' : ''}">`,
       ...(pick ? [`<p class="badge">${one(card.inner, 'div', 'hl-pick-badge')}</p>`] : []),
+      spot('hidden-levels'),
       `<h3>${one(card.inner, 'div', 'hl-name')}</h3>`,
       `<p class="meta">${one(card.inner, 'div', 'hl-meta')}</p>`,
       `<p class="handle">${one(card.inner, 'div', 'hl-handle')}</p>`,
@@ -390,7 +417,7 @@ const mustBePrinted = (words021) => {
   const sec = oldSection('cheat-codes');
   headline['cheat-codes'] = titleOf(sec);
   intro['cheat-codes'] = introOf(sec);
-  body['cheat-codes'] = ['<div class="cols">', ...prose(one(sec, 'div', 'prose'), 'pq', { lead: true }), '</div>'];
+  body['cheat-codes'] = ['<div class="cols">', ...prose(one(sec, 'div', 'prose'), 'pq', { lead: true, signs: 'cheat-codes' }), '</div>'];
   tile('cheat-codes', 'Cheat Codes', headline['cheat-codes'], text(intro['cheat-codes']).split(':')[0]);
 }
 
@@ -401,7 +428,7 @@ const mustBePrinted = (words021) => {
   body['game-over'] = ['<div class="trends">', ...elements(sec, 'div', 'go-trend').flatMap((trend, i) => {
     const paras = children(trend.inner).filter((c) => c.tag === 'p').map((c) => `<p>${c.inner}</p>`).join('\n');
     return [
-      '<article class="trend">', `<span class="num">${i + 1}</span>`, `<h3>${one(trend.inner, 'div', 'go-title')}</h3>`,
+      '<article class="trend">', `<span class="num">${i + 1}</span>`, spot('game-over'), `<h3>${one(trend.inner, 'div', 'go-title')}</h3>`,
       ...prose(paras, 'pq'),
       `<blockquote class="killshot">${one(trend.inner, 'div', 'go-killshot')}</blockquote>`,
       '</article>',
@@ -467,6 +494,10 @@ const mustBePrinted = (words021) => {
       '</article>',
     ];
   }), '</div>'];
+}
+
+for (const [id, left] of Object.entries(SIGNS_OF)) {
+  if (left.length) throw new Error(`${id}: ${left.length} sign(s) of SIGNS_OF are not used: ${left.join(', ')}`);
 }
 
 // The "In this issue" tiles close Press Start, as in the skeleton.

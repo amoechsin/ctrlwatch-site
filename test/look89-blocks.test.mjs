@@ -68,6 +68,16 @@ test('one paragraph: the quote goes after it. No kicker: no kicker line', () => 
   assert.ok(!block.includes('class="kicker"'));
 });
 
+test('the quote goes between the two paragraphs where it breaks the text best', () => {
+  const para = (n, name) => `<p>${name} ${Array.from({ length: n - 1 }, () => 'word').join(' ')}</p>`;
+  const order = (paras) => [...profile({ paras }).matchAll(/<p>(\w+) |<blockquote class="pq">/g)].map((m) => m[1] ?? 'QUOTE');
+  // 110 + 50 words, then 115: the longest run is 160. After the first paragraph it is 165.
+  assert.deepEqual(order([para(110, 'A'), para(50, 'B'), para(115, 'C')]), ['A', 'B', 'QUOTE', 'C']);
+  assert.deepEqual(order([para(120, 'A'), para(60, 'B'), para(60, 'C')]), ['A', 'QUOTE', 'B', 'C']);
+  // Two places are equal: the first one is used.
+  assert.deepEqual(order([para(80, 'A'), para(80, 'B')]), ['A', 'QUOTE', 'B']);
+});
+
 test('the fight block: corners, rounds, winner and link', () => {
   const block = fight();
   assert.ok(block.startsWith('<!-- ctrlwatch:fight:start -->\n<header class="ring">'));

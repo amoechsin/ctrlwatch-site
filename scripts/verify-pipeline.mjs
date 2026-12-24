@@ -20,7 +20,7 @@
  *  4. Template contract for issues >= #014: required section ids present and
  *     the seo fence carries the ItemList JSON-LD.
  *  5. New look: `look: '89'` in issues.js and `data-look="89"` in the file
- *     agree, and a new-look issue passes the checks L1 to L9
+ *     agree, and a new-look issue passes the checks L1 to L10
  *     (scripts/lib/look89-checks.mjs). A new-look issue has its own fence
  *     set (L2), so check 2 skips it.
  */
@@ -156,7 +156,7 @@ for (const issue of published) {
     lookOk = false;
   }
 }
-if (lookOk) ok(`${lookCount} new-look issue(s) pass the checks L1 to L9; no old issue carries the new-look mark`);
+if (lookOk) ok(`${lookCount} new-look issue(s) pass the checks L1 to L10; no old issue carries the new-look mark`);
 
 // ---------- verdict ----------
 if (problems.length) {

@@ -4,10 +4,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { SECTIONS } from '../scripts/lib/look89.mjs';
+import { SECTIONS, SIGNS } from '../scripts/lib/look89.mjs';
 import { fillIssue } from '../scripts/lib/look89-fill.mjs';
 import { subscribeHtml89, trustHtml89 } from '../scripts/lib/look89-blocks.mjs';
-import { ISSUE, io, openIssue } from './helpers/look89-fixture.mjs';
+import { ISSUE, SKELETON, io, openIssue } from './helpers/look89-fixture.mjs';
 
 // The rules of the file, with the comments taken out.
 const css = readFileSync('public/issues/_look89.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -148,6 +148,30 @@ test('a wide Now Loading item sets its text in columns', () => {
   assert.match(css, /\.item h3 \{[^}]*column-span: all;/);
   assert.match(css, /\.news \.numbox \{[^}]*align-self: center;/);
   assert.match(css, /\.sec > \.cols \{ margin-bottom: 24px; \}/);
+});
+
+test('the drawn sign of a text section is a small picture that the text flows round', () => {
+  // The frame of an interview and the sign of a text section take their drawing from one list.
+  assert.match(css, /\.frame::before, \.spot::before \{[^}]*mask: var\(--sign\) center \/ contain no-repeat;/);
+  assert.match(css, /\n\.spot \{ float: right;[^}]*background: var\(--yellow\);[^}]*box-shadow: 5px 5px 0 var\(--c\);/);
+  // The cards flow in columns: a sign does not go above its card (see the test of the badge).
+  assert.match(css, /\n\.spot \{[^}]*margin: 4px /);
+  // In a Now Loading item the sign stands on the top edge. The tag keeps clear of it.
+  assert.match(css, /\.item \.spot \{[^}]*position: absolute; right: 12px; top: -20px; width: 64px;/);
+  assert.match(css, /\.item \.tag \{ max-width: calc\(100% - 120px\); \}/);
+  assert.match(css, /\n  \.spot \{ width: 76px; \}/, 'the phone rule');
+});
+
+test('each sign has its drawing, and the skeleton names each sign', () => {
+  const skeleton = readFileSync(SKELETON, 'utf8');
+  assert.equal(new Set(SIGNS).size, SIGNS.length);
+  for (const name of SIGNS) {
+    assert.ok(skeleton.includes(`sign-${name}`), `the skeleton does not name sign-${name}`);
+    // The star is the drawing of a frame or a spot with no other sign.
+    if (name !== 'star') assert.ok(css.includes(`.sign-${name}::before { --sign: url("data:image/svg+xml,`), `no drawing for sign-${name}`);
+  }
+  const drawn = [...css.matchAll(/\.sign-([a-z]+)::before/g)].map((m) => m[1]);
+  assert.deepEqual(drawn.filter((name) => !SIGNS.includes(name)), [], 'a drawing that the list does not name');
 });
 
 test('the subscribe button has one arrow', () => {

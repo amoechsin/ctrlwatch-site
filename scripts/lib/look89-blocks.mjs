@@ -5,6 +5,7 @@
  */
 import { escapeHtml } from './escape.mjs';
 import { MARKS, REVIEWED_BY } from './look89.mjs';
+import { bodyWords } from './look89-text.mjs';
 
 const HOST = 'ctrl-watch.xyz';
 
@@ -21,11 +22,20 @@ const fence = ([start, end], lines) => [start, ...lines, end].join('\n');
 const goButton = (label, path) =>
   `<a class="go" href="${path}"><span>${label}</span><small>${HOST}${path}</small></a>`;
 
-// The quote goes after the first paragraph, so that it breaks the text.
+// The quote goes between two paragraphs, at the place that leaves the shortest
+// longest run of text. With one paragraph it goes after it.
 function withQuote(paras, quote, cls) {
   if (!quote) return paras;
   const q = `<blockquote class="${cls}">${escapeHtml(quote)}</blockquote>`;
-  return paras.length > 1 ? [paras[0], q, ...paras.slice(1)] : [...paras, q];
+  const words = paras.map((p) => bodyWords(p));
+  const sum = (list) => list.reduce((a, b) => a + b, 0);
+  let at = paras.length;
+  let longest = Infinity;
+  for (let i = 1; i < paras.length; i++) {
+    const run = Math.max(sum(words.slice(0, i)), sum(words.slice(i)));
+    if (run < longest) { at = i; longest = run; }
+  }
+  return [...paras.slice(0, at), q, ...paras.slice(at)];
 }
 
 /**

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { wordCount, textRuns, longestRun, bodyWords } from '../scripts/lib/look89-text.mjs';
+import { wordCount, textRuns, longestRun, bodyWords, pictureRuns } from '../scripts/lib/look89-text.mjs';
 import { SECTIONS, sectionHtml, hasLook89Attr, isLook89 } from '../scripts/lib/look89.mjs';
 
 const words = (n, w = 'word') => Array.from({ length: n }, () => w).join(' ');
@@ -53,6 +53,29 @@ test('comments, scripts and the text of a section opener are not body text', () 
     `<header class="opener"><p class="intro">${words(40)}</p></header><p>${words(10)}</p>`;
   assert.equal(bodyWords(html), 10);
   assert.equal(longestRun(html), 10);
+});
+
+test('pictureRuns counts the body text between two pictures', () => {
+  // The picture rule (design section 6). A pull quote ends a run of text; it does not end a run with no picture.
+  const spot = '<figure class="spot sign-gear" aria-hidden="true"></figure>';
+  const html = `<p>${words(120)}</p><blockquote class="pq">${words(30)}</blockquote><p>${words(90)}</p>${spot}<p>${words(60)}</p>`;
+  assert.deepEqual(pictureRuns(html).map((r) => r.words), [210, 60]);
+});
+
+test('a drawn sign, a card, a cover and a sticker are pictures; a quote, a box and a heading are not', () => {
+  const pictures = [
+    '<figure class="spot sign-key" aria-hidden="true"></figure>',
+    '<figure class="card"><img src="x.png" alt="a card"></figure>',
+    '<figure class="cover"><img src="c.jpg" alt="the cover"><figcaption>The cover.</figcaption></figure>',
+    '<div class="sticker st-press" aria-hidden="true"><span class="b">PRESS START</span></div>',
+  ];
+  for (const pic of pictures) {
+    assert.deepEqual(pictureRuns(`<p>${words(50)}</p>${pic}<p>${words(60)}</p>`).map((r) => r.words), [50, 60], `no picture at ${pic}`);
+  }
+  const others = ['<blockquote class="pq">A quote.</blockquote>', '<aside class="box numbox"><p class="n">8,000</p></aside>', '<h3>Head</h3>'];
+  for (const other of others) {
+    assert.deepEqual(pictureRuns(`<p>${words(50)}</p>${other}<p>${words(60)}</p>`).map((r) => r.words), [110], `a picture at ${other}`);
+  }
 });
 
 test('a run reports its first words', () => {

@@ -35,6 +35,20 @@ export const SHORT_MAX = 320;
 /** The longest run of text with no break that the gate accepts. */
 export const RUN_MAX = 200;
 
+/**
+ * The picture rule. A text section with no card and no table shows a drawn
+ * sign (`<figure class="spot sign-NAME">`) about every 250 words. The gate
+ * accepts PICTURE_MAX words of text with no picture.
+ */
+export const PICTURE_SECTIONS = ['press-start', 'now-loading', 'hidden-levels', 'cheat-codes', 'game-over'];
+export const PICTURE_MAX = 350;
+/** The drawn signs of `public/issues/_look89.css`. The first six are the shelves of Time Capsule. */
+export const SIGNS = [
+  'star', 'gear', 'book', 'column', 'flask', 'note',
+  'screen', 'play', 'camera', 'eye', 'robot', 'chat', 'mail', 'heart',
+  'cash', 'chart', 'clock', 'bolt', 'hammer', 'key', 'pad', 'warning', 'skull',
+];
+
 export const YOB_ADDRESS = 'yob@ctrl-watch.xyz';
 export const REVIEWED_BY = 'Reviewed by: the C+W desk';
 

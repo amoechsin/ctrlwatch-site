@@ -1,5 +1,5 @@
 // The whole path of a new-look issue: the skeleton, then every injector of
-// `npm run ship:issue` in its order, then the gate checks L1 to L9.
+// `npm run ship:issue` in its order, then the gate checks L1 to L10.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';

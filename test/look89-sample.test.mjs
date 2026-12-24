@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { checkLook89 } from '../scripts/lib/look89-checks.mjs';
-import { SECTIONS, sectionHtml } from '../scripts/lib/look89.mjs';
-import { textRuns } from '../scripts/lib/look89-text.mjs';
+import { SECTIONS, SIGNS, PICTURE_SECTIONS, sectionHtml } from '../scripts/lib/look89.mjs';
+import { textRuns, pictureRuns } from '../scripts/lib/look89-text.mjs';
 
 const sample = readFileSync('public/look89/sample/index.html', 'utf8');
 const issue021 = readFileSync('public/issues/021/index.html', 'utf8');
@@ -70,12 +70,30 @@ test('the sample page shows each part of the design one time or more', () => {
   assert.deepEqual(above, []);
 });
 
+test('the sample page follows the picture rule: a drawn sign in each item, entry and trend, and in a long text', () => {
+  // Design section 6. A text section with no card and no table shows a picture about every 250 words.
+  for (const [id, kind, count] of [['now-loading', 'item', 6], ['hidden-levels', 'level', 5], ['game-over', 'trend', 5]]) {
+    const cards = [...sectionHtml(sample, id).matchAll(new RegExp(`<article class="${kind}[^"]*">([\\s\\S]*?)</article>`, 'g'))].map((m) => m[1]);
+    assert.equal(cards.length, count, id);
+    for (const card of cards) assert.equal(card.split('<figure class="spot sign-').length - 1, 1, `${id}: one sign in each ${kind}`);
+  }
+  for (const id of PICTURE_SECTIONS) {
+    const sec = sectionHtml(sample, id);
+    const long = pictureRuns(sec).filter((r) => r.words > 320).map((r) => `${r.words}: ${r.startsWith}`);
+    assert.deepEqual(long, [], id);
+    const signs = [...sec.matchAll(/<figure class="spot sign-([a-z]+)" aria-hidden="true"><\/figure>/g)].map((m) => m[1]);
+    assert.ok(signs.length >= 2, `${id}: ${signs.length} sign(s)`);
+    assert.deepEqual(signs.filter((name) => !SIGNS.includes(name)), [], `${id}: a sign with no drawing`);
+    assert.equal(new Set(signs).size, signs.length, `${id}: one sign two times`);
+  }
+});
+
 test('the sample page follows the break rule: no run of text above about 150 words', () => {
-  // Design section 6. A review comes from a content file of #021, written before the rule:
-  // one paragraph of one review has 165 words. The gate checks the reviews (L4, L5, L6).
+  // Design section 6. The reviews and the fight come from content files of #021, written
+  // before the rule; the gate checks them (L4, L5, L6).
   for (const s of SECTIONS) {
     const sec = sectionHtml(sample, s.id);
-    const limit = s.id === 'player-profiles' ? 170 : 160;
+    const limit = 160;
     const long = textRuns(sec).filter((r) => r.words > limit).map((r) => `${r.words}: ${r.startsWith}`);
     assert.deepEqual(long, [], s.id);
     const intro = plain(/<p class="intro">([\s\S]*?)<\/p>/.exec(sec)?.[1] ?? '');

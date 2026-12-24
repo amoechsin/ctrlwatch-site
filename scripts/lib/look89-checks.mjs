@@ -1,13 +1,13 @@
 /**
- * The gate checks of a new-look issue, L1 to L9 (design section 7.6).
+ * The gate checks of a new-look issue, L1 to L10 (design section 7.6).
  * Each check takes the issue html and returns a list of problems. An empty
  * list means the check passed. `npm run verify` runs them.
  */
 import {
-  SECTIONS, MARKS, SHORT_MIN, SHORT_MAX, RUN_MAX, YOB_ADDRESS, REVIEWED_BY,
+  SECTIONS, MARKS, SHORT_MIN, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, YOB_ADDRESS, REVIEWED_BY,
   sectionHtml, hasLook89Attr, isLook89,
 } from './look89.mjs';
-import { textRuns, bodyWords } from './look89-text.mjs';
+import { textRuns, pictureRuns, bodyWords } from './look89-text.mjs';
 import { parseTop50 } from './top50-parse.mjs';
 
 const count = (html, needle) => html.split(needle).length - 1;
@@ -169,19 +169,32 @@ export function checkL9(html) {
   return p;
 }
 
+/** L10 — the picture rule: in a text section, no run of text above PICTURE_MAX words with no picture. */
+export function checkL10(html) {
+  const p = [];
+  for (const id of PICTURE_SECTIONS) {
+    for (const run of pictureRuns(sectionHtml(html, id) ?? '')) {
+      if (run.words > PICTURE_MAX) {
+        p.push(`L10: ${id}: ${run.words} words with no picture (limit ${PICTURE_MAX}), from "${run.startsWith}"`);
+      }
+    }
+  }
+  return p;
+}
+
 /** All the checks. `ctx.exists(path)` says if a file of the repo is there. */
 export function checkLook89(html, ctx) {
   return [
     ...checkL1(html), ...checkL2(html), ...checkL3(html), ...checkL4(html),
     ...checkL5(html, ctx), ...checkL6(html, ctx), ...checkL7(html),
-    ...checkL8(html), ...checkL9(html),
+    ...checkL8(html), ...checkL9(html), ...checkL10(html),
   ];
 }
 
 /**
  * What `npm run verify` runs for each published issue. The mark in the file
  * and the entry in issues.js must agree. An old issue then has no more
- * checks here; a new-look issue gets L1 to L9.
+ * checks here; a new-look issue gets L1 to L10.
  */
 export function lookProblems(issue, html, ctx) {
   const inFile = hasLook89Attr(html);

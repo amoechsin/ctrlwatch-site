@@ -48,6 +48,17 @@
      Then put a pull quote (blockquote.pq), a box (aside.box), a picture or a heading (h3).
      The gate fails a run above 200 words. -->
 
+<!-- THE PICTURE RULE, for Press Start, Now Loading, Hidden Levels, Cheat Codes and Game Over:
+     no more than about 250 words of text with no picture. The picture is a drawn sign:
+       <figure class="spot sign-NAME" aria-hidden="true"></figure>
+     Each Now Loading item, each Hidden Levels entry and each Game Over trend has one sign.
+     Press Start and Cheat Codes have one about every 250 words, before a paragraph.
+     Take the sign that fits the subject. Do not use one sign two times in one section.
+     The gate fails a run above 350 words with no picture.
+     Signs: sign-star, sign-gear, sign-hammer, sign-bolt, sign-key, sign-pad, sign-screen,
+     sign-play, sign-camera, sign-eye, sign-robot, sign-chat, sign-mail, sign-heart, sign-cash,
+     sign-chart, sign-clock, sign-warning, sign-skull, sign-book, sign-column, sign-flask, sign-note. -->
+
 <!-- ================= PRESS START ================= -->
 <section class="sec on" id="press-start" role="tabpanel" aria-labelledby="tab-press-start">
   <header class="opener">
@@ -59,6 +70,7 @@
       <p class="lead">THE FIRST PARAGRAPH. It gets the big first letter.</p>
       <p>THE NEXT PARAGRAPH.</p>
       <blockquote class="pq yellow">A SENTENCE FROM THE LETTER THAT A READER WOULD QUOTE.</blockquote>
+      <figure class="spot sign-hammer" aria-hidden="true"></figure>
       <p>THE NEXT PARAGRAPH.</p>
     </div>
     <!-- The painted cover goes between these two marks. A tool fills them. Leave them as they are. -->
@@ -83,10 +95,11 @@
     <div class="opener-head"><p class="label">Current events &amp; coming up</p><h2 class="vh">Now Loading</h2></div>
     <p class="intro">ONE OR TWO SENTENCES THAT OPEN THE SECTION.</p>
   </header>
-  <!-- Six items. Put one box (a number box or a quote) after each second item. -->
+  <!-- Six items. Each one has a drawn sign. Put one box (a number box or a quote) after each second item. -->
   <div class="news">
     <article class="item">
       <span class="num">1</span><span class="tag">THE TAG</span>
+      <figure class="spot sign-cash" aria-hidden="true"></figure>
       <h3>THE HEADLINE OF THE ITEM</h3>
       <p>THE TEXT OF THE ITEM, ABOUT 120 WORDS.</p>
     </article>
@@ -97,6 +110,7 @@
     </aside>
     <article class="item">
       <span class="num">2</span><span class="tag">THE TAG</span>
+      <figure class="spot sign-robot" aria-hidden="true"></figure>
       <h3>THE HEADLINE OF THE ITEM</h3>
       <p>THE TEXT OF THE ITEM.</p>
     </article>
@@ -191,9 +205,11 @@
     <div class="opener-head"><p class="label">Small-channel discovery</p><h2 class="vh">Hidden Levels</h2></div>
     <p class="intro">ONE OR TWO SENTENCES THAT OPEN THE SECTION.</p>
   </header>
-  <!-- One article for each channel. Real channels only. One of them is Yob's pick. -->
+  <!-- One article for each channel. Real channels only. One of them is Yob's pick.
+       Each one opens with a drawn sign. -->
   <div class="levels">
     <article class="level">
+      <figure class="spot sign-gear" aria-hidden="true"></figure>
       <h3>CHANNEL NAME</h3>
       <p class="meta">~NNNK subs (third-party tracker, MONTH YEAR) · WHAT IT IS</p>
       <p class="handle">search ▶ WORDS THAT FIND THE CHANNEL</p>
@@ -203,6 +219,7 @@
     </article>
     <article class="level pick">
       <p class="badge">YOB'S PICK</p>
+      <figure class="spot sign-key" aria-hidden="true"></figure>
       <h3>CHANNEL NAME</h3>
       <p class="meta">~NNNK subs (third-party tracker, MONTH YEAR) · WHAT IT IS</p>
       <p class="handle">search ▶ WORDS THAT FIND THE CHANNEL</p>
@@ -224,6 +241,7 @@
     <p>A PARAGRAPH.</p>
     <blockquote class="pq">A SENTENCE FROM THE FEATURE.</blockquote>
     <h3>A SUBHEAD</h3>
+    <figure class="spot sign-eye" aria-hidden="true"></figure>
     <p>A PARAGRAPH.</p>
     <aside class="box numbox"><p class="k">THE NUMBER</p><p class="n">NN</p><p>WHAT THE NUMBER IS.</p></aside>
     <p>A PARAGRAPH.</p>
@@ -237,10 +255,11 @@
     <div class="opener-head"><p class="label">Death of format</p><h2 class="vh">Game Over</h2></div>
     <p class="intro">ONE OR TWO SENTENCES THAT OPEN THE SECTION.</p>
   </header>
-  <!-- Five trends. Each one ends with its kill shot. -->
+  <!-- Five trends. Each one has a drawn sign and ends with its kill shot. -->
   <div class="trends">
     <article class="trend">
       <span class="num">1</span>
+      <figure class="spot sign-skull" aria-hidden="true"></figure>
       <h3>THE NAME OF THE TREND</h3>
       <p>THE TEXT, ABOUT 180 WORDS.</p>
       <blockquote class="killshot">THE KILL SHOT: ONE LINE.</blockquote>

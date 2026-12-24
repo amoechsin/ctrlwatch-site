@@ -1,8 +1,8 @@
 # CTRL+WATCH New Look — Design, piece 1: the issue page
 
 **Date:** 2026-12-24
-**Status:** Design approved section by section by the owner on 2026-12-24 (the look, then the build list). Not built.
-**Next step:** the owner reviews this file. Then one implementation plan for this piece.
+**Status:** Design approved section by section by the owner on 2026-12-24 (the look, then the build list). Sections 7.1 to 7.7 are built on the branch `design/new-look-1989` (plan: `docs/superpowers/plans/2026-12-24-new-look-issue-page.md`). Two answers of the owner came after the build, on 2026-12-24: the drawn signs in the text sections (D-048) and the one column of letters and ads (D-049).
+**Next step:** the owner opens the sample page on a real phone. Then the plan of PR 2 (section 7.8).
 
 ---
 
@@ -24,6 +24,8 @@ Today an issue is a dark page with one long text column and 0 pictures. On 2026-
 | 2026-12-24 | Text is short where a full page exists: a review and a Boss Fight are about 250 words in the issue and link to their own page. The other sections keep their length. | this file, section 6 |
 | 2026-12-24 | The full-page mockup of issue #021 "looks right" (paper and dark, desktop and phone). | this file, sections 4 and 5 |
 | 2026-12-24 | The build list of section 7. | this file |
+| 2026-12-24 | After the build: a text section with no card and no table shows small drawn signs, and the gate counts the words with no picture. | D-048; sections 4.3, 6 and 7.6 |
+| 2026-12-24 | After the build: reader letters and parody ads stay in one column on a desktop. The checklist of the brief names this exception. | D-049; section 7.8 |
 
 The owner saw these choices in the mockup and accepted them:
 
@@ -100,6 +102,7 @@ Rules:
 | Text columns | Two columns on a desktop, one on a phone. Text blocks never tilt. Labels and boxes tilt at most 3 degrees. |
 | Pull quote | A tilted colour block with a hard shadow, across both columns. |
 | Boxes | A number box, an "On the screen" box, a facts list. Each one breaks a run of text. |
+| Drawn sign | A small yellow block with a black drawn sign and a hard shadow in the colour of the section, tilted. 23 signs: a gear, a hammer, a clock, a camera and others. One in each Now Loading item, each Hidden Levels entry and each Game Over trend; one about every 250 words in Press Start and Cheat Codes, where the text flows round it. |
 | Review block | Kicker, the channel name in huge red letters with dots, facts, the short text, a pull quote, the score box, the Player Card, Yob's second opinion, a button to the full review. |
 | Score box | A black box: five coloured bars, the overall number in a red star, the verdict as a stamp. |
 | Fight block | Two corners (red and blue) with the Player Cards, a "VS" burst, a round-by-round table, the short text, the winner, a button to the full fight. |
@@ -222,6 +225,7 @@ Length rules for #023 and later. "Same" means the rule of today's skill.
 - **Total:** about 14,000 to 19,000 words (today: 17,000 to 22,000).
 - **Slack in the gate:** the writing rule for a review and a fight is 200 to 300 words. The gate accepts 120 to 320.
 - **The break rule:** in every section, no run of text is longer than about 150 words without a pull quote, a box, a picture or a heading. The gate fails a run above 200 words.
+- **The picture rule (D-048):** in Press Start, Now Loading, Hidden Levels, Cheat Codes and Game Over, no run of text is longer than about 250 words without a picture. The picture is a drawn sign of 4.3. The gate fails a run above 350 words. The other six sections have their own pictures: the frame of an interview, the Player Cards, the chart, Yob, the price bursts.
 - **The file-size rule of today** (140KB or more) goes away. The file has no style code, so its size says nothing.
 
 ### One text, one home
@@ -324,6 +328,7 @@ For an old issue the checks stay as they are. For an issue with `look: '89'`:
 | L7 | `#save-point` has the coupon with `mailto:yob@ctrl-watch.xyz`. | 7 Readers |
 | L8 | Each parody ad has the "PARODY AD" label. Each interview has the fiction warning. | honest labels |
 | L9 | The ranking table parses to 40 rows or more (the check of today). `#high-scores` links to `/top50/`. | — |
+| L10 | In Press Start, Now Loading, Hidden Levels, Cheat Codes and Game Over: no run of text above 350 words without a picture (6, the picture rule). | 2 Pictures |
 
 The gate cannot see a screen. Whether each screen shows a picture, and whether the page looks like 1989, stays the Art Director's judgment from screenshots.
 
@@ -344,7 +349,7 @@ The gate cannot see a screen. Whether each screen shows a picture, and whether t
 | `.claude/skill/ctrlwatch-boss-fight/SKILL.md` | The same for a fight. The two new optional fields. |
 | `CLAUDE.md` | Design language, the pipeline list, Print Mode: the new look for new issues, `inject:look`, the look checks of the gate. |
 | `PLATFORM_BRIEF.md` | A note at A6 (the tokens) and at P1-4 (the default mode): D-046 changed them for new issues. |
-| `docs/team/briefs/look-and-feel.md` | What counts as a picture (a Player Card, a painted cover, a sticker, a drawn sign, Yob, a score graphic). How point 6 is met (the C+W desk and Yob). The limit "Print Mode exists" names the new look. |
+| `docs/team/briefs/look-and-feel.md` | What counts as a picture (a Player Card, a painted cover, a sticker, a drawn sign, Yob, a score graphic). How point 6 is met (the C+W desk and Yob). The limit "Print Mode exists" names the new look. The exception of point 5 for letters and ads (D-049) is in the brief from 2026-12-24; it did not wait for PR 2. |
 | The robot's cloud prompt | The session reads it. If a line conflicts with the new skill, the session shows the owner the change and waits for a yes. |
 
 ## 8. How the data moves
@@ -363,7 +368,7 @@ npm run ship:issue
   inject:shell  mode script v7 + _look89.css + _look89.js
   inject:look   review blocks + fight block + cover; copies the cards into the issue folder
   build:creators, build:search
-  verify        the checks of today + L1 to L9
+  verify        the checks of today + L1 to L10
 
 the reader's browser
   mode script   reads ctrlwatch_mode → paper or dark, before the first paint
@@ -391,7 +396,7 @@ Unit tests (`node --test`), each written before its code:
 - The text above the cut mark is found. A file with no mark, or with a table above it, is refused.
 - A review block and a fight block are built from a fixture and match the expected HTML. The scores in the block are the scores of the file.
 - A block that is there is not changed by a second run. `--refresh` changes it.
-- Each gate check L1 to L9 passes on the sample and fails on a copy with that one fault.
+- Each gate check L1 to L10 passes on the sample and fails on a copy with that one fault.
 - The mode table of 7.2. The tab rules of 7.2, in the style of `test/tabhash.test.mjs`.
 - The new-look blocks of `inject:subscribe` and `inject:trust` have no colour in the markup.
 
