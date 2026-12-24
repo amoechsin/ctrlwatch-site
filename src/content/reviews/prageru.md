@@ -11,12 +11,12 @@ axes:
   xFactor: 12
 overall: 22
 verdict: GAME OVER
-pullQuote: "Using the aesthetics of scholarship to distribute advocacy is not an editorial choice. It is a con. A very well-produced one."
+pullQuote: "Using the aesthetics of scholarship to distribute advocacy is not an editorial choice. It is a costume. A very well-produced one."
 originatingIssue: "#011"
 related:
   - johnny-harris
   - hasanabi
-updated: 2026-12-08
+updated: 2026-12-24
 ---
 
 Not a conservative channel. An advocacy operation formatted as an educational channel in order to claim the epistemic authority of education while avoiding its obligations.
@@ -25,7 +25,7 @@ Let us deal with the political question first, because it will otherwise be rais
 
 PragerU's format is the five-minute explainer: a polished, accessible video presenting a political or historical claim, narrated by a notable figure, animated with the visual language of educational content. The implication of this format — the educational explainer — is that what follows is a fair-minded summary of the available evidence on a topic. PragerU uses the format while rejecting this obligation. PragerU is not a university and confers no degrees, whatever the name says. That does not explain why the channel produces content with the visual and structural grammar of educational material if not to claim the trust that educational material earns.
 
-> Using the aesthetics of scholarship to distribute advocacy is not an editorial choice. It is a con. A very well-produced one.
+> Using the aesthetics of scholarship to distribute advocacy is not an editorial choice. It is a costume. A very well-produced one.
 
 The factual record is not a matter of perspective. Multiple PragerU videos have been independently fact-checked by researchers with relevant credentials and found to contain demonstrable errors. The errors accumulate. This is not the pattern of a channel that made mistakes. It is the pattern of a channel that does not experience false claims as mistakes.
 
