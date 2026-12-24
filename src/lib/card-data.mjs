@@ -435,6 +435,26 @@ export function resolveCategory(genre) {
   return CATEGORY_MAP[primary] ?? 'fallback';
 }
 
+// A letter the card fonts cannot draw: not Latin, not general punctuation, not the trade mark sign.
+const NOT_LATIN = /[^\u0000-\u024F\u2000-\u206F\u2122]/;
+
+/**
+ * The name a card PNG prints. The card fonts (Share Tech Mono, Press Start 2P)
+ * have Latin letters only: a letter of another script prints as an empty box.
+ * So a bracketed part with such letters is left out, and so is such a letter
+ * outside brackets: "Grandpa Amu (阿木爷爷)" prints as "Grandpa Amu". A name
+ * with no Latin part stays whole. The review page keeps the full name.
+ */
+export function cardName(channel) {
+  const full = String(channel);
+  const latin = full
+    .replace(/\s*\([^()]*\)/g, (part) => (NOT_LATIN.test(part) ? '' : part))
+    .replace(new RegExp(NOT_LATIN.source, 'g'), '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return latin || full;
+}
+
 /** Review frontmatter (+ slug) → full card model used by both renderers. */
 export function resolveCard(fm) {
   const categoryKey = resolveCategory(fm.genre);
@@ -444,6 +464,7 @@ export function resolveCard(fm) {
   return {
     slug: fm.slug,
     channel: fm.channel,
+    cardName: cardName(fm.channel),
     genre: fm.genre,
     category: categoryKey,
     categoryLabel: cat.label,
