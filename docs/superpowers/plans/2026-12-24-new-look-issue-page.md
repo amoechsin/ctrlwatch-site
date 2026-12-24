@@ -53,7 +53,7 @@ This plan is **PR 1** of design section 11: sections 7.1 to 7.7. It can merge at
 
 ## How this plan was made
 
-All the code in this plan was written and run in a private copy of the repo at commit `1155c21` before the plan was written. In that copy: `node --test` gave 211 tests, 211 pass (231 after the three sets of repairs below, 242 after the owner's two answers and the fourth score, and 246 after the owner's answer on the phone limit and the fifth score); `npm run verify` passed; `npm run build` passed; after all the injectors ran, no file of an old issue changed. The sample page was looked at in headless Chrome at 1280×800 and 390×844, in paper and in dark.
+All the code in this plan was written and run in a private copy of the repo at commit `1155c21` before the plan was written. In that copy: `node --test` gave 211 tests, 211 pass (231 after the three sets of repairs below, 242 after the owner's two answers and the fourth score, 246 after the owner's answer on the phone limit and the fifth score, and 248 after the owner's answer on the chart and the sixth score); `npm run verify` passed; `npm run build` passed; after all the injectors ran, no file of an old issue changed. The sample page was looked at in headless Chrome at 1280×800 and 390×844, in paper and in dark.
 
 Then the plan was replayed in a second fresh copy, task by task, in the order below: each test failed before its code and passed after it, with the counts this plan gives.
 
@@ -115,9 +115,14 @@ Measured on the sample page after these repairs, in the six sections of the pict
 
 Measured after these repairs: on a desktop the longest stretch with no picture is 1.08 screens (Now Loading) and 1.05 (Hidden Levels); Press Start is at 0.8. On a phone nothing changed: 1.55 at most. No sign is covered or squeezed by a quote, on a desktop and on a phone. One fault stays: in Hidden Levels the right column ends about half a screen above the wide card, because a card does not split.
 
-Three points stay open:
+**After the owner's answer on the chart (2026-12-25, D-051), and the sixth score.** The owner answered: a score graphic counts as a picture. Point 2 of the brief now lists what counts: a Player Card, a painted cover, a sticker, a drawn sign, Yob, and a score graphic (the ranking chart, the round bars of a Boss Fight, a score box). The Art Director then scored the page a sixth time, on new full-length pictures of all eleven sections. Six points matched. "Pictures" was "partly" for one reason: the list names no price star, so Retro Ads showed no listed picture below its sticker, for about 5.9 phone screens. The measure of the earlier rounds had counted the price stars.
 
-- **How strict is "every screen" on a phone?** Point 2 of the brief says "every screen of editorial content shows at least one picture". A phone screen holds 100 to 130 words. So a sign about every 250 words cannot put a picture on every phone screen. This is a question for the owner (Task 12 Step 4).
+The repair is in the code of this plan (decision 28): each parody ad shows one drawn sign before its text, and gate check L10 fails an ad that shows no picture. The Art Director looked at the ads again and scored all seven points "matches". It named one small fault, which is repaired too: beside a short tagline the sign went up a line, so the tagline of an ad now takes a line of its own.
+
+Measured after this repair, with only the pictures of the owner's list counted (no price star, no burst, no coupon, no star rating): on a phone the longest stretch with no picture is 1.55 screens (Player Profiles), then 1.54 (Yob's Save Point), 1.51 (Hidden Levels) and 1.51 (Retro Ads). On a desktop it is 1.08 (Now Loading) and 1.05 (Hidden Levels). The Art Director reads "about one and a half screens" as met up to about 1.55, and would not accept 1.6. Four sections sit at the limit: a longer ad, reply or review in a real issue goes above it, and the gate does not measure screens. The rules for the writer (PR 2) must keep an ad, a reply and a review at the lengths of this sample or shorter.
+
+Two points stay open (a third, how strict "every screen" is on a phone, has the owner's answer: D-050):
+
 - **The signs read as icons, not as pictures.** That is the limit of the part that the owner chose. A real issue has Player Cards and a painted cover beside them.
 - **On a phone the burst covers the foot of the last letter of the logo.** With less overlap the burst touches a tab.
 
@@ -155,6 +160,7 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 25. **With an odd number of cards, the last card is as wide as the page.** Hidden Levels and Game Over show their cards in two columns, and a card does not split. So five cards left a hole as high as one card. On a desktop the last card of an odd number now goes across both columns, with its text in two columns. In such a Game Over card the title bar goes across both columns and the sign stands on the top edge, as in a Now Loading item. These rules are in one `@media (min-width: 721px)` block.
 26. **The picture rule covers High Scores and Yob's Save Point too (after the owner's answer D-050, 2026-12-24).** `PICTURE_SECTIONS` has eight ids. High Scores: the first note below the chart has a sign, and then a note has one when the notes since the last sign are above 250 words; L10 does not count the text of the chart, because a table is a break. Yob's Save Point: a reply of Yob above about 150 words has one sign near its middle, a reply above about 300 words has two, and a notice above 250 words has one; a letter has no sign. The style file draws Yob's face at the top of each reply, so `reply` is in `PICTURE_CLASSES`: for L10 a reply starts with a picture. In a note, a reply and a notice the sign is 72px (60px on a phone), and the box is `display: flow-root` so that it holds the sign. The sample script has `REPLY_STEP = 150` beside `PICTURE_STEP = 250`. The other three sections have their own pictures: the Player Cards, the round-by-round bars, the price stars.
 27. **Three repairs after the fifth score (2026-12-25).** (a) `closingSign` in the sample script: the last paragraph of Press Start gets a sign when the text below the last sign is above `CLOSING = 150` words; the skeleton note says the same to the writer. (b) `.pq { clear: right; }`: a pull quote starts below a drawn sign. (c) In the block of rules for a desktop: the card before a wide last card has no bottom margin, and the wide card has a top margin of 32px. A browser drops the bottom margin of the last card of a column, so the old gap was there only when the right column was the long one.
+28. **One drawn sign in each parody ad (2026-12-25, after D-051 and the sixth score).** The owner's list of pictures names no price star. (a) The sample script puts one sign before the text of each ad (`SIGNS_OF['retro-ads']`), and the skeleton shows the same. (b) `checkL10` fails an ad that shows no `figure`, `img` or `svg`; the message names the ad. `PICTURE_SECTIONS` stays at eight: an ad is short, so a word count does not find an ad with no picture. (c) `.ad .spot` is a white block with a red shadow, because the ad is yellow; `.ad .tagline { display: table; }` gives the tagline a line of its own, so the sign stands beside the text.
 21. **A wide Now Loading item sets its text in columns.** An item has `columns: 300px`: a card of the usual width keeps one column, and the last item of a row, which grows to the full row, gets two or three. Its heading goes across the columns. No markup changes.
 
 ## File map
@@ -177,7 +183,7 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 | `public/look89/sample/` | new, temporary | The sample page, its six card copies and its cover |
 | `test/fixtures/look89/` | new, temporary | Copies of the four review files and the fight file of #021, with cut marks |
 | `test/helpers/look89-fixture.mjs`, `test/helpers/look89-repo.mjs` | new | Test data, and a throwaway copy of the tools |
-| `test/look89-*.test.mjs`, `test/cover-page.test.mjs` | new | 122 tests in 12 files |
+| `test/look89-*.test.mjs`, `test/cover-page.test.mjs` | new | 124 tests in 12 files |
 | `scripts/inject-issue-shell.mjs` | changed | A new-look issue gets its own head tags |
 | `scripts/inject-issue-subscribe.mjs`, `scripts/inject-issue-trust.mjs` | changed | The same words, with class names, for a new-look issue |
 | `scripts/inject-issue-top50link.mjs`, `-reviewlinks.mjs`, `-vslinks.mjs`, `-tabhash.mjs` | changed | Skip a new-look issue |
@@ -187,7 +193,7 @@ The spec left these open. Each one is small. The owner sees all of them on the s
 | `src/content.config.ts` | changed | Three optional fields of a fight |
 | `package.json`, `package-lock.json` | changed | Two scripts and one dev dependency |
 
-`node --test` runs every `.mjs` file under `test/`. So the two helper files each count as one passing test. The total goes from 122 to 246: 122 new tests and 2 helper files.
+`node --test` runs every `.mjs` file under `test/`. So the two helper files each count as one passing test. The total goes from 122 to 248: 124 new tests and 2 helper files.
 
 ---
 
@@ -407,7 +413,9 @@ export const RUN_MAX = 200;
  * rule is for the notes below the chart: the text of a table is not counted.
  * In Yob's Save Point a reply opens with Yob's face, which the style file
  * draws: the start of a reply is a picture for this count (look89-text.mjs).
- * A review and a fight have their cards, and an ad has its price star.
+ * A review and a fight have their cards. A parody ad is short: each ad shows
+ * one drawn sign, and the gate checks each ad (the owner's list of pictures,
+ * D-051, names no price star).
  */
 export const PICTURE_SECTIONS = [
   'press-start', 'now-loading', 'time-capsule', 'high-scores', 'hidden-levels', 'cheat-codes', 'game-over', 'save-point',
@@ -1198,10 +1206,13 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
      Yob's Save Point: a reply of Yob above about 150 words has one sign near its middle, and a
      reply above about 300 words has two. A reply is a narrow column, so its text is long on a
      phone. A notice above 250 words has one. A letter has no sign.
+     Retro Ads: each ad has one sign, before its text. It is the picture of the ad: a price
+     star is not in the owner's list of pictures.
      Take the sign that fits the subject. Do not use one sign two times in one section
      (in Time Capsule: not two times in one interview).
      The gate fails a run above 350 words with no picture. For the gate, a reply of Yob starts
-     with a picture (Yob's face), and the text of the chart is not counted.
+     with a picture (Yob's face), and the text of the chart is not counted. The gate fails an ad
+     that shows no picture.
      Signs: sign-star, sign-gear, sign-hammer, sign-bolt, sign-key, sign-pad, sign-screen,
      sign-play, sign-camera, sign-eye, sign-robot, sign-chat, sign-mail, sign-heart, sign-cash,
      sign-chart, sign-clock, sign-warning, sign-skull, sign-book, sign-column, sign-flask, sign-note. -->
@@ -1465,14 +1476,14 @@ Create `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`. The text in c
     <div class="opener-head"><p class="label">Advertisement</p><h2 class="vh">Retro Ads</h2></div>
     <p class="intro">ONE SENTENCE THAT OPENS THE SECTION.</p>
   </header>
-  <!-- Three to five ads. Each one has the PARODY AD label. -->
+  <!-- Three to five ads. Each one has the PARODY AD label, and one drawn sign before its text. -->
   <div class="ads">
     <article class="ad">
       <p class="par">PARODY AD</p>
       <div>
         <h3>THE PRODUCT NAME™</h3>
         <p class="tagline">THE TAGLINE.</p>
-        <p>THE TEXT OF THE AD.</p>
+        <figure class="spot sign-play" aria-hidden="true"></figure><p>THE TEXT OF THE AD.</p>
         <ul>
           <li>A FEATURE</li>
           <li>A FEATURE</li>
@@ -2122,6 +2133,13 @@ test('with an odd number of cards, the last card is as wide as the page', () => 
   assert.match(wide, /\.level:nth-last-child\(2\):nth-child\(even\) \+ \.level, \.trend:nth-last-child\(2\):nth-child\(even\) \+ \.trend \{ margin-top: 32px; \}/);
 });
 
+test('a sign in an ad is a white box: the ad is yellow, and so is the sign', () => {
+  assert.match(css, /\n\.ad \.spot \{ background: #fff; border-color: var\(--on-color\); box-shadow: 5px 5px 0 var\(--red\); \}/);
+  assert.match(css, /\n\.ad:nth-of-type\(even\) \.spot \{ transform: rotate\(-4deg\); \}/);
+  // The sign stands beside the text of the ad, not beside a short tagline.
+  assert.match(css, /\n\.ad \.tagline \{ display: table; \}/);
+});
+
 test('a pull quote starts below a drawn sign', () => {
   // The sign floats at the right. A quote that starts beside it gets narrow, and its box covers the foot of the sign.
   assert.match(css, /\n\.pq \{ clear: right; /);
@@ -2749,6 +2767,11 @@ html.tabs-on .sec + .sec::before { display: none; }
 .ad ul { list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 14.5px; }
 .ad li::before { content: '\2605' ' '; color: var(--red); }
 .ad .fine { font-size: 12px; font-weight: 500; margin: 10px 0 0; }
+/* The ad is yellow, and so is a sign. In an ad the sign is a white box, in the two looks. */
+.ad .spot { background: #fff; border-color: var(--on-color); box-shadow: 5px 5px 0 var(--red); }
+/* The tagline takes a line of its own. If not, the sign goes up beside a short tagline. */
+.ad .tagline { display: table; }
+.ad:nth-of-type(even) .spot { transform: rotate(-4deg); }
 .price-wrap { transform: rotate(9deg); }
 .price { aspect-ratio: 1; margin: 0; background: var(--pink); color: var(--on-color); display: grid; place-content: center; text-align: center; }
 .price b { font-weight: 400; font-size: 34px; line-height: 1; }
@@ -2848,7 +2871,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 - [ ] **Step 4: Run the test to see it pass**
 
 Run: `node --test test/look89-css.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 25`, `pass 25`, `fail 0`.
+Expected: `tests 26`, `pass 26`, `fail 0`.
 
 - [ ] **Step 5: Commit**
 
@@ -3541,7 +3564,7 @@ Expected: no `FAIL` line. `git status` prints nothing: `_look89.css` and `_look8
 - [ ] **Step 8: Run all tests**
 
 Run: `node --test 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 214`, `pass 214`, `fail 0`.
+Expected: `tests 215`, `pass 215`, `fail 0`.
 
 - [ ] **Step 9: Commit**
 
@@ -3830,8 +3853,20 @@ test('L10 is for the eight text sections: an interview is long text too, a revie
   assert.notEqual(long, good);
   assert.deepEqual(checkL10(long), []);
   fails(checkL10(long.replace(sign, '')), /^L10: time-capsule: \d{3} words with no picture \(limit 350\)/);
-  // A review and a fight have their cards, and an ad has its price star: those sections have no word limit here.
+  // A review and a fight have their cards. An ad is short: the gate checks each ad, not a word count.
   assert.deepEqual(PICTURE_SECTIONS.filter((id) => ['player-profiles', 'boss-fight', 'retro-ads'].includes(id)), []);
+});
+
+test('L10 in Retro Ads: each ad shows a picture', () => {
+  // The owner's list of pictures (D-051) names no price star. So each ad shows one drawn sign.
+  const sign = '<figure class="spot sign-play" aria-hidden="true"></figure>';
+  assert.ok(sectionHtml(good, 'retro-ads').includes(sign), 'the skeleton has a sign in its ad');
+  assert.deepEqual(checkL10(good), []);
+  fails(checkL10(good.replace(sign, '')), /^L10: retro-ads: ad 1 shows no picture \("THE PRODUCT NAME™"\)$/);
+  // A second ad with no sign: the message names that ad. A sign in the first ad does not count for the second.
+  const ad = /<article class="ad">[\s\S]*?<\/article>/.exec(good)[0];
+  const second = ad.replace(sign, '').replace('THE PRODUCT NAME™', 'A SECOND PRODUCT™');
+  fails(checkL10(good.replace(ad, ad + second)), /^L10: retro-ads: ad 2 shows no picture \("A SECOND PRODUCT™"\)$/);
 });
 
 test('L10 in High Scores: the notes below the chart need a sign, and the text of the chart is not counted', () => {
@@ -3874,6 +3909,10 @@ test('the skeleton shows a drawn sign in each of the eight text sections', () =>
     assert.ok(sectionHtml(skeleton, id).includes('<figure class="spot sign-'), id);
   }
   assert.equal(PICTURE_SECTIONS.length, 8);
+  // And one in each ad.
+  for (const ad of sectionHtml(skeleton, 'retro-ads').split('<article class="ad">').slice(1)) {
+    assert.ok(ad.includes('<figure class="spot sign-'), 'an ad of the skeleton has no sign');
+  }
 });
 
 test('the skeleton that the writer copies passes the checks that need no tool', () => {
@@ -3948,7 +3987,7 @@ import {
   SECTIONS, MARKS, SHORT_MIN, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, YOB_ADDRESS, REVIEWED_BY,
   sectionHtml, hasLook89Attr, isLook89,
 } from './look89.mjs';
-import { textRuns, pictureRuns, bodyWords } from './look89-text.mjs';
+import { textRuns, pictureRuns, bodyWords, PICTURE_TAGS } from './look89-text.mjs';
 import { parseTop50 } from './top50-parse.mjs';
 
 const count = (html, needle) => html.split(needle).length - 1;
@@ -4110,7 +4149,13 @@ export function checkL9(html) {
   return p;
 }
 
-/** L10 — the picture rule: in a text section, no run of text above PICTURE_MAX words with no picture. */
+const PICTURE_TAG = new RegExp(`<(?:${[...PICTURE_TAGS].join('|')})\\b`);
+
+/**
+ * L10 — the picture rule: in a text section, no run of text above PICTURE_MAX
+ * words with no picture. And each parody ad shows a picture: an ad is short,
+ * so a word count does not find an ad that has none.
+ */
 export function checkL10(html) {
   const p = [];
   for (const id of PICTURE_SECTIONS) {
@@ -4120,6 +4165,13 @@ export function checkL10(html) {
       }
     }
   }
+  const ads = (sectionHtml(html, 'retro-ads') ?? '').split('<article class="ad">').slice(1);
+  ads.forEach((part, i) => {
+    const ad = part.split('</article>')[0];
+    if (PICTURE_TAG.test(ad)) return;
+    const name = (/<h3>([\s\S]*?)<\/h3>/.exec(ad)?.[1] ?? '').replace(/<[^>]+>/g, '').trim();
+    p.push(`L10: retro-ads: ad ${i + 1} shows no picture ("${name}")`);
+  });
   return p;
 }
 
@@ -4150,7 +4202,7 @@ export function lookProblems(issue, html, ctx) {
 - [ ] **Step 4: Run the tests to see them pass**
 
 Run: `node --test test/look89-checks.test.mjs test/look89-pipeline.test.mjs 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)"`
-Expected: `tests 24`, `pass 24`, `fail 0`.
+Expected: `tests 25`, `pass 25`, `fail 0`.
 
 - [ ] **Step 5: Put the checks into the gate**
 
@@ -4441,6 +4493,13 @@ test('the sample page follows the picture rule: a drawn sign in each item, entry
     if (n > 200) assert.ok(signs >= 1, `save-point: a reply of ${n} words has no sign`);
     if (n <= 120) assert.equal(signs, 0, `save-point: a reply of ${n} words has a sign`);
   }
+  // Retro Ads: each ad has one sign, before its text, and no sign two times.
+  const ads = sectionHtml(sample, 'retro-ads').split('<article class="ad">').slice(1);
+  const adSigns = ads.map((ad) => [...ad.matchAll(/<figure class="spot sign-([a-z]+)" aria-hidden="true"><\/figure><p>/g)].map((m) => m[1]));
+  assert.ok(ads.length >= 3, `${ads.length} ads`);
+  assert.deepEqual(adSigns.map((names) => names.length), ads.map(() => 1), 'one sign in each ad');
+  assert.equal(new Set(adSigns.flat()).size, ads.length, 'retro-ads: one sign two times');
+  assert.deepEqual(adSigns.flat().filter((name) => !SIGNS.includes(name)), [], 'retro-ads: a sign with no drawing');
   for (const id of PICTURE_SECTIONS) {
     const sec = sectionHtml(sample, id);
     const long = pictureRuns(sec).filter((r) => r.words > 320).map((r) => `${r.words}: ${r.startsWith}`);
@@ -4562,6 +4621,7 @@ const SIGNS_OF = {
   'cheat-codes': ['eye', 'cash', 'camera', 'chart', 'robot', 'key'],
   'game-over': ['bolt', 'clock', 'camera', 'hammer', 'skull'],
   'save-point': ['mail', 'gear', 'star', 'column', 'heart', 'hammer', 'eye', 'chat'],
+  'retro-ads': ['clock', 'hammer', 'bolt', 'eye'], // one for each ad, before its text
 };
 // The number box and the "On the screen" box. Each text is a text of issue #021 (the script checks it).
 const NUMBER = { n: '8,000', what: 'qualified public watch hours in the trailing year' };
@@ -5009,7 +5069,7 @@ const mustBePrinted = (words021) => {
     return [
       '<article class="ad">', '<p class="par">PARODY AD</p>', '<div>',
       `<h3>${one(ad.inner, 'div', 'ad-name')}</h3>`, `<p class="tagline">${one(ad.inner, 'div', 'ad-tagline')}</p>`,
-      `<p>${one(ad.inner, 'p', 'ad-body')}</p>`,
+      spot('retro-ads') + `<p>${one(ad.inner, 'p', 'ad-body')}</p>`,
       `<ul>${elements(ad.inner, 'li').map((li) => `<li>${li.inner}</li>`).join('')}</ul>`,
       `<p class="fine">${one(ad.inner, 'p', 'ad-fineprint')}</p>`,
       '</div>',
@@ -5153,6 +5213,8 @@ try {
   await send('Page.navigate', { url });
   for (let i = 0; i < 100 && !events.includes('Page.loadEventFired'); i++) await sleep(100);
   await sleep(Number(opt.wait ?? 1500));
+  // --eager loads each lazy picture before the capture: a full-length picture is taken with no scroll, so a lazy picture stayed empty.
+  if (opt.eager) { await send('Runtime.evaluate', { awaitPromise: true, expression: `(async () => { const im = [...document.images]; for (const i of im) i.loading = 'eager'; await Promise.all(im.map((i) => (i.complete && i.naturalWidth) ? null : new Promise((r) => { i.onload = r; i.onerror = r; setTimeout(r, 4000); }))); })()` }); await sleep(300); }
   let clip;
   if (opt.full) {
     const m = await send('Page.getLayoutMetrics');
@@ -5276,8 +5338,8 @@ Run: `node --test 2>&1 | /usr/bin/grep -E "^ℹ (tests|pass|fail)" && npm run ve
 Expected:
 
 ```
-ℹ tests 246
-ℹ pass 246
+ℹ tests 248
+ℹ pass 248
 ℹ fail 0
 ✔ verify-pipeline: all checks passed.
 <time> [build] Complete!
@@ -5313,16 +5375,18 @@ For each of the seven points give: matches, partly, or does not match, with the 
 
 Expected: "matches" on all seven points. For a point that is "partly" or "does not match": if the cause is style, repair `_look89.css` as in Task 11 Step 7 and ask again. If the cause is the design itself, do not change the design; write the point down for the owner.
 
-**The result in the first build (2026-12-24 and 2026-12-25).** The Art Director looked five times.
+**The result in the first build (2026-12-24 and 2026-12-25).** The Art Director looked six times, and one more time at the ads.
 
 - Rounds 1 to 3: "matches" on Paper, First view, Section identity, People and Readers; "partly" on Pictures and Short text. The faults of these rounds are repaired in this plan (see "How this plan was made"). Two points went to the owner: the design had no picture part for a long text section, and letters and ads sat in one column.
 - The owner answered both (decisions 22 to 24, and the exception in the brief).
 - Round 4: six points match. "Short text" matches. "Pictures" is "partly": the signs repaired five text sections on a desktop, but an interview had three screens with no picture, and a phone screen is too small for one sign about every 250 words.
 - The faults of round 4 are repaired too (see "Repairs after the Art Director's fourth score"). One point went to the owner: how strict "every screen" is on a phone. The owner's answer: no more than about one and a half screens (D-050). A measurement of all eleven sections then found High Scores and Yob's Save Point above that limit; both got drawn signs (decision 26).
 - Round 5, on full-length phone pictures: six points match. "Pictures" is "partly": on a phone the rule is met if the ranking chart counts as a picture; on a desktop the end of Press Start had 1.2 screens with no picture. The Art Director named three faults and said that with those repaired, and with the chart counted, it would score "matches".
-- The three faults are repaired (decision 27). The Art Director did not score the page after these last repairs. The measurement stands in their place: at most 1.08 desktop screens and 1.55 phone screens with no picture.
+- The three faults are repaired (decision 27). One point went to the owner: does the ranking chart count as a picture? The owner's answer: yes, a score graphic counts (D-051), and the brief lists what counts as a picture.
+- Round 6, on new full-length pictures of all eleven sections, phone and desktop: six points match. "Pictures" is "partly": the owner's list names no price star, so Retro Ads shows no listed picture below its sticker.
+- Each ad got one drawn sign (decision 28). The Art Director looked at the ads again: **all seven points match.** It reads "about one and a half screens" as met up to about 1.55 phone screens, and the two desktop stretches of 1.08 and 1.05 screens as small. If the owner reads the desktop rule as "a picture in view at every scroll position", point 2 is "partly".
 
-One point goes to the owner: does the ranking chart count as a picture (Q-044)? It does not block the pull request: no old issue changes, and the first new-look issue is #023.
+Point 4 of the design's "done" list is met for this version of the page. Faults that stay, and that change no point: the Player Card of Grandpa Amu prints four empty boxes for the Chinese name (the card file itself, on the live site too; not a part of this plan); in Hidden Levels on a desktop the right column ends about half a screen above the wide card; in Yob's Save Point on a desktop the right third is empty below the coupon; on a desktop the sign of an ad stands close to its price star.
 
 - [ ] **Step 4: Stop and report to the owner**
 
@@ -5355,7 +5419,7 @@ Ask the owner to open it on a real phone, to tap three tabs, and to tap TERMINAL
 
 ## What comes after this plan
 
-- **PR 2 (design 7.8):** its own plan. Notes for it from this build: `SKILL.md` names the picture rule, its eight sections and the 23 signs; an interview needs a quote or a box about every 150 words and a sign about every 250 words; a reply of Yob above about 150 words needs a sign near its middle, and the first note below the chart needs one; no paragraph above a cut mark is longer than about 150 words; the brief says what counts as a picture.
+- **PR 2 (design 7.8):** its own plan. Notes for it from this build: `SKILL.md` names the picture rule, its eight sections and the 23 signs; an interview needs a quote or a box about every 150 words and a sign about every 250 words; a reply of Yob above about 150 words needs a sign near its middle, and the first note below the chart needs one; no paragraph above a cut mark is longer than about 150 words; each parody ad needs one drawn sign before its text, and an ad stays below about 230 words, so that its sign and the next one are no more than about one and a half phone screens apart; a review, a reply and a Hidden Levels entry stay at the lengths of the sample or shorter, for the same reason. The brief says what counts as a picture from 2026-12-25 (D-051).
 - **The window of PR 2:** not before the robot opens the PR of #022 on 2027-01-01; merged before 2027-02-01. That plan also reads the robot's cloud prompt and checks which copy of the skills the robot reads (design 13).
 - **Issue #023** is the first new-look issue. Done point 6 of design 10 (its PR passes the gate and the fact-check, and the owner merges it) closes the piece.
 - **After #023 is live:** delete the temporary files of Task 11.
