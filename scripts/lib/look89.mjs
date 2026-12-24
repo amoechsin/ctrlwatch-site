@@ -43,7 +43,9 @@ export const RUN_MAX = 200;
  * rule is for the notes below the chart: the text of a table is not counted.
  * In Yob's Save Point a reply opens with Yob's face, which the style file
  * draws: the start of a reply is a picture for this count (look89-text.mjs).
- * A review and a fight have their cards, and an ad has its price star.
+ * A review and a fight have their cards. A parody ad is short: each ad shows
+ * one drawn sign, and the gate checks each ad (the owner's list of pictures,
+ * D-051, names no price star).
  */
 export const PICTURE_SECTIONS = [
   'press-start', 'now-loading', 'time-capsule', 'high-scores', 'hidden-levels', 'cheat-codes', 'game-over', 'save-point',

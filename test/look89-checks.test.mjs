@@ -122,8 +122,20 @@ test('L10 is for the eight text sections: an interview is long text too, a revie
   assert.notEqual(long, good);
   assert.deepEqual(checkL10(long), []);
   fails(checkL10(long.replace(sign, '')), /^L10: time-capsule: \d{3} words with no picture \(limit 350\)/);
-  // A review and a fight have their cards, and an ad has its price star: those sections have no word limit here.
+  // A review and a fight have their cards. An ad is short: the gate checks each ad, not a word count.
   assert.deepEqual(PICTURE_SECTIONS.filter((id) => ['player-profiles', 'boss-fight', 'retro-ads'].includes(id)), []);
+});
+
+test('L10 in Retro Ads: each ad shows a picture', () => {
+  // The owner's list of pictures (D-051) names no price star. So each ad shows one drawn sign.
+  const sign = '<figure class="spot sign-play" aria-hidden="true"></figure>';
+  assert.ok(sectionHtml(good, 'retro-ads').includes(sign), 'the skeleton has a sign in its ad');
+  assert.deepEqual(checkL10(good), []);
+  fails(checkL10(good.replace(sign, '')), /^L10: retro-ads: ad 1 shows no picture \("THE PRODUCT NAME™"\)$/);
+  // A second ad with no sign: the message names that ad. A sign in the first ad does not count for the second.
+  const ad = /<article class="ad">[\s\S]*?<\/article>/.exec(good)[0];
+  const second = ad.replace(sign, '').replace('THE PRODUCT NAME™', 'A SECOND PRODUCT™');
+  fails(checkL10(good.replace(ad, ad + second)), /^L10: retro-ads: ad 2 shows no picture \("A SECOND PRODUCT™"\)$/);
 });
 
 test('L10 in High Scores: the notes below the chart need a sign, and the text of the chart is not counted', () => {
@@ -166,6 +178,10 @@ test('the skeleton shows a drawn sign in each of the eight text sections', () =>
     assert.ok(sectionHtml(skeleton, id).includes('<figure class="spot sign-'), id);
   }
   assert.equal(PICTURE_SECTIONS.length, 8);
+  // And one in each ad.
+  for (const ad of sectionHtml(skeleton, 'retro-ads').split('<article class="ad">').slice(1)) {
+    assert.ok(ad.includes('<figure class="spot sign-'), 'an ad of the skeleton has no sign');
+  }
 });
 
 test('the skeleton that the writer copies passes the checks that need no tool', () => {

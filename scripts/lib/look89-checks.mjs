@@ -7,7 +7,7 @@ import {
   SECTIONS, MARKS, SHORT_MIN, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, YOB_ADDRESS, REVIEWED_BY,
   sectionHtml, hasLook89Attr, isLook89,
 } from './look89.mjs';
-import { textRuns, pictureRuns, bodyWords } from './look89-text.mjs';
+import { textRuns, pictureRuns, bodyWords, PICTURE_TAGS } from './look89-text.mjs';
 import { parseTop50 } from './top50-parse.mjs';
 
 const count = (html, needle) => html.split(needle).length - 1;
@@ -169,7 +169,13 @@ export function checkL9(html) {
   return p;
 }
 
-/** L10 — the picture rule: in a text section, no run of text above PICTURE_MAX words with no picture. */
+const PICTURE_TAG = new RegExp(`<(?:${[...PICTURE_TAGS].join('|')})\\b`);
+
+/**
+ * L10 — the picture rule: in a text section, no run of text above PICTURE_MAX
+ * words with no picture. And each parody ad shows a picture: an ad is short,
+ * so a word count does not find an ad that has none.
+ */
 export function checkL10(html) {
   const p = [];
   for (const id of PICTURE_SECTIONS) {
@@ -179,6 +185,13 @@ export function checkL10(html) {
       }
     }
   }
+  const ads = (sectionHtml(html, 'retro-ads') ?? '').split('<article class="ad">').slice(1);
+  ads.forEach((part, i) => {
+    const ad = part.split('</article>')[0];
+    if (PICTURE_TAG.test(ad)) return;
+    const name = (/<h3>([\s\S]*?)<\/h3>/.exec(ad)?.[1] ?? '').replace(/<[^>]+>/g, '').trim();
+    p.push(`L10: retro-ads: ad ${i + 1} shows no picture ("${name}")`);
+  });
   return p;
 }
 

@@ -71,6 +71,7 @@ const SIGNS_OF = {
   'cheat-codes': ['eye', 'cash', 'camera', 'chart', 'robot', 'key'],
   'game-over': ['bolt', 'clock', 'camera', 'hammer', 'skull'],
   'save-point': ['mail', 'gear', 'star', 'column', 'heart', 'hammer', 'eye', 'chat'],
+  'retro-ads': ['clock', 'hammer', 'bolt', 'eye'], // one for each ad, before its text
 };
 // The number box and the "On the screen" box. Each text is a text of issue #021 (the script checks it).
 const NUMBER = { n: '8,000', what: 'qualified public watch hours in the trailing year' };
@@ -518,7 +519,7 @@ const mustBePrinted = (words021) => {
     return [
       '<article class="ad">', '<p class="par">PARODY AD</p>', '<div>',
       `<h3>${one(ad.inner, 'div', 'ad-name')}</h3>`, `<p class="tagline">${one(ad.inner, 'div', 'ad-tagline')}</p>`,
-      `<p>${one(ad.inner, 'p', 'ad-body')}</p>`,
+      spot('retro-ads') + `<p>${one(ad.inner, 'p', 'ad-body')}</p>`,
       `<ul>${elements(ad.inner, 'li').map((li) => `<li>${li.inner}</li>`).join('')}</ul>`,
       `<p class="fine">${one(ad.inner, 'p', 'ad-fineprint')}</p>`,
       '</div>',

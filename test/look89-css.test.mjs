@@ -159,6 +159,13 @@ test('with an odd number of cards, the last card is as wide as the page', () => 
   assert.match(wide, /\.level:nth-last-child\(2\):nth-child\(even\) \+ \.level, \.trend:nth-last-child\(2\):nth-child\(even\) \+ \.trend \{ margin-top: 32px; \}/);
 });
 
+test('a sign in an ad is a white box: the ad is yellow, and so is the sign', () => {
+  assert.match(css, /\n\.ad \.spot \{ background: #fff; border-color: var\(--on-color\); box-shadow: 5px 5px 0 var\(--red\); \}/);
+  assert.match(css, /\n\.ad:nth-of-type\(even\) \.spot \{ transform: rotate\(-4deg\); \}/);
+  // The sign stands beside the text of the ad, not beside a short tagline.
+  assert.match(css, /\n\.ad \.tagline \{ display: table; \}/);
+});
+
 test('a pull quote starts below a drawn sign', () => {
   // The sign floats at the right. A quote that starts beside it gets narrow, and its box covers the foot of the sign.
   assert.match(css, /\n\.pq \{ clear: right; /);

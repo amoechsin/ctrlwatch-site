@@ -95,6 +95,13 @@ test('the sample page follows the picture rule: a drawn sign in each item, entry
     if (n > 200) assert.ok(signs >= 1, `save-point: a reply of ${n} words has no sign`);
     if (n <= 120) assert.equal(signs, 0, `save-point: a reply of ${n} words has a sign`);
   }
+  // Retro Ads: each ad has one sign, before its text, and no sign two times.
+  const ads = sectionHtml(sample, 'retro-ads').split('<article class="ad">').slice(1);
+  const adSigns = ads.map((ad) => [...ad.matchAll(/<figure class="spot sign-([a-z]+)" aria-hidden="true"><\/figure><p>/g)].map((m) => m[1]));
+  assert.ok(ads.length >= 3, `${ads.length} ads`);
+  assert.deepEqual(adSigns.map((names) => names.length), ads.map(() => 1), 'one sign in each ad');
+  assert.equal(new Set(adSigns.flat()).size, ads.length, 'retro-ads: one sign two times');
+  assert.deepEqual(adSigns.flat().filter((name) => !SIGNS.includes(name)), [], 'retro-ads: a sign with no drawing');
   for (const id of PICTURE_SECTIONS) {
     const sec = sectionHtml(sample, id);
     const long = pictureRuns(sec).filter((r) => r.words > 320).map((r) => `${r.words}: ${r.startsWith}`);

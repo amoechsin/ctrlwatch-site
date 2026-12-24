@@ -470,6 +470,11 @@ html.tabs-on .sec + .sec::before { display: none; }
 .ad ul { list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 14.5px; }
 .ad li::before { content: '\2605' ' '; color: var(--red); }
 .ad .fine { font-size: 12px; font-weight: 500; margin: 10px 0 0; }
+/* The ad is yellow, and so is a sign. In an ad the sign is a white box, in the two looks. */
+.ad .spot { background: #fff; border-color: var(--on-color); box-shadow: 5px 5px 0 var(--red); }
+/* The tagline takes a line of its own. If not, the sign goes up beside a short tagline. */
+.ad .tagline { display: table; }
+.ad:nth-of-type(even) .spot { transform: rotate(-4deg); }
 .price-wrap { transform: rotate(9deg); }
 .price { aspect-ratio: 1; margin: 0; background: var(--pink); color: var(--on-color); display: grid; place-content: center; text-align: center; }
 .price b { font-weight: 400; font-size: 34px; line-height: 1; }
