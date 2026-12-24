@@ -130,17 +130,6 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - Ask again: 2026-12-28
 - Evidence: 2026-12-23: 0 of 3 pages match the 1989 checklist, and point 1 (light paper) is "no" on all three. `[MAGAZINE]` mode gives cream paper on every page type. It has two faults, read from the CSS and not seen on a screen: the axis scores of the Player Card turn dark on a dark card (`src/components/PlayerCard.astro:47,57`), and the injected link boxes in issues keep neon colours on cream. `PLATFORM_BRIEF.md` sets Terminal as the default. This mode gives the paper, not the loud colour of the reference.
 
-## Q-037 · May the new look use pictures of YouTube videos?
-- Opened: 2026-12-23
-- Seat: Art Director
-- Risk: medium
-- A: No. The new look uses only our own pictures: Player Cards, painted covers, drawn art.
-- B: Yes. A plan may use thumbnails or screenshots of videos, each with a credit.
-- Pick: A
-- If silent: No plan uses them.
-- Ask again: 2026-12-28
-- Evidence: 2026-12-23: the brief `docs/team/briefs/look-and-feel.md` says that a thumbnail or a screenshot of a video is its maker's work, and that no plan may use one before the owner says yes. The reference magazine is about half pictures; issue #021 has 0 `<img` tags. The Art Director's first step needs no YouTube picture: each channel's Player Card goes into Player Profiles. The plan for the new look starts after this answer.
-
 ## Q-038 · Print a dated update on the hbomberguy lines now, or wait for issue #022?
 - Opened: 2026-12-23
 - Seat: Standards Editor

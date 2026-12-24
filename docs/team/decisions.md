@@ -222,3 +222,8 @@ Settled matters. Robots and directors read this file and build on it. The Chief 
 - Date: 2026-12-24
 - Decided by: owner
 - Source: session of 2026-12-24, message "merged all three". PR #15 is merged (merge commit `7f78cec`), PR #16 is merged (merge commit `3b75a5f`) and PR #17 is merged (merge commit `1564956`). `main` at `1564956` passed `npm run verify` and 122 of 122 tests after the merges. The live site was read after the deploy on 2026-12-24: the pages of issues #003, #019 and #021 are the same bytes as the files on `main`; screenshots of `/issues/021/` and `/issues/017/` show the masthead and the tabs in the first view; `/reviews/prageru/`, `/reviews/ibai-llanos/` and `/reviews/react-media-fbe/` serve the new texts. D-039, D-040, D-041, D-042 and D-043 are in force. The tracker on `main` holds the rescore rule for issue #022 and the two re-evaluations for issue #023, before the robot run of 2027-01-01. Not checked: the issue robot's cloud prompt, and a real phone.
+
+## D-045 · The new look uses only the magazine's own pictures
+- Date: 2026-12-24
+- Decided by: owner
+- Source: session of 2026-12-24, message "use your pick for Q-037, then start the new-look design". Was Q-037, answer A. No plan for the new look uses a thumbnail or a screenshot of a YouTube video. The pictures are the magazine's own: Player Cards, painted covers, drawn art. The design of the new look starts in the same session (job 4 of Task 10 of `docs/superpowers/plans/2026-12-23-team-step-2.md`).
