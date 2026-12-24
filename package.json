@@ -25,6 +25,7 @@
     "inject:trust": "node scripts/inject-issue-trust.mjs",
     "inject:tabhash": "node scripts/inject-issue-tabhash.mjs",
     "inject:look": "node scripts/inject-issue-look.mjs",
+    "look:sample": "node scripts/build-look-sample.mjs",
     "build:creators": "node scripts/build-creators.mjs",
     "build:search": "node scripts/build-search-index.mjs",
     "verify": "node scripts/verify-pipeline.mjs",

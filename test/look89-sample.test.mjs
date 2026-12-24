@@ -1,0 +1,52 @@
+// The sample page of the new look (design section 7.7): it passes the gate
+// checks, it is not indexed, and its words are the words of issue #021.
+// TEMPORARY: delete this file with the sample page after issue #023 is live.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { checkLook89 } from '../scripts/lib/look89-checks.mjs';
+import { SECTIONS, sectionHtml } from '../scripts/lib/look89.mjs';
+
+const sample = readFileSync('public/look89/sample/index.html', 'utf8');
+const issue021 = readFileSync('public/issues/021/index.html', 'utf8');
+// Text with no tags and no spaces, so that a tag inside a sentence makes no difference.
+const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+
+test('the sample page passes the gate checks', () => {
+  // A sample page has no og block, no seo block and no visit counter. All other checks apply.
+  const notForASample = /^L2: expected exactly 1 × "(<!-- ctrlwatch:(og|seo):start -->|gc\.zgo\.at\/count\.js)", found 0$/;
+  const problems = checkLook89(sample, { exists: existsSync });
+  assert.deepEqual(problems.filter((p) => !notForASample.test(p)), []);
+  assert.equal(problems.length, 3);
+});
+
+test('the sample page is not indexed and points at the issue', () => {
+  assert.ok(sample.includes('<meta name="robots" content="noindex">'));
+  assert.ok(sample.includes('<link rel="canonical" href="https://ctrl-watch.xyz/issues/021/">'));
+  assert.ok(!sample.includes('goatcounter'));
+});
+
+test('the text of the sample page is text of issue #021', () => {
+  const printed = plain(issue021);
+  // The review section and the fight section come from the content files; the tool tests cover them.
+  for (const s of SECTIONS.filter((x) => !['player-profiles', 'boss-fight'].includes(x.id))) {
+    const sec = sectionHtml(sample, s.id);
+    const paras = [...sec.matchAll(/<(p|blockquote|h3|h4|li)\b([^>]*)>([\s\S]*?)<\/\1>/g)]
+      // Not checked: the fixed labels of the skeleton, and the price burst (its " · " is taken out).
+      .filter((m) => !/class="(?:label|intro|par|lbl|send|after|stars|price)\b/.test(m[2]))
+      .map((m) => plain(m[3].replace(/<span class="who[^"]*">[\s\S]*?<\/span>/, '')));
+    assert.ok(paras.length > 0, s.id);
+    for (const text of paras) {
+      if (!text || /^(WritetoYob|Lettersgototheaddressbelow\.)$/.test(text)) continue;
+      assert.ok(printed.includes(text), `${s.id}: not in issue #021: "${text.slice(0, 90)}"`);
+    }
+  }
+});
+
+test('the sample page links the style file and the script as they are now', () => {
+  for (const name of ['_look89.css', '_look89.js']) {
+    const hash = createHash('md5').update(readFileSync(`public/issues/${name}`)).digest('hex').slice(0, 8);
+    assert.ok(sample.includes(`/issues/${name}?v=${hash}`), `${name} changed. Run \`npm run look:sample\`.`);
+  }
+});

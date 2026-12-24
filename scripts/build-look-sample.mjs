@@ -1,0 +1,416 @@
+#!/usr/bin/env node
+/**
+ * Build the sample page of the new look: public/look89/sample/index.html
+ * (design section 7.7). It is the content of issue #021 in the skeleton.
+ *
+ * - The words come from public/issues/021/index.html. No word is changed.
+ *   Where a run of text is above 190 words, this script adds a pull quote:
+ *   a sentence of the same text. In a real issue the writer picks the quotes.
+ * - The four reviews and the fight come from test/fixtures/look89/ (copies of
+ *   the #021 content files with a cut mark). The real files do not change.
+ * - The page has `noindex` and a canonical link to /issues/021/.
+ *
+ * TEMPORARY. After issue #023 is live, delete this script, the folder
+ * public/look89/, the folder test/fixtures/look89/, the test
+ * test/look89-sample.test.mjs and the npm script `look:sample`.
+ *
+ * Run: `npm run look:sample`
+ */
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import matter from 'gray-matter';
+import { issues } from '../src/data/issues.js';
+import { MARKS, SECTIONS, sectionHtml } from './lib/look89.mjs';
+import { wordCount } from './lib/look89-text.mjs';
+import { fillIssue } from './lib/look89-fill.mjs';
+import { withLook89Head } from './lib/look89-shell.mjs';
+import { subscribeHtml89, trustHtml89 } from './lib/look89-blocks.mjs';
+import { pageCoverJpeg } from './lib/cover-page.mjs';
+
+const SOURCE = 'public/issues/021/index.html';
+const SKELETON = '.claude/skill/ctrlwatch-html-generation/skeleton-89.html';
+const FIXTURES = 'test/fixtures/look89';
+const OUT = 'public/look89/sample';
+const REVIEWS = ['simone-giertz', 'wintergatan', 'grandpa-amu', 'troom-troom'];
+const FIGHT = 'mark-rober-vs-stuff-made-here';
+const LIMIT = 190; // words in a row before this script adds a pull quote
+const YOB_SAMPLE = "This is a sample page. In a real issue, Yob's second opinion goes here.";
+
+// ---------- small html helpers ----------
+
+/** The elements `<tag class="… cls …">` of `html`, each with its inner html. Nesting is handled. */
+function elements(html, tag, cls) {
+  const out = [];
+  const open = new RegExp(`<${tag}\\b([^>]*)>`, 'g');
+  let m;
+  while ((m = open.exec(html))) {
+    const classes = (/class="([^"]*)"/.exec(m[1])?.[1] ?? '').split(/\s+/);
+    if (cls && !classes.includes(cls)) continue;
+    const any = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'g');
+    any.lastIndex = open.lastIndex;
+    let depth = 1;
+    let c;
+    while (depth && (c = any.exec(html))) depth += c[1] ? -1 : 1;
+    const end = c ? c.index : html.length;
+    out.push({ classes, inner: html.slice(open.lastIndex, end).trim() });
+    open.lastIndex = c ? any.lastIndex : html.length;
+  }
+  return out;
+}
+const one = (html, tag, cls) => elements(html, tag, cls)[0]?.inner ?? '';
+
+/** The top-level p, div, h3, h4 and ul elements of `html`, in order. */
+function children(html) {
+  const out = [];
+  const re = /<(p|div|h3|h4|ul)\b([^>]*)>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const tag = m[1];
+    const any = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'g');
+    any.lastIndex = re.lastIndex;
+    let depth = 1;
+    let c;
+    while (depth && (c = any.exec(html))) depth += c[1] ? -1 : 1;
+    const end = c ? c.index : html.length;
+    out.push({ tag, attrs: m[2], classes: (/class="([^"]*)"/.exec(m[2])?.[1] ?? '').split(/\s+/), inner: html.slice(re.lastIndex, end).trim() });
+    re.lastIndex = c ? any.lastIndex : html.length;
+  }
+  return out;
+}
+
+const text = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const words = (html) => wordCount(text(html));
+const noStyle = (html) => html.replace(/ style="[^"]*"/g, '');
+
+/** The places in `inner` where a sentence ends, outside any inline element. */
+function sentenceEnds(inner) {
+  const ends = [];
+  let depth = 0;
+  const re = /<(\/?)([a-zA-Z0-9]+)[^>]*>|([^<]+)/g;
+  let m;
+  while ((m = re.exec(inner))) {
+    if (m[3] === undefined) {
+      if (m[2].toLowerCase() !== 'br') depth += m[1] ? -1 : 1;
+      continue;
+    }
+    if (depth !== 0) continue;
+    const end = /[.!?]["”’)\]]*\s+(?=["“‘[(]?[A-Z0-9])/g;
+    let e;
+    while ((e = end.exec(m[3]))) ends.push(m.index + e.index + e[0].length);
+  }
+  return ends;
+}
+
+/** `inner` cut into pieces of at most about `limit` words, at sentence ends. */
+function pieces(inner, limit = LIMIT) {
+  const total = words(inner);
+  if (total <= limit) return [inner];
+  const target = total / Math.ceil(total / limit);
+  const out = [];
+  let from = 0;
+  let lastEnd = 0;
+  for (const end of sentenceEnds(inner)) {
+    if (words(inner.slice(from, end)) > target && lastEnd > from) {
+      out.push(inner.slice(from, lastEnd).trim());
+      from = lastEnd;
+    }
+    lastEnd = end;
+  }
+  if (words(inner.slice(from)) > limit && lastEnd > from) {
+    out.push(inner.slice(from, lastEnd).trim());
+    from = lastEnd;
+  }
+  out.push(inner.slice(from).trim());
+  return out.filter(Boolean);
+}
+
+/** A sentence of `inner` to print as a pull quote: the first one with 8 words or more. */
+function quoteFrom(inner) {
+  const clean = inner.replace(/<span class="(?:who|who s|dir|yob-sign)">[\s\S]*?<\/span>/g, '').trim();
+  const ends = [...sentenceEnds(clean), clean.length];
+  let from = 0;
+  for (const end of ends) {
+    const sentence = text(clean.slice(from, end));
+    if (wordCount(sentence) >= 8) return sentence;
+    from = end;
+  }
+  return text(clean.slice(0, ends[0]));
+}
+
+/**
+ * A run of blocks with a pull quote wherever the text would go above LIMIT.
+ * `blocks` are { inner, open } for a paragraph (`open` is its start tag, and
+ * `label` is html that only its first piece gets), or { html } for a break.
+ */
+function flow(blocks, quoteClass) {
+  const out = [];
+  let run = 0;
+  for (const b of blocks) {
+    if (b.html !== undefined) { out.push(b.html); run = 0; continue; }
+    pieces(b.inner).forEach((piece, i) => {
+      const w = words(piece);
+      if (run > 0 && run + w > LIMIT) {
+        // The quote is html text of the issue with its tags taken out: it needs no escaping.
+        out.push(`<blockquote class="${quoteClass}">${quoteFrom(piece)}</blockquote>`);
+        run = 0;
+      }
+      out.push(`${i === 0 ? (b.open ?? '<p>') : '<p>'}${i === 0 ? (b.label ?? '') : ''}${piece}</p>`);
+      run += w;
+    });
+  }
+  return out;
+}
+
+/** Old prose (p, h3, h4, .pull-quote) as new blocks. */
+function prose(html, quoteClass, { lead = false } = {}) {
+  let first = lead;
+  const blocks = [];
+  for (const c of children(html)) {
+    if (c.tag === 'h3' || c.tag === 'h4') blocks.push({ html: `<h3>${c.inner}</h3>` });
+    else if (c.classes.includes('pull-quote')) blocks.push({ html: `<blockquote class="${quoteClass}">${c.inner}</blockquote>` });
+    else if (c.tag === 'p') {
+      blocks.push({ inner: noStyle(c.inner), open: first ? '<p class="lead">' : '<p>' });
+      first = false;
+    }
+  }
+  return flow(blocks, quoteClass);
+}
+
+// ---------- the sections ----------
+
+const old = (await readFile(SOURCE, 'utf8')).replace(/<!--[\s\S]*?-->/g, '');
+const oldSection = (id) => sectionHtml(old, id);
+const header = (sec) => one(sec, 'div', 'section-header');
+const introOf = (sec) => noStyle(children(header(sec)).find((c) => c.tag === 'p')?.inner ?? '');
+const titleOf = (sec) => text(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(header(sec))?.[1] ?? '');
+
+const body = {};
+const intro = {};
+const headline = {};
+
+{ // Press Start
+  const sec = oldSection('press-start');
+  headline['press-start'] = titleOf(sec);
+  const kids = children(one(sec, 'div', 'prose'));
+  const sign = kids.find((c) => c.tag === 'p' && text(c.inner).startsWith('— The Editor'));
+  const letter = kids.filter((c) => c !== sign && !text(c.inner).includes('PRESS START'));
+  const html = letter.map((c) => (c.classes.includes('pull-quote') ? `<div class="pull-quote">${c.inner}</div>` : `<p>${c.inner}</p>`)).join('\n');
+  body['press-start'] = [
+    '<div class="split">', '<div class="cols">', ...prose(html, 'pq yellow', { lead: true }), '</div>',
+    MARKS.cover[0],
+    '<figure class="cover"><img src="/look89/sample/cover.jpg" width="720" height="960" alt="The painted cover of CTRL+WATCH issue #018"><figcaption>Stand-in: the painted cover of issue #018. Issue #021 has no painted cover.</figcaption></figure>',
+    MARKS.cover[1],
+    '</div>',
+    `<p class="sign">${sign.inner}</p>`,
+  ];
+}
+
+{ // Now Loading
+  const sec = oldSection('now-loading');
+  intro['now-loading'] = introOf(sec);
+  body['now-loading'] = ['<div class="news">', ...elements(sec, 'div', 'news-item').map((item, i) =>
+    `<article class="item"><span class="num">${i + 1}</span><span class="tag">${one(item.inner, 'div', 'news-tag').replace(/^▶\s*/, '')}</span>` +
+    `<h3>${one(item.inner, 'div', 'news-headline')}</h3><p>${one(item.inner, 'p', 'news-body')}</p></article>`), '</div>'];
+}
+
+{ // Time Capsule
+  const sec = oldSection('time-capsule');
+  intro['time-capsule'] = introOf(sec);
+  body['time-capsule'] = elements(sec, 'div', 'tc-interview').flatMap((talk) => {
+    const turns = elements(talk.inner, 'div', 'tc-exchange').map((x) => {
+      const speaker = elements(x.inner, 'div', 'tc-speaker')[0];
+      const line = one(x.inner, 'div', 'tc-line').replace(/<span class="tc-stage">/g, '<span class="dir">');
+      const who = `<span class="who${speaker.classes.includes('tc-subj') ? ' s' : ''}">${speaker.inner}</span>`;
+      // The speaker tag is a break, so each turn starts a new run.
+      return [{ html: '' }, { inner: line, label: who }];
+    }).flat();
+    return [
+      '<article class="interview">',
+      `<aside class="warn"><p>${one(talk.inner, 'div', 'tc-disclaimer')}</p></aside>`,
+      '<header class="tc-head">',
+      '<figure class="portrait"><div class="frame sign-gear" aria-hidden="true"></div><figcaption>The Engineers &amp; Inventors shelf.</figcaption></figure>',
+      `<div><h3 class="tc-name">${one(talk.inner, 'div', 'tc-subject')}</h3><p class="tc-meta">${one(talk.inner, 'div', 'tc-meta')}</p></div>`,
+      '</header>',
+      '<div class="qa cols">', ...flow(turns, 'pq green').filter(Boolean), '</div>',
+      `<blockquote class="pq green final">${one(talk.inner, 'div', 'tc-final')}</blockquote>`,
+      '</article>',
+    ];
+  });
+}
+
+{ // Player Profiles and Boss Fight: open blocks, as the writer leaves them
+  const sec = oldSection('player-profiles');
+  intro['player-profiles'] = introOf(sec);
+  const kickers = [...sec.matchAll(/<strong style="[^"]*">([^<]+)<\/strong>/g)].map((m) => m[1].toUpperCase());
+  body['player-profiles'] = REVIEWS.map((slug, i) =>
+    `<article class="profile" data-slug="${slug}" data-kicker="${kickers[i]}">\n<p class="yob-says">${YOB_SAMPLE}</p>\n</article>`);
+  const fight = oldSection('boss-fight');
+  intro['boss-fight'] = one(fight, 'div', 'bf-subtitle');
+  body['boss-fight'] = [`<article class="fight" data-slug="${FIGHT}"></article>`];
+}
+
+{ // High Scores
+  const sec = oldSection('high-scores');
+  intro['high-scores'] = introOf(sec);
+  const notes = children(one(sec, 'div', 'prose'));
+  body['high-scores'] = [
+    /<table class="top50-table">[\s\S]*?<\/table>/.exec(sec)[0],
+    '<p class="after"><a class="go" href="/top50/"><span>See the live Top 50</span><small>ctrl-watch.xyz/top50/</small></a></p>',
+    '<div class="notes">',
+    `<h3>${notes.find((c) => c.tag === 'h4').inner}</h3>`,
+    ...notes.filter((c) => c.tag === 'p').flatMap((c) => {
+      const head = /^<strong>([\s\S]*?)<\/strong>\s*/.exec(c.inner);
+      return ['<article class="note">', `<h4>${head[1]}</h4>`, ...flow([{ inner: c.inner.slice(head[0].length) }], 'pq blue'), '</article>'];
+    }),
+    '</div>',
+  ];
+}
+
+{ // Hidden Levels
+  const sec = oldSection('hidden-levels');
+  intro['hidden-levels'] = introOf(sec);
+  body['hidden-levels'] = ['<div class="levels">', ...elements(sec, 'div', 'hl-card').flatMap((card) => {
+    const pick = card.classes.includes('yobs-pick');
+    const paras = children(card.inner).filter((c) => c.tag === 'p').map((c) => `<p>${c.inner}</p>`).join('\n');
+    return [
+      `<article class="level${pick ? ' pick' : ''}">`,
+      ...(pick ? [`<p class="badge">${one(card.inner, 'div', 'hl-pick-badge')}</p>`] : []),
+      `<h3>${one(card.inner, 'div', 'hl-name')}</h3>`,
+      `<p class="meta">${one(card.inner, 'div', 'hl-meta')}</p>`,
+      `<p class="handle">${one(card.inner, 'div', 'hl-handle')}</p>`,
+      ...prose(paras, 'pq green'),
+      '</article>',
+    ];
+  }), '</div>'];
+}
+
+{ // Cheat Codes
+  const sec = oldSection('cheat-codes');
+  headline['cheat-codes'] = titleOf(sec);
+  intro['cheat-codes'] = introOf(sec);
+  body['cheat-codes'] = ['<div class="cols">', ...prose(one(sec, 'div', 'prose'), 'pq', { lead: true }), '</div>'];
+}
+
+{ // Game Over
+  const sec = oldSection('game-over');
+  intro['game-over'] = introOf(sec);
+  body['game-over'] = ['<div class="trends">', ...elements(sec, 'div', 'go-trend').flatMap((trend, i) => {
+    const paras = children(trend.inner).filter((c) => c.tag === 'p').map((c) => `<p>${c.inner}</p>`).join('\n');
+    return [
+      '<article class="trend">', `<span class="num">${i + 1}</span>`, `<h3>${one(trend.inner, 'div', 'go-title')}</h3>`,
+      ...prose(paras, 'pq'),
+      `<blockquote class="killshot">${one(trend.inner, 'div', 'go-killshot')}</blockquote>`,
+      '</article>',
+    ];
+  }), '</div>'];
+}
+
+{ // Yob's Save Point
+  const sec = oldSection('save-point');
+  intro['save-point'] = one(sec, 'div', 'yob-text');
+  const letters = elements(sec, 'div', 'letter').flatMap((letter) => {
+    const reply = one(letter.inner, 'div', 'yob-reply').replace(/<span style="[^"]*">([\s\S]*?)<\/span>/g, '$1');
+    // The big lines: the first sentences of the reply, up to three, until there are 12 words.
+    const ends = sentenceEnds(reply);
+    let cut = ends[0] ?? reply.length;
+    for (let i = 1; i < 3 && words(reply.slice(0, cut)) < 12 && ends[i]; i++) cut = ends[i];
+    const rating = one(letter.inner, 'span', 'star-rating');
+    const empty = text(one(rating, 'span', 'star-empty')).length;
+    const full = text(rating).length - empty;
+    return [
+      '<article class="letter">',
+      `<p class="from">${one(letter.inner, 'div', 'letter-from')}</p>`,
+      '<div class="paper">', ...flow([{ inner: one(letter.inner, 'div', 'letter-body') }], 'pq'), '</div>',
+      '<div class="reply">',
+      `<p class="punch">${reply.slice(0, cut).trim()}</p>`,
+      ...flow([{ inner: reply.slice(cut).trim() }], 'pq'),
+      `<p class="stars"><span class="s5">${'★'.repeat(full)}<i>${'★'.repeat(empty)}</i></span><span class="tagl">${one(letter.inner, 'span', 'verdict-tag')}</span></p>`,
+      '</div>',
+      '</article>',
+    ];
+  });
+  const announce = one(sec, 'div', 'yob-announce');
+  const announceParas = children(announce).filter((c) => c.tag === 'p').map((c) => `<p>${noStyle(c.inner)}</p>`).join('\n');
+  body['save-point'] = [
+    '<div class="letters">', '<div class="mail">', ...letters,
+    '<div class="notice">', `<h3>${text(/<h4>([\s\S]*?)<\/h4>/.exec(announce)[1]).replace(/▌/g, '').trim()}</h3>`, ...prose(announceParas, 'pq'), '</div>',
+    '</div>',
+    '<aside class="coupon">', '<h3>Write to Yob</h3>', '<p>Letters go to the address below.</p>',
+    '<a class="addr" href="mailto:yob@ctrl-watch.xyz">yob@ctrl-watch.xyz</a>',
+    '<p class="lbl">Dear Yob, you are wrong about</p><div class="line"></div><div class="line"></div>',
+    '<p class="lbl">Review this channel next</p><div class="line"></div>',
+    '<p class="send"><a class="go" href="mailto:yob@ctrl-watch.xyz"><span>Send it</span></a></p>',
+    '</aside>', '</div>',
+  ];
+}
+
+{ // Retro Ads
+  const sec = oldSection('retro-ads');
+  intro['retro-ads'] = introOf(sec);
+  body['retro-ads'] = ['<div class="ads">', ...elements(sec, 'div', 'ad-box').flatMap((ad) => {
+    const cta = one(ad.inner, 'div', 'ad-cta');
+    const price = /^(£[\d.,]+)\s*(?:·\s*)?([\s\S]*)$/.exec(cta) ?? [null, cta, ''];
+    return [
+      '<article class="ad">', '<p class="par">PARODY AD</p>', '<div>',
+      `<h3>${one(ad.inner, 'div', 'ad-name')}</h3>`, `<p class="tagline">${one(ad.inner, 'div', 'ad-tagline')}</p>`,
+      `<p>${one(ad.inner, 'p', 'ad-body')}</p>`,
+      `<ul>${elements(ad.inner, 'li').map((li) => `<li>${li.inner}</li>`).join('')}</ul>`,
+      `<p class="fine">${one(ad.inner, 'p', 'ad-fineprint')}</p>`,
+      '</div>',
+      `<div class="price-wrap sh"><p class="price star-16"><b>${price[1]}</b><small>${price[2]}</small></p></div>`,
+      '</article>',
+    ];
+  }), '</div>'];
+}
+
+// ---------- the page ----------
+
+const issue = issues.find((i) => i.slug === '021');
+let page = await readFile(SKELETON, 'utf8');
+
+for (const s of SECTIONS) {
+  const sec = sectionHtml(page, s.id);
+  const headEnd = sec.indexOf('</header>') + '</header>'.length;
+  let opener = sec.slice(0, headEnd);
+  if (headline[s.id]) opener = opener.replace(/<h2 class="headline">[\s\S]*?<\/h2>/, `<h2 class="headline">${headline[s.id]}</h2>`);
+  opener = opener.replace(/\s*<p class="intro">[\s\S]*?<\/p>/, intro[s.id] ? `\n    <p class="intro">${intro[s.id]}</p>` : '');
+  page = page.replace(sec, `${opener}\n${body[s.id].join('\n')}\n</section>`);
+}
+
+page = page
+  .replace(/<!--(?! ctrlwatch:)[\s\S]*?-->\n?/g, '') // the notes for the writer
+  .replace(/<script data-goatcounter[\s\S]*?<\/script>\n/, '') // a sample page is not counted
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>CTRL+WATCH — sample of the new look (issue #021)</title>\n<meta name="robots" content="noindex">\n<link rel="canonical" href="https://ctrl-watch.xyz/issues/021/">')
+  .replace('Issue #NNN<span class="long"> · £4.99 / $6.25 · MONTH YEAR</span>', `Issue ${issue.number}<span class="long"> · £4.99 / $6.25 · ${issue.date}</span>`)
+  .replace('<p class="strap">THE THEME ISSUE</p>', `<p class="strap">${issue.title}</p>`)
+  .replace('<p class="copy">© CTRL+WATCH YEAR — Issue #NNN — THE THEME ISSUE</p>',
+    `<p class="copy">© CTRL+WATCH 2026 — Issue ${issue.number} — ${issue.title}. This is a sample page of the new look. The issue is at <a href="/issues/021/">/issues/021/</a>.</p>`);
+
+const load = async (dir, slug) => {
+  const file = `${FIXTURES}/${dir}/${slug}.md`;
+  if (!existsSync(file)) return null;
+  const { data, content } = matter(await readFile(file, 'utf8'));
+  return { data, body: content };
+};
+const filled = await fillIssue(page, issue, {
+  loadReview: (slug) => load('reviews', slug),
+  loadFight: (slug) => load('vs', slug),
+  hasCard: (slug) => existsSync(`public/cards/${slug}.png`),
+  cardBase: '/look89/sample/cards/',
+});
+if (filled.problems.length) {
+  for (const p of filled.problems) console.error(`✖ ${p}`);
+  process.exit(1);
+}
+
+const hash = async (name) => createHash('md5').update(await readFile(`public/issues/${name}`)).digest('hex').slice(0, 8);
+page = withLook89Head(filled.html, await hash('_look89.css'), await hash('_look89.js'))
+  .replace('<footer class="foot">', `<!-- ctrlwatch:subscribe:start -->\n${subscribeHtml89()}\n<!-- ctrlwatch:subscribe:end -->\n<footer class="foot">`)
+  .replace('</footer>', `<!-- ctrlwatch:trust:start -->\n${trustHtml89('Fiction. The dead did not sit for interviews.')}\n<!-- ctrlwatch:trust:end -->\n</footer>`);
+
+await mkdir(`${OUT}/cards`, { recursive: true });
+for (const slug of filled.cards) await copyFile(`public/cards/${slug}.png`, `${OUT}/cards/${slug}.png`);
+await writeFile(`${OUT}/cover.jpg`, await pageCoverJpeg(await readFile('public/covers/018-splash.png')));
+await writeFile(`${OUT}/index.html`, page);
+console.log(`+ ${OUT}/index.html (${Math.round(page.length / 1024)}KB, ${filled.cards.length} cards)`);
