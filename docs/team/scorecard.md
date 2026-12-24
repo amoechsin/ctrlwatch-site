@@ -22,7 +22,7 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 
 ## Ops Director
 - Issue on time: yes for December 2026 (issue #021 went live on 2026-12-03); the last miss was November 2026, which had no issue
-- Age of the oldest waiting PR: no PR waits (0 open PRs on 2026-12-23; PR #14 was merged the same day it was opened)
+- Age of the oldest waiting PR: no PR waits (0 open PRs on 2026-12-24; the owner merged PR #15, PR #16 and PR #17 on 2026-12-24, D-044)
 
 | Date | Run | Result | Checked by |
 |---|---|---|---|
@@ -50,8 +50,8 @@ Two numbers and a run log per seat. A run is clean when the check by the other s
 | 2026-12-23 | Team review, first real run. The seat's report of the same day is used (`reports/tests/art-director-2026-12-23.md`, a plain review with live screenshots); the seat was not started a second time. 0 of 3 pages match the checklist; 0 `<img` tags in issue #021; the issue opens past its masthead. Three new questions: Q-036, Q-037, Q-040 | red; the Chief of Staff counted the `<img` tags and opened the desktop screenshot: as reported. The two `[MAGAZINE]` faults and the cover faults are not checked | Chief of Staff |
 
 ## Lead Architect
-- `npm run verify` green: yes (2026-12-23, `main` at `dc9373b`)
-- Open bugs: 5 (the first view of issues #017 to #021; the label conflict, Q-032; the public tracker copies, D-039 and Q-020; the second copies, Q-020; the Back button in issue #014)
+- `npm run verify` green: yes (2026-12-24, `main` at `1564956`, read by the session after the merges of D-044)
+- Open bugs: 4 (the label conflict, Q-032; the public tracker copies, D-039 and Q-020; the second copies, Q-020; the Back button in issue #014). The first view of issues #017 to #021 is repaired and live (PR #15, D-044).
 
 | Date | Run | Result | Checked by |
 |---|---|---|---|
