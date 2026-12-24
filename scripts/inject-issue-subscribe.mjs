@@ -14,13 +14,16 @@
  */
 
 import { runIssueInjector } from './lib/fenced-inject.mjs';
+import { isLook89 } from './lib/look89.mjs';
+import { subscribeHtml89 } from './lib/look89-blocks.mjs';
 
 const START_MARK = '<!-- ctrlwatch:subscribe:start -->';
 const END_MARK = '<!-- ctrlwatch:subscribe:end -->';
 
 const FOOTER_RE = /<footer[^>]*>/i;
 
-function buildBlock() {
+function buildBlock(issue) {
+  if (isLook89(issue)) return [START_MARK, subscribeHtml89(), END_MARK].join('\n');
   return [
     START_MARK,
     '<div style="margin:48px auto 32px;max-width:720px;padding:20px 18px;' +

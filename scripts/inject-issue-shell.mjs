@@ -12,6 +12,8 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
+import { hasLook89Attr } from './lib/look89.mjs';
+import { withLook89Head } from './lib/look89-shell.mjs';
 
 const ISSUES_DIR = 'public/issues';
 
@@ -25,6 +27,13 @@ const SHELL_CSS_HASH = createHash('md5')
   .update(await readFile(SHELL_CSS_PATH))
   .digest('hex')
   .slice(0, 8);
+
+/* A new-look issue (data-look="89") gets its own three head tags, and
+ * no _shell.css and no v6 script. The same content-hash rule applies. */
+const hashOf = async (name) =>
+  createHash('md5').update(await readFile(join(ISSUES_DIR, name))).digest('hex').slice(0, 8);
+const LOOK89_CSS_HASH = await hashOf('_look89.css');
+const LOOK89_JS_HASH = await hashOf('_look89.js');
 
 const LINK_HREF = `/issues/_shell.css?v=${SHELL_CSS_HASH}`;
 const LINK_TAG = `<link rel="stylesheet" href="${LINK_HREF}">`;
@@ -57,6 +66,20 @@ for (const slug of slugs) {
   try {
     html = await readFile(file, 'utf8');
   } catch {
+    continue;
+  }
+
+  if (hasLook89Attr(html)) {
+    const out = withLook89Head(html, LOOK89_CSS_HASH, LOOK89_JS_HASH);
+    if (out === null) {
+      console.warn(`! ${file} — no </head> tag found, skipping`);
+    } else if (out === html) {
+      skipped++;
+    } else {
+      await writeFile(file, out);
+      console.log(`+ ${file} (new look)`);
+      touched++;
+    }
     continue;
   }
 

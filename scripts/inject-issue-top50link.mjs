@@ -20,6 +20,7 @@
  */
 
 import { runIssueInjector } from './lib/fenced-inject.mjs';
+import { isLook89 } from './lib/look89.mjs';
 
 const START_MARK = '<!-- ctrlwatch:top50link:start -->';
 const END_MARK = '<!-- ctrlwatch:top50link:end -->';
@@ -28,7 +29,8 @@ const END_MARK = '<!-- ctrlwatch:top50link:end -->';
 // generations. Captures the whole opening tag so we can insert right after it.
 const SECTION_RE = /<(?:section|div)[^>]*\bid="(?:high-scores|top-50|highscores)"[^>]*>/i;
 
-function buildBlock() {
+function buildBlock(issue) {
+  if (isLook89(issue)) return null; // new look: the skeleton has the Top 50 button
   // Self-contained inline styles — issue templates have wildly different CSS,
   // so we lean on none of it. Neon-cyan angular CTA in the house aesthetic.
   return [

@@ -21,6 +21,8 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { issues } from '../src/data/issues.js';
 import { composeCover, TARGETS } from './lib/cover-compositor.mjs';
+import { pageCoverJpeg } from './lib/cover-page.mjs';
+import { isLook89 } from './lib/look89.mjs';
 
 const OUT_DIR = 'public/covers';
 const FONT_DIR = 'scripts/fonts';
@@ -328,6 +330,12 @@ for (const issue of published) {
       const out = join(OUT_DIR, `${issue.slug}-${name}.png`);
       await writeFile(out, png);
       console.log(`+ ${out} (splash)`);
+      if (name === 'splash' && isLook89(issue)) {
+        // New look: the issue page shows a small copy of the painted cover.
+        const page = join(OUT_DIR, `${issue.slug}-page.jpg`);
+        await writeFile(page, await pageCoverJpeg(png));
+        console.log(`+ ${page} (page copy)`);
+      }
     }
     splashCount++;
   } else {

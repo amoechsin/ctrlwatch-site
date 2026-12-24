@@ -14,6 +14,8 @@
  */
 
 import { runIssueInjector } from './lib/fenced-inject.mjs';
+import { isLook89 } from './lib/look89.mjs';
+import { trustHtml89 } from './lib/look89-blocks.mjs';
 
 const START_MARK = '<!-- ctrlwatch:trust:start -->';
 const END_MARK = '<!-- ctrlwatch:trust:end -->';
@@ -33,6 +35,7 @@ const TIME_CAPSULE_BY_ISSUE = {
 
 function buildBlock(issue) {
   const timeCapsule = TIME_CAPSULE_BY_ISSUE[issue.slug] ?? TIME_CAPSULE_STANDARD;
+  if (isLook89(issue)) return [START_MARK, trustHtml89(timeCapsule), END_MARK].join('\n');
   const line = (tag, color, text) =>
     `<span style="display:inline-block;border:1px solid ${color};color:${color};` +
     `padding:1px 5px;margin-right:6px;font-size:9px;letter-spacing:0.08em;">${tag}</span>${text}`;

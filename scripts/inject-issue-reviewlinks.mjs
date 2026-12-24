@@ -21,6 +21,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import matter from 'gray-matter';
 import { runIssueInjector } from './lib/fenced-inject.mjs';
 import { escapeHtml } from './lib/escape.mjs';
+import { isLook89 } from './lib/look89.mjs';
 
 const REVIEWS_DIR = 'src/content/reviews';
 const START_MARK = '<!-- ctrlwatch:reviewlinks:start -->';
@@ -43,6 +44,7 @@ for (const file of (await readdir(REVIEWS_DIR)).filter((f) => f.endsWith('.md'))
 }
 
 function buildBlock(issue) {
+  if (isLook89(issue)) return null; // new look: inject:look writes the review buttons
   const entries = byIssue.get(issue.slug);
   if (!entries || !entries.length) return null;
 

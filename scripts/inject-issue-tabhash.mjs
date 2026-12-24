@@ -22,6 +22,7 @@
  */
 
 import { runIssueInjector } from './lib/fenced-inject.mjs';
+import { isLook89 } from './lib/look89.mjs';
 
 const START_MARK = '<!-- ctrlwatch:tabhash:start -->';
 const END_MARK = '<!-- ctrlwatch:tabhash:end -->';
@@ -51,7 +52,8 @@ const SCRIPT =
   "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();" +
   '})();</script>';
 
-function buildBlock() {
+function buildBlock(issue) {
+  if (isLook89(issue)) return null; // new look: _look89.js does the tab routing
   return [START_MARK, SCRIPT, END_MARK].join('\n');
 }
 

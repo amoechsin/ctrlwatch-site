@@ -18,6 +18,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import matter from 'gray-matter';
 import { runIssueInjector } from './lib/fenced-inject.mjs';
 import { escapeHtml } from './lib/escape.mjs';
+import { isLook89 } from './lib/look89.mjs';
 
 const VS_DIR = 'src/content/vs';
 const START_MARK = '<!-- ctrlwatch:vslink:start -->';
@@ -39,6 +40,7 @@ for (const file of (await readdir(VS_DIR)).filter((f) => f.endsWith('.md'))) {
 }
 
 function buildBlock(issue) {
+  if (isLook89(issue)) return null; // new look: inject:look writes the fight button
   const entry = byIssue.get(issue.slug);
   if (!entry) return null;
 
