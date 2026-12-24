@@ -31,11 +31,14 @@ test('a file with no </head> gives null', () => {
 });
 
 // ---- a small fake browser ----
-function element({ id = '', classes = [], attrs = {}, section = null } = {}) {
+function element({ id = '', classes = [], attrs = {}, section = null, text = '', rect = null } = {}) {
   const cls = new Set(classes);
   const handlers = {};
+  const props = {};
   return {
-    id, attrs: { ...attrs }, scrolls: 0, handlers,
+    id, attrs: { ...attrs }, scrolls: 0, handlers, textContent: text,
+    style: { props, setProperty: (n, v) => { props[n] = String(v); } },
+    getBoundingClientRect: () => rect ?? { left: 0, width: 0 },
     classList: {
       add: (c) => cls.add(c), remove: (c) => cls.delete(c), contains: (c) => cls.has(c),
       toggle: (c, on = !cls.has(c)) => { if (on) cls.add(c); else cls.delete(c); return on; },
@@ -51,21 +54,27 @@ function element({ id = '', classes = [], attrs = {}, section = null } = {}) {
   };
 }
 
-function load({ hash = '', stored = null, sessionStored = null } = {}) {
+function load({ hash = '', stored = null, sessionStored = null, phone = false } = {}) {
   const store = (first) => {
     const map = new Map(first === null ? [] : [['ctrlwatch_mode', first]]);
     return { getItem: (k) => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)), map };
   };
   const root = element();
   const secs = IDS.map((id) => element({ id, classes: ['sec'] }));
-  const tabs = IDS.map((id) => element({ attrs: { 'aria-controls': id, href: `#${id}` } }));
-  const bar = element();
+  // On a phone the tab bar is 350px wide and its four tabs are 1,200px: it scrolls sideways.
+  const tabs = IDS.map((id, i) => element({ attrs: { 'aria-controls': id, href: `#${id}` }, rect: { left: 26 + i * 300, width: 280 } }));
+  const bar = Object.assign(element({ rect: { left: 26, width: 350 } }), phone
+    ? { scrollWidth: 1200, clientWidth: 350, scrollLeft: 0 }
+    : { scrollWidth: 1200, clientWidth: 1200, scrollLeft: 0 });
+  const heads = [element({ text: 'The Shed Came First' }), element({ text: '\n  Fabrication\n' })];
   const card = element({ id: 'card-1', section: secs[2] }); // a part inside High Scores
   const buttons = ['print', 'terminal'].map((m) => element({ attrs: { 'data-mode': m } }));
-  const win = element();
+  const win = Object.assign(element(), { scrolledTo: null, scrollTo(x, y) { this.scrolledTo = [x, y]; } });
+  // The page fonts load after the script runs. `fontsLoaded()` is the moment they are ready.
+  const waiting = [];
   const document = {
-    documentElement: root, activeElement: null,
-    querySelectorAll: (sel) => ({ '.sec': secs, '.tabs .t': tabs, '.modes button': buttons })[sel] ?? [],
+    documentElement: root, activeElement: null, fonts: { ready: { then: (fn) => { waiting.push(fn); } } },
+    querySelectorAll: (sel) => ({ '.sec': secs, '.tabs .t': tabs, '.modes button': buttons, '.headline, .tc-name': heads })[sel] ?? [],
     querySelector: (sel) => (sel === '.tabs' ? bar : null),
     getElementById: (id) => [...secs, card].find((e) => e.id === id) ?? null,
   };
@@ -76,7 +85,8 @@ function load({ hash = '', stored = null, sessionStored = null } = {}) {
   vm.runInNewContext(MODE_JS, ctx);
   vm.runInNewContext(PAGE_JS, ctx);
   const on = () => secs.filter((s) => s.has('on')).map((s) => s.id);
-  return { ...ctx, root, secs, tabs, bar, card, buttons, win, on };
+  const fontsLoaded = () => waiting.forEach((fn) => fn());
+  return { ...ctx, root, secs, tabs, bar, card, buttons, win, heads, on, fontsLoaded };
 }
 
 for (const [stored, dark] of [[null, false], ['print', false], ['terminal', true]]) {
@@ -111,17 +121,40 @@ test('tabs: a plain address shows Press Start, writes no hash and does not scrol
   assert.deepEqual(page.on(), ['press-start']);
   assert.equal(page.location.hash, '');
   assert.equal(page.bar.scrolls, 0);
+  assert.equal(page.win.scrolledTo, null);
   assert.equal(page.root.has('tabs-on'), true);
   assert.equal(page.tabs[0].attrs['aria-selected'], 'true');
   assert.equal(page.tabs[1].attrs['aria-selected'], 'false');
 });
 
-test('tabs: a deep link shows its section and brings the tab bar into view', () => {
+test('tabs: a deep link shows its section and leaves the page at the top', () => {
+  // The masthead and the tabs are in the first view (point 3 of the 1989 checklist).
   const page = load({ hash: '#high-scores' });
   assert.deepEqual(page.on(), ['high-scores']);
   assert.equal(page.location.hash, '#high-scores');
-  assert.equal(page.bar.scrolls, 1);
+  assert.deepEqual(page.win.scrolledTo, [0, 0]);
+  assert.equal(page.bar.scrolls, 0);
   assert.equal(page.tabs[2].has('on'), true);
+});
+
+test('tabs: on a phone the tab bar scrolls sideways to the active tab', () => {
+  const page = load({ hash: '#high-scores', phone: true });
+  // The tab starts 600px from the start of the bar and is 280px wide: it goes to the middle of the 350px.
+  assert.equal(page.bar.scrollLeft, 600 - (350 - 280) / 2);
+  assert.equal(load({ hash: '#high-scores' }).bar.scrollLeft, 0, 'a bar that shows all its tabs does not scroll');
+});
+
+test('tabs: the tab bar goes to the active tab again when the fonts are loaded', () => {
+  // The page font is wider than the font that shows first: each tab moves when it loads.
+  const page = load({ hash: '#high-scores', phone: true });
+  page.bar.scrollLeft = 0;
+  page.fontsLoaded();
+  assert.equal(page.bar.scrollLeft, 600 - (350 - 280) / 2);
+});
+
+test('headlines and interview names: each one gets the length of its longest word', () => {
+  const page = load();
+  assert.deepEqual(page.heads.map((h) => h.style.props['--len']), ['5', '11']);
 });
 
 test('tabs: a hash that names a part inside a section shows that section and scrolls to the part', () => {
@@ -140,8 +173,10 @@ test('tabs: a hash that names nothing shows Press Start', () => {
 test('tabs: a click (hashchange), then back to the plain address', () => {
   const page = load();
   page.location.hash = '#retro-ads';
-  page.win.fire('hashchange');
+  page.win.fire('hashchange', { type: 'hashchange' });
   assert.deepEqual(page.on(), ['retro-ads']);
+  assert.equal(page.bar.scrolls, 1, 'a click on a tab brings the tab bar into view');
+  assert.equal(page.win.scrolledTo, null);
   page.location.hash = '';
   page.win.fire('hashchange');
   assert.deepEqual(page.on(), ['press-start']);

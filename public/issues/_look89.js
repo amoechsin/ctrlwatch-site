@@ -7,6 +7,23 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs .t'));
   var bar = document.querySelector('.tabs');
 
+  // The style file sets the size of a headline, and of the name above an
+  // interview, from --len: the letters of its longest word.
+  Array.prototype.forEach.call(document.querySelectorAll('.headline, .tc-name'), function (h) {
+    var len = 1;
+    h.textContent.trim().split(/\s+/).forEach(function (word) { if (word.length > len) len = word.length; });
+    h.style.setProperty('--len', len);
+  });
+
+  // On a phone the tab bar scrolls sideways. This brings a tab to the middle of the bar.
+  function reveal(tab) {
+    if (!(bar.scrollWidth > bar.clientWidth)) return;
+    var b = bar.getBoundingClientRect();
+    var t = tab.getBoundingClientRect();
+    bar.scrollLeft += t.left - b.left - (b.width - t.width) / 2;
+  }
+
+  var active = null;
   function show(id) {
     secs.forEach(function (s) { s.classList.toggle('on', s.id === id); });
     tabs.forEach(function (t) {
@@ -14,13 +31,16 @@
       t.classList.toggle('on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.setAttribute('tabindex', on ? '0' : '-1');
+      if (on) { active = t; reveal(t); }
     });
   }
 
   // Show the section that the address names. The hash can also name a part
   // inside a section. With no hash, or a hash that names nothing: the first
   // section, no scroll, and nothing is written to the address.
-  function route() {
+  // `first` is true when the page opens. Then a section stays at the top of the
+  // page, with the masthead in view. After a click the tab bar comes into view.
+  function route(first) {
     var id = '';
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
     var target = id ? document.getElementById(id) : null;
@@ -28,12 +48,16 @@
     if (target) sec = target.classList.contains('sec') ? target : target.closest('.sec');
     if (!sec) { show(secs[0].id); return; }
     show(sec.id);
-    (target === sec ? bar : target).scrollIntoView();
+    if (target !== sec) target.scrollIntoView();
+    else if (first === true) window.scrollTo(0, 0);
+    else bar.scrollIntoView();
   }
 
   if (secs.length && bar) {
     root.classList.add('tabs-on');
-    route();
+    route(true);
+    // The page font is wider than the font that shows first. When it is loaded the tabs are in their place.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (active) reveal(active); });
     // A click on a tab is a plain link to "#id". The browser writes the hash
     // and the history entry; this shows the section. Back and forward come
     // here too.

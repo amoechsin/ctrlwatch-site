@@ -32,13 +32,20 @@ html.mode-terminal {
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--paper); }
+/* Jost draws the long mark of ā ē ī ō ū beside the letter. These ten letters
+   come from a font of the device. No file loads for this rule. */
+@font-face { font-family: 'CW Long Marks'; src: local('Roboto'), local('Helvetica Neue'), local('Arial'), local('Noto Sans'), local('DejaVu Sans'); unicode-range: U+0100-0101, U+0112-0113, U+012A-012B, U+014C-014D, U+016A-016B; }
 .page {
   position: relative; overflow: hidden; max-width: 1180px; margin: 0 auto;
   background: var(--paper); color: var(--ink);
-  font-family: 'Jost', Futura, system-ui, sans-serif; font-size: 16px; line-height: 1.5;
+  font-family: 'CW Long Marks', 'Jost', Futura, system-ui, sans-serif; font-size: 16px; line-height: 1.5;
   padding: 0 34px 50px 70px;
   /* The width a review name can fill, and its largest size. */
   --fit-w: calc(min(100vw, 1180px) - 124px); --name-max: clamp(44px, 10.4vw, 124px);
+  /* The same for a headline: the column beside the sticker. */
+  --head-w: calc(min(100vw, 1180px) - 344px); --head-max: clamp(34px, 6.2vw, 72px);
+  /* The same for the name above an interview: the column beside the portrait. */
+  --tc-w: calc(min(100vw, 1180px) - 276px);
 }
 /* A rule for a bare tag is written with :where(), so that it has less weight
    than the class rule of an element (test: look89-css). */
@@ -73,7 +80,7 @@ body { background: var(--paper); }
 .site { margin-left: auto; }
 .site a { margin-left: 12px; }
 .modes { display: inline-flex; border: 2px solid var(--ink); }
-.modes button { font: 700 11.5px 'Jost', Futura, system-ui, sans-serif; letter-spacing: .08em; padding: 4px 8px; border: 0; background: var(--panel); color: var(--ink); cursor: pointer; }
+.modes button { font: 700 11.5px 'CW Long Marks', 'Jost', Futura, system-ui, sans-serif; letter-spacing: .08em; padding: 4px 8px; border: 0; background: var(--panel); color: var(--ink); cursor: pointer; }
 .modes button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .logo { font-size: clamp(46px, 10.3vw, 122px); line-height: .92; letter-spacing: -.035em; color: var(--red);
   text-shadow: 3px 3px 0 var(--yellow), 7px 7px 0 var(--shadow); margin: 20px 0 0; transform: rotate(-1.6deg); transform-origin: left center;
@@ -91,27 +98,33 @@ body { background: var(--paper); }
 /* ---------- 4. sections, openers, stickers ---------- */
 /* With the script, one section shows at a time. With no script, all of them show. */
 html.tabs-on .sec:not(.on) { display: none; }
+/* The browser scrolls to the section that the address names. This margin stops
+   that scroll at the top of the page: the masthead stays in the first view. */
+html.tabs-on .sec { scroll-margin-top: 100000px; }
 .sec { padding-top: 34px; }
 .sec + .sec { margin-top: 46px; border-top: 8px solid var(--rule); position: relative; }
 .sec + .sec::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 8px; background: repeating-linear-gradient(90deg, var(--c) 0 26px, transparent 26px 38px); }
 html.tabs-on .sec + .sec { margin-top: 0; border-top: 0; }
 html.tabs-on .sec + .sec::before { display: none; }
-.opener { display: grid; grid-template-columns: 210px 1fr; grid-template-areas: 'st head' 'st intro'; grid-template-rows: auto 1fr; column-gap: 26px; align-items: start; margin-bottom: 22px; }
+.opener { display: grid; grid-template-columns: 210px minmax(0, 1fr); grid-template-areas: 'st head' 'st intro'; grid-template-rows: auto 1fr; column-gap: 26px; align-items: start; margin-bottom: 22px; }
 .sticker { grid-area: st; position: relative; width: 200px; height: 186px; }
 .sticker > * { position: absolute; }
 .opener-head { grid-area: head; padding-top: 18px; }
 .intro { grid-area: intro; font-size: 18.5px; line-height: 1.4; font-weight: 500; max-width: 62ch; margin: 10px 0 0; }
 .label { display: inline-block; margin: 0; background: var(--c); color: var(--on-c); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px; transform: rotate(-2deg); border: 2px solid var(--ink); }
-.headline { font-size: clamp(34px, 6.2vw, 72px); line-height: .95; letter-spacing: -.02em; margin: 12px 0 0; color: var(--red); text-shadow: 4px 4px 0 var(--shadow); text-transform: uppercase; }
+/* The page script writes --len on a headline and on the name above an
+   interview: the letters of its longest word.
+   A long word gets smaller letters. With no script a long word breaks. */
+.headline { font-size: clamp(22px, calc(var(--head-w) / (var(--len, 6) * .8)), var(--head-max)); line-height: .95; letter-spacing: -.02em; margin: 12px 0 0; color: var(--red); text-shadow: 4px 4px 0 var(--shadow); text-transform: uppercase; overflow-wrap: anywhere; }
 
 .st-press .a { left: 6px; top: 0; width: 150px; height: 150px; border-radius: 50%; background: var(--yellow); border: 4px solid var(--ink); }
 .st-press .b { left: 10px; top: 76px; width: 184px; padding: 10px 12px 12px; background: var(--red); color: var(--on-red); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-7deg); line-height: .95; }
-.st-press .b small { display: block; font-size: 18px; letter-spacing: .1em; color: var(--yellow); }
+.st-press .b small { display: block; font-size: 18px; letter-spacing: .1em; color: var(--on-red); }
 .st-press .b span { font-size: 33px; white-space: nowrap; }
 
 .st-loading .a { right: 0; top: 0; width: 0; height: 0; border-left: 70px solid transparent; border-right: 70px solid transparent; border-bottom: 122px solid var(--pink); }
 .st-loading .b { left: 0; bottom: 4px; width: 176px; padding: 12px 12px 14px; background: var(--blue); color: var(--on-color); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(3deg); line-height: .95; }
-.st-loading .b span { display: block; font-size: 30px; }
+.st-loading .b span { display: block; font-size: 27px; }
 .st-loading .lbar { display: block; margin-top: 10px; height: 20px; border: 3px solid var(--on-color);
   background: repeating-linear-gradient(90deg, transparent 0 15px, var(--blue) 15px 19px), linear-gradient(90deg, var(--yellow) 0 63%, #fff 63%); }
 
@@ -146,14 +159,14 @@ html.tabs-on .sec + .sec::before { display: none; }
 .st-levels .a { right: 0; top: 0; width: 126px; height: 126px; background: var(--blue); border: 4px solid var(--ink); transform: rotate(8deg); }
 .st-levels .b { left: 0; top: 40px; width: 172px; padding: 12px 12px 14px; background: var(--green); color: var(--on-color); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-5deg); line-height: .95; }
 .st-levels .b i { display: block; font-style: normal; font-size: 22px; letter-spacing: .08em; }
-.st-levels .b b { display: block; font-weight: 400; font-size: 35px; }
+.st-levels .b b { display: block; font-weight: 400; font-size: 32px; }
 .st-levels .key { right: 6px; bottom: 0; width: 66px; height: 66px; border-radius: 50%; background: var(--yellow); border: 4px solid var(--ink); }
 .st-levels .key::before { content: ''; position: absolute; left: 50%; top: 9px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #131313; }
 .st-levels .key::after { content: ''; position: absolute; left: 50%; top: 24px; width: 24px; height: 26px; margin-left: -12px; background: #131313; clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%); }
 
 .st-cheats .b { left: 0; top: 0; width: 170px; padding: 12px 12px 14px; background: var(--pink); color: var(--on-color); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-4deg); line-height: .95; }
 .st-cheats .b i { display: block; font-style: normal; font-size: 24px; letter-spacing: .06em; }
-.st-cheats .b b { display: block; font-weight: 400; font-size: 38px; }
+.st-cheats .b b { display: block; font-weight: 400; font-size: 34px; }
 .st-cheats .keys { right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(2, 40px); gap: 4px; transform: rotate(5deg); }
 .st-cheats .keys i { font-style: normal; display: grid; place-items: center; background: var(--panel); color: var(--ink); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--shadow); font-size: 15px; }
 .st-cheats .keys i:nth-child(1) { grid-column: 2; grid-row: 1; background: var(--yellow); color: var(--on-color); }
@@ -185,10 +198,10 @@ html.tabs-on .sec + .sec::before { display: none; }
 .lead::first-letter { font-family: 'Archivo Black', Impact, 'Arial Black', sans-serif; float: left; font-size: 3.6em; line-height: .8; padding: 6px 8px 0 0; color: var(--red); text-shadow: 3px 3px 0 var(--shadow); }
 .pq { margin: 12px 6px 24px 0; column-span: all; break-inside: avoid; background: var(--pink); color: var(--on-color); font-size: clamp(17px, 2.1vw, 23px); line-height: 1.2; padding: 18px 22px; transform: rotate(-1deg); box-shadow: 7px 7px 0 var(--shadow); border: 3px solid var(--ink); }
 .pq.blue { background: var(--blue); } .pq.yellow { background: var(--yellow); } .pq.green { background: var(--green); }
-.pq cite { display: block; margin-top: 8px; font: italic 700 15px 'Jost', Futura, system-ui, sans-serif; }
+.pq cite { display: block; margin-top: 8px; font: italic 700 15px 'CW Long Marks', 'Jost', Futura, system-ui, sans-serif; }
 .go { display: inline-block; text-decoration: none; background: var(--yellow); color: var(--on-color) !important; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; padding: 11px 16px; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow); margin: 6px 0 4px; }
 .go span::after { content: ' \25BA'; color: var(--red); }
-.go small { display: block; font: 500 12px 'Jost', Futura, system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+.go small { display: block; font: 500 12px 'CW Long Marks', 'Jost', Futura, system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
 .after { margin: 18px 0 0; }
 .numbox { background: var(--yellow); color: var(--on-color); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); padding: 12px 14px 14px; text-align: center; transform: rotate(2deg); break-inside: avoid; }
 .numbox .k { margin: 0; font-size: 12px; letter-spacing: .14em; }
@@ -221,12 +234,13 @@ html.tabs-on .sec + .sec::before { display: none; }
 .item h3 { font-size: 21px; line-height: 1.08; margin: 10px 0 8px; }
 .item p { margin: 0; font-size: 15px; line-height: 1.45; }
 .news .numbox { flex: 0 0 250px; }
+.item .pq { font-size: 16.5px; padding: 12px 14px; margin: 12px 4px 14px 0; }
 
 /* ---------- 8. Time Capsule ---------- */
 .interview + .interview { margin-top: 50px; }
 .warn { padding: 7px; background: repeating-linear-gradient(45deg, var(--yellow) 0 14px, var(--block) 14px 28px); border: 3px solid var(--ink); margin-bottom: 18px; }
 .warn p { margin: 0; background: var(--panel); padding: 9px 14px; font-weight: 700; font-size: 14.5px; letter-spacing: .02em; }
-.tc-head { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; margin-bottom: 18px; }
+.tc-head { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; align-items: center; margin-bottom: 18px; }
 .portrait { width: 150px; }
 .frame { aspect-ratio: 1; background: var(--green); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-4deg); display: grid; place-items: center; }
 /* The drawn sign of the shelf. The default is the star. */
@@ -239,7 +253,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .sign-flask::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M38 6h24v8h-4v24l27 46q4 10-8 10H23q-12 0-8-10l27-46V14h-4z'/%3E%3C/svg%3E"); }
 .sign-note::before { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='34' cy='76' rx='16' ry='12'/%3E%3Cpath d='M43 12h8v64h-8zM43 12L84 24V44L51 34Z'/%3E%3C/svg%3E"); }
 .portrait figcaption { font-size: 12px; margin-top: 12px; }
-.tc-name { font-size: clamp(34px, 6vw, 68px); line-height: .92; text-transform: uppercase; margin: 0; color: var(--green); -webkit-text-stroke: 2px var(--ink); text-shadow: 5px 5px 0 var(--shadow); }
+.tc-name { font-size: clamp(20px, calc(var(--tc-w) / (var(--len, 8) * .8)), clamp(34px, 6vw, 68px)); overflow-wrap: anywhere; line-height: .92; text-transform: uppercase; margin: 0; color: var(--green); -webkit-text-stroke: 2px var(--ink); text-shadow: 5px 5px 0 var(--shadow); }
 .tc-meta { font-style: italic; font-weight: 500; margin: 12px 0 0; font-size: 15px; }
 .qa p { margin: 0 0 .9em; }
 .who { display: inline-block; font-size: 11.5px; letter-spacing: .08em; padding: 2px 7px; margin-right: 6px; vertical-align: 2px; background: var(--block); color: var(--on-block); border: 2px solid var(--ink); }
@@ -247,6 +261,8 @@ html.tabs-on .sec + .sec::before { display: none; }
 .dir { font-style: italic; color: var(--muted); }
 .onscreen { break-inside: avoid; background: var(--blue); color: var(--on-color); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow); padding: 10px 14px 12px; margin: 4px 6px 18px 0; transform: rotate(1deg); font-weight: 500; font-size: 15px; line-height: 1.4; }
 .onscreen b { display: block; font-size: 12px; letter-spacing: .14em; margin-bottom: 4px; }
+/* A quote in an interview stays in its column, as a box does. The last quote of an interview is below the columns. */
+.qa .pq { column-span: none; font-size: 17px; padding: 12px 14px; margin: 6px 6px 18px 0; }
 .pq.final { margin-top: 20px; }
 
 /* ---------- 9. Player Profiles: the review block ---------- */
@@ -284,9 +300,8 @@ html.tabs-on .sec + .sec::before { display: none; }
 .overall { display: flex; align-items: center; gap: 12px; padding: 0 16px 0 8px; }
 .star { width: 116px; aspect-ratio: 1; background: var(--red); color: var(--on-red); display: grid; place-content: center; text-align: center; flex: none; }
 .star .n { font-size: 38px; line-height: .9; } .star .n i { font-style: normal; font-size: .55em; }
-.star .l { font-size: 11.5px; letter-spacing: .08em; color: var(--yellow); }
+.star .l { font-size: 11.5px; letter-spacing: .08em; }
 .star.low { background: var(--yellow); color: var(--on-color); }
-.star.low .l, html.mode-terminal .star .l { color: var(--on-color); }
 .stamp { margin: 0; background: #fff; color: #E5252A; border: 4px double #E5252A; text-align: center; padding: 6px 10px; transform: rotate(-7deg); line-height: 1.05; }
 .stamp small { display: block; font-size: 11.5px; letter-spacing: .1em; color: #131313; }
 .stamp span { font-size: 20px; letter-spacing: .03em; }
@@ -294,7 +309,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 
 /* Yob's second opinion. The paragraph is the speech bubble. The drawing and the arrow come from --yob. */
 .yob-says { position: relative; max-width: 620px; margin: 30px 0 0 72px; background: var(--panel); border: 3px solid var(--ink); border-radius: 16px; padding: 9px 12px 10px; font-size: 14.5px; line-height: 1.35; font-weight: 500; box-shadow: 4px 4px 0 var(--green); }
-.yob-says::before { content: "YOB'S SECOND OPINION"; display: block; font-size: 11.5px; letter-spacing: .1em; color: var(--green); -webkit-text-stroke: .4px var(--ink); }
+.yob-says::before { content: "YOB'S SECOND OPINION"; display: table; margin: 1px 0 6px; padding: 2px 7px; background: var(--green); color: var(--on-color); font-size: 11.5px; letter-spacing: .1em; }
 .yob-says::after { content: ''; position: absolute; left: -75px; bottom: -3px; width: 73px; height: 60px; background: var(--yob) left bottom / contain no-repeat; }
 
 /* ---------- 10. Boss Fight: the fight block ---------- */
@@ -333,7 +348,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .top50-table .rank { grid-area: rk; font-size: 26px; text-align: center; background: var(--panel); border: 3px solid var(--ink); line-height: 1.5; }
 .top50-table .top3 .rank { background: var(--yellow); color: var(--on-color); transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--shadow); }
 .top50-table td:nth-child(2) { grid-area: ch; font-size: 18px; line-height: 1.1; align-self: end; overflow-wrap: anywhere; }
-.top50-table .genre { grid-area: ge; align-self: start; font: 500 12.5px 'Jost', Futura, system-ui, sans-serif; color: var(--muted); }
+.top50-table .genre { grid-area: ge; align-self: start; font: 500 12.5px 'CW Long Marks', 'Jost', Futura, system-ui, sans-serif; color: var(--muted); }
 .top50-table .score { grid-area: sc; font-size: 22px; text-align: center; background: var(--block); color: var(--on-block); padding: 4px 0; }
 .top50-table .movement { grid-area: mv; font-size: 13px; text-align: center; color: var(--muted); }
 .top50-table .mv-up { background: var(--green); color: var(--on-color); border: 2px solid var(--ink); padding: 3px 0; }
@@ -358,11 +373,13 @@ html.tabs-on .sec + .sec::before { display: none; }
 :where(.level, .trend) p { margin: 0 0 .8em; font-size: 15.5px; }
 /* A quote in a card stays in the card: it does not go across both columns. */
 .level .pq, .trend .pq { column-span: none; font-size: 16.5px; padding: 12px 14px; margin: 4px 4px 16px 0; }
-.level.pick { box-shadow: 6px 6px 0 var(--pink); }
-.badge { position: absolute; right: -10px; top: -26px; margin: 0; background: var(--pink); color: var(--on-color); font-size: 12.5px; letter-spacing: .1em; padding: 5px 11px; border: 2px solid var(--ink); transform: rotate(3deg); box-shadow: 3px 3px 0 var(--shadow); }
+/* The badge and the number of a trend stay inside the top edge of their card:
+   a column break cuts the part of a card that is above it. */
+.level.pick { box-shadow: 6px 6px 0 var(--pink); padding-top: 26px; }
+.badge { position: absolute; right: -10px; top: -12px; margin: 0; background: var(--pink); color: var(--on-color); font-size: 12.5px; letter-spacing: .1em; padding: 5px 11px; border: 2px solid var(--ink); transform: rotate(3deg); box-shadow: 3px 3px 0 var(--shadow); }
 .level .badge { font-size: 12.5px; margin: 0; }
 .trend { padding-top: 0; margin-left: 16px; }
-.trend .num { position: absolute; left: -18px; top: -16px; width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: var(--on-red); border: 3px solid var(--ink); display: grid; place-items: center; font-size: 22px; }
+.trend .num { position: absolute; left: -18px; top: -3px; width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: var(--on-red); border: 3px solid var(--ink); display: grid; place-items: center; font-size: 22px; }
 .trend h3 { margin: 0 -16px 12px; padding: 10px 14px 10px 40px; background: var(--block); color: var(--on-block); font-size: 21px; line-height: 1.05; text-transform: uppercase; }
 .killshot { margin: 4px 0 14px; background: var(--yellow); color: var(--on-color); border: 3px solid var(--ink); font-size: 16px; line-height: 1.2; padding: 10px 12px; transform: rotate(-1deg); }
 
@@ -416,6 +433,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 .subscribe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 60px; background: var(--block); color: var(--on-block); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--pink); padding: 16px 20px; }
 .subscribe h3 { margin: 0; color: var(--yellow); font-size: 22px; line-height: 1; }
 .subscribe p { margin: 0; flex: 1 1 280px; font-weight: 500; }
+.subscribe .go span::after { content: none; }
 .foot { display: flex; flex-direction: column; }
 .legend { margin-top: 40px; border-top: 8px solid var(--rule); padding-top: 18px; }
 .legend h3 { font-size: 18px; letter-spacing: .08em; margin: 0 0 12px; }
@@ -429,23 +447,23 @@ html.tabs-on .sec + .sec::before { display: none; }
 
 /* ---------- 16. phone (720px and below) ---------- */
 @media (max-width: 720px) {
-  .page { padding: 0 14px 40px 26px; font-size: 16.5px; --fit-w: calc(100vw - 58px); --name-max: 16.5vw; }
+  .page { padding: 0 14px 40px 26px; font-size: 16.5px; --fit-w: calc(100vw - 58px); --name-max: 16.5vw; --head-w: calc(100vw - 187px); --head-max: 9.6vw; --tc-w: calc(100vw - 150px); }
   .edge { width: 14px; }
   .mast-line { font-size: 11.5px; letter-spacing: .02em; gap: 8px; }
   .mast-line .long { display: none; }
   .site a { margin-left: 6px; }
   .logo { font-size: 11.3vw; padding-right: 8px; margin-top: 16px; text-shadow: 2px 2px 0 var(--yellow), 4px 4px 0 var(--shadow); }
-  .burst-wrap { top: auto; bottom: -34px; right: -10px; width: 92px; }
+  .burst-wrap { top: auto; bottom: -26px; right: -10px; width: 92px; }
   .burst { font-size: 11.5px; line-height: 1; }
   .burst b { font-size: 2.2em; }
   .strap { font-size: 12px; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; padding: 10px 2px; margin-top: 22px; }
   .sec { padding-top: 26px; } .sec + .sec { margin-top: 36px; }
-  .opener { grid-template-columns: 132px 1fr; grid-template-areas: 'st head' 'intro intro'; column-gap: 12px; margin-bottom: 18px; }
+  .opener { grid-template-columns: 132px minmax(0, 1fr); grid-template-areas: 'st head' 'intro intro'; column-gap: 12px; margin-bottom: 18px; }
   .sticker { transform: scale(.66); transform-origin: left top; margin-bottom: -56px; }
   .opener-head { padding-top: 8px; }
   .label { font-size: 11.5px; padding: 4px 8px; }
-  .headline { font-size: 9.6vw; text-shadow: 3px 3px 0 var(--shadow); }
+  .headline { text-shadow: 3px 3px 0 var(--shadow); }
   .intro { font-size: 16.5px; margin-top: 4px; }
   .cols, .top50-table tbody, .levels, .trends { columns: 1; }
   .pq { margin-right: 4px; }
@@ -460,7 +478,7 @@ html.tabs-on .sec + .sec::before { display: none; }
   .card { width: 64%; margin: 0 auto 42px; }
   .scorebox { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
   .row { grid-template-columns: 1fr 74px 48px; }
-  .overall { padding: 12px 12px 0; }
+  .overall { padding: 12px 12px 0; flex-wrap: wrap; }
   .yob-says { margin-left: 62px; }
   .yob-says::after { left: -65px; width: 62px; height: 51px; }
   .ring { gap: 4px; }
@@ -474,12 +492,13 @@ html.tabs-on .sec + .sec::before { display: none; }
   .top50-table tr { grid-template-columns: 46px minmax(0, 1fr) 48px 40px; column-gap: 8px; }
   .top50-table .rank { font-size: 22px; }
   .level, .trend { margin-right: 4px; }
-  .tc-head { grid-template-columns: 96px 1fr; gap: 14px; } .portrait { width: 96px; }
+  .tc-head { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; } .portrait { width: 96px; }
   .tc-name { -webkit-text-stroke-width: 1.5px; text-shadow: 3px 3px 0 var(--shadow); }
   .reply { margin-left: 62px; }
   .reply::before { left: -65px; width: 62px; height: 51px; }
   .ad { grid-template-columns: minmax(0, 1fr); padding: 52px 16px 18px; margin: 8px 6px 0; }
   .price-wrap { width: 160px; margin: 0 auto; }
+  .price b { font-size: 28px; }
   .lg { grid-template-columns: minmax(0, 1fr); }
 }
 

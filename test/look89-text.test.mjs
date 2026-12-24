@@ -27,13 +27,20 @@ test('each break of the skeleton ends a run', () => {
     '<h3>Head</h3>', '<aside class="box numbox"><p>8,000 hours</p></aside>',
     '<figure class="card"><img src="x.png" alt="a card"><figcaption>cap</figcaption></figure>',
     '<ul class="facts"><li>one</li></ul>', '<table><tr><td>1</td></tr></table>',
-    '<span class="who">C+W</span>', '<p class="punch">Big bold line.</p>',
+    '<p class="punch">Big bold line.</p>',
     '<p class="from">FROM: A reader</p>', '<a class="go" href="/top50/"><span>Go</span></a>',
   ];
   for (const b of breaks) {
     const runs = textRuns(`<p>${words(50)}</p>${b}<p>${words(60)}</p>`);
     assert.deepEqual(runs.map((r) => r.words), [50, 60], `no break at ${b}`);
   }
+});
+
+test('a speaker tag does not end a run: an interview needs a quote or a box', () => {
+  // Design section 6: a break is a pull quote, a box, a picture or a heading.
+  const html = `<p><span class="who">C+W</span>${words(40)}</p><p><span class="who s">NAME</span>${words(100)}</p>` +
+    `<aside class="box onscreen"><b>ON THE SCREEN</b>${words(20)}</aside><p><span class="who">C+W</span>${words(30)}</p>`;
+  assert.deepEqual(textRuns(html).map((r) => r.words), [142, 31]);
 });
 
 test('an inline element does not end a run', () => {

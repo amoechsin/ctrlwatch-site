@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { checkLook89 } from '../scripts/lib/look89-checks.mjs';
 import { SECTIONS, sectionHtml } from '../scripts/lib/look89.mjs';
+import { textRuns } from '../scripts/lib/look89-text.mjs';
 
 const sample = readFileSync('public/look89/sample/index.html', 'utf8');
 const issue021 = readFileSync('public/issues/021/index.html', 'utf8');
@@ -34,13 +35,40 @@ test('the text of the sample page is text of issue #021', () => {
     const sec = sectionHtml(sample, s.id);
     const paras = [...sec.matchAll(/<(p|blockquote|h3|h4|li)\b([^>]*)>([\s\S]*?)<\/\1>/g)]
       // Not checked: the fixed labels of the skeleton, and the price burst (its " · " is taken out).
-      .filter((m) => !/class="(?:label|intro|par|lbl|send|after|stars|price)\b/.test(m[2]))
+      .filter((m) => !/class="(?:label|intro|par|lbl|send|after|stars|price|k)\b/.test(m[2]))
       .map((m) => plain(m[3].replace(/<span class="who[^"]*">[\s\S]*?<\/span>/, '')));
     assert.ok(paras.length > 0, s.id);
     for (const text of paras) {
-      if (!text || /^(WritetoYob|Lettersgototheaddressbelow\.)$/.test(text)) continue;
+      if (!text || /^(WritetoYob|Lettersgototheaddressbelow\.|INTHISISSUE)$/.test(text)) continue;
       assert.ok(printed.includes(text), `${s.id}: not in issue #021: "${text.slice(0, 90)}"`);
     }
+  }
+});
+
+test('the sample page shows each part of the design one time or more', () => {
+  // A part that the page does not show is a part that nobody saw on a phone.
+  const parts = {
+    'the stand-in cover': '<figure class="cover"><img src="/look89/sample/cover.jpg"',
+    'the "In this issue" tiles': '<a class="tile" href="#',
+    'a number box': '<aside class="box numbox">',
+    'an "On the screen" box': '<aside class="box onscreen">',
+    'a pull quote': '<blockquote class="pq',
+    'the coupon': '<aside class="coupon">',
+  };
+  for (const [name, mark] of Object.entries(parts)) assert.ok(sample.includes(mark), name);
+  assert.ok(existsSync('public/look89/sample/cover.jpg'));
+  const box = /<aside class="box onscreen"><b>ON THE SCREEN<\/b>([\s\S]*?)<\/aside>/.exec(sample)[1];
+  assert.ok(plain(issue021).includes(plain(box)), 'the words in the "On the screen" box are words of issue #021');
+});
+
+test('the sample page follows the break rule: no run of text above about 150 words', () => {
+  // Design section 6. The reviews and the fight come from the content files: the gate checks them (L4, L5, L6).
+  for (const s of SECTIONS.filter((x) => !['player-profiles', 'boss-fight'].includes(x.id))) {
+    const sec = sectionHtml(sample, s.id);
+    const long = textRuns(sec).filter((r) => r.words > 160).map((r) => `${r.words}: ${r.startsWith}`);
+    assert.deepEqual(long, [], s.id);
+    const intro = plain(/<p class="intro">([\s\S]*?)<\/p>/.exec(sec)?.[1] ?? '');
+    assert.ok(intro.length < 600, `${s.id}: the intro is long`);
   }
 });
 

@@ -4,8 +4,14 @@
  * (design section 7.7). It is the content of issue #021 in the skeleton.
  *
  * - The words come from public/issues/021/index.html. No word is changed.
- *   Where a run of text is above 190 words, this script adds a pull quote:
- *   a sentence of the same text. In a real issue the writer picks the quotes.
+ *   Issue #021 was written before the break rule (design section 6). So:
+ *   where a run of text is above 150 words, this script adds a pull quote, a
+ *   sentence of the same text; and an intro above 90 words keeps its first
+ *   sentences, and the rest opens the section. In a real issue the writer
+ *   picks the quotes and writes a short intro.
+ * - One number box, one "On the screen" box and five "In this issue" tiles
+ *   show these parts. Their words are words of issue #021 too.
+ * - The cover is the painted cover of issue #018: issue #021 has none.
  * - The four reviews and the fight come from test/fixtures/look89/ (copies of
  *   the #021 content files with a cut mark). The real files do not change.
  * - The page has `noindex` and a canonical link to /issues/021/.
@@ -34,7 +40,14 @@ const FIXTURES = 'test/fixtures/look89';
 const OUT = 'public/look89/sample';
 const REVIEWS = ['simone-giertz', 'wintergatan', 'grandpa-amu', 'troom-troom'];
 const FIGHT = 'mark-rober-vs-stuff-made-here';
-const LIMIT = 190; // words in a row before this script adds a pull quote
+const LIMIT = 150; // words in a row before this script adds a pull quote
+const SMALLEST = 25; // words: the smallest part of a paragraph that this script leaves before or after a quote
+const INTRO = 90; // an intro above this many words is cut: about INTRO_KEEPS words stay
+const INTRO_KEEPS = 45;
+// The number box and the "On the screen" box. Each text is a text of issue #021 (the script checks it).
+const NUMBER = { n: '8,000', what: 'qualified public watch hours in the trailing year' };
+const ON_SCREEN = 'Two thousand steel marbles, lifted and dropped onto instruments by hand-cranked wooden gears. It plays a song.';
+const COVER = '<figure class="cover"><img src="/look89/sample/cover.jpg" width="720" height="960" alt="The painted cover of CTRL+WATCH issue #018"><figcaption>Stand-in: the painted cover of issue #018. Issue #021 has no painted cover.</figcaption></figure>';
 const YOB_SAMPLE = "This is a sample page. In a real issue, Yob's second opinion goes here.";
 
 // ---------- small html helpers ----------
@@ -125,17 +138,25 @@ function pieces(inner, limit = LIMIT) {
   return out.filter(Boolean);
 }
 
-/** A sentence of `inner` to print as a pull quote: the first one with 8 words or more. */
+/**
+ * A sentence of `inner` to print as a pull quote: one with 8 to 40 words. The
+ * second such sentence is used if there is one, so that the quote is not the
+ * line right below it. A stage direction is not a word of the speaker: the
+ * text is cut at each direction, and only a whole sentence of a part is used.
+ */
 function quoteFrom(inner) {
-  const clean = inner.replace(/<span class="(?:who|who s|dir|yob-sign)">[\s\S]*?<\/span>/g, '').trim();
-  const ends = [...sentenceEnds(clean), clean.length];
-  let from = 0;
-  for (const end of ends) {
-    const sentence = text(clean.slice(from, end));
-    if (wordCount(sentence) >= 8) return sentence;
-    from = end;
+  const clean = inner.replace(/<span class="(?:who|who s|yob-sign)">[\s\S]*?<\/span>/g, '').trim();
+  const good = [];
+  for (const part of clean.split(/<span class="dir">[\s\S]*?<\/span>/)) {
+    let from = 0;
+    for (const end of [...sentenceEnds(part), part.length]) {
+      const sentence = text(part.slice(from, end));
+      from = end;
+      const n = wordCount(sentence);
+      if (n >= 8 && n <= 40 && /^["“‘]?[A-Z0-9]/.test(sentence) && /[.!?]["”’]?$/.test(sentence)) good.push(sentence);
+    }
   }
-  return text(clean.slice(0, ends[0]));
+  return good[1] ?? good[0] ?? text(clean.slice(0, sentenceEnds(clean)[0] ?? clean.length));
 }
 
 /**
@@ -146,20 +167,47 @@ function quoteFrom(inner) {
 function flow(blocks, quoteClass) {
   const out = [];
   let run = 0;
+  // The quote is html text of the issue with its tags taken out: it needs no escaping.
+  const quote = (next) => { out.push(`<blockquote class="${quoteClass}">${quoteFrom(next)}</blockquote>`); run = 0; };
   for (const b of blocks) {
     if (b.html !== undefined) { out.push(b.html); run = 0; continue; }
-    pieces(b.inner).forEach((piece, i) => {
-      const w = words(piece);
-      if (run > 0 && run + w > LIMIT) {
-        // The quote is html text of the issue with its tags taken out: it needs no escaping.
-        out.push(`<blockquote class="${quoteClass}">${quoteFrom(piece)}</blockquote>`);
-        run = 0;
+    let rest = b.inner;
+    let first = true;
+    const put = (piece) => {
+      out.push(`${first ? (b.open ?? '<p>') : '<p>'}${first ? (b.label ?? '') : ''}${piece}</p>`);
+      first = false;
+      run += words(piece);
+    };
+    if (run > 0 && run + words(rest) > LIMIT) {
+      // The paragraph does not fit in the run. Its first sentences fill the run, then comes the quote.
+      let cut = 0;
+      for (const end of sentenceEnds(rest)) {
+        if (run + words(rest.slice(0, end)) > LIMIT) break;
+        cut = end;
       }
-      out.push(`${i === 0 ? (b.open ?? '<p>') : '<p>'}${i === 0 ? (b.label ?? '') : ''}${piece}</p>`);
-      run += w;
-    });
+      if (cut && words(rest.slice(0, cut)) >= SMALLEST && words(rest.slice(cut)) >= SMALLEST) {
+        put(rest.slice(0, cut).trim());
+        rest = rest.slice(cut).trim();
+      }
+      quote(rest);
+    }
+    for (const piece of pieces(rest)) {
+      if (run > 0 && run + words(piece) > LIMIT) quote(piece);
+      put(piece);
+    }
   }
   return out;
+}
+
+/** A long intro as [its first sentences, the rest]. A short intro as [the intro, '']. */
+function splitIntro(inner) {
+  if (words(inner) <= INTRO) return [inner, ''];
+  let cut = 0;
+  for (const end of sentenceEnds(inner)) {
+    if (cut && words(inner.slice(0, end)) > INTRO_KEEPS) break;
+    cut = end;
+  }
+  return cut ? [inner.slice(0, cut).trim(), inner.slice(cut).trim()] : [inner, ''];
 }
 
 /** Old prose (p, h3, h4, .pull-quote) as new blocks. */
@@ -188,6 +236,14 @@ const titleOf = (sec) => text(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(header(sec))?.[1]
 const body = {};
 const intro = {};
 const headline = {};
+const tiles = [];
+const tile = (id, name, head, line) =>
+  tiles.push(`<a class="tile" href="#${id}"><span class="k">${name}</span><span class="h">${text(head)}</span><span class="d">${text(line)}</span></a>`);
+/** The rest of a long intro, as the text that opens the section. */
+const opening = (rest, quoteClass) => (rest ? ['<div class="cols">', ...prose(`<p>${rest}</p>`, quoteClass), '</div>'] : []);
+const mustBePrinted = (words021) => {
+  if (!text(old).includes(words021)) throw new Error(`Not a text of issue #021: "${words021}"`);
+};
 
 { // Press Start
   const sec = oldSection('press-start');
@@ -198,9 +254,7 @@ const headline = {};
   const html = letter.map((c) => (c.classes.includes('pull-quote') ? `<div class="pull-quote">${c.inner}</div>` : `<p>${c.inner}</p>`)).join('\n');
   body['press-start'] = [
     '<div class="split">', '<div class="cols">', ...prose(html, 'pq yellow', { lead: true }), '</div>',
-    MARKS.cover[0],
-    '<figure class="cover"><img src="/look89/sample/cover.jpg" width="720" height="960" alt="The painted cover of CTRL+WATCH issue #018"><figcaption>Stand-in: the painted cover of issue #018. Issue #021 has no painted cover.</figcaption></figure>',
-    MARKS.cover[1],
+    MARKS.cover[0], MARKS.cover[1], // the tool empties this block (issue #021 has no cover); the stand-in goes in after the tool
     '</div>',
     `<p class="sign">${sign.inner}</p>`,
   ];
@@ -209,22 +263,36 @@ const headline = {};
 { // Now Loading
   const sec = oldSection('now-loading');
   intro['now-loading'] = introOf(sec);
-  body['now-loading'] = ['<div class="news">', ...elements(sec, 'div', 'news-item').map((item, i) =>
-    `<article class="item"><span class="num">${i + 1}</span><span class="tag">${one(item.inner, 'div', 'news-tag').replace(/^▶\s*/, '')}</span>` +
-    `<h3>${one(item.inner, 'div', 'news-headline')}</h3><p>${one(item.inner, 'p', 'news-body')}</p></article>`), '</div>'];
+  mustBePrinted(`${NUMBER.n} ${NUMBER.what}`);
+  body['now-loading'] = ['<div class="news">', ...elements(sec, 'div', 'news-item').flatMap((item, i) => {
+    const words021 = one(item.inner, 'p', 'news-body');
+    return [
+      `<article class="item"><span class="num">${i + 1}</span><span class="tag">${one(item.inner, 'div', 'news-tag').replace(/^▶\s*/, '')}</span>`,
+      `<h3>${one(item.inner, 'div', 'news-headline')}</h3>`, ...flow([{ inner: words021 }], 'pq blue'), '</article>',
+      ...(text(words021).includes(`${NUMBER.n} ${NUMBER.what}`)
+        ? [`<aside class="box numbox"><p class="k">THE NUMBER</p><p class="n">${NUMBER.n}</p><p>${NUMBER.what}</p></aside>`] : []),
+    ];
+  }), '</div>'];
 }
 
 { // Time Capsule
   const sec = oldSection('time-capsule');
-  intro['time-capsule'] = introOf(sec);
-  body['time-capsule'] = elements(sec, 'div', 'tc-interview').flatMap((talk) => {
+  const [short, rest] = splitIntro(introOf(sec));
+  intro['time-capsule'] = short;
+  mustBePrinted(ON_SCREEN);
+  const talks = elements(sec, 'div', 'tc-interview');
+  tile('time-capsule', 'Time Capsule', one(talks[0].inner, 'div', 'tc-subject'), text(one(talks[0].inner, 'div', 'tc-meta')).split(' · ').slice(0, 2).join(' · '));
+  body['time-capsule'] = [...opening(rest, 'pq green'), ...talks.flatMap((talk) => {
+    // A speaker tag is not a break: the turns of a talk are one run of text.
     const turns = elements(talk.inner, 'div', 'tc-exchange').map((x) => {
       const speaker = elements(x.inner, 'div', 'tc-speaker')[0];
       const line = one(x.inner, 'div', 'tc-line').replace(/<span class="tc-stage">/g, '<span class="dir">');
       const who = `<span class="who${speaker.classes.includes('tc-subj') ? ' s' : ''}">${speaker.inner}</span>`;
-      // The speaker tag is a break, so each turn starts a new run.
-      return [{ html: '' }, { inner: line, label: who }];
-    }).flat();
+      return { inner: line, label: who };
+    });
+    // The box goes after the answer to the question that has its words.
+    const shown = turns.findIndex((t) => text(t.inner).includes(ON_SCREEN));
+    if (shown !== -1) turns.splice(shown + 2, 0, { html: `<aside class="box onscreen"><b>ON THE SCREEN</b>${ON_SCREEN}</aside>` });
     return [
       '<article class="interview">',
       `<aside class="warn"><p>${one(talk.inner, 'div', 'tc-disclaimer')}</p></aside>`,
@@ -236,7 +304,7 @@ const headline = {};
       `<blockquote class="pq green final">${one(talk.inner, 'div', 'tc-final')}</blockquote>`,
       '</article>',
     ];
-  });
+  })];
 }
 
 { // Player Profiles and Boss Fight: open blocks, as the writer leaves them
@@ -248,6 +316,9 @@ const headline = {};
   const fight = oldSection('boss-fight');
   intro['boss-fight'] = one(fight, 'div', 'bf-subtitle');
   body['boss-fight'] = [`<article class="fight" data-slug="${FIGHT}"></article>`];
+  tile('player-profiles', 'Player Profiles', one(sec, 'span', 'channel-name'), kickers[0]);
+  const [fighters, category] = text(intro['boss-fight']).split(' · ');
+  tile('boss-fight', 'Boss Fight', fighters, category);
 }
 
 { // High Scores
@@ -269,8 +340,9 @@ const headline = {};
 
 { // Hidden Levels
   const sec = oldSection('hidden-levels');
-  intro['hidden-levels'] = introOf(sec);
-  body['hidden-levels'] = ['<div class="levels">', ...elements(sec, 'div', 'hl-card').flatMap((card) => {
+  const [short, rest] = splitIntro(introOf(sec));
+  intro['hidden-levels'] = short;
+  body['hidden-levels'] = [...opening(rest, 'pq green'), '<div class="levels">', ...elements(sec, 'div', 'hl-card').flatMap((card) => {
     const pick = card.classes.includes('yobs-pick');
     const paras = children(card.inner).filter((c) => c.tag === 'p').map((c) => `<p>${c.inner}</p>`).join('\n');
     return [
@@ -290,11 +362,13 @@ const headline = {};
   headline['cheat-codes'] = titleOf(sec);
   intro['cheat-codes'] = introOf(sec);
   body['cheat-codes'] = ['<div class="cols">', ...prose(one(sec, 'div', 'prose'), 'pq', { lead: true }), '</div>'];
+  tile('cheat-codes', 'Cheat Codes', headline['cheat-codes'], text(intro['cheat-codes']).split(':')[0]);
 }
 
 { // Game Over
   const sec = oldSection('game-over');
   intro['game-over'] = introOf(sec);
+  tile('game-over', 'Game Over', one(elements(sec, 'div', 'go-trend')[0].inner, 'div', 'go-title'), intro['game-over']);
   body['game-over'] = ['<div class="trends">', ...elements(sec, 'div', 'go-trend').flatMap((trend, i) => {
     const paras = children(trend.inner).filter((c) => c.tag === 'p').map((c) => `<p>${c.inner}</p>`).join('\n');
     return [
@@ -308,7 +382,9 @@ const headline = {};
 
 { // Yob's Save Point
   const sec = oldSection('save-point');
-  intro['save-point'] = one(sec, 'div', 'yob-text');
+  const [short, rest] = splitIntro(one(sec, 'div', 'yob-text').replace(/<span style="[^"]*">([\s\S]*?)<\/span>/g, '$1'));
+  intro['save-point'] = short;
+  const yobOpens = rest ? ['<article class="letter">', '<div class="reply">', ...flow([{ inner: rest }], 'pq'), '</div>', '</article>'] : [];
   const letters = elements(sec, 'div', 'letter').flatMap((letter) => {
     const reply = one(letter.inner, 'div', 'yob-reply').replace(/<span style="[^"]*">([\s\S]*?)<\/span>/g, '$1');
     // The big lines: the first sentences of the reply, up to three, until there are 12 words.
@@ -333,7 +409,7 @@ const headline = {};
   const announce = one(sec, 'div', 'yob-announce');
   const announceParas = children(announce).filter((c) => c.tag === 'p').map((c) => `<p>${noStyle(c.inner)}</p>`).join('\n');
   body['save-point'] = [
-    '<div class="letters">', '<div class="mail">', ...letters,
+    '<div class="letters">', '<div class="mail">', ...yobOpens, ...letters,
     '<div class="notice">', `<h3>${text(/<h4>([\s\S]*?)<\/h4>/.exec(announce)[1]).replace(/▌/g, '').trim()}</h3>`, ...prose(announceParas, 'pq'), '</div>',
     '</div>',
     '<aside class="coupon">', '<h3>Write to Yob</h3>', '<p>Letters go to the address below.</p>',
@@ -363,6 +439,9 @@ const headline = {};
     ];
   }), '</div>'];
 }
+
+// The "In this issue" tiles close Press Start, as in the skeleton.
+body['press-start'].push('<nav class="inside" aria-label="In this issue">', '<h3>IN THIS ISSUE</h3>', '<div class="tiles">', ...tiles, '</div>', '</nav>');
 
 // ---------- the page ----------
 
@@ -405,7 +484,9 @@ if (filled.problems.length) {
 }
 
 const hash = async (name) => createHash('md5').update(await readFile(`public/issues/${name}`)).digest('hex').slice(0, 8);
-page = withLook89Head(filled.html, await hash('_look89.css'), await hash('_look89.js'))
+const emptyCover = `${MARKS.cover[0]}\n${MARKS.cover[1]}`;
+if (!filled.html.includes(emptyCover)) throw new Error('The cover block of the sample is not empty after the fill.');
+page = withLook89Head(filled.html.replace(emptyCover, `${MARKS.cover[0]}\n${COVER}\n${MARKS.cover[1]}`), await hash('_look89.css'), await hash('_look89.js'))
   .replace('<footer class="foot">', `<!-- ctrlwatch:subscribe:start -->\n${subscribeHtml89()}\n<!-- ctrlwatch:subscribe:end -->\n<footer class="foot">`)
   .replace('</footer>', `<!-- ctrlwatch:trust:start -->\n${trustHtml89('Fiction. The dead did not sit for interviews.')}\n<!-- ctrlwatch:trust:end -->\n</footer>`);
 

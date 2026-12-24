@@ -5,6 +5,9 @@
  * A run is the body text between two breaks. A break is a pull quote, a box,
  * a picture, a heading or a label: an element whose tag is in BREAK_TAGS or
  * that has a class of BREAK_CLASSES. The text inside a break is not body text.
+ *
+ * The speaker tag of an interview (.who) is not a break: an interview needs a
+ * pull quote or a box as each other section does (design section 6).
  */
 
 const VOID = new Set(['br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'col']);
@@ -16,7 +19,7 @@ export const BREAK_TAGS = new Set([
 
 // Labels of the skeleton that are not one of the tags above.
 export const BREAK_CLASSES = new Set([
-  'who', 'tag', 'num', 'from', 'kicker', 'label', 'par', 'punch', 'stars',
+  'tag', 'num', 'from', 'kicker', 'label', 'par', 'punch', 'stars',
   'stamp', 'go', 'tagline', 'price', 'badge', 'meta', 'handle', 'w1',
 ]);
 

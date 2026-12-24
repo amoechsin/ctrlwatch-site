@@ -79,6 +79,85 @@ test('the size of a review name follows the length of its longest word', () => {
   assert.equal([...css.matchAll(/--fit-w: /g)].length, 2, 'one page width for a desktop and one for a phone');
 });
 
+test('the name above an interview follows the length of its longest word', () => {
+  // The page script writes --len on the name too. "Buckminster" went off a
+  // phone screen: a grid column of `1fr` is as wide as its longest word.
+  assert.match(css, /\.tc-name \{[^}]*font-size: clamp\(20px, calc\(var\(--tc-w\) \/ \(var\(--len, 8\) \* \.8\)\), clamp\(34px, 6vw, 68px\)\);/);
+  assert.match(css, /\.tc-name \{[^}]*overflow-wrap: anywhere;/);
+  assert.equal([...css.matchAll(/--tc-w: /g)].length, 2, 'one name width for a desktop and one for a phone');
+  const heads = [...css.matchAll(/\.tc-head \{[^}]*grid-template-columns: ([^;]+);/g)].map((m) => m[1]);
+  assert.deepEqual(heads, ['150px minmax(0, 1fr)', '96px minmax(0, 1fr)']);
+});
+
+test('the size of a headline follows the length of its longest word', () => {
+  // The page script writes --len on a headline. A long word gets smaller
+  // letters. With no script the word breaks. No letter leaves the page.
+  assert.match(css, /\.headline \{[^}]*font-size: clamp\(22px, calc\(var\(--head-w\) \/ \(var\(--len, 6\) \* \.8\)\), var\(--head-max\)\);/);
+  assert.match(css, /\.headline \{[^}]*overflow-wrap: anywhere;/);
+  assert.equal([...css.matchAll(/--head-w: /g)].length, 2, 'one headline width for a desktop and one for a phone');
+  // The text column of an opener can get narrower than its longest word.
+  assert.equal([...css.matchAll(/\.opener \{[^}]*grid-template-columns: \d+px minmax\(0, 1fr\);/g)].length, 2);
+});
+
+test('a part that sticks out of a card does not go above the card', () => {
+  // The cards flow in columns. The part of a number or of a badge that is
+  // above its card goes to the foot of the column before.
+  const top = (selector) => Number(new RegExp(`(?:^|\\n)${selector} \\{[^}]*\\btop: (-?[\\d.]+)px`).exec(css)?.[1]);
+  assert.ok(top('\\.trend \\.num') >= -3, 'the number of a trend (the edge of the card is 3px)');
+  assert.ok(top('\\.badge') >= -12, "Yob's pick badge (the colour bar of the card is 12px)");
+});
+
+test('the letters with a long mark do not come from Jost', () => {
+  // Jost draws the mark of ā ē ī ō ū beside the letter. A font of the device draws these ten letters.
+  const face = /@font-face \{([^}]*)\}/.exec(css)?.[1] ?? '';
+  assert.match(face, /font-family: 'CW Long Marks';/);
+  assert.match(face, /unicode-range: U\+0100-0101, U\+0112-0113, U\+012A-012B, U\+014C-014D, U\+016A-016B;/);
+  assert.ok(/local\(/.test(face) && !/url\(/.test(face), 'no file loads for these letters');
+  const uses = [...css.matchAll(/[^;{}]*'Jost'[^;}]*/g)].map((m) => m[0].trim());
+  assert.ok(uses.length >= 4, `only ${uses.length} rules name Jost`);
+  for (const use of uses) assert.match(use, /'CW Long Marks', 'Jost'/, use);
+});
+
+test('the subscribe button has one arrow', () => {
+  // The words of the button have an arrow. The arrow that a button adds is off.
+  assert.match(css, /\.subscribe \.go span::after \{ content: none; \}/);
+});
+
+test('a deep link to a section leaves the page at the top', () => {
+  // The browser scrolls to the section that the address names. This margin
+  // stops that scroll at the top of the page, so the masthead stays in view.
+  assert.match(css, /html\.tabs-on \.sec \{ scroll-margin-top: 100000px; \}/);
+});
+
+// ---------- Contrast (design section 4: small text on a colour block is above 4.5:1) ----------
+const lum = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a, b) => {
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+test('small text has a contrast above 4.5:1, on paper and in the dark look', () => {
+  // The colour of the text, then the colour behind it.
+  const PAIRS = [
+    ['on-red', 'red'], ['on-color', 'blue'], ['on-color', 'pink'], ['on-color', 'yellow'], ['on-color', 'green'],
+    ['on-block', 'block'], ['yellow', 'block'], ['ink', 'panel'], ['ink', 'paper'], ['muted', 'paper'],
+  ];
+  for (const [look, text] of [['paper', block(':root')], ['dark', block('html.mode-terminal')]]) {
+    for (const [fg, bg] of PAIRS) {
+      const r = ratio(token(text, fg), token(text, bg));
+      assert.ok(r > 4.5, `${look}: --${fg} on --${bg} is ${r.toFixed(2)}:1`);
+    }
+  }
+  // Three small labels had a pair that is not in the list: green on white, and yellow on red (two times).
+  assert.match(css, /\.yob-says::before \{[^}]*background: var\(--green\); color: var\(--on-color\);/);
+  assert.ok(!/\.star \.l[^{]*\{[^}]*color:/.test(css), 'the label in the star takes the colour of the star');
+  assert.match(css, /\.st-press \.b small \{[^}]*color: var\(--on-red\);/);
+});
+
 // ---------- The weight of a rule ----------
 // `.ad p` has more weight than `.tagline`. So a `p.tagline` inside `.ad` gets
 // the margin of `.ad p`, and its own margin is lost. The file writes such a
