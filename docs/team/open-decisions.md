@@ -173,3 +173,14 @@ Questions that wait for the owner. The Chief of Staff shows at most 5 in a short
 - If silent: The seat can raise the same false alarm again.
 - Ask again: 2026-12-28
 - Evidence: 2026-12-23: the seat reported "3 of 3 keys missing" on 2026-12-07, and the GoatCounter key was in `.env` the whole time (see D-038, which was Q-009). Its counting rule, the date of the ship commit, would show November 2026 as covered and September 2026 as empty; both are wrong. In this run the seat counted by the merge date and said so.
+
+## Q-044 · Do the score graphics count as pictures: the ranking chart and the round bars of a Boss Fight?
+- Opened: 2026-12-25
+- Seat: Art Director
+- Risk: low
+- A: Yes. Point 2 of the brief gets a list of what counts as a picture: a Player Card, a painted cover, a sticker, a drawn sign, Yob, and a score graphic (the ranking chart, the round bars, a score box).
+- B: No. The chart gets a small drawing between the ranks about every ten rows, and the text of a Boss Fight gets a drawn sign.
+- Pick: A
+- If silent: The chart and the bars stay as they are, and the measure counts them. Point 2 of the checklist stays "partly" for a new-look issue.
+- Ask again: 2026-12-30
+- Evidence: 2026-12-25, the Art Director's fifth score of the sample page on branch `design/new-look-1989` (see the update in D-050). Measured in the browser: the chart alone is 3.6 phone screens tall (390×844) and 1.9 desktop screens tall (1280×800). With the chart counted, High Scores has 0.88 phone screens with no picture at most. Boss Fight is at 1.24 phone screens with the round bars counted and 1.70 with the bars not counted. The Art Director did not open the pages of the 1989 reference in this run, so no one checked how the reference prints a chart. Section 7.8 of `docs/superpowers/specs/2026-12-24-new-look-design.md` plans this list for the second pull request.
