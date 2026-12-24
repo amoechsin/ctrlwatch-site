@@ -19,6 +19,10 @@
  *     hero art when issues.js declares `hero`).
  *  4. Template contract for issues >= #014: required section ids present and
  *     the seo fence carries the ItemList JSON-LD.
+ *  5. New look: `look: '89'` in issues.js and `data-look="89"` in the file
+ *     agree, and a new-look issue passes the checks L1 to L9
+ *     (scripts/lib/look89-checks.mjs). A new-look issue has its own fence
+ *     set (L2), so check 2 skips it.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -26,6 +30,8 @@ import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { issues } from '../src/data/issues.js';
+import { isLook89 } from './lib/look89.mjs';
+import { lookProblems } from './lib/look89-checks.mjs';
 
 const problems = [];
 const ok = (msg) => console.log(`  ✔ ${msg}`);
@@ -85,6 +91,7 @@ for (const issue of published) {
     bad(`${file} missing for published issue`);
     continue;
   }
+  if (isLook89(issue)) continue; // a new-look issue has its own fence set: check 5 (L2)
   const html = readFileSync(file, 'utf8');
   for (const [marker, allowedMissing] of FENCES) {
     const count = html.split(marker).length - 1;
@@ -107,6 +114,10 @@ for (const issue of published) {
     // issue.hero is a path under public/covers/ per the issues.js schema.
     for (const p of [`public/covers/${issue.slug}-splash.png`, `public/covers/${issue.hero}`]) {
       if (!existsSync(p)) { bad(`${p} missing for hero issue — run \`npm run covers\``); coversOk = false; }
+    }
+    if (isLook89(issue)) {
+      const page = `public/covers/${issue.slug}-page.jpg`;
+      if (!existsSync(page)) { bad(`${page} missing for new-look hero issue — run \`npm run covers\``); coversOk = false; }
     }
   }
 }
@@ -131,6 +142,21 @@ for (const issue of published.filter((i) => Number(i.slug) >= 14)) {
   }
 }
 if (contractOk) ok('all #014+ issues satisfy the template contract (section ids + parseable ranking table)');
+
+// ---------- 5. New look (issues with look: '89') ----------
+console.log('\n── New look (look: \'89\')');
+let lookOk = true;
+let lookCount = 0;
+for (const issue of published) {
+  const file = `public/issues/${issue.slug}/index.html`;
+  if (!existsSync(file)) continue; // check 2 reports a missing file
+  if (isLook89(issue)) lookCount++;
+  for (const problem of lookProblems(issue, readFileSync(file, 'utf8'), { exists: existsSync })) {
+    bad(`#${issue.slug}: ${problem}`);
+    lookOk = false;
+  }
+}
+if (lookOk) ok(`${lookCount} new-look issue(s) pass the checks L1 to L9; no old issue carries the new-look mark`);
 
 // ---------- verdict ----------
 if (problems.length) {

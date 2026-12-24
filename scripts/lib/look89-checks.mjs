@@ -1,0 +1,193 @@
+/**
+ * The gate checks of a new-look issue, L1 to L9 (design section 7.6).
+ * Each check takes the issue html and returns a list of problems. An empty
+ * list means the check passed. `npm run verify` runs them.
+ */
+import {
+  SECTIONS, MARKS, SHORT_MIN, SHORT_MAX, RUN_MAX, YOB_ADDRESS, REVIEWED_BY,
+  sectionHtml, hasLook89Attr, isLook89,
+} from './look89.mjs';
+import { textRuns, bodyWords } from './look89-text.mjs';
+import { parseTop50 } from './top50-parse.mjs';
+
+const count = (html, needle) => html.split(needle).length - 1;
+// The notes for the writer go; the fence marks stay.
+const noNotes = (html) => html.replace(/<!--(?! ctrlwatch:)[\s\S]*?-->/g, '');
+const articles = (html, kind) =>
+  [...html.matchAll(new RegExp(`<article class="${kind}[^"]*"([^>]*)>([\\s\\S]*?)</article>`, 'g'))]
+    .map((m) => ({ attrs: m[1], inner: m[2] }));
+const slugOf = (attrs) => /\bdata-slug="([^"]*)"/.exec(attrs)?.[1] ?? '';
+const shortWords = (inner) => bodyWords(/<div class="short cols">([\s\S]*?)<\/div>/.exec(inner)?.[1] ?? '');
+
+function shortLength(what, words) {
+  return words < SHORT_MIN || words > SHORT_MAX
+    ? [`${what}: the short text is ${words} words; the gate accepts ${SHORT_MIN} to ${SHORT_MAX}`]
+    : [];
+}
+
+/** L1 — the file is marked as new look and has no style code of its own. */
+export function checkL1(html) {
+  const p = [];
+  if (!hasLook89Attr(html)) p.push('L1: <html> has no data-look="89"');
+  if (/<style\b/i.test(html)) p.push('L1: the file has a <style> block; a new-look issue has no style code of its own');
+  return p;
+}
+
+const ONCE = [
+  '<!-- ctrlwatch:og:start -->', '<!-- ctrlwatch:seo:start -->',
+  '<!-- ctrlwatch:subscribe:start -->', '<!-- ctrlwatch:trust:start -->',
+  '/issues/_look89.css?v=', '/issues/_look89.js?v=', 'cw-mode-v7',
+  MARKS.fight[0], 'gc.zgo.at/count.js',
+];
+const NEVER = [
+  '/issues/_shell.css', 'cw-mode-v6', '<!-- ctrlwatch:tabhash:start -->',
+  '<!-- ctrlwatch:top50link:start -->', '<!-- ctrlwatch:reviewlinks:start -->',
+  '<!-- ctrlwatch:vslink:start -->',
+];
+
+/** L2 — the fences and the markers. */
+export function checkL2(html) {
+  const p = [];
+  for (const marker of ONCE) {
+    const n = count(html, marker);
+    if (n !== 1) p.push(`L2: expected exactly 1 × "${marker}", found ${n}`);
+  }
+  for (const marker of NEVER) {
+    if (html.includes(marker)) p.push(`L2: "${marker}" belongs to the old look and must not be in a new-look issue`);
+  }
+  const open = articles(noNotes(html), 'profile').length;
+  const filled = count(html, MARKS.profile[0]);
+  if (open === 0) p.push('L2: no review block (<article class="profile">)');
+  if (filled !== open) p.push(`L2: ${open} review block(s), ${filled} filled; run \`npm run inject:look\``);
+  return p;
+}
+
+/** L3 — masthead and tabs first; the 11 sections in order, each with its sticker and its tab. */
+export function checkL3(html) {
+  const p = [];
+  const body = noNotes(html);
+  const mast = body.indexOf('<header class="mast"');
+  const tabsAt = body.indexOf('<nav class="tabs"');
+  const first = body.indexOf('<section');
+  if (mast === -1 || tabsAt === -1 || !(mast < tabsAt && tabsAt < first)) {
+    p.push('L3: the masthead and the tab bar must come before the first section, in that order');
+  }
+  const tabBar = tabsAt === -1 ? '' : body.slice(tabsAt, body.indexOf('</nav>', tabsAt));
+  let last = -1;
+  for (const s of SECTIONS) {
+    const sec = sectionHtml(body, s.id);
+    if (!sec) { p.push(`L3: section "${s.id}" is missing`); continue; }
+    const at = body.indexOf(sec);
+    if (at < last) p.push(`L3: section "${s.id}" is out of order`);
+    last = at;
+    if (!sec.includes(`class="sticker ${s.sticker}"`)) p.push(`L3: section "${s.id}" has no sticker (${s.sticker})`);
+    if (!tabBar.includes(`href="#${s.id}"`)) p.push(`L3: the tab bar has no tab for "${s.id}"`);
+  }
+  return p;
+}
+
+/** L4 — the break rule: no run of text above RUN_MAX words. */
+export function checkL4(html) {
+  const p = [];
+  for (const s of SECTIONS) {
+    for (const run of textRuns(sectionHtml(html, s.id) ?? '')) {
+      if (run.words > RUN_MAX) {
+        p.push(`L4: ${s.id}: ${run.words} words with no break (limit ${RUN_MAX}), from "${run.startsWith}"`);
+      }
+    }
+  }
+  return p;
+}
+
+/** L5 — each review block: length, card file, review page, the "Reviewed by" line. */
+export function checkL5(html, { exists }) {
+  const p = [];
+  for (const { attrs, inner } of articles(noNotes(html), 'profile')) {
+    const slug = slugOf(attrs);
+    if (!inner.includes(MARKS.profile[0])) continue; // L2 reports an empty block
+    const what = `L5: review "${slug}"`;
+    p.push(...shortLength(what, shortWords(inner)));
+    const card = /<figure class="card"><img src="([^"]+)"/.exec(inner)?.[1];
+    if (!card || !exists(`public${card}`)) p.push(`${what}: the card file public${card ?? ''} is missing`);
+    if (!inner.includes(`href="/reviews/${slug}/"`) || !exists(`src/content/reviews/${slug}.md`)) {
+      p.push(`${what}: no link to a review page that exists (/reviews/${slug}/)`);
+    }
+    if (!inner.includes(REVIEWED_BY)) p.push(`${what}: the line "${REVIEWED_BY}" is missing`);
+  }
+  return p;
+}
+
+/** L6 — the fight block: length and fight page. */
+export function checkL6(html, { exists }) {
+  const p = [];
+  for (const { attrs, inner } of articles(noNotes(html), 'fight')) {
+    const slug = slugOf(attrs);
+    if (!inner.includes(MARKS.fight[0])) { p.push(`L6: the fight block "${slug}" is empty; run \`npm run inject:look\``); continue; }
+    const what = `L6: fight "${slug}"`;
+    p.push(...shortLength(what, shortWords(inner)));
+    if (!inner.includes(`href="/vs/${slug}/"`) || !exists(`src/content/vs/${slug}.md`)) {
+      p.push(`${what}: no link to a fight page that exists (/vs/${slug}/)`);
+    }
+  }
+  return p;
+}
+
+/** L7 — the "Write to Yob" coupon. */
+export function checkL7(html) {
+  const sec = sectionHtml(html, 'save-point') ?? '';
+  return sec.includes('class="coupon"') && sec.includes(`href="mailto:${YOB_ADDRESS}"`)
+    ? []
+    : [`L7: #save-point has no coupon with mailto:${YOB_ADDRESS}`];
+}
+
+/** L8 — the honest labels: "PARODY AD" on each ad, the fiction warning in each interview. */
+export function checkL8(html) {
+  const p = [];
+  const ads = articles(sectionHtml(html, 'retro-ads') ?? '', 'ad');
+  if (!ads.length) p.push('L8: #retro-ads has no ad (<article class="ad">)');
+  ads.forEach((ad, i) => {
+    if (!ad.inner.includes('>PARODY AD<')) p.push(`L8: ad ${i + 1} has no "PARODY AD" label`);
+  });
+  const talks = articles(sectionHtml(html, 'time-capsule') ?? '', 'interview');
+  if (!talks.length) p.push('L8: #time-capsule has no interview (<article class="interview">)');
+  talks.forEach((talk, i) => {
+    if (!/⚠ SATIRICAL \/ FICTIONAL — [^<]+ did not participate in this Q&amp;A\./.test(talk.inner)) {
+      p.push(`L8: interview ${i + 1} has no fiction warning`);
+    }
+  });
+  return p;
+}
+
+/** L9 — the ranking table parses, and High Scores links to the live Top 50. */
+export function checkL9(html) {
+  const p = [];
+  const rows = parseTop50(html).length;
+  if (rows < 40) p.push(`L9: the ranking table does not parse to 40 rows or more (got ${rows})`);
+  if (!(sectionHtml(html, 'high-scores') ?? '').includes('href="/top50/"')) {
+    p.push('L9: #high-scores has no link to /top50/');
+  }
+  return p;
+}
+
+/** All the checks. `ctx.exists(path)` says if a file of the repo is there. */
+export function checkLook89(html, ctx) {
+  return [
+    ...checkL1(html), ...checkL2(html), ...checkL3(html), ...checkL4(html),
+    ...checkL5(html, ctx), ...checkL6(html, ctx), ...checkL7(html),
+    ...checkL8(html), ...checkL9(html),
+  ];
+}
+
+/**
+ * What `npm run verify` runs for each published issue. The mark in the file
+ * and the entry in issues.js must agree. An old issue then has no more
+ * checks here; a new-look issue gets L1 to L9.
+ */
+export function lookProblems(issue, html, ctx) {
+  const inFile = hasLook89Attr(html);
+  const inData = isLook89(issue);
+  if (inFile !== inData) {
+    return [`L1: issues.js says ${inData ? "look: '89'" : 'the old look'}, but the file ${inFile ? 'has' : 'does not have'} data-look="89"`];
+  }
+  return inData ? checkLook89(html, ctx) : [];
+}
