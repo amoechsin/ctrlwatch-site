@@ -122,6 +122,18 @@ test('on the wide size the picture is at the right, with no seam to the paper of
   });
 });
 
+test('on the wide size the big burst stands with the words, not on the picture', () => {
+  // On the wide cover the picture is small: a big burst on it hid the mouth of Yob (cover of #021, 2026-12-25).
+  const { w, h } = TARGETS.og;
+  const flashes = [...SAMPLE.flashes, { kind: 'sizzler', text: '87%|EXCELLENT', color: LOUD.blue }];
+  const { svg } = buildFurnitureSvg89({ ...SAMPLE, flashes }, { width: w, height: h });
+  const groups = [...svg.matchAll(/<g data-flash="1" transform="translate\(([\d.]+) ([\d.]+)\)[^>]*>(.*?)<\/g>/g)];
+  const burst = groups.find((g) => g[3].includes('87%'));
+  assert.ok(burst, 'the burst is on the cover');
+  const zone = pictureZone(SAMPLE, { width: w, height: h });
+  assert.ok(Number(burst[1]) < zone.x, `the centre of the burst (${burst[1]}) is left of the picture (${zone.x})`);
+});
+
 test('in the issue data, coverLook is "89" and comes with a picture', () => {
   for (const issue of issues.filter((i) => i.coverLook !== undefined)) {
     assert.equal(issue.coverLook, '89', `${issue.number}: coverLook`);

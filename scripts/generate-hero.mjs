@@ -26,10 +26,16 @@ const HEROES_DIR = 'public/covers/heroes';
 const CANDIDATES_DIR = `${HEROES_DIR}/candidates`;
 const MODEL = process.env.HERO_MODEL || 'fal-ai/nano-banana/edit';
 
+// Yob has edge (owner, 2026-12-25): rude and grumpy, not a cute baby character, with a pink punk mohawk
+// (the owner's pick for the cover of #021). One description for the two kinds.
+const YOB =
+  'Yob, a green slime blob mascot with attitude: a rude, grumpy, sarcastic blob for a cheeky magazine, not a cute baby character and not cuddly. ' +
+  'Heavy thick furrowed brows, narrow half-lidded unimpressed eyes with heavy eyelids, a wide crooked smirk with a few uneven teeth, a tall spiky punk mohawk of hot pink hair on top of his head, a lumpy slimy body with drips';
+
 // The locked recipe (cover-art-recipe.md) — only the subject clause varies.
 const promptFor = (subject) =>
   'Airbrushed glossy 1980s video-game-magazine cover illustration in the style of Oliver Frey. ' +
-  `Subject: Yob, a friendly glossy green blob mascot with two large reflective eyes and expressive brows, ${subject}. ` +
+  `Subject: ${YOB}. He is ${subject}. ` +
   'Dramatic rim-lighting, high-gloss specular highlights, CRT bloom. ' +
   'Luminous neon greens, cyans and magentas against a deep space-blue to purple gradient background. ' +
   'Single dominant subject positioned lower-center with generous empty dark space in the upper third. ' +
@@ -40,7 +46,7 @@ const promptFor = (subject) =>
 const brightPromptFor = (subject) =>
   'Hand-painted 1989 video-game-magazine cover illustration, bold gouache and airbrush, thick confident ink outlines, ' +
   'loud flat saturated colours: bright red, sky blue, hot pink, sunshine yellow and fresh green on a warm cream paper background. ' +
-  `Subject: Yob, a friendly glossy green blob mascot with two large reflective eyes and expressive brows, the same character as in the reference image, ${subject}. ` +
+  `Subject: ${YOB}; the same character as in the reference image. He is ${subject}. ` +
   'Bright daylight, cheerful and energetic. No dark background, no neon glow, no black areas. ' +
   'Yob is big and fills most of the lower two thirds of the picture, with plain warm cream space in the upper third. ' +
   'Portrait orientation, high resolution. ' +

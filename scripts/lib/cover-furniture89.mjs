@@ -28,12 +28,14 @@ function onColour(colour) {
 /*
  * Flash slots as [fracX, fracY, rotationDeg]: the corners and the edges around
  * the picture. Slot 4 is in the middle, under the title (upright and square):
- * a label there does not hide the subject.
+ * a label there does not hide the subject. On the wide size the big burst
+ * (slot 3) stands with the words, at the right of the title: the picture is
+ * small there, and a burst on it hides the face.
  */
 const SLOTS = {
   portrait: [[0.83, 0.39, 6], [0.15, 0.40, -8], [0.87, 0.79, 8], [0.5, 0.352, -3], [0.80, 0.88, -4], [0.16, 0.54, 7]],
   square: [[0.85, 0.40, 6], [0.13, 0.43, -8], [0.87, 0.74, 8], [0.5, 0.325, -3], [0.80, 0.86, -4], [0.15, 0.56, 7]],
-  wide: [[0.725, 0.125, -5], [0.905, 0.17, 8], [0.89, 0.795, 8], [0.20, 0.73, -5], [0.475, 0.75, 4], [0.66, 0.60, 7]],
+  wide: [[0.725, 0.125, -5], [0.905, 0.17, 8], [0.538, 0.665, 8], [0.20, 0.73, -5], [0.875, 0.9, -4], [0.66, 0.60, 7]],
 };
 
 /** Where the parts go, per target shape. */
