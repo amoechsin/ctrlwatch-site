@@ -26,6 +26,12 @@ export const MARKS = {
   cover: ['<!-- ctrlwatch:cover:start -->', '<!-- ctrlwatch:cover:end -->'],
 };
 
+/**
+ * The first issue number in the new look. Issue #022 and lower keep the old
+ * look (owner decision D-046); the gate fails a new-look issue below this number.
+ */
+export const LOOK89_FIRST = 23;
+
 /** The line that ends the short text in a review file or a fight file. */
 export const CUT_MARK = '<!-- more -->';
 

@@ -5,7 +5,7 @@
  */
 import {
   SECTIONS, MARKS, SHORT_MIN, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, YOB_ADDRESS, REVIEWED_BY,
-  sectionHtml, hasLook89Attr, isLook89,
+  LOOK89_FIRST, sectionHtml, hasLook89Attr, isLook89,
 } from './look89.mjs';
 import { textRuns, pictureRuns, bodyWords, PICTURE_TAGS } from './look89-text.mjs';
 import { parseTop50 } from './top50-parse.mjs';
@@ -19,9 +19,12 @@ const articles = (html, kind) =>
 const slugOf = (attrs) => /\bdata-slug="([^"]*)"/.exec(attrs)?.[1] ?? '';
 const shortWords = (inner) => bodyWords(/<div class="short cols">([\s\S]*?)<\/div>/.exec(inner)?.[1] ?? '');
 
+// A block is a copy, made once: a change to the content file reaches the issue only with --refresh.
+const REPAIR_SHORT = 'Change the text above the cut mark in the content file. Then run `npm run inject:look -- --refresh=<issue number>`.';
+
 function shortLength(what, words) {
   return words < SHORT_MIN || words > SHORT_MAX
-    ? [`${what}: the short text is ${words} words; the gate accepts ${SHORT_MIN} to ${SHORT_MAX}`]
+    ? [`${what}: the short text is ${words} words; the gate accepts ${SHORT_MIN} to ${SHORT_MAX}. ${REPAIR_SHORT}`]
     : [];
 }
 
@@ -206,14 +209,19 @@ export function checkLook89(html, ctx) {
 
 /**
  * What `npm run verify` runs for each published issue. The mark in the file
- * and the entry in issues.js must agree. An old issue then has no more
- * checks here; a new-look issue gets L1 to L10.
+ * and the entry in issues.js must agree, and a new-look issue has the number
+ * LOOK89_FIRST or higher. An old issue then has no more checks here; a
+ * new-look issue gets L1 to L10.
  */
 export function lookProblems(issue, html, ctx) {
   const inFile = hasLook89Attr(html);
   const inData = isLook89(issue);
   if (inFile !== inData) {
     return [`L1: issues.js says ${inData ? "look: '89'" : 'the old look'}, but the file ${inFile ? 'has' : 'does not have'} data-look="89"`];
+  }
+  if (inData && Number(issue.slug) < LOOK89_FIRST) {
+    const first = String(LOOK89_FIRST).padStart(3, '0');
+    return [`L1: issue #${issue.slug} is below #${first}, the first new-look issue. #022 and lower keep the old look.`];
   }
   return inData ? checkLook89(html, ctx) : [];
 }
