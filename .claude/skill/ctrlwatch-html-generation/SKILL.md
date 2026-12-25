@@ -28,17 +28,21 @@ The gate (`npm run verify`) fails a new-look page with a number below 023, and a
 
 So the issue file holds words and markup only. Style code, scripts, scores, Player Cards, review text and the legal line all come from the tools.
 
+The SEO parts of the issue file come from the tools too. `inject:seo` writes the meta description (it is the `subtitle` in `src/data/issues.js`: one sentence, 155 characters or fewer), the canonical link and the ranking list. `inject:og` writes the social tags. You write the `<title>` in the form of the skeleton. The block of "Required SEO/AEO outputs" at the end of this file goes next to the page, in your report or the pull request body: write no JSON-LD into the issue file.
+
+Links: the tiles of "In this issue" link to the tabs of this page. The links to `/reviews/` and `/vs/` are in the blocks that the tool fills. The link to `/top50/` is in the skeleton.
+
 ## Steps
 
 1. **Read first.** The continuity tracker (`docs/continuity/CTRLWATCH_Continuity_Tracker.md`), then this file, then the skeleton with its notes: `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`.
 2. **Write the content files.** Each review of the issue has its file, and the fight has its file, each with the cut mark `<!-- more -->`. Done when `src/content/reviews/<slug>.md` exists for each review and `src/content/vs/<a>-vs-<b>.md` exists for the fight.
 3. **Add the issue to `src/data/issues.js`** with `look: '89'` and `published: true`. Add `hero` only when the owner supplied a painted cover.
-4. **Copy the skeleton** to `public/issues/NNN/index.html`. Start from the skeleton each time, not from the page of the last issue: a page of #022 or lower has another markup and its own style code, and a shipped new-look page holds the filled blocks and the tool lines of its own issue. Put your words in the place of each line in capitals. Keep every tag, class name and id: the style file and the gate read them. To add a part, copy its sample in the skeleton.
-5. **Player Profiles and Boss Fight.** For each review: one `<article class="profile" data-slug="<slug>" data-kicker="…">` that holds Yob's second opinion, `<p class="yob-says">`, one or two sentences of opinion. For the fight: one empty `<article class="fight" data-slug="<a>-vs-<b>"></article>`.
+4. **Copy the skeleton** to `public/issues/NNN/index.html`. Start from the skeleton each time, not from the page of the last issue: a page of #022 or lower has another markup and its own style code, and a shipped new-look page holds the filled blocks and the tool lines of its own issue. Put your words in the place of each line in capitals. Keep every tag, class name and id: the style file and the gate read them. To add a part, copy its sample in the skeleton. These labels are not samples and stay as they are: the words in the stickers, `IN THIS ISSUE`, `ON THE SCREEN`, `YOB'S PICK` and `PARODY AD`. `THE NUMBER` and `NOTABLE MOVEMENTS` stay, or change to fit.
+5. **Player Profiles and Boss Fight.** For each review: one `<article class="profile" data-slug="<slug>" data-kicker="…">` that holds Yob's second opinion, `<p class="yob-says">`, one or two sentences of opinion. For the fight: one empty `<article class="fight" data-slug="<a>-vs-<b>"></article>`. `data-kicker` is the label over the channel name: up to five words in capitals that say why the channel is in this issue, such as `NEW ★ TOP 50 #30`, `FIRST REVIEW` or `RE-REVIEW`. A rank in it is the rank in the table of this issue. Write no score and no verdict in it: the tool prints them.
 6. **Hold the lengths, the break rule and the picture rule** (below) while you write each section.
-7. **Delete the notes.** Each `<!-- … -->` note of the skeleton goes. The two `ctrlwatch:cover` lines stay.
+7. **Delete the notes.** Each `<!-- … -->` note of the skeleton goes. The two `ctrlwatch:cover` lines and the `<!-- GoatCounter analytics -->` line stay.
 8. **Run `npm run ship:issue`.** It fills the blocks, adds the links and runs the gate.
-9. **Repair what the gate reports, then run it again.** A fault line names its check (L1 to L10), the section and the first words of the text. Done when the run ends with `✔ verify-pipeline: all checks passed.` and its new-look line counts this issue.
+9. **Repair what the gate reports, then run it again.** A fault line names its check (L1 to L10), the section and the first words of the text. Done when the run prints `✔ verify-pipeline: all checks passed.`, its new-look line counts this issue, and `npm run build` and `npm test` pass. The run ends with a checklist for the person who ships; those two commands are on it.
 
 ## A tool block is a copy, made once
 
@@ -50,19 +54,21 @@ So the issue file holds words and markup only. Style code, scripts, scores, Play
 
 ## Lengths
 
+A length counts the running text of a part: its paragraphs. A headline, a tag, a meta line, a label, a box, a pull quote and a kill shot are not counted. The one exception is a parody ad.
+
 | Section | In the issue file |
 |---|---|
 | Press Start | 500 to 800 words, plus up to five "In this issue" tiles |
-| Now Loading | 6 items, 120 to 200 words each |
-| Time Capsule | 8 to 12 exchanges for each interview (skill `ctrlwatch-time-capsule`) |
+| Now Loading | 6 items, 120 to 190 words each |
+| Time Capsule | 8 to 12 exchanges for each interview; an exchange is one line of C+W with its answer (skill `ctrlwatch-time-capsule`) |
 | Player Profiles | Yob's second opinion only. The short review is the text above the cut mark of the review file: 200 to 270 words. |
 | Boss Fight | nothing. The short fight is the text above the cut mark of the fight file: 200 to 270 words. |
 | High Scores | the full table of 50 rows, then the notes: up to 150 words each |
-| Hidden Levels | 250 to 350 words for each entry |
+| Hidden Levels | 250 to 320 words for each entry, with one pull quote in it |
 | Cheat Codes | 800 to 1,500 words |
-| Game Over | 5 trends, 180 to 240 words each, each with its kill shot |
-| Yob's Save Point | 6 to 8 letters. A letter: up to 170 words. A reply: up to 350 words; its first one to three sentences are the big lines (`p.punch`). |
-| Retro Ads | 3 to 5 ads, up to 230 words each |
+| Game Over | 5 trends. Each one: 160 to 190 words, then its kill shot (up to 60 words) |
+| Yob's Save Point | 6 to 8 letters. A letter: up to 170 words. A reply: up to 320 words; its first one to three sentences are the big lines (`p.punch`). |
+| Retro Ads | 3 to 5 ads. The whole ad is counted, with its name, features, small print and price: up to 240 words. |
 
 The upper limits are the phone limit: with a longer review, entry, reply or ad, a reader on a phone scrolls more than about one and a half screens with no picture (owner decision D-050). The gate cannot measure a screen, so these numbers do that work. The gate accepts 120 to 320 words for a short review and a short fight.
 
@@ -70,7 +76,7 @@ The upper limits are the phone limit: with a longer review, entry, reply or ad, 
 
 The notes at the top of `<main>` in the skeleton hold both rules in full, with the place of each sign. In short:
 
-- **The break rule, in every section:** after about 150 words of text comes a pull quote, a box, a picture or a subhead. The gate (L4) fails a run above 200 words. In an interview a speaker tag is not a break.
+- **The break rule, in every section:** after about 150 words of text comes a pull quote, a box, a picture or a subhead. The gate (L4) fails a run above 200 words. About 150 is the target and 200 is the limit: a Now Loading item, or the text of a Game Over trend, is one run. In an interview a speaker tag is not a break.
 - **The picture rule,** in Press Start, Now Loading, Time Capsule, High Scores, Hidden Levels, Cheat Codes, Game Over and Yob's Save Point: after about 250 words of text comes a drawn sign, `<figure class="spot sign-NAME" aria-hidden="true"></figure>`. The gate (L10) fails a run above 350 words. Each parody ad has one sign before its text, and the gate fails an ad with no picture.
 - **The 23 signs:** star, gear, book, column, flask, note, screen, play, camera, eye, robot, chat, mail, heart, cash, chart, clock, bolt, hammer, key, pad, warning, skull. Take the sign that fits the subject. A sign appears one time in a section (in Time Capsule: one time in an interview). A sign shows a thing: an interview frame shows the sign of its shelf.
 - **The pictures are the magazine's own:** Player Cards, the painted cover, stickers, drawn signs, Yob, score graphics (owner decisions D-045 and D-051).
@@ -92,10 +98,10 @@ High Scores is a real table: `<table class="top50-table">` with the five columns
 
 ## Checks before the pull request
 
-- [ ] `npm run ship:issue` ends with `✔ verify-pipeline: all checks passed.`, and the new-look line counts this issue.
+- [ ] `npm run ship:issue` prints `✔ verify-pipeline: all checks passed.`, and the new-look line counts this issue. `npm run build` and `npm test` pass.
 - [ ] Each length is inside its limit in the table above.
 - [ ] The file holds no note of the skeleton and no sample line in capitals from the skeleton.
-- [ ] After the last change to a review file or the fight file, `npm run inject:look -- --refresh=NNN` ran.
+- [ ] If a review file or the fight file changed after the first `npm run ship:issue`: `npm run inject:look -- --refresh=NNN` ran after the last change.
 - [ ] `git status` shows no change in `public/issues/` for an older issue.
 
 ## Required SEO/AEO outputs

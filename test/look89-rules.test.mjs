@@ -136,3 +136,16 @@ test('each page starts from the skeleton, and the rules name both sides of the f
   has(PAGE, `an old-look page with the number 0${LOOK89_FIRST} or higher`, 'the page skill');
   has(CLAUDE, `fails an old-look issue from #0${LOOK89_FIRST} on`, 'CLAUDE.md');
 });
+
+test('the page skill answers what the rehearsal asked', () => {
+  for (const needle of [
+    'A length counts the running text of a part',
+    'an exchange is one line of C+W with its answer',
+    '`<!-- GoatCounter analytics -->` line stay',
+    'write no JSON-LD into the issue file',
+    'Write no score and no verdict in it',
+    '`npm run build` and `npm test` pass',
+    '`IN THIS ISSUE`, `ON THE SCREEN`',
+  ]) has(PAGE, needle, 'the page skill');
+  has(SKELETON, 'go on in a new <p> with no speaker tag', 'the skeleton');
+});
