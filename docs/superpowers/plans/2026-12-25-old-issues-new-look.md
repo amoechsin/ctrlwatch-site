@@ -42,7 +42,7 @@
 ```
 
 - `source`: run `git rev-parse origin/main`. The old page of NNN must be in that commit (`git show <id>:public/issues/NNN/index.html | grep -c 'data-look="89"'` prints 0).
-- `shelf`: the Time Capsule shelf of the issue. Read the Time Capsule entry of the issue in `docs/continuity/CTRLWATCH_Continuity_Tracker.md`; the note below the list names the category (#020: "ESSAYISTS", so `"name": "Essayists"`). Write the name with capitals at the start of each word, and `&amp;` for "&". The sign: `gear` engineers and inventors, computing; `book` writers; `star` athletes, entertainers, players; `column` historians, rulers, statesmen; `flask` scientists; `note` musicians. When the interviews of one issue are from more than one category, write `"shelves": [ … ]` in place of `"shelf"`: one entry for each interview, in page order. When the tracker names no category for a person: stop, as "When an issue does not pass" says.
+- `shelf`: the Time Capsule shelf of the issue. Read the Time Capsule entry of the issue in `docs/continuity/CTRLWATCH_Continuity_Tracker.md`; the note below the list names the category (#020: "ESSAYISTS", so `"name": "Essayists"`). Write the name with capitals at the start of each word, and `&amp;` for "&". The sign: `gear` engineers and inventors, computing, makers of games; `book` writers, and cooks who are known for their books; `star` athletes, entertainers, comedians, players; `column` historians, rulers, statesmen; `flask` scientists; `note` musicians. When the interviews of one issue are from more than one category, write `"shelves": [ … ]` in place of `"shelf"`: one entry for each interview, in page order. When the tracker names no category for a person: stop, as "When an issue does not pass" says.
 
 **Step 2. The cut marks.**
 
@@ -54,7 +54,7 @@ node scripts/rebuild-content-marks.mjs NNN
 The tool puts `<!-- more -->` into each review file and the fight file of the issue, and gives the fight file the pull quote of the old page. It changes no sentence. A fight with a long pull quote gets a shorter text: the fight block has no picture below its round table, and the phone limit counts the quote too. It ends with a fault line when a file needs a hand:
 
 - "no paragraph end gives a short text of 120 to 320 words": the opening of the text is too short or too long for the gate. When a paragraph is too long: break it in two at a sentence end (a new empty line between two sentences; no other change), and run the tool again. When the opening is too short (below 120 words up to the first heading): the issue does not pass with today's gate. Write it down; do not move a heading and do not add a word.
-- "has 0 pull quotes": write `pullQuote: "<…>"` into the frontmatter of the fight file by hand, above `originatingIssue:`. The quote is one whole sentence, or two that stand together, of the old Boss Fight section: the verdict of the fight. Copy it letter for letter. 8 to 45 words.
+- "has 0 pull quotes": write `pullQuote: "<…>"` into the frontmatter of the fight file by hand, above `originatingIssue:`. The quote is whole sentences of the old Boss Fight section that stand next to each other: the verdict of the fight. Copy it letter for letter. 8 to 45 words.
 
 **Step 3. The list of the gate and the entry of the issue.**
 
@@ -145,12 +145,12 @@ Newest first. `[ ]` open, `[x]` done, `[!]` waits for the owner.
 
 - [x] **#021** — done 2026-12-25, merged (pull request #21). Its file `scripts/rebuild/021.json` holds the picks of that day.
 - [x] **#020** — done 2026-12-25 (commit `9c4d088`). Shelf: Essayists.
-- [!] **#019** — waits for the owner, point 1 of "What waits for the owner": two reviews open with fewer than 120 words (`ibai-llanos` 95, `summoning-salt` 112). Fault line: "no paragraph end gives a short text of 120 to 320 words". Also: the old Boss Fight section has no pull quote (step 2 says what to do).
-- [!] **#018** — waits for the owner, point 1 of "What waits for the owner": two reviews open with fewer than 120 words (`fall-of-civilizations` 118, `kings-and-generals` 96). Painted cover.
+- [!] **#019** — waits for the owner, points 1 and 5 of "What waits for the owner": two reviews open with fewer than 120 words (`ibai-llanos` 95, `summoning-salt` 112; fault line: "no paragraph end gives a short text of 120 to 320 words"), and a rough count finds about 450 words of the old fight that are not in the fight file. Also: the old Boss Fight section has no pull quote (step 2 says what to do).
+- [!] **#018** — waits for the owner, points 1 and 5 of "What waits for the owner": two reviews open with fewer than 120 words (`fall-of-civilizations` 118, `kings-and-generals` 96), and a rough count finds about 380 words of the old reviews that are not in the review files. Painted cover.
 - [x] **#017** — done 2026-12-25 (commit `81d2787`). Shelf: Computing Pioneers. Its page shows its dark painted cover (`public/covers/017-page.jpg`).
-- [x] **#016** — done 2026-12-25 (this commit). Shelf: Gaming Pioneers. Its page shows its dark painted cover (`public/covers/016-page.jpg`).
-- [ ] **#015** — the old Boss Fight section has no pull quote.
-- [ ] **#014** — the old Boss Fight section has no pull quote.
+- [x] **#016** — done 2026-12-25 (commit `9441037`). Shelf: Gaming Pioneers. Its page shows its dark painted cover (`public/covers/016-page.jpg`).
+- [!] **#015** — waits for the owner, points 5 and 6 of "What waits for the owner". A trial run on 2026-12-25 passed the gate, and the proof stopped it: "lost text in player-profiles: 129 words", "lost text in boss-fight: 284 words" (51 of the 66 sentences of the old fight are not in the fight file), and "scores of \"De Mi Rancho a Tu Cocina\": the old page printed 80 GOOD; the review file has 80 EXCELLENT". The picks of that trial, for the next run: shelf `{ "sign": "book", "name": "Culinary" }`; pull quote of the fight, from the old page: "Tasting History is the best history channel about food. Townsends is a place. You can keep a better channel, or you can keep a place. We keep the place." The tool knows the page build of #015 now (labels from the headings, two groups of notes under the table).
+- [ ] **#014** — a trial run on 2026-12-25 stopped in the tool: the Time Capsule of the old page has another build (`span.tc-speaker`), and so have the headlines (`h3.news-headline`, `h3.go-title`) and the letters (`p.letter-body`). Six review files name #014, and the old page prints four reviews (the two others are the channels of the fight): the tool needs a rule for this. The interviews are four comedians and two writers: use `"shelves"`. The pull quote of the old fight is a `<p class="pull-quote">`, which the cut-mark tool does not read yet. A rough count finds about 640 words of the old fight that are not in the fight file (point 5).
 - [ ] **#013** — older page build.
 - [ ] **#012** — older page build.
 - [ ] **#011** — older page build.
@@ -182,6 +182,9 @@ Issue #022 does not exist yet. The monthly robot builds it in the old look on 20
 2. **An old issue with fewer than eleven sections** (#013 and lower). Options: (a) a rebuilt old issue shows the sections that its old page has, and the gate accepts this for a rebuilt issue; (b) these issues keep the old look. Pick of the session of 2026-12-25: (a).
 3. **Yob's second opinion.** The page of #021 has one line of Yob for each review; a writer wrote the four lines on 2026-12-25, and the owner read them. A rebuilt page of this job has none: rule 1. The owner can ask for them later; they go into `"yobSays"` of the file of the issue.
 4. **The covers.** An issue with no painted cover shows no cover on its page. #016 to #018 show their dark painted cover. A bright cover for an old issue is the owner's pick of a picture.
+
+5. **Old text that is on no page of today.** The new look prints the opening of a review and of the fight, with a button to the full text at `/reviews/` and `/vs/`. For some old issues the page of today is another text than the text that the issue printed. Measured on #015: 51 of the 66 sentences of the old fight are not in the fight file. Rough counts: the fights of #019 and #014, the reviews of #018. A rebuild takes this old text off the live site (git keeps it). The proof stops such an issue (its limit is 60 words in a section). Options: (a) the page of today is the text: a rebuilt issue links to it, and the proof writes the count of the old words into the log; (b) these issues keep the old look. Pick of the session of 2026-12-25: (a).
+6. **A verdict word that the old page printed wrong.** The page of #015 printed "80 GOOD" for De Mi Rancho a Tu Cocina. The table of the magazine says that 80 to 89 is EXCELLENT, and the review page says EXCELLENT. The proof stops the issue. Options: (a) a rebuilt page prints the word of the table, and the numbers stay as printed; (b) the issue keeps the old look. Pick of the session of 2026-12-25: (a).
 
 ---
 
@@ -218,3 +221,11 @@ Issue #022 does not exist yet. The monthly robot builds it in the old look on 20
 - Notes of the proof: Player Profiles, 13 words of the old page are in no content file (`player player player 21 gmtk 100 100 100 100 profile profile profile 38`: labels and "/100"); Boss Fight, 38 words (the names and labels of the old tale of the tape, the round numbers, and words of sentences that are not in the fight file).
 - Phone, the longest stretch with no picture, in screens: Press Start 1.23, Now Loading 0.59, Time Capsule 1.15, Player Profiles 1.41, Boss Fight 1.33, High Scores 1.16, Hidden Levels 1.03, Cheat Codes 0.92, Game Over 0.92, Yob's Save Point 1.13, Retro Ads 0.7. No broken picture.
 - `npm test`: all pass. `npm run verify`: 4 new-look issues pass L1 to L10. `npm run build`: 146 pages.
+
+**2026-12-25, trials of #015 and #014 (the same local session). Both are put back; no file of the two issues is changed.**
+
+- #015: the tool stopped two times, and each stop is repaired in the tool. (1) The old page has no small line under a channel name and no marked label: the label is now the part of the heading after the dash ("THE NEGATIVE REVIEW"), and a heading with no dash gives no label. (2) The notes under the ranking table have two groups and one note with no bold opening: the tool now keeps the order of the old page. A paragraph that is only the old link to the live ranking is left out, because the button above the notes is that link.
+- #015 then passed the gate (L1 to L10), and the proof stopped it for three reasons: see its line in the list, and points 5 and 6 of "What waits for the owner". The proof is right: the fight page of today is another text than the fight that the issue printed.
+- #014: the tool stopped in the Time Capsule. See its line in the list.
+- These repairs have no test of their own yet: the test of a page build is the rebuilt issue, and no issue of this build is rebuilt. The first rebuilt issue of the build (#015) gives the test.
+- After the repairs the tool writes the pages of #016, #017, #020 and #021 as before (`node --test test/rebuild.test.mjs`: 18 of 18).

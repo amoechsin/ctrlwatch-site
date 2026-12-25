@@ -469,13 +469,21 @@ function mustBePrinted(issueText) {
 { // Player Profiles and Boss Fight: open blocks, as the writer leaves them
   const sec = oldSection('player-profiles');
   intro['player-profiles'] = introOf(sec);
-  // The label over a review: the marked label of the small line under the channel name.
-  // A small line with no marked label gives its last part (issue #016: "does not enter Top 50").
+  // The label over a review. It is words of the old page, or it is not there.
+  //  - The old page marks a label in the small line under the channel name ("NEW ★ Top 50 #17"): that label.
+  //    A small line with no mark, on a page that marks the others, gives its last part
+  //    (issue #016: "does not enter Top 50").
+  //  - The old page has no small line: the part of the heading after the dash
+  //    (issue #015: "Tasty — The Negative Review"). A heading with no dash gives no label.
+  //  - The old page has a small line and marks nothing (issue #014: subscribers, genre, pace): no label.
+  const heads = [...sec.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => text(m[1]));
   const smallLines = [...sec.matchAll(/<h3\b[\s\S]*?<\/h3>\s*<p style="[^"]*">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
   const marked = [...sec.matchAll(/<strong style="[^"]*">([^<]+)<\/strong>/g)].map((m) => m[1].toUpperCase());
-  const kickers = smallLines.length !== marked.length && smallLines.length
-    ? smallLines.map((line) => (/<strong style="[^"]*">([^<]+)<\/strong>/.exec(line)?.[1] ?? text(line.split(/&middot;|·/).at(-1))).toUpperCase())
-    : marked;
+  const kickers = !smallLines.length
+    ? heads.map((h) => (h.includes(' — ') ? h.split(' — ').at(-1).toUpperCase() : ''))
+    : smallLines.length === marked.length ? marked
+      : marked.length ? smallLines.map((line) => (/<strong style="[^"]*">([^<]+)<\/strong>/.exec(line)?.[1] ?? text(line.split(/&middot;|·/).at(-1))).toUpperCase())
+        : smallLines.map(() => '');
   // The reviews in the order of the old page: each channel name of the page finds its review file.
   const files = await contentOf('reviews');
   const key = (name) => text(name).toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -489,7 +497,7 @@ function mustBePrinted(issueText) {
   if (kickers.length !== REVIEWS.length) throw new Error(`${REVIEWS.length} reviews, but ${kickers.length} labels over the channel names in the old page`);
   for (const s of Object.keys(YOB_SAYS)) if (!REVIEWS.includes(s)) throw new Error(`${CONFIG}: "yobSays" names "${s}", which is not a review of this issue`);
   body['player-profiles'] = REVIEWS.map((s, i) =>
-    `<article class="profile" data-slug="${s}" data-kicker="${kickers[i]}">${YOB_SAYS[s] ? `\n<p class="yob-says">${YOB_SAYS[s]}</p>\n` : ''}</article>`);
+    `<article class="profile" data-slug="${s}"${kickers[i] ? ` data-kicker="${kickers[i]}"` : ''}>${YOB_SAYS[s] ? `\n<p class="yob-says">${YOB_SAYS[s]}</p>\n` : ''}</article>`);
   // "NEW" is true when each review is a first review. A re-evaluation is a review, and not a new one.
   const allNew = !kickers.some((k) => /\bRE-?(?:EVALUATION|REVIEW)/.test(k));
   burst = `<b>${REVIEWS.length}</b>${allNew ? 'NEW<br>' : ''}REVIEWS`;
@@ -513,13 +521,17 @@ function mustBePrinted(issueText) {
     /<table class="top50-table">[\s\S]*?<\/table>/.exec(sec)[0],
     '<p class="after"><a class="go" href="/top50/"><span>See the live Top 50</span><small>ctrl-watch.xyz/top50/</small></a></p>',
     '<div class="notes">',
-    `<h3>${notes.find((c) => c.tag === 'h4').inner}</h3>`,
-    ...notes.filter((c) => c.tag === 'p').flatMap((c) => {
+    // The notes in the order of the old page. A page can have more than one group of notes (issue #015),
+    // and a note with no bold opening. A paragraph that is only the old link to the live ranking is left out:
+    // the button above the notes is that link.
+    ...notes.flatMap((c) => {
+      if (c.tag === 'h4') return [`<h3>${c.inner}</h3>`];
+      if (c.tag !== 'p' || /^\s*<a\b[^>]*href="\/top50\/"[^>]*>[^<]*<\/a>\s*$/.test(c.inner)) return [];
       const head = /^<strong>([\s\S]*?)<\/strong>\s*/.exec(c.inner);
-      const rest = c.inner.slice(head[0].length);
+      const rest = head ? c.inner.slice(head[0].length) : c.inner;
       const sign = noPicture + words(rest) > PICTURE_STEP;
       noPicture = sign ? words(rest) : noPicture + words(rest);
-      return ['<article class="note">', ...(sign ? [spot('high-scores', c.inner)] : []), `<h4>${head[1]}</h4>`, ...flow([{ inner: rest }], 'pq blue'), '</article>'];
+      return ['<article class="note">', ...(sign ? [spot('high-scores', c.inner)] : []), ...(head ? [`<h4>${head[1]}</h4>`] : []), ...flow([{ inner: rest }], 'pq blue'), '</article>'];
     }),
     '</div>',
   ];
