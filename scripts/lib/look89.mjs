@@ -32,6 +32,13 @@ export const MARKS = {
  */
 export const LOOK89_FIRST = 23;
 
+/**
+ * The old issues that are rebuilt in the new look by an owner decision
+ * (2026-12-25: issue #021). The gate lets these be new-look issues below
+ * LOOK89_FIRST.
+ */
+export const LOOK89_REBUILT = ['021'];
+
 /** The line that ends the short text in a review file or a fight file. */
 export const CUT_MARK = '<!-- more -->';
 

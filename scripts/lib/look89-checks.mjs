@@ -5,7 +5,7 @@
  */
 import {
   SECTIONS, MARKS, SHORT_MIN, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, YOB_ADDRESS, REVIEWED_BY,
-  LOOK89_FIRST, sectionHtml, hasLook89Attr, isLook89,
+  LOOK89_FIRST, LOOK89_REBUILT, sectionHtml, hasLook89Attr, isLook89,
 } from './look89.mjs';
 import { textRuns, pictureRuns, bodyWords, PICTURE_TAGS } from './look89-text.mjs';
 import { parseTop50 } from './top50-parse.mjs';
@@ -220,7 +220,7 @@ export function lookProblems(issue, html, ctx) {
   if (inFile !== inData) {
     return [`L1: issues.js says ${inData ? "look: '89'" : 'the old look'}, but the file ${inFile ? 'has' : 'does not have'} data-look="89"`];
   }
-  if (inData && Number(issue.slug) < LOOK89_FIRST) {
+  if (inData && Number(issue.slug) < LOOK89_FIRST && !LOOK89_REBUILT.includes(issue.slug)) {
     const first = String(LOOK89_FIRST).padStart(3, '0');
     return [`L1: issue #${issue.slug} is below #${first}, the first new-look issue. #022 and lower keep the old look.`];
   }
