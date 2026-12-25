@@ -86,7 +86,7 @@ function corner(side, name, nick, overall, cardSrc) {
   const n = escapeHtml(name);
   return `<div class="corner ${side}">` +
     (cardSrc ? `<img src="${cardSrc}" width="744" height="1040" loading="lazy" alt="Player Card of ${n}">` : '') +
-    `<div><p class="bname">${n}</p>` +
+    `<div><p class="bname" style="--len:${longestWord(name)}">${n}</p>` +
     (nick ? `<span class="nick">${escapeHtml(nick)}</span>` : '') +
     `<span class="ov">${overall}</span></div></div>`;
 }

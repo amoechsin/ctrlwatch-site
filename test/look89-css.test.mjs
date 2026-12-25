@@ -89,6 +89,28 @@ test('the name above an interview follows the length of its longest word', () =>
   assert.deepEqual(heads, ['150px minmax(0, 1fr)', '96px minmax(0, 1fr)']);
 });
 
+test('the size of a fight name follows the length of its longest word', () => {
+  // The fight block writes --len on each of the two names. The name box of a
+  // phone is narrow: "AGADMATOR" broke after the O. A long word gets smaller
+  // letters and stays whole; it is never smaller than 11.5px, the smallest
+  // text of the look. A block with no --len has the size that it had before.
+  assert.match(css, /\.bname \{[^}]*font-size: clamp\(11\.5px, calc\(var\(--bout-w\) \/ \(var\(--len, 6\) \* \.8\)\), clamp\(20px, 3\.1vw, 36px\)\);/);
+  assert.match(css, /\.bname \{[^}]*overflow-wrap: anywhere;/);
+  // One name box width beside a card and one with no card, each for a desktop and for a phone.
+  assert.equal([...css.matchAll(/--bout-w: calc\(/g)].length, 2);
+  assert.equal([...css.matchAll(/--bout-w0: calc\(/g)].length, 2);
+  // A corner with no card has the name box as its first part: the name has the whole corner.
+  assert.match(css, /\.corner > div:first-child \{ --bout-w: var\(--bout-w0\); \}/);
+  // Beside the name the card gets smaller on a narrow page, and the width of the name box knows it.
+  assert.match(css, /--bout-card: clamp\(80px, calc\(25vw - 100px\), 128px\);/);
+  assert.match(css, /\.corner img \{ flex: none; width: var\(--bout-card\);/);
+  assert.match(css, /--bout-w: calc\(min\(100vw, 1180px\) \/ 2 - 147px - var\(--bout-card\)\);/);
+  // On a phone the name can use 8px of the corner's padding on each side.
+  const phone = css.slice(css.indexOf('@media (max-width: 720px)'), css.indexOf('@media print'));
+  assert.match(phone, /\.bname \{ margin: 0 -8px; \}/);
+  assert.match(phone, /--bout-w: calc\(50vw - 48px\); --bout-w0: calc\(50vw - 48px\);/);
+});
+
 test('the size of a headline follows the length of its longest word', () => {
   // The page script writes --len on a headline. A long word gets smaller
   // letters. With no script the word breaks. No letter leaves the page.
