@@ -240,6 +240,7 @@ export const issues = [
     tag: 'AI',
     rating: null,
     published: true,
+    look: '89',
     hero: 'heroes/017-hero.png',
     coverStar: 'yob',
     price: '£4.99',

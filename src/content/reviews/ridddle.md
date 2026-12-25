@@ -23,6 +23,8 @@ Ridddle is the ancestor. Before the slop wave had a name, before anyone was argu
 
 The numbers are real and, in their way, impressive: created in November 2014, around 580 videos, roughly 975 million total views, ~5.75 million subscribers. This is not a failed channel. By the platform's own metrics it is an enormous success, which is precisely the problem the score is about. The question a review has to answer is not whether Ridddle works. It plainly works. The question is what it is doing to the people who watch it, and the answer is: harm.
 
+<!-- more -->
+
 #### What It Does
 
 The format is the faceless "facts" video — an anonymous voice narrating a sensational premise over stock footage and title cards, engineered for the thumbnail and the click. The Outline's 2018 investigation into the channel reported that the English-language Ridddle appeared to be a translation line: its videos seemed to be translations of clips that first ran on a second, Russian-language channel — a model of localisation in which the content is a product to be shipped into as many markets as the pipeline reaches. Nobody's name is on it. No host exists to hold to account. The anonymity is not shyness; it is the business model's load-bearing wall.

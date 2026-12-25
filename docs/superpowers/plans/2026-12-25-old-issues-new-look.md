@@ -144,10 +144,10 @@ The tool knows the page build of #014 to #021. The old pages of #013 and lower h
 Newest first. `[ ]` open, `[x]` done, `[!]` waits for the owner.
 
 - [x] **#021** — done 2026-12-25, merged (pull request #21). Its file `scripts/rebuild/021.json` holds the picks of that day.
-- [x] **#020** — done 2026-12-25 (this commit). Shelf: Essayists.
-- [ ] **#019** — note from a trial run: two reviews open with fewer than 120 words (`ibai-llanos` 95, `summoning-salt` 112); the old Boss Fight section has no pull quote.
-- [ ] **#018** — painted cover. Note: two reviews open with fewer than 120 words (`fall-of-civilizations` 118, `kings-and-generals` 96).
-- [ ] **#017** — painted cover. The old page has correction notes in five sections.
+- [x] **#020** — done 2026-12-25 (commit `9c4d088`). Shelf: Essayists.
+- [!] **#019** — waits for the owner, point 1 of "What waits for the owner": two reviews open with fewer than 120 words (`ibai-llanos` 95, `summoning-salt` 112). Fault line: "no paragraph end gives a short text of 120 to 320 words". Also: the old Boss Fight section has no pull quote (step 2 says what to do).
+- [!] **#018** — waits for the owner, point 1 of "What waits for the owner": two reviews open with fewer than 120 words (`fall-of-civilizations` 118, `kings-and-generals` 96). Painted cover.
+- [x] **#017** — done 2026-12-25 (this commit). Shelf: Computing Pioneers. Its page shows its dark painted cover (`public/covers/017-page.jpg`).
 - [ ] **#016** — painted cover. The letters section has the old name `yobs-save-point`; the tool knows it.
 - [ ] **#015** — the old Boss Fight section has no pull quote.
 - [ ] **#014** — the old Boss Fight section has no pull quote.
@@ -196,3 +196,14 @@ Issue #022 does not exist yet. The monthly robot builds it in the old look on 20
 - The burst of the masthead: the tool writes the count of the reviews. It says "NEW" when each review is a first review.
 - `npm test`: 290 of 290. `npm run verify`: all checks passed. `npm run verify:team`: OK. `npm run build`: 146 pages.
 - Not done: nothing is pushed. No director looked at the page.
+
+**2026-12-25, issue #017 (the same local session).** #019 and #018 wait for the owner (the short openings), so #017 was next.
+
+- The cut marks: four reviews (197, 167, 176 and 178 words) and the fight (208 words; the pull quote of the old page). No sentence changed.
+- The painted cover: `npm run covers` made `public/covers/017-page.jpg`; the nine cover files of #016 to #018 were put back, and no other cover file changed.
+- The gate found a fault on the first run: Game Over of #017 is one trend of more than 400 words, and the tool gave a trend one sign only (L10). Repair in the tool: a long trend gets one more sign. The page of #020 got one sign from the same repair.
+- The proof gave a false fault on the first run: it did not find the fight scores in the old page, where two table cells stand side by side with no space. Repair in the proof: it reads the words of the old section with a space for each tag. The test of #017 covers it.
+- The five correction notes of the old page are on the new page (Player Profiles, Boss Fight, Hidden Levels, Cheat Codes, Yob's Save Point).
+- Notes of the proof: Player Profiles, 38 words of the old page are in no content file (the label line under each channel name with its counts, "/100", and single words of sentences that the fact-check of December 2026 changed in the review file); Boss Fight, 15 words (labels of the old tale of the tape and of the rounds).
+- Phone, the longest stretch with no picture, in screens: Press Start 0.98, Now Loading 0.6, Time Capsule 0.99, Player Profiles 1.19, Boss Fight 1.26, High Scores 1.14, Hidden Levels 0.93, Cheat Codes 1.15, Game Over 1.12, Yob's Save Point 1.04, Retro Ads 0.8. No broken picture.
+- `npm test`: all pass. `npm run verify`: 3 new-look issues pass L1 to L10. `npm run build`: 146 pages.

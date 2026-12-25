@@ -160,10 +160,11 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg }
     }
   }
   if (fight) {
-    const oldFight = norm(oldSectionOf(oldHtml, 'boss-fight') ?? '');
+    // The words of the section, with a space for each tag: two table cells side by side are two numbers.
+    const oldFight = new Set(wordsOf(oldSectionOf(oldHtml, 'boss-fight') ?? ''));
     for (const side of ['scoresA', 'scoresB']) {
       for (const [axis, value] of Object.entries(fight.data[side] ?? {})) {
-        if (!new RegExp(`(?<!\\d)${value}(?!\\d)`).test(oldFight)) problems.push(`fight scores: ${side}.${axis} is ${value} in the fight file; the old Boss Fight section prints no ${value}`);
+        if (!oldFight.has(String(value))) problems.push(`fight scores: ${side}.${axis} is ${value} in the fight file; the old Boss Fight section prints no ${value}`);
       }
     }
   }

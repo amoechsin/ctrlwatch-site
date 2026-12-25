@@ -18,6 +18,7 @@ scoresB:
   xFactor: 76
   overall: 71
 description: "Boss Fight: AI Explained vs Two Minute Papers. The Auditor takes it 84–71 over the Enthusiast — which posture does the AI moment actually need?"
+pullQuote: "The Enthusiast tells you a result is a miracle. The Auditor tells you whether it happened. In a bubble, only one of those is a service."
 originatingIssue: "#017"
 related:
   - veritasium-vs-vsauce
@@ -28,6 +29,8 @@ updated: 2026-12-11
 Nobody declared the emergency, but it arrived anyway. For the first time in the platform's life, the most consequential technology story on earth is also the most technically opaque, moving faster than anyone can verify, wrapped in the marketing language of the companies who profit from your credulity. Into that gap step the explainers — the people who stand between a frontier lab's launch livestream and your understanding of it. And the single most important thing about an explainer, in a moment like this, is not how much they know. It is what reflex they install in you. Do you leave the video feeling the wonder, or do you leave it checking the claim?
 
 That is the whole fight. Two Minute Papers and AI Explained cover the same beat — new AI research, translated for the intelligent non-specialist — and they represent the two available temperaments for the job. One is the Enthusiast. One is the Auditor. Pick the wrong default during the biggest technology bubble of your lifetime and the cost is measured in how much nonsense you end up believing. So this is not a taste question. It is a question about which cognitive habit you want running while the machines are being oversold to you.
+
+<!-- more -->
 
 | Tale of the Tape | AI Explained | Two Minute Papers |
 |---|---|---|

@@ -24,6 +24,8 @@ The Rabbit r1 was a $199 orange gadget that promised to run your life through so
 
 That is Coffeezilla's whole method, and it is why he belongs in an issue about the machines. He is not an AI channel. He is a fraud channel that keeps finding AI at the scene, because the current confidence bubble is exactly the kind of environment his instincts were built for: an atmosphere of enormous claims, technical opacity, and money moving faster than anyone can audit it.
 
+<!-- more -->
+
 #### What It Does
 
 Findeisen is a chemical-engineering graduate of Texas A&M who spent 2017–2020 grinding as "Coffee Break" before the Coffeezilla project found its beat. The beat is financial fraud, told as documentary. The format is instantly legible: green screen, Blender-built sets, money-flow graphics that trace where the funds actually went, and an animated robot bartender named Maxwell for comic relief in what are otherwise fairly grim stories. The signature is the receipt. Findeisen does not describe a scam in the abstract; he shows you the wallet, the timestamp, the on-chain transfer, the deleted tweet.

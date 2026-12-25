@@ -557,7 +557,7 @@ function mustBePrinted(issueText) {
     const paras = children(trend.inner).filter((c) => c.tag === 'p').map((c) => `<p>${c.inner}</p>`).join('\n');
     return [
       '<article class="trend">', `<span class="num">${i + 1}</span>`, spot('game-over', one(trend.inner, 'div', 'go-title') + ' ' + paras), `<h3>${one(trend.inner, 'div', 'go-title')}</h3>`,
-      ...prose(paras, 'pq'),
+      ...prose(paras, 'pq', { signs: 'game-over' }), // a long trend gets one more sign (issue #017 has one trend of 400 words)
       `<blockquote class="killshot">${one(trend.inner, 'div', 'go-killshot')}</blockquote>`,
       '</article>',
     ];
