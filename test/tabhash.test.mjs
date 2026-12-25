@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { hasLook89Attr } from '../scripts/lib/look89.mjs';
 
 const ROOT = 'public/issues';
 const BLOCK = /<!-- ctrlwatch:tabhash:start -->\s*<script>([\s\S]*?)<\/script>/;
@@ -43,12 +44,22 @@ function hashAfterLoad(html, startHash, { templateWritesHash }) {
 
 const issues = readdirSync(ROOT).filter((d) => /^\d{3}$/.test(d)).sort();
 
+// A new-look issue has no tabhash block: `inject:tabhash` skips it. Its tab
+// rules are in public/issues/_look89.js, and test/look89-shell.test.mjs tests them.
+const needsBlock = (html) => !hasLook89Attr(html);
+
+test('a new-look page needs no tabhash block', () => {
+  assert.equal(needsBlock('<!DOCTYPE html>\n<html lang="en" data-look="89">'), false);
+  assert.equal(needsBlock('<!DOCTYPE html>\n<html lang="en">'), true);
+});
+
 test('every published issue folder is covered', () => {
   assert.ok(issues.length >= 21, `only ${issues.length} issue folders found`);
 });
 
 for (const n of issues) {
   const html = readFileSync(`${ROOT}/${n}/index.html`, 'utf8');
+  if (!needsBlock(html)) continue;
 
   test(`issue ${n}: a plain URL ends with no hash, also when the template writes one`, () => {
     assert.equal(hashAfterLoad(html, '', { templateWritesHash: true }), '');
