@@ -97,3 +97,18 @@ test('the Top 50 skill shows the table of the skeleton', () => {
   }
   for (const old of ['channel-name', 'no-change', 'moved-up', 'moved-down']) hasNot(table, old, 'the Top 50 skill');
 });
+
+test('CLAUDE.md lists the ship steps in the order of scripts/ship-issue.mjs', () => {
+  const src = read('scripts/ship-issue.mjs');
+  const from = src.indexOf('const STEPS = [');
+  const steps = [...src.slice(from, src.indexOf('];', from)).matchAll(/^\s*\['([^']+)',/gm)].map((m) => m[1]);
+  assert.ok(steps.includes('inject:look') && steps.at(-1) === 'verify', 'the steps were read');
+  has(CLAUDE, `\`${steps.join(' → ')}\``, 'CLAUDE.md');
+});
+
+test('CLAUDE.md describes the new look, and keeps the old look for old issues', () => {
+  for (const needle of [
+    '_look89.css', '_look89.js', "look: '89'", 'data-look="89"', 'skeleton-89.html', 'npm run inject:look -- --refresh=NNN',
+    'L1 to L10', 'cw-mode-v7', 'npm run look:sample', `#0${LOOK89_FIRST}`, '#001–#022', CUT_MARK, '`#FBF8EF`', '`#0A0A12`',
+  ]) has(CLAUDE, needle, 'CLAUDE.md');
+});
