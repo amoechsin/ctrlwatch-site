@@ -183,7 +183,7 @@ test('the rules name the one rebuilt issue, and the sample page is gone', () => 
 - [x] **Step 1 (before the cover; again after it):** `npm run build`, serve `dist/`, and take pictures of `/issues/021/` with headless Chrome at 1280×800 and 390×844: the first view, and each of the eleven sections at its full length. Save them in `$SCRATCH/shots-021/`.
 - [x] **Step 2:** The `ctrlwatch-art-director` agent scores the pictures against the seven points of `docs/team/briefs/look-and-feel.md`. A fault that the tool can repair is repaired; a fault of the style file is written down (the style file does not change in this work).
 - [x] **Step 3:** A build log at the end of this file: what ran, the results, what is open. Commit.
-- [ ] **Step 4 (needs the owner's word):** push; a draft pull request on top of PR #20 (body by the `pr` skill); the notebook entry on `main` (`docs/team/decisions.md`, next free number, `team: … [skip netlify]`).
+- [x] **Step 4 (needs the owner's word):** push; a draft pull request on top of PR #20 (body by the `pr` skill); the notebook entry on `main` (`docs/team/decisions.md`, next free number, `team: … [skip netlify]`).
 - [ ] **Step 5 (the window):** ready only after: the robot's pull request for #022 is open; PR #20 is merged; the owner's phone check on the deploy preview. The owner merges.
 
 ---
@@ -259,3 +259,19 @@ This part replaces points 1 and 3 of the open list above.
 **Not done:** the Art Director did not see this cover (its score of 6 of 7 is for the cover with picture 10). The small face of Yob at the head of a reply on the page is the old drawing, with no mohawk.
 
 **Open:** the list of part 2 holds. One more later decision of the owner: the drawn Yob on the page (the face at the head of a reply) gets the new look of Yob, or stays.
+
+---
+
+## Build log, part 4 (2026-12-25): the push, the pull request, the notebook
+
+**The owner's words.** "yes, push and open the draft". Then, on the missing preview: "yes, change the target to main now".
+
+- **Task 6 Step 4: done.** The branch is on GitHub. Before the push, a scan of the changes found no home path, no mail address and no key. The draft pull request is #21. The notebook entries are D-054 (issue #021 gets the new look, with a bright cover) and D-055 (Yob has edge), in one `team:` commit on `main` with `[skip netlify]`: it started no deploy.
+- **The preview.** Netlify builds a preview only for a pull request that points at `main`. Pull request #21 pointed at the branch of #20 and got none. With the owner's word its target is now `main`: it shows the commits of #20 too, until #20 is merged. The change of the target did not start Netlify, and one close and reopen of the pull request did not start it (no status after six minutes; #20 had one four seconds after it opened). A push to the branch starts it. This build log is that push.
+- **A tool fault:** `gh pr edit` fails on this repo with a GraphQL error on "Projects (classic)" and changes nothing. `gh api -X PATCH repos/OWNER/REPO/pulls/N` does the same job.
+
+**Open:**
+
+1. **The owner reads Yob's four lines.**
+2. **Task 6 Step 5, the window:** the robot's pull request of #022 is open (run of 2027-01-01); #20 is merged; the owner's phone check on the preview. The owner merges. Nobody marks #21 ready before the owner says so.
+3. **Later decisions of the owner:** the covers of #016 to #018 with the right letters; a bright cover for #023 and later; the drawn Yob on the page gets the new look of Yob, or stays.
