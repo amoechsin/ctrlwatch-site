@@ -211,3 +211,9 @@ test('the gate: an issue below #023 cannot be a new-look issue (D-046)', () => {
   fails(lookProblems({ ...ISSUE, slug: '022' }, good, allThere), /^L1: issue #022 is below #023, the first new-look issue\. #022 and lower keep the old look\.$/);
   assert.deepEqual(lookProblems({ ...ISSUE, slug: '023' }, good, allThere), []);
 });
+
+test('the gate: an issue from #023 on cannot be an old-look issue (D-046)', () => {
+  const oldFile = '<html lang="en"><head></head><body></body></html>';
+  fails(lookProblems({ slug: '023', published: true }, oldFile, allThere), /^L1: issue #023 is a new-look issue \(#023 and later\)\. Give it look: '89' in src\/data\/issues\.js, and build its page from the skeleton, as \.claude\/skill\/ctrlwatch-html-generation\/SKILL\.md says\.$/);
+  assert.deepEqual(lookProblems({ slug: '022', published: true }, oldFile, allThere), [], '#022 keeps the old look');
+});

@@ -209,9 +209,10 @@ export function checkLook89(html, ctx) {
 
 /**
  * What `npm run verify` runs for each published issue. The mark in the file
- * and the entry in issues.js must agree, and a new-look issue has the number
- * LOOK89_FIRST or higher. An old issue then has no more checks here; a
- * new-look issue gets L1 to L10.
+ * and the entry in issues.js must agree. A new-look issue has the number
+ * LOOK89_FIRST or higher, and an issue with that number or higher is a
+ * new-look issue (the robot built #021 from a copy of the page of #020).
+ * An old issue then has no more checks here; a new-look issue gets L1 to L10.
  */
 export function lookProblems(issue, html, ctx) {
   const inFile = hasLook89Attr(html);
@@ -222,6 +223,10 @@ export function lookProblems(issue, html, ctx) {
   if (inData && Number(issue.slug) < LOOK89_FIRST) {
     const first = String(LOOK89_FIRST).padStart(3, '0');
     return [`L1: issue #${issue.slug} is below #${first}, the first new-look issue. #022 and lower keep the old look.`];
+  }
+  if (!inData && Number(issue.slug) >= LOOK89_FIRST) {
+    const first = String(LOOK89_FIRST).padStart(3, '0');
+    return [`L1: issue #${issue.slug} is a new-look issue (#${first} and later). Give it look: '89' in src/data/issues.js, and build its page from the skeleton, as .claude/skill/ctrlwatch-html-generation/SKILL.md says.`];
   }
   return inData ? checkLook89(html, ctx) : [];
 }

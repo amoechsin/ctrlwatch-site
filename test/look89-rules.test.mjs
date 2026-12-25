@@ -130,3 +130,9 @@ test('the fact-check command makes the blocks of a new-look issue again after a 
   has(command, 'npm run inject:look -- --refresh=<NNN>', 'the fact-check command');
   has(command, "`look: '89'`", 'the fact-check command');
 });
+
+test('each page starts from the skeleton, and the rules name both sides of the first-number check', () => {
+  has(PAGE, 'Start from the skeleton each time', 'the page skill');
+  has(PAGE, `an old-look page with the number 0${LOOK89_FIRST} or higher`, 'the page skill');
+  has(CLAUDE, `fails an old-look issue from #0${LOOK89_FIRST} on`, 'CLAUDE.md');
+});

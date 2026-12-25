@@ -14,7 +14,7 @@ An issue page is one HTML file: `public/issues/NNN/index.html`. You write the wo
 | #023 and later | New look, "Loud 1989": bright paper | This file |
 | #022 and lower | Old look: dark terminal | The page of #021 (`public/issues/021/index.html`) is the model: its structure and its style code. The rest of this file is for #023 and later. |
 
-The gate (`npm run verify`) fails a new-look page with a number below 023.
+The gate (`npm run verify`) fails a new-look page with a number below 023, and an old-look page with the number 023 or higher.
 
 ## Who writes what
 
@@ -33,7 +33,7 @@ So the issue file holds words and markup only. Style code, scripts, scores, Play
 1. **Read first.** The continuity tracker (`docs/continuity/CTRLWATCH_Continuity_Tracker.md`), then this file, then the skeleton with its notes: `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`.
 2. **Write the content files.** Each review of the issue has its file, and the fight has its file, each with the cut mark `<!-- more -->`. Done when `src/content/reviews/<slug>.md` exists for each review and `src/content/vs/<a>-vs-<b>.md` exists for the fight.
 3. **Add the issue to `src/data/issues.js`** with `look: '89'` and `published: true`. Add `hero` only when the owner supplied a painted cover.
-4. **Copy the skeleton** to `public/issues/NNN/index.html`. Put your words in the place of each line in capitals. Keep every tag, class name and id: the style file and the gate read them. To add a part, copy its sample in the skeleton.
+4. **Copy the skeleton** to `public/issues/NNN/index.html`. Start from the skeleton each time, not from the page of the last issue: a page of #022 or lower has another markup and its own style code, and a shipped new-look page holds the filled blocks and the tool lines of its own issue. Put your words in the place of each line in capitals. Keep every tag, class name and id: the style file and the gate read them. To add a part, copy its sample in the skeleton.
 5. **Player Profiles and Boss Fight.** For each review: one `<article class="profile" data-slug="<slug>" data-kicker="…">` that holds Yob's second opinion, `<p class="yob-says">`, one or two sentences of opinion. For the fight: one empty `<article class="fight" data-slug="<a>-vs-<b>"></article>`.
 6. **Hold the lengths, the break rule and the picture rule** (below) while you write each section.
 7. **Delete the notes.** Each `<!-- … -->` note of the skeleton goes. The two `ctrlwatch:cover` lines stay.
