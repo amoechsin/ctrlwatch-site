@@ -23,6 +23,8 @@ draft: false
 
 Every so often the non-English column of this magazine gets to file a report the Anglosphere genuinely needs, and this is one: the most important competition organiser on the modern internet is not a league, a federation, or a platform. He is a thirty-one-year-old from Bilbao who started as a League of Legends caster in Spain's LVP — best caster in the league four years running — went independent in early 2021, and has since invented more successful competitive formats from scratch than the entire franchised-esports industry managed in a decade of burning venture capital.
 
+<!-- more -->
+
 #### What It Does
 
 La Velada del Año is the flagship: an amateur boxing card where streamers and creators train for months and fight in front of actual stadiums. In five editions it grew from a Barcelona club night in 2021 to the Twitch record for a single channel — the 2025 edition peaked at more than seven million concurrent viewers, and the 2026 edition simulcast across Twitch, YouTube, and TikTok to more than thirty million unique devices, by the organisers' own count. There are World Cup broadcasts that would take those numbers. The Kings League, co-founded in 2022 with Gerard Piqué, took seven-a-side football and rebuilt it with game-design logic — secret weapons, penalty roulettes, streamer-owned teams broadcasting their own matches — and expanded across the Americas before cutting staff and pausing its Spanish league in 2026. The Balloon World Cup — keeping a balloon off the floor, as an international televised sport — was a one-joke format that half a million people watched sincerely.

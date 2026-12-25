@@ -294,6 +294,7 @@ export const issues = [
     tag: 'COMPETITION',
     rating: null,
     published: true,
+    look: '89',
   },
   {
     slug: '020',

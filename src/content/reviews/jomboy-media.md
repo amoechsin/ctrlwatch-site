@@ -23,6 +23,8 @@ draft: false
 
 In November 2019, within hours of The Athletic's report on the Houston Astros, a Yankees fan with editing software posted a video that did what the sport's entire credentialed press corps had not: it showed you the cheating. Bang. Bang. Jimmy O'Brien synced the dugout trash-can audio to the pitches, on screen, checkably, and the sign-stealing scandal stopped being an allegation and became a thing you had heard with your own ears. ESPN later credited the internet with helping crack the case; the internet, in this instance, was one guy. That video is the channel's founding myth and also its thesis: modern sport generates more evidence than its institutions are willing to look at, and a stranger with patience and a timeline can be the most trusted analyst in the room.
 
+<!-- more -->
+
 #### What It Does
 
 The signature format is the breakdown — and the lip-read is the invention. An umpire ejects a manager; the broadcast gives you thirty seconds of distant shouting; Jomboy gives you the screenplay, reconstructed word by word from the mouths, annotated, paced like a two-hander. It is equal parts forensics and comedy, and it created a genre now imitated across every sport on the platform. Around the format, O'Brien and co-founder Jake Storiale have built an actual media company since 2017 — Talkin' Baseball, Talkin' Yanks, The Warehouse Games, a bench of shows deep enough that the Consistency 96 is simply a description of the machine. Baseball happens daily; so does Jomboy.
