@@ -86,3 +86,14 @@ test('the review skill and the fight skill give the cut mark and one short lengt
   for (const old of ['Scorecard HTML Format', 'bar-fill', 'verdict-essential']) hasNot(REVIEW, old, 'the review skill');
   for (const field of ['pullQuote', 'nickA', 'nickB', 'src/content/vs/<a>-vs-<b>.md']) has(FIGHT, field, 'the fight skill');
 });
+
+test('the Top 50 skill shows the table of the skeleton', () => {
+  const table = part(TOP50, 'Top 50 Table — HTML Format');
+  const named = new Set([...classesIn(table), 'new-entry', 'mv-up', 'mv-down', 'mv-flat', 'mv-new']);
+  assert.ok(named.has('top50-table') && named.has('rank'), 'the Top 50 skill shows the table');
+  for (const c of named) {
+    has(SKELETON, c, 'the skeleton');
+    has(table, c, 'the Top 50 skill');
+  }
+  for (const old of ['channel-name', 'no-change', 'moved-up', 'moved-down']) hasNot(table, old, 'the Top 50 skill');
+});

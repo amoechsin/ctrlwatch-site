@@ -114,37 +114,21 @@ The Top 50 is a living record — scores must be internally consistent.
 
 ## Top 50 Table — HTML Format
 
-Full table, all 50 rows, in the HIGH SCORES section. No truncation.
+Full table, all 50 rows, in the HIGH SCORES section. No truncation. The markup is the table of the skeleton (`.claude/skill/ctrlwatch-html-generation/skeleton-89.html`):
 
 ```html
 <table class="top50-table">
-  <thead>
-    <tr>
-      <th>#</th>
-      <th>Channel</th>
-      <th>Score</th>
-      <th>Genre</th>
-      <th>Movement</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Rank</th><th>Channel</th><th>Score</th><th>Genre</th><th>Move</th></tr></thead>
   <tbody>
-    <tr class="top3">
-      <td class="rank">1</td>
-      <td class="channel-name">3Blue1Brown</td>
-      <td class="score">96</td>
-      <td class="genre">Mathematics / Education</td>
-      <td class="movement no-change">—</td>
-    </tr>
+    <tr class="top3"><td class="rank">1</td><td>3Blue1Brown</td><td class="score">96</td><td class="genre">Mathematics / Education</td><td class="movement mv-flat">—</td></tr>
     <!-- ... all 50 rows ... -->
   </tbody>
 </table>
 ```
 
-**Special row classes:**
-- `.top3` — ranks 1–3, slightly brighter background
-- `.new-entry` — cyan left border
-- `.moved-up` — subtle green tint
-- `.moved-down` — subtle orange tint
+**Row classes:** `top3` for ranks 1 to 3, `new-entry` for a new channel.
+
+**Move classes:** `mv-up` (↑N), `mv-down` (↓N), `mv-flat` (—), `mv-new` (NEW).
 
 ---
 
@@ -158,7 +142,7 @@ After the Top 50 table, a mandatory editorial notes block covers:
 4. **Re-evaluations** — context on score changes
 5. **Points of controversy** — if a score is likely to generate reader mail, acknowledge it here proactively
 
-Length: 100–200 words per notable event. This section is where the magazine demonstrates it takes its own rankings seriously.
+Length: 100–150 words per notable event (the break rule of the issue page allows about 150 words in a row). This section is where the magazine demonstrates it takes its own rankings seriously.
 
 ---
 
