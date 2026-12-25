@@ -22,6 +22,15 @@
  *     { kind: 'flash',     text: '+ TIME CAPSULE',       color: '#39FF14' },
  *   ],
  *
+ * The BRIGHT cover. A painted cover is dark neon by default. With
+ *
+ *   coverLook: '89',   // needs `hero`: a bright picture, the subject on plain paper
+ *
+ * the cover gets the colours of the new look: paper, a red logo, flat stickers
+ * (scripts/lib/cover-furniture89.mjs). Give the flashes the colours of the new
+ * look: red #E5252A, blue #1397DD, pink #FF2D8E, yellow #FFD400, green #19B24B.
+ * Issue #021 has the first one (owner decision, 2026-12-25).
+ *
  * The look. Issue #023 and later have the new look ("Loud 1989"), and so does
  * #021, the one old issue that the owner had rebuilt:
  *
@@ -306,5 +315,21 @@ export const issues = [
     rating: null,
     published: true,
     look: '89',
+    hero: 'heroes/021-hero.png',
+    coverStar: 'yob',
+    coverLook: '89',
+    price: '£4.99',
+    coverLines: [
+      '▶ BOSS FIGHT: MARK ROBER vs STUFF MADE HERE',
+      '▶ TROOM TROOM: THE CRAFT FACTORY SCORES 41',
+      '▶ 5 ENGINEERS BACK FROM THE DEAD',
+    ],
+    flashes: [
+      { kind: 'tab', text: 'MAKER SPECIAL!', color: '#E5252A' },
+      { kind: 'starburst', text: '4 NEW|REVIEWS', color: '#FF2D8E' },
+      { kind: 'sizzler', text: '87%|EXCELLENT', color: '#1397DD' },
+      { kind: 'banner', text: 'THE SHED CAME FIRST', color: '#FFD400' },
+      { kind: 'flash', text: '+ HIDDEN LEVELS x5', color: '#19B24B' },
+    ],
   },
 ];
