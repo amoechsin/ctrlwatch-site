@@ -1,20 +1,20 @@
 /**
  * Painted splash-cover COMPOSITOR.
  *
- * Rasterises the SVG furniture with @resvg/resvg-js (explicit font buffers →
- * deterministic, offline) and composites three layers with sharp:
+ * Rasterises the SVG furniture with @resvg/resvg-js (explicit font files →
+ * deterministic, offline; resvg-js 2.6.2 does not read font buffers in Node) and composites three layers with sharp:
  *   background gradient  →  hero image (full-bleed cover)  →  furniture overlay.
  *
  * One painted hero drives all three TARGET sizes.
  */
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
-import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildBackgroundSvg, buildFurnitureSvg } from './cover-furniture.mjs';
 
 const FONT_DIR = 'scripts/fonts';
+const FONT_FILES = ['ArchivoBlack-Regular.ttf', 'ShareTechMono-Regular.ttf'].map((name) => join(FONT_DIR, name));
 export const PLACEHOLDER_HERO = 'public/covers/heroes/_placeholder.png';
 
 export const TARGETS = {
@@ -23,23 +23,14 @@ export const TARGETS = {
   og: { w: 1200, h: 630 },
 };
 
-let _fonts = null;
-/** Load + cache the display fonts as buffers (Archivo Black, Share Tech Mono). */
-export async function loadCoverFonts() {
-  if (_fonts) return _fonts;
-  _fonts = await Promise.all([
-    readFile(join(FONT_DIR, 'ArchivoBlack-Regular.ttf')),
-    readFile(join(FONT_DIR, 'ShareTechMono-Regular.ttf')),
-  ]);
-  return _fonts;
-}
-
 /** SVG string → PNG Buffer at the given width (height follows the viewBox). */
-export function renderSvg(svg, width, fonts) {
+export function renderSvg(svg, width) {
   const r = new Resvg(svg, {
     fitTo: { mode: 'width', value: width },
     background: 'rgba(0,0,0,0)',
-    font: { fontBuffers: fonts, defaultFontFamily: 'Archivo Black', loadSystemFonts: false },
+    // Font files only. With a `fontBuffers` key, resvg-js 2.6.2 in Node drops all the font
+    // options and draws the letters in a font of the machine.
+    font: { fontFiles: FONT_FILES, defaultFontFamily: 'Archivo Black', loadSystemFonts: false },
   });
   return Buffer.from(r.render().asPng());
 }
@@ -61,10 +52,9 @@ async function resizeHeroCover(heroPath, width, height, focusY) {
 
 /** Compose a finished cover PNG Buffer for one issue at one target size. */
 export async function composeCover(issue, { width, height, heroPath, focusY }) {
-  const fonts = await loadCoverFonts();
   const coverColor = issue.coverColor;
 
-  const bg = renderSvg(buildBackgroundSvg({ width, height, coverColor }), width, fonts);
+  const bg = renderSvg(buildBackgroundSvg({ width, height, coverColor }), width);
 
   const layers = [];
   const hero = heroPath && existsSync(heroPath) ? heroPath
@@ -82,7 +72,7 @@ export async function composeCover(issue, { width, height, heroPath, focusY }) {
 
   const { svg, warnings } = buildFurnitureSvg(issue, { width, height });
   if (warnings.length) console.warn(`  ! ${issue.number}: ${warnings.join('; ')}`);
-  layers.push({ input: renderSvg(svg, width, fonts) });
+  layers.push({ input: renderSvg(svg, width) });
 
   return sharp(bg).composite(layers).png().toBuffer();
 }
