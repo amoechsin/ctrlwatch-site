@@ -19,12 +19,11 @@ related:
 updated: 2026-12-01
 draft: false
 ---
-
 Start with the one thing this channel does well, because the negative-review protocol demands it and because it matters: Troom Troom ships. Relentlessly, in volume, on a cadence most creators in this issue couldn't sustain for a month. The Consistency score of 90 is real, and it is the highest number this magazine has ever printed inside a GAME OVER verdict. Hold that thought, because the same machine that earns it is the reason everything else on the scorecard collapses.
 
-#### What It Does
-
 Troom Troom is a craft-and-hack factory: bright sets, recurring anonymous presenters, and an endless stream of DIY tricks, prank props and "rich vs poor"-flavoured skits aimed squarely at children and young teens. The operation is opaque in a way this magazine has learned to treat as a signal. Ownership traces to a company called Unicorn Media, about which little else is publicly documented; the project is widely reported as Ukraine-based and dates, by the most common accounts, to around 2015. The audience numbers are enormous: about 23.7 million subscribers and roughly 10.5 billion views on December 2026 third-party figures.
+
+<!-- more -->
 
 #### The Case
 
