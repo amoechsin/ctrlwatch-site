@@ -146,6 +146,10 @@ test('the page skill answers what the rehearsal asked', () => {
     'Write no score and no verdict in it',
     '`npm run build` and `npm test` pass',
     '`IN THIS ISSUE`, `ON THE SCREEN`',
+    'A word is what stands between two spaces', 'Link only to a page that exists',
+    'that file stays out of the commit', 'the place of the cover in Press Start stays empty',
   ]) has(PAGE, needle, 'the page skill');
   has(SKELETON, 'go on in a new <p> with no speaker tag', 'the skeleton');
+  has(SKELETON, 'pq yellow in Press Start', 'the skeleton');
+  has(SKELETON, 'the stars inside <i> are the empty ones', 'the skeleton');
 });
