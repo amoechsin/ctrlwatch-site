@@ -22,10 +22,11 @@
  *     { kind: 'flash',     text: '+ TIME CAPSULE',       color: '#39FF14' },
  *   ],
  *
- * The look. Issue #023 and later have the new look ("Loud 1989"):
+ * The look. Issue #023 and later have the new look ("Loud 1989"), and so does
+ * #021, the one old issue that the owner had rebuilt:
  *
  *   look: '89',   // the issue file then has data-look="89" on <html>. `npm run verify`
- *                 // checks that the two agree, fails the mark on an issue below #023,
+ *                 // checks that the two agree, fails the mark on an issue below #023 (but for #021),
  *                 // and fails an issue from #023 on that has no mark.
  */
 export const issues = [

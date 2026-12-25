@@ -28,14 +28,15 @@ export const MARKS = {
 
 /**
  * The first issue number in the new look. Issue #022 and lower keep the old
- * look (owner decision D-046); the gate fails a new-look issue below this number.
+ * look (owner decision D-046); the gate fails a new-look issue below this
+ * number that is not in LOOK89_REBUILT.
  */
 export const LOOK89_FIRST = 23;
 
 /**
  * The old issues that are rebuilt in the new look by an owner decision
  * (2026-12-25: issue #021). The gate lets these be new-look issues below
- * LOOK89_FIRST.
+ * LOOK89_FIRST, and fails one of them that has the old look.
  */
 export const LOOK89_REBUILT = ['021'];
 

@@ -2,9 +2,9 @@
 // skeleton (design section 7.8). A rule file is text, so each test reads text.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import {
-  SECTIONS, SIGNS, CUT_MARK, SHORT_MIN, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, LOOK89_FIRST, REVIEWED_BY,
+  SECTIONS, SIGNS, CUT_MARK, SHORT_MIN, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, LOOK89_FIRST, LOOK89_REBUILT, REVIEWED_BY,
 } from '../scripts/lib/look89.mjs';
 
 const read = (path) => readFileSync(path, 'utf8');
@@ -25,7 +25,7 @@ const classesIn = (text) => [...text.matchAll(/class="([^"]+)"/g)].flatMap((m) =
 test('the page skill names the skeleton, the mark of the new look and the tools', () => {
   for (const needle of [
     'skeleton-89.html', "look: '89'", 'npm run ship:issue', 'inject:look', 'npm run inject:look -- --refresh=NNN',
-    'node scripts/apply-replacements.mjs', CUT_MARK, REVIEWED_BY, 'public/issues/021/index.html',
+    'node scripts/apply-replacements.mjs', CUT_MARK, REVIEWED_BY, 'public/issues/020/index.html',
     `#0${LOOK89_FIRST} and later`, `#0${LOOK89_FIRST - 1} and lower`,
   ]) has(PAGE, needle, 'the page skill');
 });
@@ -109,7 +109,7 @@ test('CLAUDE.md lists the ship steps in the order of scripts/ship-issue.mjs', ()
 test('CLAUDE.md describes the new look, and keeps the old look for old issues', () => {
   for (const needle of [
     '_look89.css', '_look89.js', "look: '89'", 'data-look="89"', 'skeleton-89.html', 'npm run inject:look -- --refresh=NNN',
-    'L1 to L10', 'cw-mode-v7', 'npm run look:sample', `#0${LOOK89_FIRST}`, '#001–#022', CUT_MARK, '`#FBF8EF`', '`#0A0A12`',
+    'L1 to L10', 'cw-mode-v7', 'npm run inject:shell', `#0${LOOK89_FIRST}`, '#001–#022', CUT_MARK, '`#FBF8EF`', '`#0A0A12`',
   ]) has(CLAUDE, needle, 'CLAUDE.md');
 });
 
@@ -135,6 +135,18 @@ test('each page starts from the skeleton, and the rules name both sides of the f
   has(PAGE, 'Start from the skeleton each time', 'the page skill');
   has(PAGE, `an old-look page with the number 0${LOOK89_FIRST} or higher`, 'the page skill');
   has(CLAUDE, `fails an old-look issue from #0${LOOK89_FIRST} on`, 'CLAUDE.md');
+});
+
+test('the rules name the one rebuilt issue, and the sample page is gone', () => {
+  // Owner decision of 2026-12-25: issue #021 is rebuilt in the new look. The gate lists it.
+  assert.deepEqual(LOOK89_REBUILT, ['021']);
+  has(PAGE, 'LOOK89_REBUILT', 'the page skill');
+  has(CLAUDE, 'LOOK89_REBUILT', 'CLAUDE.md');
+  hasNot(CLAUDE, 'look:sample', 'CLAUDE.md');
+  hasNot(PAGE, 'look89/sample', 'the page skill');
+  assert.ok(!existsSync('public/look89'), 'public/look89/ is deleted');
+  has(read('netlify.toml'), 'from = "/look89/sample/*"', 'netlify.toml');
+  hasNot(read('package.json'), 'look:sample', 'package.json');
 });
 
 test('the page skill answers what the rehearsal asked', () => {

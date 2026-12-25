@@ -49,6 +49,8 @@ The new look is four pieces. Each piece gets its own design, plan and PR.
 | 3 | Old issues #001–#022, through `public/issues/_shell.css` only | later |
 | 4 | Covers | later |
 
+**2026-12-25:** the owner had issue #021 rebuilt in the new look. Design: `docs/superpowers/specs/2026-12-25-issue-021-new-look-design.md`. With that work the sample page of section 7.7 is gone, and the points below that name #021 or the sample hold for the other old issues only.
+
 **Not in this piece:**
 
 - No change to an issue in today's look. The files of #001 to #021, and of #022 when it exists, stay byte-identical.

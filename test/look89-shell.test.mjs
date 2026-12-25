@@ -3,12 +3,28 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { MODE_SCRIPT_V7, withLook89Head } from '../scripts/lib/look89-shell.mjs';
+import { isLook89 } from '../scripts/lib/look89.mjs';
+import { issues } from '../src/data/issues.js';
 
 const PAGE_JS = readFileSync('public/issues/_look89.js', 'utf8');
 const MODE_JS = MODE_SCRIPT_V7.replace(/^<script>/, '').replace(/<\/script>$/, '');
 const IDS = ['press-start', 'now-loading', 'high-scores', 'retro-ads'];
+
+test('each new-look issue links the style file and the script as they are now', () => {
+  // The link holds a hash of the file. After a change to the file, `npm run inject:shell` writes the new hash.
+  const pages = issues.filter((i) => i.published && isLook89(i));
+  assert.ok(pages.length >= 1, 'a new-look issue is published');
+  for (const issue of pages) {
+    const html = readFileSync(`public/issues/${issue.slug}/index.html`, 'utf8');
+    for (const name of ['_look89.css', '_look89.js']) {
+      const hash = createHash('md5').update(readFileSync(`public/issues/${name}`)).digest('hex').slice(0, 8);
+      assert.ok(html.includes(`/issues/${name}?v=${hash}`), `#${issue.slug}: ${name} changed. Run \`npm run inject:shell\`.`);
+    }
+  }
+});
 
 test('the three head tags go just before </head>, one time', () => {
   const html = '<html data-look="89"><head><title>x</title>\n</head><body></body></html>';

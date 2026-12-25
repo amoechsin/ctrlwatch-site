@@ -216,6 +216,9 @@ test('the gate: issue #021 is the one old issue that is rebuilt in the new look'
   assert.deepEqual(LOOK89_REBUILT, ['021']);
   assert.deepEqual(lookProblems({ ...ISSUE, slug: '021' }, good, allThere), []);
   fails(lookProblems({ ...ISSUE, slug: '020' }, good, allThere), /^L1: issue #020 is below #023, the first new-look issue\. #022 and lower keep the old look\.$/);
+  // The other way: the rebuilt issue cannot go back to the old look by a copy of an old page.
+  const oldFile = '<html lang="en"><head></head><body></body></html>';
+  fails(lookProblems({ slug: '021', published: true }, oldFile, allThere), /^L1: issue #021 is rebuilt in the new look\. Give it look: '89' in src\/data\/issues\.js\.$/);
 });
 
 test('the gate: an issue from #023 on cannot be an old-look issue (D-046)', () => {

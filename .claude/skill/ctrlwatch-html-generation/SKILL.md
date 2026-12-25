@@ -12,9 +12,10 @@ An issue page is one HTML file: `public/issues/NNN/index.html`. You write the wo
 | Issue | Look | How its page is made |
 |---|---|---|
 | #023 and later | New look, "Loud 1989": bright paper | This file |
-| #022 and lower | Old look: dark terminal | The page of #021 (`public/issues/021/index.html`) is the model: its structure and its style code. The rest of this file is for #023 and later. |
+| #021 | New look. The owner had this one old issue rebuilt (2026-12-25). | It is a shipped page: change it as "A tool block is a copy, made once" says. Do not copy it for a new issue. |
+| #022 and lower, but for #021 | Old look: dark terminal | The page of #020 (`public/issues/020/index.html`) is the model: its structure and its style code. The rest of this file is for #023 and later. |
 
-The gate (`npm run verify`) fails a new-look page with a number below 023, and an old-look page with the number 023 or higher.
+The gate (`npm run verify`) fails a new-look page with a number below 023, and an old-look page with the number 023 or higher. Issue #021 is the one exception: the gate lists it (`LOOK89_REBUILT` in `scripts/lib/look89.mjs`).
 
 ## Who writes what
 
@@ -37,7 +38,7 @@ Links: the tiles of "In this issue" link to the tabs of this page. The links to 
 1. **Read first.** The continuity tracker (`docs/continuity/CTRLWATCH_Continuity_Tracker.md`), then this file, then the skeleton with its notes: `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`.
 2. **Write the content files.** Each review of the issue has its file, and the fight has its file, each with the cut mark `<!-- more -->`. Done when `src/content/reviews/<slug>.md` exists for each review and `src/content/vs/<a>-vs-<b>.md` exists for the fight.
 3. **Add the issue to `src/data/issues.js`** with `look: '89'` and `published: true`. Add `hero` only when the owner supplied a painted cover. With no `hero`, the place of the cover in Press Start stays empty: that is right.
-4. **Copy the skeleton** to `public/issues/NNN/index.html`. Start from the skeleton each time, not from the page of the last issue: a page of #022 or lower has another markup and its own style code, and a shipped new-look page holds the filled blocks and the tool lines of its own issue. Put your words in the place of each line in capitals. Keep every tag, class name and id: the style file and the gate read them. To add a part, copy its sample in the skeleton. These labels are not samples and stay as they are: the words in the stickers, `IN THIS ISSUE`, `ON THE SCREEN`, `YOB'S PICK` and `PARODY AD`. `THE NUMBER` and `NOTABLE MOVEMENTS` stay, or change to fit.
+4. **Copy the skeleton** to `public/issues/NNN/index.html`. Start from the skeleton each time, not from the page of the last issue: an old-look page has another markup and its own style code, and a shipped new-look page holds the filled blocks and the tool lines of its own issue. Put your words in the place of each line in capitals. Keep every tag, class name and id: the style file and the gate read them. To add a part, copy its sample in the skeleton. These labels are not samples and stay as they are: the words in the stickers, `IN THIS ISSUE`, `ON THE SCREEN`, `YOB'S PICK` and `PARODY AD`. `THE NUMBER` and `NOTABLE MOVEMENTS` stay, or change to fit.
 5. **Player Profiles and Boss Fight.** For each review: one `<article class="profile" data-slug="<slug>" data-kicker="…">` that holds Yob's second opinion, `<p class="yob-says">`, one or two sentences of opinion. For the fight: one empty `<article class="fight" data-slug="<a>-vs-<b>"></article>`. `data-kicker` is the label over the channel name: up to five words in capitals that say why the channel is in this issue, such as `NEW ★ TOP 50 #30`, `FIRST REVIEW` or `RE-REVIEW`. A rank in it is the rank in the table of this issue. Write no score and no verdict in it (no number out of 100, no tier word such as EXCELLENT): the tool prints them.
 6. **Hold the lengths, the break rule and the picture rule** (below) while you write each section.
 7. **Delete the notes.** Each `<!-- … -->` note of the skeleton goes. The two `ctrlwatch:cover` lines and the `<!-- GoatCounter analytics -->` line stay.
