@@ -1,0 +1,187 @@
+# Issue #021 in the New Look — Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** The real page `/issues/021/` gets the new look, with a painted cover; the sample page goes.
+
+**Architecture:** The tool that made the sample page (`scripts/build-look-sample.mjs`) runs one last time as a converter: it writes `public/issues/021/index.html` as a writer leaves a new-look page (open blocks). The normal pipeline fills the rest. The gate gets a list of rebuilt old issues with one entry. Then the sample page, the tool, its test and its fixtures are deleted.
+
+**Tech Stack:** Node 20 (`node --test`), Astro, the injector scripts of `npm run ship:issue`, sharp/resvg for covers, fal.ai for the painted picture.
+
+**Spec:** `docs/superpowers/specs/2026-12-25-issue-021-new-look-design.md`
+
+## Global Constraints
+
+- Branch: `design/issue-021-new-look`, local, on top of `design/new-look-rules` (PR #20). No push without the owner's word. Claude never merges.
+- Stage files by name. Never `git add .` or `git add -A`. Never stage `.drafts-018/`.
+- Commit trailer: `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`.
+- zsh: use `/bin/ls`, `/bin/cat`, `/usr/bin/grep`, `/bin/rm -f`, `/bin/cp -f`.
+- No file of another issue changes. A cover file of #016 to #018 that `npm run covers` writes again is restored with `git checkout -- <file>`.
+- No change to `_look89.css`, `_look89.js`, a score, the ranking, or a review text below the cut mark.
+- The repo is public: no home-folder path, no mail address of the owner, no key in a committed file.
+- The old page of #021 is read from git: `git show main:public/issues/021/index.html`.
+- Scratch folder (not in the repo): `$SCRATCH` = the scratchpad folder of the session.
+
+## File Structure
+
+| File | Change |
+|---|---|
+| `scripts/lib/look89.mjs` | + `LOOK89_REBUILT = ['021']` |
+| `scripts/lib/look89-checks.mjs` | `lookProblems` knows the list, both ways |
+| `scripts/verify-pipeline.mjs` | the "ok" line of the new-look check names the rebuilt issues |
+| `test/look89-checks.test.mjs`, `test/look89-rules.test.mjs`, `test/look89-shell.test.mjs` | tests for the list, the rule texts, the file hash in each new-look issue |
+| `src/content/reviews/{simone-giertz,wintergatan,grandpa-amu,troom-troom}.md`, `src/content/vs/mark-rober-vs-stuff-made-here.md` | the cut mark (equal to the fixture copies) |
+| `src/data/issues.js` | #021: `look: '89'`, then the cover fields; the comment at the top |
+| `public/issues/021/index.html`, `public/issues/021/cards/*.png` | the rebuilt page and its card copies |
+| `public/covers/heroes/021-hero.png`, `public/covers/021-{splash,square,og}.png`, `021-page.jpg` | the painted cover (after the owner's pick) |
+| `scripts/build-look-sample.mjs`, `test/look89-sample.test.mjs`, `test/fixtures/look89/`, `public/look89/`, npm script `look:sample` | deleted |
+| `netlify.toml` | redirect `/look89/sample/` → `/issues/021/` |
+| `CLAUDE.md`, `.claude/skill/ctrlwatch-html-generation/SKILL.md`, `docs/team/briefs/look-and-feel.md`, `docs/superpowers/specs/2026-12-24-new-look-design.md` | name the rebuilt issue; `inject:shell` in place of `look:sample` |
+
+---
+
+### Task 1: The gate allows the rebuilt issue
+
+**Files:** `scripts/lib/look89.mjs`, `scripts/lib/look89-checks.mjs`, `test/look89-checks.test.mjs`
+
+**Interfaces:** Produces `LOOK89_REBUILT: string[]` (export of `scripts/lib/look89.mjs`).
+
+- [ ] **Step 1: The failing test.** In `test/look89-checks.test.mjs`: add `LOOK89_REBUILT` to the import from `../scripts/lib/look89.mjs`; in the test "issues.js and the file must agree on the look" change `slug: '021'` to `slug: '020'`; after the test "an issue below #023 cannot be a new-look issue (D-046)" add:
+
+```js
+test('the gate: issue #021 is the one old issue that is rebuilt in the new look', () => {
+  assert.deepEqual(LOOK89_REBUILT, ['021']);
+  assert.deepEqual(lookProblems({ ...ISSUE, slug: '021' }, good, allThere), []);
+  fails(lookProblems({ ...ISSUE, slug: '020' }, good, allThere), /^L1: issue #020 is below #023, the first new-look issue\. #022 and lower keep the old look\.$/);
+});
+```
+
+- [ ] **Step 2:** `node --test test/look89-checks.test.mjs` → fails: no export `LOOK89_REBUILT`.
+- [ ] **Step 3: The code.** In `scripts/lib/look89.mjs`, below `LOOK89_FIRST`:
+
+```js
+/**
+ * The old issues that are rebuilt in the new look by an owner decision
+ * (2026-12-25: issue #021). The gate lets these be new-look issues below
+ * LOOK89_FIRST, and fails one of them that has the old look.
+ */
+export const LOOK89_REBUILT = ['021'];
+```
+
+In `scripts/lib/look89-checks.mjs`: import `LOOK89_REBUILT`; in `lookProblems` the first number check becomes `if (inData && Number(issue.slug) < LOOK89_FIRST && !LOOK89_REBUILT.includes(issue.slug)) {`.
+
+- [ ] **Step 4:** `node --test test/look89-checks.test.mjs` → all pass. `npm run verify` → all checks passed.
+- [ ] **Step 5:** Commit the three files: `feat(look89): the gate lists the old issues that are rebuilt in the new look (#021)`.
+
+### Task 2: The content files of #021 get the cut mark
+
+**Files:** the four review files and the fight file in `src/content/`.
+
+- [ ] **Step 1:** Copy each fixture over its real file:
+
+```bash
+for f in simone-giertz wintergatan grandpa-amu troom-troom; do /bin/cp -f test/fixtures/look89/reviews/$f.md src/content/reviews/$f.md; done
+/bin/cp -f test/fixtures/look89/vs/mark-rober-vs-stuff-made-here.md src/content/vs/mark-rober-vs-stuff-made-here.md
+git diff --stat -- src/content
+```
+
+Expected: 5 files; the changes are the cut mark, one paragraph cut in two, the subhead `#### What It Does` gone in two files, `pullQuote` in the fight file.
+
+- [ ] **Step 2:** `npm run build` (the schema reads the files) → 146 pages. `npm test` → pass. `npm run verify` → pass.
+- [ ] **Step 3:** Commit the five files: `content(021): the review files and the fight file carry the cut mark`.
+
+### Task 3: The converter writes the real page; the pipeline fills it
+
+**Files:** `scripts/build-look-sample.mjs` (last change, then deleted in Task 4), `src/data/issues.js`, `public/issues/021/index.html`, `public/issues/021/cards/`.
+
+**Interfaces:** Consumes Yob's four lines (`$SCRATCH/yob-021.md`, from the `ctrlwatch-writer` agent; spec section 5).
+
+- [ ] **Step 1: Change the tool.** In `scripts/build-look-sample.mjs`:
+  - `SOURCE` is read from git: `const old = execFileSync('git', ['show', 'main:public/issues/021/index.html'], { encoding: 'utf8', maxBuffer: 1e8 }).replace(/<!--[\s\S]*?-->/g, '');` (import `execFileSync` from `node:child_process`).
+  - `OUT = 'public/issues/021'`. Delete `FIXTURES`, `COVER`, the imports and calls of `fillIssue`, `withLook89Head`, `subscribeHtml89`, `trustHtml89`, `pageCoverJpeg`, the card copies and `cover.jpg`.
+  - `YOB_SAMPLE` becomes `YOB_SAYS = { '<slug>': '<line>' }` with the four lines; the review block prints `YOB_SAYS[slug]`.
+  - The page replaces: notes go, but the lines `<!-- ctrlwatch:… -->` and `<!-- GoatCounter analytics -->` stay; the visit counter stays; no `noindex`, no canonical line (the tool `inject:seo` writes it); `<title>CTRL+WATCH — Issue #021 — THE MAKER ISSUE</title>`; the footer line is `© CTRL+WATCH 2026 — Issue #021 — THE MAKER ISSUE`.
+  - The end of the file writes `public/issues/021/index.html` only.
+- [ ] **Step 2:** `src/data/issues.js`: issue #021 gets `look: '89',` after `published: true,`.
+- [ ] **Step 3: Run.**
+
+```bash
+node scripts/build-look-sample.mjs
+npm run inject:og && npm run inject:seo && npm run inject:subscribe && npm run inject:trust && npm run inject:shell && npm run inject:look
+git status --short
+npm run verify
+```
+
+Expected: `git status` shows `public/issues/021/index.html`, `public/issues/021/cards/` (6 files), `src/data/issues.js`, the tool; no other issue file. The gate prints `1 new-look issue(s) pass the checks L1 to L10`. A fault line names its check: repair the tool, run again.
+
+- [ ] **Step 4: The one-time checks (spec, checks 2 and 3).** (a) Copy `test/look89-sample.test.mjs` to `test/zz-021-once.test.mjs` with: `sample` = `public/issues/021/index.html`; `issue021` = the old page from git; the first test asserts `deepEqual(problems, [])`; the test "not indexed" is gone; the cover line of the parts list and the `cover.jpg` line are gone; the hash test stays. Run `node --test test/zz-021-once.test.mjs` → all pass. Delete the file; it is never staged. (b) Run `$SCRATCH/words-021.mjs` (below) from the repo root. Read each "lost" list: only labels of the old template and of the old tool blocks may be in it.
+
+```js
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { SECTIONS, sectionHtml } from '/ABSOLUTE/PATH/OF/REPO/scripts/lib/look89.mjs';
+const oldPage = execFileSync('git', ['show', 'main:public/issues/021/index.html'], { encoding: 'utf8', maxBuffer: 1e8 }).replace(/<!--[\s\S]*?-->/g, '');
+const newPage = readFileSync('public/issues/021/index.html', 'utf8');
+const words = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean);
+const bag = (list) => list.reduce((m, w) => m.set(w, (m.get(w) ?? 0) + 1), new Map());
+const minus = (a, b) => [...a].flatMap(([w, n]) => Array(Math.max(0, n - (b.get(w) ?? 0))).fill(w));
+for (const s of SECTIONS.filter((x) => !['player-profiles', 'boss-fight'].includes(x.id))) {
+  const o = bag(words(sectionHtml(oldPage, s.id)));
+  const n = bag(words(sectionHtml(newPage, s.id)));
+  console.log(`\n${s.id}: old ${words(sectionHtml(oldPage, s.id)).length} words, new ${words(sectionHtml(newPage, s.id)).length}\n  lost: ${minus(o, n).join(' ') || '—'}`);
+}
+```
+
+- [ ] **Step 5:** `npm test` → a test that reads #021 as an old-look page can fail now. For each: read the test, and give it the repair that the new look needs (the tests of `test/tabhash.test.mjs` and `test/trust-legend.test.mjs` already know a new-look issue). `npm run build` → pass.
+- [ ] **Step 6:** Commit the tool, `src/data/issues.js`, `public/issues/021/index.html`, the six card files, and each repaired test: `feat(021): the page of issue #021 is rebuilt in the new look`.
+
+### Task 4: The sample goes; the rules name the rebuilt issue
+
+**Files:** deletions (see File Structure), `package.json`, `netlify.toml`, `scripts/lib/look89-checks.mjs`, `scripts/verify-pipeline.mjs`, the three test files, `CLAUDE.md`, the page skill, the brief, the comment in `src/data/issues.js`, the design file of piece 1.
+
+- [ ] **Step 1: The failing tests.**
+  - `test/look89-checks.test.mjs`, in the test of Task 1: `fails(lookProblems({ slug: '021', published: true }, '<html lang="en"><head></head><body></body></html>', allThere), /^L1: issue #021 is rebuilt in the new look\. Give it look: '89' in src\/data\/issues\.js\.$/);`
+  - `test/look89-rules.test.mjs`: the needle `'public/issues/021/index.html'` becomes `'public/issues/020/index.html'`; the needle `'npm run look:sample'` becomes `'npm run inject:shell'`; and a new test:
+
+```js
+test('the rules name the one rebuilt issue, and the sample page is gone', () => {
+  assert.deepEqual(LOOK89_REBUILT, ['021']);
+  has(PAGE, 'LOOK89_REBUILT', 'the page skill');
+  has(CLAUDE, 'LOOK89_REBUILT', 'CLAUDE.md');
+  hasNot(CLAUDE, 'look:sample', 'CLAUDE.md');
+  hasNot(PAGE, 'look89/sample', 'the page skill');
+  assert.ok(!existsSync('public/look89'), 'public/look89/ is deleted');
+  has(read('netlify.toml'), 'from = "/look89/sample/*"', 'netlify.toml');
+});
+```
+
+  - `test/look89-shell.test.mjs`: a test "each new-look issue links the style file and the script as they are now": for each published issue with `look: '89'`, the page holds `/issues/_look89.css?v=<md5, 8 chars>` and `/issues/_look89.js?v=<…>`; the message says "Run `npm run inject:shell`."
+- [ ] **Step 2:** Run the three test files → the new asserts fail.
+- [ ] **Step 3: The code and the texts.**
+  - `lookProblems`: `if (!inData && LOOK89_REBUILT.includes(issue.slug)) return [\`L1: issue #${issue.slug} is rebuilt in the new look. Give it look: '89' in src/data/issues.js.\`];` before the last number check; the doc comment names the list.
+  - `scripts/verify-pipeline.mjs`: the ok line ends `; the old issues with the new-look mark are the rebuilt ones (${LOOK89_REBUILT.join(', ')})`.
+  - Delete: `git rm -r -q public/look89 test/fixtures/look89 && git rm -q scripts/build-look-sample.mjs test/look89-sample.test.mjs`; delete the line `"look:sample"` of `package.json`.
+  - `netlify.toml`, at the end: two `[[redirects]]` blocks, `from = "/look89/sample"` and `from = "/look89/sample/*"`, each `to = "/issues/021/"`, `status = 301`.
+  - `CLAUDE.md`: line "New look … issue pages from #023" adds "and the rebuilt #021"; "Old look … #001–#022" adds "but for #021"; the pipeline paragraph says "(#023 and later, and #021, the one old issue that was rebuilt: `LOOK89_REBUILT` in `scripts/lib/look89.mjs`)", "fails a new-look issue below #023 that is not in that list", and "A change to `_look89.css` or `_look89.js` needs `npm run inject:shell` after it: that tool writes the new file hash into each new-look issue."; the `_shell.css` paragraph and the Print Mode line name #021 too.
+  - The page skill, table "Which look": a row for #021 (new look; rebuilt from its old page; a shipped page); the row of the old look names the page of #020 as the model; one sentence names `LOOK89_REBUILT`. Step 4 says "an old-look page" in place of "a page of #022 or lower".
+  - `src/data/issues.js` comment, `scripts/lib/look89.mjs` head comment, `docs/team/briefs/look-and-feel.md` line 63 (the page to look at is `/issues/021/`), and one note in section 3 of `docs/superpowers/specs/2026-12-24-new-look-design.md` that points to the new design.
+- [ ] **Step 4:** `npm test`, `npm run verify`, `npm run verify:team`, `npm run build` → all pass.
+- [ ] **Step 5:** Commit by name: `feat(look89): the sample page goes; the rules name the rebuilt issue #021`.
+
+### Task 5: The painted cover (needs the owner's pick)
+
+**Files:** `public/covers/heroes/021-hero.png`, `src/data/issues.js`, `public/covers/021-*`, `public/issues/021/index.html`.
+
+- [ ] **Step 1:** The candidates exist: `public/covers/heroes/candidates/021-{1..4}.png` (made 2026-12-25). The owner picks one. Then `npm run hero:pick -- 021 <n>`.
+- [ ] **Step 2:** `src/data/issues.js`, issue #021: `hero: 'heroes/021-hero.png'`, `coverStar: 'yob'`, `price: '£4.99'`, three `coverLines`, five `flashes`. Each text says a thing that the rebuilt page holds; read the page for each one before it is written.
+- [ ] **Step 3:** `npm run covers && npm run inject:og && npm run inject:look && git status --short`. Restore each changed cover file of another issue: `git checkout -- public/covers/016-* public/covers/017-* public/covers/018-*`. Expected new or changed: `021-splash.png`, `021-square.png`, `021-og.png`, `021-page.jpg`, the page of #021.
+- [ ] **Step 4:** `npm test`, `npm run verify`, `npm run build` → pass. Look at `021-splash.png` and `021-og.png`.
+- [ ] **Step 5:** Commit by name: `feat(021): the painted cover of issue #021`.
+
+### Task 6: Pictures, the Art Director, the record
+
+- [ ] **Step 1:** `npm run build`, serve `dist/`, and take pictures of `/issues/021/` with headless Chrome at 1280×800 and 390×844: the first view, and each of the eleven sections at its full length. Save them in `$SCRATCH/shots-021/`.
+- [ ] **Step 2:** The `ctrlwatch-art-director` agent scores the pictures against the seven points of `docs/team/briefs/look-and-feel.md`. A fault that the tool can repair is repaired; a fault of the style file is written down (the style file does not change in this work).
+- [ ] **Step 3:** A build log at the end of this file: what ran, the results, what is open. Commit.
+- [ ] **Step 4 (needs the owner's word):** push; a draft pull request on top of PR #20 (body by the `pr` skill); the notebook entry on `main` (`docs/team/decisions.md`, next free number, `team: … [skip netlify]`).
+- [ ] **Step 5 (the window):** ready only after: the robot's pull request for #022 is open; PR #20 is merged; the owner's phone check on the deploy preview. The owner merges.
