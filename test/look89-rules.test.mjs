@@ -1,0 +1,73 @@
+// The rules that the issue robot reads agree with the gate, the tools and the
+// skeleton (design section 7.8). A rule file is text, so each test reads text.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  SECTIONS, SIGNS, CUT_MARK, SHORT_MIN, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, LOOK89_FIRST, REVIEWED_BY,
+} from '../scripts/lib/look89.mjs';
+
+const read = (path) => readFileSync(path, 'utf8');
+const SKILLS = '.claude/skill';
+const PAGE = read(`${SKILLS}/ctrlwatch-html-generation/SKILL.md`);
+const SKELETON = read(`${SKILLS}/ctrlwatch-html-generation/skeleton-89.html`);
+const REVIEW = read(`${SKILLS}/ctrlwatch-player-profile/SKILL.md`);
+const FIGHT = read(`${SKILLS}/ctrlwatch-boss-fight/SKILL.md`);
+const TOP50 = read(`${SKILLS}/ctrlwatch-top50-updater/SKILL.md`);
+const CLAUDE = read('CLAUDE.md');
+
+const has = (text, needle, where) => assert.ok(text.includes(needle), `${where} must hold: ${needle}`);
+const hasNot = (text, needle, where) => assert.ok(!text.includes(needle), `${where} must not hold: ${needle}`);
+// The text of one "## " section of a markdown file; '' when the heading is absent.
+const part = (text, heading) => (text.split(`\n## ${heading}\n`)[1] ?? '').split('\n## ')[0];
+const classesIn = (text) => [...text.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(' '));
+
+test('the page skill names the skeleton, the mark of the new look and the tools', () => {
+  for (const needle of [
+    'skeleton-89.html', "look: '89'", 'npm run ship:issue', 'inject:look', 'npm run inject:look -- --refresh=NNN',
+    'node scripts/apply-replacements.mjs', CUT_MARK, REVIEWED_BY, 'public/issues/021/index.html',
+    `#0${LOOK89_FIRST} and later`, `#0${LOOK89_FIRST - 1} and lower`,
+  ]) has(PAGE, needle, 'the page skill');
+});
+
+test('the page skill holds no part of the old template', () => {
+  for (const old of [
+    'body::before', 'Orbitron', 'Press Start 2P', '--bg-primary', '140KB', 'wc -c', 'showTab', 'yobs-save-point', 'CRT',
+    'work of satirical fiction',
+  ]) hasNot(PAGE, old, 'the page skill');
+});
+
+test('the page skill keeps the SEO/AEO block', () => {
+  has(PAGE, '\n## Required SEO/AEO outputs\n', 'the page skill');
+  has(PAGE, '| html-generation (issue pages) | `/issues/[NNN]/` |', 'the page skill');
+  has(PAGE, '### Validation before publish', 'the page skill');
+});
+
+test('the page skill gives the limits of the gate', () => {
+  has(PAGE, `fails a run above ${RUN_MAX} words`, 'the break rule');
+  has(PAGE, `fails a run above ${PICTURE_MAX} words`, 'the picture rule');
+  has(PAGE, `accepts ${SHORT_MIN} to ${SHORT_MAX} words`, 'the length table');
+});
+
+test('the length table of the page skill has one row for each section', () => {
+  const table = part(PAGE, 'Lengths');
+  for (const s of SECTIONS) has(table, `| ${s.tab} |`, 'the length table');
+});
+
+test('the page skill names each picture section and each sign of the style file', () => {
+  const rule = part(PAGE, 'The break rule and the picture rule');
+  for (const id of PICTURE_SECTIONS) has(rule, SECTIONS.find((s) => s.id === id).tab, 'the picture rule');
+  const listed = /\*\*The (\d+) signs:\*\* ([^.]+)\./.exec(rule);
+  assert.ok(listed, 'the picture rule lists the signs');
+  assert.equal(Number(listed[1]), SIGNS.length);
+  assert.deepEqual(listed[2].split(', '), SIGNS);
+});
+
+test('each class that the page skill names is in the skeleton', () => {
+  const named = classesIn(PAGE.split('\n## Required SEO/AEO outputs\n')[0]);
+  assert.ok(named.includes('profile') && named.includes('fight') && named.includes('spot'), 'the page skill shows the open blocks and a sign');
+  for (const c of new Set([...named, 'top3', 'new-entry', 'mv-up', 'mv-down', 'mv-flat', 'mv-new', 'punch'])) {
+    has(SKELETON, c, 'the skeleton');
+    has(PAGE, c, 'the page skill');
+  }
+});
