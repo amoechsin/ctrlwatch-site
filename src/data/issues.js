@@ -304,5 +304,6 @@ export const issues = [
     tag: 'MAKER',
     rating: null,
     published: true,
+    look: '89',
   },
 ];

@@ -1,46 +1,33 @@
 #!/usr/bin/env node
 /**
- * Build the sample page of the new look: public/look89/sample/index.html
- * (design section 7.7). It is the content of issue #021 in the skeleton.
+ * The one-time converter of issue #021: it writes public/issues/021/index.html
+ * in the new look (design: docs/superpowers/specs/2026-12-25-issue-021-new-look-design.md).
+ * It was the builder of the sample page (design section 7.7 of the new look).
  *
- * - The words come from public/issues/021/index.html. No word is changed.
- *   Issue #021 was written before the break rule (design section 6). So:
+ * - The words come from the old page of #021, read from git (branch main).
+ *   No word is changed. Issue #021 was written before the break rule. So:
  *   where a run of text is above 150 words, this script adds a pull quote, a
  *   sentence of the same text; and an intro above 90 words keeps its first
- *   sentences, and the rest opens the section. In a real issue the writer
- *   picks the quotes and writes a short intro.
- * - One number box, one "On the screen" box and five "In this issue" tiles
- *   show these parts. Their words are words of issue #021 too.
+ *   sentences, and the rest opens the section.
+ * - One number box, one "On the screen" box and five "In this issue" tiles.
+ *   Their words are words of issue #021 too.
  * - The drawn signs (the picture rule) are picked here, one list for each
- *   text section. In a real issue the writer picks them.
- * - The cover is the painted cover of issue #018: issue #021 has none.
- * - The four reviews and the fight come from test/fixtures/look89/ (copies of
- *   the #021 content files with a cut mark; one paragraph of 165 words is cut
- *   in two at a sentence end). The real files do not change.
- * - The page has `noindex` and a canonical link to /issues/021/.
+ *   text section.
+ * - The page is written as a writer leaves a new-look page: open review
+ *   blocks, an open fight block, an empty cover block. The tools of
+ *   `npm run ship:issue` fill the rest.
  *
- * TEMPORARY. After issue #023 is live, delete this script, the folder
- * public/look89/, the folder test/fixtures/look89/, the test
- * test/look89-sample.test.mjs and the npm script `look:sample`.
- *
- * Run: `npm run look:sample`
+ * Run: `node scripts/build-look-sample.mjs`, then the inject tools.
  */
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
-import { existsSync } from 'node:fs';
-import matter from 'gray-matter';
+import { readFile, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { issues } from '../src/data/issues.js';
 import { MARKS, SECTIONS, SIGNS, sectionHtml } from './lib/look89.mjs';
 import { wordCount } from './lib/look89-text.mjs';
-import { fillIssue } from './lib/look89-fill.mjs';
-import { withLook89Head } from './lib/look89-shell.mjs';
-import { subscribeHtml89, trustHtml89 } from './lib/look89-blocks.mjs';
-import { pageCoverJpeg } from './lib/cover-page.mjs';
 
-const SOURCE = 'public/issues/021/index.html';
+const SOURCE = 'main:public/issues/021/index.html'; // the old page, in git
 const SKELETON = '.claude/skill/ctrlwatch-html-generation/skeleton-89.html';
-const FIXTURES = 'test/fixtures/look89';
-const OUT = 'public/look89/sample';
+const OUT = 'public/issues/021';
 const REVIEWS = ['simone-giertz', 'wintergatan', 'grandpa-amu', 'troom-troom'];
 const FIGHT = 'mark-rober-vs-stuff-made-here';
 const LIMIT = 150; // words in a row before this script adds a pull quote
@@ -76,8 +63,13 @@ const SIGNS_OF = {
 // The number box and the "On the screen" box. Each text is a text of issue #021 (the script checks it).
 const NUMBER = { n: '8,000', what: 'qualified public watch hours in the trailing year' };
 const ON_SCREEN = 'Two thousand steel marbles, lifted and dropped onto instruments by hand-cranked wooden gears. It plays a song.';
-const COVER = '<figure class="cover"><img src="/look89/sample/cover.jpg" width="720" height="960" alt="The painted cover of CTRL+WATCH issue #018"><figcaption>Stand-in: the painted cover of issue #018. Issue #021 has no painted cover.</figcaption></figure>';
-const YOB_SAMPLE = "This is a sample page. In a real issue, Yob's second opinion goes here.";
+// Yob's second opinions: the only new text of the rebuilt page (ctrlwatch-writer, 2026-12-25).
+const YOB_SAYS = {
+  "simone-giertz": "Give me a useless robot over a sensible chair any day of the week, mate. The grown-up stuff is brilliant and all, but my slimy green heart belongs to the rubbish ones.",
+  "wintergatan": "Waiting on a marble machine is worse than waiting on a bus. I'd still wait, because it's a gorgeous racket and I'm a soft old blob, and if you tell anyone I'll deny it.",
+  "grandpa-amu": "Too hard, you miserable lot. No nails, no wittering, no nonsense: every loudmouth with a workshop and a microphone should be made to watch this in silence, and that includes me.",
+  "troom-troom": "Too kind, if you ask me. A soggy cardboard box is more use on a rainy afternoon than these craft hacks, so bin the hacks and give the kids the box."
+};
 
 // ---------- small html helpers ----------
 
@@ -310,7 +302,7 @@ function prose(html, quoteClass, { lead = false, signs = null } = {}) {
 
 // ---------- the sections ----------
 
-const old = (await readFile(SOURCE, 'utf8')).replace(/<!--[\s\S]*?-->/g, '');
+const old = execFileSync('git', ['show', SOURCE], { encoding: 'utf8', maxBuffer: 1e8 }).replace(/<!--[\s\S]*?-->/g, '');
 const oldSection = (id) => sectionHtml(old, id);
 const header = (sec) => one(sec, 'div', 'section-header');
 const introOf = (sec) => noStyle(children(header(sec)).find((c) => c.tag === 'p')?.inner ?? '');
@@ -337,7 +329,7 @@ const mustBePrinted = (words021) => {
   const html = letter.map((c) => (c.classes.includes('pull-quote') ? `<div class="pull-quote">${c.inner}</div>` : `<p>${c.inner}</p>`)).join('\n');
   body['press-start'] = [
     '<div class="split">', '<div class="cols">', ...closingSign(prose(html, 'pq yellow', { lead: true, signs: 'press-start' }), 'press-start'), '</div>',
-    MARKS.cover[0], MARKS.cover[1], // the tool empties this block (issue #021 has no cover); the stand-in goes in after the tool
+    MARKS.cover[0], MARKS.cover[1], // the tool `inject:look` fills this block when the issue has a painted cover
     '</div>',
     `<p class="sign">${sign.inner}</p>`,
   ];
@@ -396,7 +388,7 @@ const mustBePrinted = (words021) => {
   intro['player-profiles'] = introOf(sec);
   const kickers = [...sec.matchAll(/<strong style="[^"]*">([^<]+)<\/strong>/g)].map((m) => m[1].toUpperCase());
   body['player-profiles'] = REVIEWS.map((slug, i) =>
-    `<article class="profile" data-slug="${slug}" data-kicker="${kickers[i]}">\n<p class="yob-says">${YOB_SAMPLE}</p>\n</article>`);
+    `<article class="profile" data-slug="${slug}" data-kicker="${kickers[i]}">\n<p class="yob-says">${YOB_SAYS[slug]}</p>\n</article>`);
   const fight = oldSection('boss-fight');
   intro['boss-fight'] = one(fight, 'div', 'bf-subtitle');
   body['boss-fight'] = [`<article class="fight" data-slug="${FIGHT}"></article>`];
@@ -551,40 +543,16 @@ for (const s of SECTIONS) {
 }
 
 page = page
-  .replace(/<!--(?! ctrlwatch:)[\s\S]*?-->\n?/g, '') // the notes for the writer
-  .replace(/<script data-goatcounter[\s\S]*?<\/script>\n/, '') // a sample page is not counted
-  .replace(/<title>[\s\S]*?<\/title>/, '<title>CTRL+WATCH — sample of the new look (issue #021)</title>\n<meta name="robots" content="noindex">\n<link rel="canonical" href="https://ctrl-watch.xyz/issues/021/">')
+  .replace(/<!--(?! ctrlwatch:| GoatCounter)[\s\S]*?-->\n?/g, '') // the notes for the writer
+  .replace(/<title>[\s\S]*?<\/title>/, `<title>CTRL+WATCH — Issue ${issue.number} — ${issue.title}</title>`)
   .replace('Issue #NNN<span class="long"> · £4.99 / $6.25 · MONTH YEAR</span>', `Issue ${issue.number}<span class="long"> · £4.99 / $6.25 · ${issue.date}</span>`)
   .replace('<p class="strap">THE THEME ISSUE</p>', `<p class="strap">${issue.title}</p>`)
   .replace('<p class="copy">© CTRL+WATCH YEAR — Issue #NNN — THE THEME ISSUE</p>',
-    `<p class="copy">© CTRL+WATCH 2026 — Issue ${issue.number} — ${issue.title}. This is a sample page of the new look. The issue is at <a href="/issues/021/">/issues/021/</a>.</p>`);
+    `<p class="copy">© CTRL+WATCH 2026 — Issue ${issue.number} — ${issue.title}</p>`);
 
-const load = async (dir, slug) => {
-  const file = `${FIXTURES}/${dir}/${slug}.md`;
-  if (!existsSync(file)) return null;
-  const { data, content } = matter(await readFile(file, 'utf8'));
-  return { data, body: content };
-};
-const filled = await fillIssue(page, issue, {
-  loadReview: (slug) => load('reviews', slug),
-  loadFight: (slug) => load('vs', slug),
-  hasCard: (slug) => existsSync(`public/cards/${slug}.png`),
-  cardBase: '/look89/sample/cards/',
-});
-if (filled.problems.length) {
-  for (const p of filled.problems) console.error(`✖ ${p}`);
-  process.exit(1);
+for (const slug of REVIEWS) {
+  if (!YOB_SAYS[slug]) throw new Error(`no line of Yob for ${slug}`);
 }
-
-const hash = async (name) => createHash('md5').update(await readFile(`public/issues/${name}`)).digest('hex').slice(0, 8);
-const emptyCover = `${MARKS.cover[0]}\n${MARKS.cover[1]}`;
-if (!filled.html.includes(emptyCover)) throw new Error('The cover block of the sample is not empty after the fill.');
-page = withLook89Head(filled.html.replace(emptyCover, `${MARKS.cover[0]}\n${COVER}\n${MARKS.cover[1]}`), await hash('_look89.css'), await hash('_look89.js'))
-  .replace('<footer class="foot">', `<!-- ctrlwatch:subscribe:start -->\n${subscribeHtml89()}\n<!-- ctrlwatch:subscribe:end -->\n<footer class="foot">`)
-  .replace('</footer>', `<!-- ctrlwatch:trust:start -->\n${trustHtml89('Fiction. The dead did not sit for interviews.')}\n<!-- ctrlwatch:trust:end -->\n</footer>`);
-
-await mkdir(`${OUT}/cards`, { recursive: true });
-for (const slug of filled.cards) await copyFile(`public/cards/${slug}.png`, `${OUT}/cards/${slug}.png`);
-await writeFile(`${OUT}/cover.jpg`, await pageCoverJpeg(await readFile('public/covers/018-splash.png')));
+if (/NNN|MONTH YEAR|THE THEME ISSUE/.test(page)) throw new Error('A sample line of the skeleton is left in the page.');
 await writeFile(`${OUT}/index.html`, page);
-console.log(`+ ${OUT}/index.html (${Math.round(page.length / 1024)}KB, ${filled.cards.length} cards)`);
+console.log(`+ ${OUT}/index.html`);
