@@ -48,6 +48,10 @@ body { background: var(--paper); }
   --head-w: calc(min(100vw, 1180px) - 344px); --head-max: clamp(34px, 6.2vw, 72px);
   /* The same for the name above an interview: the column beside the portrait. */
   --tc-w: calc(min(100vw, 1180px) - 276px);
+  /* The same for a name of the fight: the name box of a corner, beside its card
+     (--bout-w) and with no card (--bout-w0). The card is smaller on a narrow page. */
+  --bout-card: clamp(80px, calc(25vw - 100px), 128px);
+  --bout-w: calc(min(100vw, 1180px) / 2 - 147px - var(--bout-card)); --bout-w0: calc(min(100vw, 1180px) / 2 - 131px);
 }
 /* A rule for a bare tag is written with :where(), so that it has less weight
    than the class rule of an element (test: look89-css). */
@@ -344,9 +348,14 @@ html.tabs-on .sec + .sec::before { display: none; }
 .corner { border: 4px solid var(--ink); box-shadow: 7px 7px 0 var(--shadow); padding: 14px; display: flex; gap: 16px; align-items: center; color: var(--on-color); }
 .corner.ca { background: var(--red); color: var(--on-red); transform: rotate(-1deg); }
 .corner.cb { background: var(--blue); transform: rotate(1deg); }
-.corner img { flex: none; width: 128px; border: 4px solid #fff; outline: 3px solid var(--on-color); transform: rotate(-3deg); }
+.corner img { flex: none; width: var(--bout-card); border: 4px solid #fff; outline: 3px solid var(--on-color); transform: rotate(-3deg); }
 .corner.cb img { transform: rotate(3deg); }
-.bname { margin: 0; font-size: clamp(20px, 3.1vw, 36px); line-height: .95; text-transform: uppercase; overflow-wrap: anywhere; }
+/* --len is the length of the longest word of the name; the fight block writes it.
+   The name box of a phone is narrow. So a long name of one word gets smaller
+   letters and stays whole. A block with no --len has the size of before.
+   A corner with no card has the name box as its first part. */
+.bname { margin: 0; font-size: clamp(11.5px, calc(var(--bout-w) / (var(--len, 6) * .8)), clamp(20px, 3.1vw, 36px)); line-height: .95; text-transform: uppercase; overflow-wrap: anywhere; }
+.corner > div:first-child { --bout-w: var(--bout-w0); }
 .nick { display: inline-block; margin-top: 8px; background: var(--block); color: var(--yellow); font-size: 12px; letter-spacing: .12em; padding: 4px 9px; }
 .ov { display: block; margin-top: 10px; font-size: 46px; line-height: 1; color: var(--yellow); -webkit-text-stroke: 2px var(--on-color); text-shadow: 3px 3px 0 var(--on-color); }
 .vs-wrap { width: 104px; margin: 0 -22px; z-index: 2; transform: rotate(-8deg); }
@@ -502,7 +511,7 @@ html.tabs-on .sec + .sec::before { display: none; }
 
 /* ---------- 16. phone (720px and below) ---------- */
 @media (max-width: 720px) {
-  .page { padding: 0 14px 40px 26px; font-size: 16.5px; --fit-w: calc(100vw - 58px); --name-max: 16.5vw; --head-w: calc(100vw - 187px); --head-max: 9.6vw; --tc-w: calc(100vw - 150px); }
+  .page { padding: 0 14px 40px 26px; font-size: 16.5px; --fit-w: calc(100vw - 58px); --name-max: 16.5vw; --head-w: calc(100vw - 187px); --head-max: 9.6vw; --tc-w: calc(100vw - 150px); --bout-w: calc(50vw - 48px); --bout-w0: calc(50vw - 48px); }
   .edge { width: 14px; }
   .mast-line { font-size: 11.5px; letter-spacing: .02em; gap: 8px; }
   .mast-line .long { display: none; }
@@ -539,6 +548,7 @@ html.tabs-on .sec + .sec::before { display: none; }
   .ring { gap: 4px; }
   .corner { flex-direction: column; padding: 9px; gap: 9px; text-align: center; }
   .corner img { width: 78%; }
+  .bname { margin: 0 -8px; }
   .ov { font-size: 38px; }
   .nick { font-size: 11.5px; padding: 3px 6px; letter-spacing: .04em; }
   .vs-wrap { width: 62px; margin: 0 -20px; } .vs { font-size: 20px; }

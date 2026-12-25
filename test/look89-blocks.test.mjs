@@ -83,12 +83,21 @@ test('the fight block: corners, rounds, winner and link', () => {
   assert.ok(block.startsWith('<!-- ctrlwatch:fight:start -->\n<header class="ring">'));
   assert.ok(block.endsWith('</div>\n<!-- ctrlwatch:fight:end -->'));
   assert.ok(block.includes('<div class="corner ca"><img src="/issues/099/cards/alpha.png"'));
-  assert.ok(block.includes('<div class="corner cb"><div><p class="bname">Beta</p><span class="nick">THE GARAGE</span><span class="ov">86</span>'));
+  assert.ok(block.includes('<div class="corner cb"><div><p class="bname" style="--len:4">Beta</p><span class="nick">THE GARAGE</span><span class="ov">86</span>'));
   assert.ok(block.includes('<tr><td class="v w">96</td><td class="tk l"><i style="--v:96"></i></td><th scope="row" class="ax">Content Quality</th><td class="tk r"><i style="--v:92"></i></td><td class="v">92</td></tr>'));
   // A round with the same score on both sides has no winner mark.
   assert.ok(block.includes('<tr><td class="v">52</td><td class="tk l"><i style="--v:52"></i></td><th scope="row" class="ax">Consistency</th><td class="tk r"><i style="--v:52"></i></td><td class="v">52</td></tr>'));
   assert.ok(block.includes('<p class="w1"><small>THE WINNER</small>ALPHA · 89–86</p>'));
   assert.ok(block.includes('href="/vs/alpha-vs-beta/"'));
+});
+
+test('the fight block writes the length of the longest word on each name', () => {
+  // The style file reads --len, so that a long name of one word stays whole
+  // in the narrow name box of a phone ("AGADMATOR" broke after the O).
+  const names = (channelA, channelB) => [...fight({ data: { ...FIGHT.data, channelA, channelB } })
+    .matchAll(/<p class="bname" style="--len:(\d+)">([^<]*)<\/p>/g)].map((m) => [m[2], Number(m[1])]);
+  assert.deepEqual(names('Girlfriend Reviews', 'Videogamedunkey'), [['Girlfriend Reviews', 10], ['Videogamedunkey', 15]]);
+  assert.deepEqual(names('agadmator', 'AI Explained'), [['agadmator', 9], ['AI Explained', 9]]);
 });
 
 test('the fight block when B wins, with no nick names and no quote', () => {
