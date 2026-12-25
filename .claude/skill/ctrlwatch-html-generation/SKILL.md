@@ -13,7 +13,7 @@ An issue page is one HTML file: `public/issues/NNN/index.html`. You write the wo
 |---|---|---|
 | #023 and later | New look, "Loud 1989": bright paper | This file |
 | #021, and each other old issue in the list `LOOK89_REBUILT` | New look. The owner had these old issues rebuilt (from 2026-12-25). | Each one is a shipped page: change it as "A tool block is a copy, made once" says. Do not copy one for a new issue. The tool of a rebuild is `scripts/rebuild-issue-look.mjs`. |
-| #022 and lower, but for the rebuilt issues | Old look: dark terminal | The model is the page of #020 as it was before its rebuild, with its structure and its style code: `git show 4fdee48:public/issues/020/index.html`. The rest of this file is for #023 and later. |
+| #022 and lower, but for the rebuilt issues | Old look: dark terminal | The model is the old-look page of #020, with its structure and its style code: `public/issues/020/index.html`. That page keeps the old look until the pull request for issue #022 is open. After its rebuild the model is `git show 4fdee48:public/issues/020/index.html`. The rest of this file is for #023 and later. |
 
 The gate (`npm run verify`) fails a new-look page with a number below 023, and an old-look page with the number 023 or higher. The rebuilt old issues are the one exception: the gate lists them (`LOOK89_REBUILT` in `scripts/lib/look89.mjs`).
 

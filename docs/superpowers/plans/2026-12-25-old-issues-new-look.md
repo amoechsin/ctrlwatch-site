@@ -1,12 +1,12 @@
 # The Old Issues in the New Look — Recipe and List
 
-> **For a worker with no memory of this job (a robot run, or a new session):** this file is the whole job. Read it to the end. Then do ONE issue: the first open line of "The list". Do the steps in their order. Obey each rule of "The rules". When a step fails two times, do "When an issue does not pass", and end the run.
+> **For a worker with no memory of this job (a robot run, or a new session):** this file is the whole job. Read it to the end. Do "At the start of each run". Then do ONE issue: the first open line of "The list" (a line with a condition is open only when its condition is true). Do the steps in their order. Obey each rule of "The rules". When a step fails two times, do "When an issue does not pass", and end the run.
 
 **Goal:** each old issue of CTRL+WATCH gets the new look ("Loud 1989"), the newest first, down to #001. The owner asked for this on 2026-12-25: "converting all the old issues to the new look starting from most recent going back to the oldest". Issue #021 was the first (2026-12-25, merged). This job does the others.
 
 **How:** a tool reads the old page from git and writes the new page with the same words. No person and no robot writes a sentence. A second tool proves it: no new text, no lost text, the scores of the day, the table of the day.
 
-**Where:** the branch `design/old-issues-new-look`. One commit for each issue. One draft pull request to `main` holds them all. Nothing of this job goes live before the owner merges that pull request.
+**Where:** the branch `design/old-issues-new-look`. One commit for each issue. A draft pull request to `main` holds the issues that are not merged yet, and it has a preview link. The owner looks at the preview and merges from the phone during the week (owner's word, 2026-12-25). A merge closes the pull request: the next run opens a new one. Nothing of this job goes live before the owner merges.
 
 **Design of the new look:** `docs/superpowers/specs/2026-12-24-new-look-design.md`. **How #021 was done:** `docs/superpowers/plans/2026-12-25-issue-021-new-look.md`.
 
@@ -24,7 +24,21 @@
 8. **The repo is public.** No home-folder path, no mail address of a person, no key and no robot id in a file or in a commit message.
 9. **Leave alone:** `docs/team/authority.md`, each file in `.claude/agents/`, the continuity tracker, the page of an issue that is not the one of this run.
 10. **One issue for each run.** The newest open issue of the list. Not two.
-11. **Do not merge before the robot's pull request for issue #022 is open.** That robot builds #022 from the old page of #020 on `main` (run of 2027-01-01). This is a note for the owner; a worker never merges.
+11. **Issue #020 keeps the old look until the pull request for issue #022 is open.** The tracker binds the monthly robot: it builds #022 from the page of #020 on `main` and from the `issues.js` entry of #020 (run of 2027-01-01). The owner merges this job during the week, so no commit of this branch changes `public/issues/020/index.html` or the entry of #020 before that pull request is open. The line of #020 in "The list" has the check.
+
+---
+
+## At the start of each run
+
+```bash
+git fetch origin
+git checkout design/old-issues-new-look
+git pull --ff-only origin design/old-issues-new-look
+git merge origin/main
+```
+
+- `git merge origin/main` brings in what the owner merged, and the issue of the monthly robot. With a conflict in `src/data/issues.js` or `scripts/lib/look89.mjs`: keep the two changes (the entry of the new issue, and each `look: '89'` line). With another conflict: stop, write it into "What waits for the owner", and end the run.
+- Then `npm ci` when `node_modules` is not there, and `npm run verify && npm test`. Each must pass before the first change. When one fails: that is the first work of the run. Repair it, or write it down and end the run.
 
 ---
 
@@ -116,6 +130,8 @@ A fault of the proof and its repair:
 - Stage by name: the page, each file of `public/issues/NNN/cards/`, the content files, `scripts/rebuild/NNN.json`, `scripts/lib/look89.mjs`, `src/data/issues.js`, this file, and each file that a repair changed.
 - The message: `feat(NNN): the page of issue #NNN is rebuilt in the new look`, and the trailer lines that the session gives.
 - `git push origin design/old-issues-new-look`. The push is allowed by the owner's word for this job (see "The owner's word"). With no such word in that part: do not push; end the run.
+- The pull request. `gh pr list --head design/old-issues-new-look --state open` shows the open one. With none: open a new draft pull request to `main` (`gh pr create --draft --base main`). The title: `Old issues in the new look: #NNN`; add each later issue to the title with `gh api -X PATCH repos/{owner}/{repo}/pulls/<number> -f title=…` (`gh pr edit` fails on this repo). The body has three parts: "Summary" (the issues of this pull request, one line each), "Evidence" (the results of step 5 and step 6 for each issue), "Merge Danger" (a two-way door: `git revert` of the merge puts each old page back; blast radius: the pages of the named issues). The body ends with the line that the session gives for a pull request.
+- Never `gh pr ready`, never a merge: the owner does the two on the phone.
 
 ---
 
@@ -141,10 +157,10 @@ The tool knows the page build of #014 to #021. The old pages of #013 and lower h
 
 ## The list
 
-Newest first. `[ ]` open, `[x]` done, `[!]` waits for the owner.
+Newest first. `[ ]` open, `[x]` done, `[!]` waits for the owner. A line with a condition is open only when its condition is true.
 
 - [x] **#021** — done 2026-12-25, merged (pull request #21). Its file `scripts/rebuild/021.json` holds the picks of that day.
-- [x] **#020** — done 2026-12-25 (commit `9c4d088`). Shelf: Essayists.
+- [ ] **#020** — **CONDITION: the pull request for issue #022 is open or merged.** Check: `git cat-file -e origin/main:public/issues/022/index.html` has exit code 0, or `gh pr list --state open --json number,files --jq '.[] | select(any(.files[]; .path == "public/issues/022/index.html")) | .number'` prints a number. With the condition false: skip this line. With it true: do this line before each other open line. The issue was rebuilt on 2026-12-25 (commit `9c4d088`) and passed each check; it was put back to the old look on the same day, by rule 11. Its file, for step 1: `"source"` is `4fdee481a4b219f49aafc9b086b8c87ae073cb40` (the commit of `main` before this job; it holds the old page of #020), `"shelf": { "sign": "book", "name": "Essayists" }`. The cut marks are in its files. After its rebuild, change one sentence of `.claude/skill/ctrlwatch-html-generation/SKILL.md`: the model of the old look is then `git show 4fdee48:public/issues/020/index.html` only.
 - [!] **#019** — waits for the owner, points 1 and 5 of "What waits for the owner": two reviews open with fewer than 120 words (`ibai-llanos` 95, `summoning-salt` 112; fault line: "no paragraph end gives a short text of 120 to 320 words"), and a rough count finds about 450 words of the old fight that are not in the fight file. Also: the old Boss Fight section has no pull quote (step 2 says what to do).
 - [!] **#018** — waits for the owner, points 1 and 5 of "What waits for the owner": two reviews open with fewer than 120 words (`fall-of-civilizations` 118, `kings-and-generals` 96), and a rough count finds about 380 words of the old reviews that are not in the review files. Painted cover.
 - [x] **#017** — done 2026-12-25 (commit `81d2787`). Shelf: Computing Pioneers. Its page shows its dark painted cover (`public/covers/017-page.jpg`).
@@ -172,6 +188,7 @@ Issue #022 does not exist yet. The monthly robot builds it in the old look on 20
 ## The owner's word
 
 - 2026-12-25: "i dont want you to stop with converting all the old issues to the new look starting from most recent going back to the oldest". This is the word for the job.
+- 2026-12-25: "i want to do it while on vacation". The owner merges from the phone during the week, pull request by pull request. This is why issue #020 waits (rule 11).
 - The push of the branch and the draft pull request: **no word yet.** Until a line here says so, a worker does not push.
 
 ---
@@ -229,3 +246,5 @@ Issue #022 does not exist yet. The monthly robot builds it in the old look on 20
 - #014: the tool stopped in the Time Capsule. See its line in the list.
 - These repairs have no test of their own yet: the test of a page build is the rebuilt issue, and no issue of this build is rebuilt. The first rebuilt issue of the build (#015) gives the test.
 - After the repairs the tool writes the pages of #016, #017, #020 and #021 as before (`node --test test/rebuild.test.mjs`: 18 of 18).
+
+**2026-12-25, issue #020 is put back to the old look (the same local session).** The owner wants to merge during the week, from the phone. The tracker binds the monthly robot to the page of #020 and to its `issues.js` entry for issue #022 (run of 2027-01-01). So this branch holds no change of that page and of that entry: the page is the page of `main`, the card copies and `scripts/rebuild/020.json` are gone, `LOOK89_REBUILT` is 016, 017, 021. The cut marks of the four review files and of the fight file of #020 stay: the review pages and the fight page do not print them. The rebuild of #020 is one run of the steps, after the condition of its line is true.
