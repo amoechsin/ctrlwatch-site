@@ -43,6 +43,13 @@ Issue #021 gets a painted cover, by the recipe `scripts/lib/cover-art-recipe.md`
 
 If the owner picks no candidate, the page ships with an empty cover place, as the page skill allows, and the cover follows later.
 
+**Changed on 2026-12-25, by the owner: the cover is bright.** The owner saw the first dark candidates and said: "i didnt like any of the pictures". A second set had dark pictures and bright ones (the subject on plain cream paper, in the flat colours of the new look). The owner's pick: "bright, picture 10". So the cover tool has a bright kind, for an issue with `coverLook: '89'` in `issues.js` (issue #021 only, for now):
+
+- The furniture is `scripts/lib/cover-furniture89.mjs`: the red logo of the issue page with its yellow and ink shadows and its blue bar, the strap in an ink block, the title in yellow with an ink edge on the paper under the masthead, flat stickers with hard shadows, the cover lines and the price in an ink strip at the foot. No glow, no scanlines.
+- The tool finds the subject of the picture (all that is not paper) and fits the whole of it into the free box of each size. On the wide size (the picture for social cards) the words have the left and the picture stands at the right.
+- `npm run hero:gen -- NNN "<subject>" --bright` makes a bright candidate; the recipe file has the bright text.
+- The dark kind does not change, and the covers of #016 to #018 do not change. A bright cover for #023 and later is a later decision of the owner.
+
 ## 7. The gate and the rule texts
 
 - `scripts/lib/look89.mjs` gets `LOOK89_REBUILT = ['021']`: the old issues that are rebuilt in the new look by an owner decision.

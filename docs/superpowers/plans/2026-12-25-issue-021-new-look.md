@@ -173,16 +173,16 @@ test('the rules name the one rebuilt issue, and the sample page is gone', () => 
 **Files:** `public/covers/heroes/021-hero.png`, `src/data/issues.js`, `public/covers/021-*`, `public/issues/021/index.html`.
 
 - [x] **Step 1 (first half):** The candidates exist: `public/covers/heroes/candidates/021-{1..4}.png` (made 2026-12-25). The owner picks one. Then `npm run hero:pick -- 021 <n>`.
-- [ ] **Step 2:** `src/data/issues.js`, issue #021: `hero: 'heroes/021-hero.png'`, `coverStar: 'yob'`, `price: '£4.99'`, three `coverLines`, five `flashes`. Each text says a thing that the rebuilt page holds; read the page for each one before it is written.
-- [ ] **Step 3:** `npm run covers && npm run inject:og && npm run inject:look && git status --short`. Restore each changed cover file of another issue: `git checkout -- public/covers/016-* public/covers/017-* public/covers/018-*`. Expected new or changed: `021-splash.png`, `021-square.png`, `021-og.png`, `021-page.jpg`, the page of #021.
-- [ ] **Step 4:** `npm test`, `npm run verify`, `npm run build` → pass. Look at `021-splash.png` and `021-og.png`.
-- [ ] **Step 5:** Commit by name: `feat(021): the painted cover of issue #021`.
+- [x] **Step 2:** `src/data/issues.js`, issue #021: `hero: 'heroes/021-hero.png'`, `coverStar: 'yob'`, `price: '£4.99'`, three `coverLines`, five `flashes`. Each text says a thing that the rebuilt page holds; read the page for each one before it is written.
+- [x] **Step 3:** `npm run covers && npm run inject:og && npm run inject:look && git status --short`. Restore each changed cover file of another issue: `git checkout -- public/covers/016-* public/covers/017-* public/covers/018-*`. Expected new or changed: `021-splash.png`, `021-square.png`, `021-og.png`, `021-page.jpg`, the page of #021.
+- [x] **Step 4:** `npm test`, `npm run verify`, `npm run build` → pass. Look at `021-splash.png` and `021-og.png`.
+- [x] **Step 5:** Commit by name: `feat(021): the painted cover of issue #021`.
 
 ### Task 6: Pictures, the Art Director, the record
 
 - [x] **Step 1 (before the cover; again after it):** `npm run build`, serve `dist/`, and take pictures of `/issues/021/` with headless Chrome at 1280×800 and 390×844: the first view, and each of the eleven sections at its full length. Save them in `$SCRATCH/shots-021/`.
-- [ ] **Step 2:** The `ctrlwatch-art-director` agent scores the pictures against the seven points of `docs/team/briefs/look-and-feel.md`. A fault that the tool can repair is repaired; a fault of the style file is written down (the style file does not change in this work).
-- [ ] **Step 3:** A build log at the end of this file: what ran, the results, what is open. Commit.
+- [x] **Step 2:** The `ctrlwatch-art-director` agent scores the pictures against the seven points of `docs/team/briefs/look-and-feel.md`. A fault that the tool can repair is repaired; a fault of the style file is written down (the style file does not change in this work).
+- [x] **Step 3:** A build log at the end of this file: what ran, the results, what is open. Commit.
 - [ ] **Step 4 (needs the owner's word):** push; a draft pull request on top of PR #20 (body by the `pr` skill); the notebook entry on `main` (`docs/team/decisions.md`, next free number, `team: … [skip netlify]`).
 - [ ] **Step 5 (the window):** ready only after: the robot's pull request for #022 is open; PR #20 is merged; the owner's phone check on the deploy preview. The owner merges.
 
@@ -211,3 +211,35 @@ Built in one session on the local branch `design/issue-021-new-look`, with the o
 3. **Task 6 Steps 1 to 2 again, with the cover:** pictures, then the Art Director.
 4. **Task 6 Step 4:** the owner's word for the push, the draft pull request on top of PR #20, the notebook entry.
 5. **A later decision:** the covers of #016 to #018 with the right letters (piece 4 of the new look).
+
+---
+
+## Build log, part 2 (2026-12-25): the bright cover
+
+This part replaces points 1 and 3 of the open list above.
+
+**The owner's words.** On the sheet of the dark candidates 2, 3 and 4: "i didnt like any of the pictures". On the second sheet (dark and bright pictures): "bright, picture 10". The design file has the change in section 6.
+
+**Task 5: done.** Picture 10 is `public/covers/heroes/021-hero.png` (`npm run hero:pick -- 021 10`). It was made with the bright text that is now in `scripts/generate-hero.mjs` (`--bright`) and in the recipe file; the reference was the #016 picture on paper.
+
+- **The cover tool has a bright kind** (`coverLook: '89'` in `issues.js`): `scripts/lib/cover-furniture89.mjs` (the furniture), a branch in `scripts/lib/cover-compositor.mjs` (the paper takes the colour of the picture's own paper; the subject of the picture is fitted whole into the free box of each size; `textWidth` measures a line in the cover font), the palette `LOUD`. 9 tests: `test/cover-furniture89.test.mjs` (they failed first: the module did not exist). The dark kind has the same code path as before.
+- **The data of #021:** `hero`, `coverStar`, `coverLook`, `price`, three cover lines, five flashes. Each text is in the issue: the fight (Mark Rober, Stuff Made Here), Troom Troom's score 41, five interviews, four reviews, the top review score 87 EXCELLENT, the headline "The Shed Came First", five Hidden Levels entries.
+- **Files:** `public/covers/021-splash.png`, `021-square.png`, `021-og.png`, `021-page.jpg`; the page has the cover in Press Start and the og picture in its head. `npm run covers` wrote the covers of #016 to #018 again each time; they were restored with `git checkout` each time and are not in a commit.
+
+**Task 6, steps 1 to 3: done.**
+
+- **Pictures** with the cover in place, 1280×800 and 390×844: no broken picture. On a desktop the cover stands at the right of the editor's letter; on a phone it stands at the end of the letter. Phone, longest stretch with no picture: Press Start 1.14 screens (1.43 before the cover).
+- **The Art Director** (2026-12-25): 6 of 7, "the look is right". Its points, and what was done:
+  1. Square cover: a label hid the robot's head and left the frame. Repaired: the fourth flash slot is now in the middle under the title (upright and square).
+  2. Wide cover: the frame cut the tip of a burst. Repaired: the slot moved.
+  3. Phone, Yob's Save Point, 2.4 screens with no picture. A fault of the measure, not of the page: the measure did not count Yob's face at the head of a reply, which the gate counts (`scripts/lib/look89.mjs`). With the face counted the longest stretch is 1.54 screens, the same class as Player Profiles (1.55) and Hidden Levels (1.51).
+  4. "The fight text says #37 for Stuff Made Here, the table says #38." Not a fault: #37 is the rank before this issue, #38 the rank after it; the fight's own last note and the tracker say "#37 → #38". The live page has the same two sentences.
+  5. "87% EXCELLENT names no channel." Not changed: a taste note; the label is true (the score of the Simone Giertz review).
+- **Checks at the end:** `npm test` 276 of 276; `npm run verify` all checks passed, 1 new-look issue; `npm run verify:team` OK; `npm run build` 146 pages.
+
+**Open:**
+
+1. **The owner reads Yob's four lines.**
+2. **Task 6 Step 4:** the owner's word for the push, the draft pull request on top of PR #20, the notebook entry (the decision for #021 in the new look, and the bright cover).
+3. **Task 6 Step 5:** the window (the robot's #022 pull request is open; PR #20 is merged; the owner's phone check).
+4. **Later decisions of the owner:** the covers of #016 to #018 with the right letters; a bright cover for #023 and later.
