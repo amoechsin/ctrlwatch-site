@@ -13,6 +13,19 @@ The goal is a score controversial enough to generate discussion but impossible t
 
 ---
 
+## The Review File (issue #023 and later)
+
+A review is written one time, in `src/content/reviews/<slug>.md`. The issue page and the review page both read that file, so the short review and the full review are one text.
+
+- **Frontmatter:** the fields of the `reviews` schema in `src/content.config.ts`. The scores go in `axes`, `overall` and `verdict`. The pull quote goes in `pullQuote`. `dateline` holds the facts under the name, with " · " between them; a subscriber count in it has the form of FACT RULES rule 10.
+- **The short review, above the cut mark:** the first 200 to 270 words of the body are a complete short review: who the channel is, and the verdict with its reason. Write two or three paragraphs of about equal length, each of 135 words or fewer. Paragraphs only: a heading, a list, a table or a quote comes after the mark.
+- **The cut mark:** one line, `<!-- more -->`, after the short review. It appears one time in the file.
+- **The full review, below the mark:** the rest of the structure below, from "What It Does" on. With the short review it runs 700 to 1,000 words.
+
+The tool `inject:look` copies the short review, the pull quote and the scores into the issue. It puts the pull quote between two paragraphs. The gate fails a short review below 120 or above 320 words, and more than 200 words on one side of the quote. On a phone a short review above about 270 words leaves more than one and a half screens with no picture (owner decision D-050).
+
+---
+
 ## Scoring System
 
 ### Five Categories
@@ -56,8 +69,8 @@ Score each category 0–100. The overall score is a weighted aggregate, not a st
 
 ## Review Structure
 
-### 1. Opening Hook (1–2 paragraphs)
-Capture the channel's essence immediately. This is not a description — it's a thesis. What is this channel, in the deepest sense?
+### 1. The Short Review (2–3 paragraphs, above the cut mark)
+Capture the channel's essence immediately. This is not a description — it's a thesis. What is this channel, in the deepest sense? Then give the verdict with its reason. A reader who stops at the cut mark has read a complete review.
 
 Good opening pattern: start with a scene, an analogy, or a bold claim. Never start with "Channel X is a YouTube channel that..."
 
@@ -74,7 +87,7 @@ Even high-scoring channels have weaknesses. Name them. A review without criticis
 - For GOOD and below: significant, specific critique
 
 ### 5. Scorecard
-See scorecard format below.
+The scores go in the frontmatter. See "Scorecard" below.
 
 ### 6. Closing Statement (1 paragraph)
 The verdict's emotional case. Why does this channel matter? Or: why is this damage to the medium? End with a pull quote.
@@ -104,27 +117,9 @@ Every review must contain at least one pull quote — a sentence so good it coul
 
 ---
 
-## Scorecard HTML Format
+## Scorecard
 
-```html
-<div class="score-card">
-  <div class="score-header">
-    <span class="channel-name">[CHANNEL NAME]</span>
-    <span class="overall-score">[XX]</span>
-  </div>
-  <div class="score-bars">
-    <div class="category">
-      <span class="cat-label">Content Quality</span>
-      <div class="bar-track"><div class="bar-fill" style="width:[XX]%"></div></div>
-      <span class="cat-score">[XX]</span>
-    </div>
-    <!-- repeat for all 5 categories -->
-  </div>
-  <div class="verdict-banner [verdict-class]">[VERDICT]</div>
-</div>
-```
-
-Verdict CSS classes: `verdict-essential`, `verdict-excellent`, `verdict-good`, `verdict-average`, `verdict-mediocre`, `verdict-gameover`
+The frontmatter of the review file holds the five axis scores, `overall` and `verdict`. The build fails when `verdict` is outside the band of `overall`. From these fields the tools draw the score box of the issue, the Player Card and the scorecard of the review page. Scorecard markup comes from the tools.
 
 ---
 
@@ -210,6 +205,7 @@ Before writing any Player Profile:
 - [ ] Top 50 implications considered (entry, movement, displacement)
 - [ ] Negative review quota checked — is one needed this issue?
 - [ ] Pull quote drafted and tested (would this be worth screenshotting?)
+- [ ] The text above the cut mark is a complete short review: 200 to 270 words, two or three paragraphs, paragraphs only
 
 ---
 

@@ -71,3 +71,18 @@ test('each class that the page skill names is in the skeleton', () => {
     has(PAGE, c, 'the page skill');
   }
 });
+
+test('the review skill and the fight skill give the cut mark and one short length', () => {
+  for (const [text, what] of [[REVIEW, 'the review skill'], [FIGHT, 'the fight skill']]) {
+    has(text, CUT_MARK, what);
+    has(text, '200 to 270 words', what);
+    has(text, `below ${SHORT_MIN} or above ${SHORT_MAX} words`, what);
+    has(text, `more than ${RUN_MAX} words on one side of the quote`, what);
+    has(text, 'src/content.config.ts', what);
+    has(text, `(issue #0${LOOK89_FIRST} and later)`, what);
+  }
+  assert.equal(PAGE.split('200 to 270 words').length - 1, 2, 'the page skill gives the short length for a review and for a fight');
+  has(REVIEW, 'src/content/reviews/<slug>.md', 'the review skill');
+  for (const old of ['Scorecard HTML Format', 'bar-fill', 'verdict-essential']) hasNot(REVIEW, old, 'the review skill');
+  for (const field of ['pullQuote', 'nickA', 'nickB', 'src/content/vs/<a>-vs-<b>.md']) has(FIGHT, field, 'the fight skill');
+});
