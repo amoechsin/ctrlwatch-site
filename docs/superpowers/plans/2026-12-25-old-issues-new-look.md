@@ -67,7 +67,7 @@ node scripts/rebuild-content-marks.mjs NNN
 
 The tool puts `<!-- more -->` into each review file and the fight file of the issue, and gives the fight file the pull quote of the old page. It changes no sentence. A fight with a long pull quote gets a shorter text: the fight block has no picture below its round table, and the phone limit counts the quote too. It ends with a fault line when a file needs a hand:
 
-- "no paragraph end gives a short text of 120 to 320 words": the opening of the text is too short or too long for the gate. When a paragraph is too long: break it in two at a sentence end (a new empty line between two sentences; no other change), and run the tool again. When the opening is too short (below 120 words up to the first heading): the issue does not pass with today's gate. Write it down; do not move a heading and do not add a word.
+- "no paragraph end gives a short text of 60 to 320 words": the opening of the text is too short or too long for the gate. The tool takes the limits of a new issue first (120 to 320 words); an old review with a shorter opening gets the lower limit of a rebuilt old issue, 60 words (owner decision D-057). When a paragraph is too long: break it in two at a sentence end (a new empty line between two sentences; no other change), and run the tool again. When the opening is below 60 words up to the first heading: the issue does not pass. Write it down; do not move a heading and do not add a word.
 - "has 0 pull quotes": write `pullQuote: "<…>"` into the frontmatter of the fight file by hand, above `originatingIssue:`. The quote is whole sentences of the old Boss Fight section that stand next to each other: the verdict of the fight. Copy it letter for letter. 8 to 45 words.
 
 **Step 3. The list of the gate and the entry of the issue.**
@@ -110,15 +110,15 @@ npm run build
 ```
 
 - `npm run verify` prints `N new-look issue(s) pass the checks L1 to L10` and `all checks passed`.
-- `node scripts/check-rebuild.mjs NNN` prints `✔ #NNN: no new text, no lost text, the scores of its day, the table of its day`. A `note:` line is for the log of this file; it is no fault.
+- `node scripts/check-rebuild.mjs NNN` prints a line that starts with `✔ #NNN:`. A `note:` line is for the log of this file; it is no fault. Copy each note into the log: the owner reads there how many old words of the reviews and of the fight are on no page of today (owner decision D-057).
 - `npm test`: no test fails. A test that reads NNN as an old-look page can fail now. Read the test. Give it the repair that the new look needs: the test must still check its point for the issues that have the old look. Do not delete a test.
 - `npm run build`: the page count is the count before the run.
 
 A fault of the proof and its repair:
 
 - "new text in …": the page holds a text that is in no source. Find where it comes from. A label that a tool prints is added to `TOOL_LABELS` in `scripts/lib/rebuild-check.mjs` ONLY when it is in the code of a tool of the new look, letter for letter. No other text is added there.
-- "lost text in …": the tool left a part of the old page out. Give the part its place in the tool.
-- "scores of …": a later issue gave the channel new scores, and the review file has them. The rebuilt issue must print the scores of its day. The fill tool has no way to do this yet: the issue does not pass. Write it down.
+- "lost text in …": the tool left a part of the old page out. Give the part its place in the tool. (Old words of a review or of the fight that are on no page of today are a note, and no fault: D-057.)
+- "scores of …": a later issue gave the channel new numbers, and the review file has them. The rebuilt issue must print the numbers of its day. The fill tool has no way to do this yet: the issue does not pass. Write it down. (A verdict word that the old page printed against the score table of the magazine is a note: the new page prints the word of the table.)
 - "the ranking table …": the table must be the table of the old page, letter for letter.
 
 **Step 6. The length on a phone.** A reader on a phone must not scroll more than about one and a half screens with no picture (owner decision D-050). The word limits of the gate do this work. When Chrome is on the machine, measure it too, and write the numbers into the log. When it is not, write "not measured" into the log.
@@ -151,7 +151,7 @@ The tool knows the page build of #014 to #021. The old pages of #013 and lower h
 
 - Do not build such a page by hand, and do not copy text by hand.
 - The way: teach the tool the older build. One page family at a time, with tests. The proof (`node scripts/check-rebuild.mjs NNN`) and the gate must pass with no change to them.
-- A section that the old page does not have: the gate asks for eleven sections (check L3). An old issue with fewer sections does not pass with today's gate. This is a decision of the owner (see "What waits for the owner"). Until the answer is in this file: such an issue gets `[!]`.
+- A section that the old page does not have: the new page does not have it, and the tab bar has no tab for it (owner decision D-057; the gate and the proof accept this for a rebuilt old issue). The tool must leave out the section, its tab and its tile. Write no text for a section that the old page does not have.
 
 ---
 
@@ -161,11 +161,11 @@ Newest first. `[ ]` open, `[x]` done, `[!]` waits for the owner. A line with a c
 
 - [x] **#021** — done 2026-12-25, merged (pull request #21). Its file `scripts/rebuild/021.json` holds the picks of that day.
 - [ ] **#020** — **CONDITION: the pull request for issue #022 is open or merged.** Check: `git cat-file -e origin/main:public/issues/022/index.html` has exit code 0, or `gh pr list --state open --json number,files --jq '.[] | select(any(.files[]; .path == "public/issues/022/index.html")) | .number'` prints a number. With the condition false: skip this line. With it true: do this line before each other open line. The issue was rebuilt on 2026-12-25 (commit `9c4d088`) and passed each check; it was put back to the old look on the same day, by rule 11. Its file, for step 1: `"source"` is `4fdee481a4b219f49aafc9b086b8c87ae073cb40` (the commit of `main` before this job; it holds the old page of #020), `"shelf": { "sign": "book", "name": "Essayists" }`. The cut marks are in its files. After its rebuild, change one sentence of `.claude/skill/ctrlwatch-html-generation/SKILL.md`: the model of the old look is then `git show 4fdee48:public/issues/020/index.html` only.
-- [!] **#019** — waits for the owner, points 1 and 5 of "What waits for the owner": two reviews open with fewer than 120 words (`ibai-llanos` 95, `summoning-salt` 112; fault line: "no paragraph end gives a short text of 120 to 320 words"), and a rough count finds about 450 words of the old fight that are not in the fight file. Also: the old Boss Fight section has no pull quote (step 2 says what to do).
-- [!] **#018** — waits for the owner, points 1 and 5 of "What waits for the owner": two reviews open with fewer than 120 words (`fall-of-civilizations` 118, `kings-and-generals` 96), and a rough count finds about 380 words of the old reviews that are not in the review files. Painted cover.
+- [ ] **#019** — open since D-057. Two reviews open with fewer than 120 words (`ibai-llanos` 95, `summoning-salt` 112): they get the lower limit. A rough count finds about 450 words of the old fight that are not in the fight file: copy the note of the proof into the log. The old Boss Fight section has no pull quote (step 2 says what to do).
+- [ ] **#018** — open since D-057. Two reviews open with fewer than 120 words (`fall-of-civilizations` 118, `kings-and-generals` 96): they get the lower limit. A rough count finds about 380 words of the old reviews that are not in the review files: copy the note of the proof into the log. Painted cover.
 - [x] **#017** — done 2026-12-25 (commit `81d2787`). Shelf: Computing Pioneers. Its page shows its dark painted cover (`public/covers/017-page.jpg`).
 - [x] **#016** — done 2026-12-25 (commit `9441037`). Shelf: Gaming Pioneers. Its page shows its dark painted cover (`public/covers/016-page.jpg`).
-- [!] **#015** — waits for the owner, points 5 and 6 of "What waits for the owner". A trial run on 2026-12-25 passed the gate, and the proof stopped it: "lost text in player-profiles: 129 words", "lost text in boss-fight: 284 words" (51 of the 66 sentences of the old fight are not in the fight file), and "scores of \"De Mi Rancho a Tu Cocina\": the old page printed 80 GOOD; the review file has 80 EXCELLENT". The picks of that trial, for the next run: shelf `{ "sign": "book", "name": "Culinary" }`; pull quote of the fight, from the old page: "Tasting History is the best history channel about food. Townsends is a place. You can keep a better channel, or you can keep a place. We keep the place." The tool knows the page build of #015 now (labels from the headings, two groups of notes under the table).
+- [ ] **#015** — open since D-057 (the three stops below are notes now). A trial run on 2026-12-25 passed the gate, and the proof of that day stopped it: "lost text in player-profiles: 129 words", "lost text in boss-fight: 284 words" (51 of the 66 sentences of the old fight are not in the fight file), and "scores of \"De Mi Rancho a Tu Cocina\": the old page printed 80 GOOD; the review file has 80 EXCELLENT". The picks of that trial, for the next run: shelf `{ "sign": "book", "name": "Culinary" }`; pull quote of the fight, from the old page: "Tasting History is the best history channel about food. Townsends is a place. You can keep a better channel, or you can keep a place. We keep the place." The tool knows the page build of #015 now (labels from the headings, two groups of notes under the table).
 - [ ] **#014** — a trial run on 2026-12-25 stopped in the tool: the Time Capsule of the old page has another build (`span.tc-speaker`), and so have the headlines (`h3.news-headline`, `h3.go-title`) and the letters (`p.letter-body`). Six review files name #014, and the old page prints four reviews (the two others are the channels of the fight): the tool needs a rule for this. The interviews are four comedians and two writers: use `"shelves"`. The pull quote of the old fight is a `<p class="pull-quote">`, which the cut-mark tool does not read yet. A rough count finds about 640 words of the old fight that are not in the fight file (point 5).
 - [ ] **#013** — older page build.
 - [ ] **#012** — older page build.
@@ -189,19 +189,25 @@ Issue #022 does not exist yet. The monthly robot builds it in the old look on 20
 
 - 2026-12-25: "i dont want you to stop with converting all the old issues to the new look starting from most recent going back to the oldest". This is the word for the job.
 - 2026-12-25: "i want to do it while on vacation". The owner merges from the phone during the week, pull request by pull request. This is why issue #020 waits (rule 11).
-- The push of the branch and the draft pull request: **no word yet.** Until a line here says so, a worker does not push.
+- 2026-12-25: "yes", to six picks of the session (notebook entry D-057 in `docs/team/decisions.md`). The push of the branch `design/old-issues-new-look` after each issue: **allowed.** A draft pull request to `main`: **allowed.** The four rules of "The owner's decisions" below: decided. The merge and the button "Ready for review": the owner only.
+
+---
+
+## The owner's decisions (D-057, 2026-12-25)
+
+The owner said yes to each of these. The gate and the proof have them, with tests. They are for a rebuilt old issue only: an issue from #023 on has no exception.
+
+1. **A short review.** The gate accepts a short text of 60 to 320 words for a rebuilt old issue. Some old reviews open with fewer than 120 words up to their first heading, and the tool adds no word.
+2. **Fewer than eleven sections.** A rebuilt old issue shows the sections that its old page has.
+3. **Old text that is on no page of today.** The new look prints the opening of a review and of the fight, with a button to the full text at `/reviews/` and `/vs/`. For some old issues the page of today is another text than the text that the issue printed (measured on #015: 51 of the 66 sentences of the old fight are not in the fight file). The page of today is the text. The rebuild takes the old text off the live site, and git keeps it. The proof counts the words and lists them in a note: copy each note into the log.
+4. **A verdict word that the old page printed wrong.** The page of #015 printed "80 GOOD" for De Mi Rancho a Tu Cocina; the table of the magazine says that 80 to 89 is EXCELLENT. A rebuilt page prints the word of the table. The numbers stay as printed.
 
 ---
 
 ## What waits for the owner
 
-1. **A short review that is shorter than the gate allows.** The gate accepts a short text of 120 to 320 words. Some old reviews open with fewer words up to their first heading (#019: 95 and 112; #018: 118 and 96; some fights: 66 to 94). The tool adds no word. Options: (a) for a rebuilt old issue the gate accepts 60 to 320 words; (b) these issues keep the old look. Pick of the session of 2026-12-25: (a).
-2. **An old issue with fewer than eleven sections** (#013 and lower). Options: (a) a rebuilt old issue shows the sections that its old page has, and the gate accepts this for a rebuilt issue; (b) these issues keep the old look. Pick of the session of 2026-12-25: (a).
-3. **Yob's second opinion.** The page of #021 has one line of Yob for each review; a writer wrote the four lines on 2026-12-25, and the owner read them. A rebuilt page of this job has none: rule 1. The owner can ask for them later; they go into `"yobSays"` of the file of the issue.
-4. **The covers.** An issue with no painted cover shows no cover on its page. #016 to #018 show their dark painted cover. A bright cover for an old issue is the owner's pick of a picture.
-
-5. **Old text that is on no page of today.** The new look prints the opening of a review and of the fight, with a button to the full text at `/reviews/` and `/vs/`. For some old issues the page of today is another text than the text that the issue printed. Measured on #015: 51 of the 66 sentences of the old fight are not in the fight file. Rough counts: the fights of #019 and #014, the reviews of #018. A rebuild takes this old text off the live site (git keeps it). The proof stops such an issue (its limit is 60 words in a section). Options: (a) the page of today is the text: a rebuilt issue links to it, and the proof writes the count of the old words into the log; (b) these issues keep the old look. Pick of the session of 2026-12-25: (a).
-6. **A verdict word that the old page printed wrong.** The page of #015 printed "80 GOOD" for De Mi Rancho a Tu Cocina. The table of the magazine says that 80 to 89 is EXCELLENT, and the review page says EXCELLENT. The proof stops the issue. Options: (a) a rebuilt page prints the word of the table, and the numbers stay as printed; (b) the issue keeps the old look. Pick of the session of 2026-12-25: (a).
+1. **Yob's second opinion.** The page of #021 has one line of Yob for each review; a writer wrote the four lines on 2026-12-25, and the owner read them. A rebuilt page of this job has none: rule 1. The owner can ask for them later; they go into `"yobSays"` of the file of the issue.
+2. **The covers.** An issue with no painted cover shows no cover on its page. #016 to #018 show their dark painted cover. A bright cover for an old issue is the owner's pick of a picture.
 
 ---
 
@@ -248,3 +254,11 @@ Issue #022 does not exist yet. The monthly robot builds it in the old look on 20
 - After the repairs the tool writes the pages of #016, #017, #020 and #021 as before (`node --test test/rebuild.test.mjs`: 18 of 18).
 
 **2026-12-25, issue #020 is put back to the old look (the same local session).** The owner wants to merge during the week, from the phone. The tracker binds the monthly robot to the page of #020 and to its `issues.js` entry for issue #022 (run of 2027-01-01). So this branch holds no change of that page and of that entry: the page is the page of `main`, the card copies and `scripts/rebuild/020.json` are gone, `LOOK89_REBUILT` is 016, 017, 021. The cut marks of the four review files and of the fight file of #020 stay: the review pages and the fight page do not print them. The rebuild of #020 is one run of the steps, after the condition of its line is true.
+
+**2026-12-25, the owner's yes (D-057), and the rules that it changes (the same local session).**
+
+- The gate: a rebuilt old issue can have a short text from 60 words (`SHORT_MIN_REBUILT`), and it shows the sections that its old page has: a check of a section that such a page does not have is left out, a tab with no section is a fault. An issue from #023 on has no exception. Tests: `test/look89-checks.test.mjs` (two new tests), `test/look89-rules.test.mjs` (the rule text in `SKILL.md` and `CLAUDE.md`).
+- The proof: old words of the reviews and of the fight that are on no page of today are a note with the count; a verdict word that the old page printed against the score table is a note; a section that the old page does not have is a note. A fault as before: new text, lost text in each other section, a lost correction note, a lost section, other numbers, a verdict word in a review file that is not the word of the table, another ranking table. Tests: `test/rebuild.test.mjs` (ten fault cases, three note cases).
+- The cut-mark tool: it takes the limits of a new issue first, and the lower limit when no paragraph end fits.
+- The result line of the proof says how many old words are on no page of today.
+- `npm test`: all pass. `npm run verify`: 3 new-look issues pass L1 to L10. The pages of #016, #017 and #021 pass the proof as before.

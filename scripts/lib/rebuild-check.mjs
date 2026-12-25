@@ -10,8 +10,16 @@
  *      an old review or of the old fight can be in its content file in place
  *      of the page: the issue prints the short text, and the full text is at
  *      /reviews/ and /vs/. Each correction note is on the new page, whole.
+ *      A section of the old page is on the new page.
  *   3. The scores of each review block are the scores that the old page printed.
  *   4. The ranking table is the table of the old page, letter for letter.
+ *
+ * Owner decision D-057 (2026-12-25), three things are a note and no fault:
+ * words of an old review or of the old fight that are on no page of today
+ * (the page of today is the text; the note gives the count and the words), a
+ * verdict word that the old page printed against the score table of the
+ * magazine (the new page prints the word of the table; the numbers stay), and
+ * a section that the old page does not have.
  */
 import { SECTIONS, sectionHtml } from './look89.mjs';
 
@@ -66,13 +74,19 @@ const TOOL_LINES = [
 ];
 /**
  * The old review and the old fight are not on the new page: the issue prints the
- * short text, and the full text is in the content file. Some words of the old
+ * short text, and the full text is at /reviews/ and /vs/. Some words of the old
  * page are in neither: the line of labels under a channel name, "/100", a round
- * number, and a sentence that a later fact-check changed in one place only.
- * Up to this many words in a section are a note for a reader. More is a fault:
- * the content file is no longer the text that the issue printed.
+ * number, a sentence that a later fact-check changed, and, for some issues, a
+ * fight or a review that the page of today tells with other sentences.
+ * Owner decision D-057 (2026-12-25): the page of today is the text. The proof
+ * counts these words and lists them in a note for the log; they are no fault.
  */
-export const CONTENT_DRIFT = 60;
+
+/** The verdict word of the score table of the magazine for an overall score. */
+export const verdictOf = (overall) =>
+  (overall >= 90 ? 'essential' : overall >= 80 ? 'excellent' : overall >= 70 ? 'good'
+    : overall >= 60 ? 'average' : overall >= 50 ? 'mediocre' : 'game over');
+const VERDICTS = ['essential', 'excellent', 'good', 'average', 'mediocre', 'game over'];
 
 /** Every string and number in the frontmatter of a content file, as text. */
 const valuesOf = (data) => Object.values(data ?? {}).flatMap((v) =>
@@ -107,7 +121,11 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg }
   ]);
   for (const s of SECTIONS) {
     const section = sectionHtml(newHtml, s.id);
-    if (!section) { problems.push(`${s.id}: the new page has no such section`); continue; }
+    if (!section) {
+      // An old issue can have fewer sections (owner decision D-057): the new page shows the sections of the old page.
+      if (oldSectionOf(oldHtml, s.id)) problems.push(`lost text in ${s.id}: the old page has this section, and the new page does not`);
+      continue;
+    }
     for (const piece of pieces(section)) {
       if (sources.includes(piece) || labels.has(piece) || own.has(piece)) continue;
       if (TOOL_LINES.some((line) => line.test(piece))) continue;
@@ -123,11 +141,11 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg }
     if (!oldSection) { notes.push(`${s.id}: the old page has no such section`); continue; }
     if (!newSection) continue;
     const fromContent = ['player-profiles', 'boss-fight'].includes(s.id);
-    const lost = minus(bag(wordsOf(withoutOldFurniture(oldSection))), bag(wordsOf(newSection)), ...(fromContent ? [contentWords] : []));
+    const oldWords = wordsOf(withoutOldFurniture(oldSection));
+    const lost = minus(bag(oldWords), bag(wordsOf(newSection)), ...(fromContent ? [contentWords] : []));
     if (!lost.length) continue;
     const list = `${lost.slice(0, 80).join(' ')}${lost.length > 80 ? ' …' : ''}`;
-    if (fromContent && lost.length <= CONTENT_DRIFT) notes.push(`${s.id}: ${lost.length} words of the old page are not on the new page and not in a content file: ${list}`);
-    else if (fromContent) problems.push(`lost text in ${s.id}: ${lost.length} words of the old page are not on the new page and not in a content file (the limit is ${CONTENT_DRIFT}): ${list}`);
+    if (fromContent) notes.push(`${s.id}: ${lost.length} of ${oldWords.length} words of the old section are on no page of today (not on the new page, not in a content file): ${list}`);
     else problems.push(`lost text in ${s.id} (${lost.length} words): ${list}`);
   }
 
@@ -147,7 +165,7 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg }
     name: norm(/class="channel-name"[^>]*>([\s\S]*?)<\/span>/.exec(m[1])?.[1] ?? ''),
     overall: Number(/class="overall-score[^"]*"[^>]*>\s*(\d+)/.exec(m[1])?.[1]),
     axes: [...m[1].matchAll(/class="cat-score"[^>]*>\s*(\d+)/g)].map((x) => Number(x[1])),
-    verdict: norm(m[2]),
+    verdict: VERDICTS.find((v) => norm(m[2]).includes(v)) ?? norm(m[2]),
   }));
   const key = (name) => norm(String(name)).replace(/[^a-z0-9]+/g, '');
   for (const review of reviews) {
@@ -155,7 +173,14 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg }
     if (!card) { problems.push(`scores: the old page has no score card for "${review.data.channel}"`); continue; }
     const a = review.data.axes ?? {};
     const now = { overall: review.data.overall, axes: [a.contentQuality, a.consistency, a.replayValue, a.community, a.xFactor], verdict: norm(review.data.verdict) };
-    if (card.overall !== now.overall || card.verdict !== now.verdict || card.axes.join() !== now.axes.join()) {
+    // The numbers are the numbers of the old page. The verdict word is the word of the score table:
+    // an old page that printed another word (issue #015: "80 GOOD") gets the word of the table, and a note.
+    const byTable = verdictOf(now.overall);
+    if (now.verdict !== byTable) {
+      problems.push(`scores of "${review.data.channel}": the review file says ${now.overall} ${now.verdict.toUpperCase()}; the table of the magazine says ${byTable.toUpperCase()} for ${now.overall}`);
+    } else if (card.overall === now.overall && card.axes.join() === now.axes.join() && card.verdict !== now.verdict) {
+      notes.push(`scores of "${review.data.channel}": the old page printed ${card.overall} ${card.verdict.toUpperCase()}; the table of the magazine says ${byTable.toUpperCase()} for ${card.overall}, and the new page prints ${byTable.toUpperCase()}. The numbers are as printed.`);
+    } else if (card.overall !== now.overall || card.axes.join() !== now.axes.join()) {
       problems.push(`scores of "${review.data.channel}": the old page printed ${card.overall} ${card.verdict.toUpperCase()} (${card.axes.join(', ')}); the review file has ${now.overall} ${now.verdict.toUpperCase()} (${now.axes.join(', ')}). The rebuilt issue must print the scores of its day.`);
     }
   }

@@ -47,6 +47,9 @@ export const CUT_MARK = '<!-- more -->';
 
 /** Words of short text the gate accepts (the writing rule is 200 to 300). */
 export const SHORT_MIN = 120;
+// A rebuilt old issue prints the opening of its old review, and the tool adds no word: some openings
+// are shorter than SHORT_MIN (owner decision D-057, 2026-12-25). A new issue has SHORT_MIN.
+export const SHORT_MIN_REBUILT = 60;
 export const SHORT_MAX = 320;
 /** The longest run of text with no break that the gate accepts. */
 export const RUN_MAX = 200;

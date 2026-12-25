@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import {
-  SECTIONS, SIGNS, CUT_MARK, SHORT_MIN, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, LOOK89_FIRST, LOOK89_REBUILT, REVIEWED_BY,
+  SECTIONS, SIGNS, CUT_MARK, SHORT_MIN, SHORT_MIN_REBUILT, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, LOOK89_FIRST, LOOK89_REBUILT, REVIEWED_BY,
 } from '../scripts/lib/look89.mjs';
 
 const read = (path) => readFileSync(path, 'utf8');
@@ -21,6 +21,12 @@ const hasNot = (text, needle, where) => assert.ok(!text.includes(needle), `${whe
 // The text of one "## " section of a markdown file; '' when the heading is absent.
 const part = (text, heading) => (text.split(`\n## ${heading}\n`)[1] ?? '').split('\n## ')[0];
 const classesIn = (text) => [...text.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(' '));
+
+test('the rule files give a rebuilt old issue its two exceptions, and no other issue (D-057)', () => {
+  const rule = `its short text can have ${SHORT_MIN_REBUILT} to ${SHORT_MAX} words, and it shows the sections that its old page has. An issue from #0${LOOK89_FIRST} on has no exception.`;
+  has(PAGE, rule, 'the page skill');
+  has(CLAUDE, rule, 'CLAUDE.md');
+});
 
 test('the page skill names the skeleton, the mark of the new look and the tools', () => {
   for (const needle of [

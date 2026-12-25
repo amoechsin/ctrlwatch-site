@@ -4,7 +4,7 @@
  * list means the check passed. `npm run verify` runs them.
  */
 import {
-  SECTIONS, MARKS, SHORT_MIN, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, YOB_ADDRESS, REVIEWED_BY,
+  SECTIONS, MARKS, SHORT_MIN, SHORT_MIN_REBUILT, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, YOB_ADDRESS, REVIEWED_BY,
   LOOK89_FIRST, LOOK89_REBUILT, sectionHtml, hasLook89Attr, isLook89,
 } from './look89.mjs';
 import { textRuns, pictureRuns, bodyWords, PICTURE_TAGS } from './look89-text.mjs';
@@ -22,9 +22,18 @@ const shortWords = (inner) => bodyWords(/<div class="short cols">([\s\S]*?)<\/di
 // A block is a copy, made once: a change to the content file reaches the issue only with --refresh.
 const REPAIR_SHORT = 'Change the text above the cut mark in the content file. Then run `npm run inject:look -- --refresh=<issue number>`.';
 
-function shortLength(what, words) {
-  return words < SHORT_MIN || words > SHORT_MAX
-    ? [`${what}: the short text is ${words} words; the gate accepts ${SHORT_MIN} to ${SHORT_MAX}. ${REPAIR_SHORT}`]
+/**
+ * A rebuilt old issue (`ctx.rebuiltIssue`, owner decision D-057) has two exceptions: its short text can
+ * start at SHORT_MIN_REBUILT words, and it shows the sections that its old page has. A check of a
+ * section that such an issue does not have is left out; each other rule holds.
+ */
+const shortMin = (ctx) => (ctx?.rebuiltIssue ? SHORT_MIN_REBUILT : SHORT_MIN);
+const lacks = (html, id, ctx) => ctx?.rebuiltIssue === true && !sectionHtml(noNotes(html), id);
+
+function shortLength(what, words, ctx) {
+  const min = shortMin(ctx);
+  return words < min || words > SHORT_MAX
+    ? [`${what}: the short text is ${words} words; the gate accepts ${min} to ${SHORT_MAX}. ${REPAIR_SHORT}`]
     : [];
 }
 
@@ -49,24 +58,25 @@ const NEVER = [
 ];
 
 /** L2 — the fences and the markers. */
-export function checkL2(html) {
+export function checkL2(html, ctx) {
   const p = [];
   for (const marker of ONCE) {
     const n = count(html, marker);
-    if (n !== 1) p.push(`L2: expected exactly 1 × "${marker}", found ${n}`);
+    const want = marker === MARKS.fight[0] && lacks(html, 'boss-fight', ctx) ? 0 : 1;
+    if (n !== want) p.push(`L2: expected exactly ${want} × "${marker}", found ${n}`);
   }
   for (const marker of NEVER) {
     if (html.includes(marker)) p.push(`L2: "${marker}" belongs to the old look and must not be in a new-look issue`);
   }
   const open = articles(noNotes(html), 'profile').length;
   const filled = count(html, MARKS.profile[0]);
-  if (open === 0) p.push('L2: no review block (<article class="profile">)');
+  if (open === 0 && !lacks(html, 'player-profiles', ctx)) p.push('L2: no review block (<article class="profile">)');
   if (filled !== open) p.push(`L2: ${open} review block(s), ${filled} filled; run \`npm run inject:look\``);
   return p;
 }
 
 /** L3 — masthead and tabs first; the 11 sections in order, each with its sticker and its tab. */
-export function checkL3(html) {
+export function checkL3(html, ctx) {
   const p = [];
   const body = noNotes(html);
   const mast = body.indexOf('<header class="mast"');
@@ -77,8 +87,13 @@ export function checkL3(html) {
   }
   const tabBar = tabsAt === -1 ? '' : body.slice(tabsAt, body.indexOf('</nav>', tabsAt));
   let last = -1;
+  if (ctx?.rebuiltIssue && !SECTIONS.some((s) => sectionHtml(body, s.id))) p.push('L3: the page has no section');
   for (const s of SECTIONS) {
     const sec = sectionHtml(body, s.id);
+    if (!sec && ctx?.rebuiltIssue) {
+      if (tabBar.includes(`href="#${s.id}"`)) p.push(`L3: the tab bar has a tab for "${s.id}", and the page has no such section`);
+      continue;
+    }
     if (!sec) { p.push(`L3: section "${s.id}" is missing`); continue; }
     const at = body.indexOf(sec);
     if (at < last) p.push(`L3: section "${s.id}" is out of order`);
@@ -103,13 +118,14 @@ export function checkL4(html) {
 }
 
 /** L5 — each review block: length, card file, review page, the "Reviewed by" line. */
-export function checkL5(html, { exists }) {
+export function checkL5(html, ctx) {
+  const { exists } = ctx;
   const p = [];
   for (const { attrs, inner } of articles(noNotes(html), 'profile')) {
     const slug = slugOf(attrs);
     if (!inner.includes(MARKS.profile[0])) continue; // L2 reports an empty block
     const what = `L5: review "${slug}"`;
-    p.push(...shortLength(what, shortWords(inner)));
+    p.push(...shortLength(what, shortWords(inner), ctx));
     const card = /<figure class="card"><img src="([^"]+)"/.exec(inner)?.[1];
     if (!card || !exists(`public${card}`)) p.push(`${what}: the card file public${card ?? ''} is missing`);
     if (!inner.includes(`href="/reviews/${slug}/"`) || !exists(`src/content/reviews/${slug}.md`)) {
@@ -121,13 +137,14 @@ export function checkL5(html, { exists }) {
 }
 
 /** L6 — the fight block: length and fight page. */
-export function checkL6(html, { exists }) {
+export function checkL6(html, ctx) {
+  const { exists } = ctx;
   const p = [];
   for (const { attrs, inner } of articles(noNotes(html), 'fight')) {
     const slug = slugOf(attrs);
     if (!inner.includes(MARKS.fight[0])) { p.push(`L6: the fight block "${slug}" is empty; run \`npm run inject:look\``); continue; }
     const what = `L6: fight "${slug}"`;
-    p.push(...shortLength(what, shortWords(inner)));
+    p.push(...shortLength(what, shortWords(inner), ctx));
     if (!inner.includes(`href="/vs/${slug}/"`) || !exists(`src/content/vs/${slug}.md`)) {
       p.push(`${what}: no link to a fight page that exists (/vs/${slug}/)`);
     }
@@ -136,7 +153,8 @@ export function checkL6(html, { exists }) {
 }
 
 /** L7 — the "Write to Yob" coupon. */
-export function checkL7(html) {
+export function checkL7(html, ctx) {
+  if (lacks(html, 'save-point', ctx)) return [];
   const sec = sectionHtml(html, 'save-point') ?? '';
   return sec.includes('class="coupon"') && sec.includes(`href="mailto:${YOB_ADDRESS}"`)
     ? []
@@ -144,15 +162,15 @@ export function checkL7(html) {
 }
 
 /** L8 — the honest labels: "PARODY AD" on each ad, the fiction warning in each interview. */
-export function checkL8(html) {
+export function checkL8(html, ctx) {
   const p = [];
   const ads = articles(sectionHtml(html, 'retro-ads') ?? '', 'ad');
-  if (!ads.length) p.push('L8: #retro-ads has no ad (<article class="ad">)');
+  if (!ads.length && !lacks(html, 'retro-ads', ctx)) p.push('L8: #retro-ads has no ad (<article class="ad">)');
   ads.forEach((ad, i) => {
     if (!ad.inner.includes('>PARODY AD<')) p.push(`L8: ad ${i + 1} has no "PARODY AD" label`);
   });
   const talks = articles(sectionHtml(html, 'time-capsule') ?? '', 'interview');
-  if (!talks.length) p.push('L8: #time-capsule has no interview (<article class="interview">)');
+  if (!talks.length && !lacks(html, 'time-capsule', ctx)) p.push('L8: #time-capsule has no interview (<article class="interview">)');
   talks.forEach((talk, i) => {
     if (!/⚠ SATIRICAL \/ FICTIONAL — [^<]+ did not participate in this Q&amp;A\./.test(talk.inner)) {
       p.push(`L8: interview ${i + 1} has no fiction warning`);
@@ -162,8 +180,9 @@ export function checkL8(html) {
 }
 
 /** L9 — the ranking table parses, and High Scores links to the live Top 50. */
-export function checkL9(html) {
+export function checkL9(html, ctx) {
   const p = [];
+  if (lacks(html, 'high-scores', ctx)) return p;
   const rows = parseTop50(html).length;
   if (rows < 40) p.push(`L9: the ranking table does not parse to 40 rows or more (got ${rows})`);
   if (!(sectionHtml(html, 'high-scores') ?? '').includes('href="/top50/"')) {
@@ -201,9 +220,9 @@ export function checkL10(html) {
 /** All the checks. `ctx.exists(path)` says if a file of the repo is there. */
 export function checkLook89(html, ctx) {
   return [
-    ...checkL1(html), ...checkL2(html), ...checkL3(html), ...checkL4(html),
-    ...checkL5(html, ctx), ...checkL6(html, ctx), ...checkL7(html),
-    ...checkL8(html), ...checkL9(html), ...checkL10(html),
+    ...checkL1(html), ...checkL2(html, ctx), ...checkL3(html, ctx), ...checkL4(html),
+    ...checkL5(html, ctx), ...checkL6(html, ctx), ...checkL7(html, ctx),
+    ...checkL8(html, ctx), ...checkL9(html, ctx), ...checkL10(html),
   ];
 }
 
@@ -216,6 +235,7 @@ export function checkLook89(html, ctx) {
  * that the owner had rebuilt in the new look. `ctx.rebuilt` is that list for
  * a test; the gate gives none and gets LOOK89_REBUILT.
  * An old issue then has no more checks here; a new-look issue gets L1 to L10.
+ * A rebuilt old issue gets them with its two exceptions (`ctx.rebuiltIssue`).
  */
 export function lookProblems(issue, html, ctx) {
   const rebuilt = ctx?.rebuilt ?? LOOK89_REBUILT;
@@ -235,5 +255,5 @@ export function lookProblems(issue, html, ctx) {
     const first = String(LOOK89_FIRST).padStart(3, '0');
     return [`L1: issue #${issue.slug} is a new-look issue (#${first} and later). Give it look: '89' in src/data/issues.js, and build its page from the skeleton, as .claude/skill/ctrlwatch-html-generation/SKILL.md says.`];
   }
-  return inData ? checkLook89(html, ctx) : [];
+  return inData ? checkLook89(html, { ...ctx, rebuiltIssue: Number(issue.slug) < LOOK89_FIRST }) : [];
 }

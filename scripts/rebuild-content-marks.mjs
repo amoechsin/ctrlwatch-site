@@ -24,7 +24,7 @@ import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import matter from 'gray-matter';
 import { issues } from '../src/data/issues.js';
-import { CUT_MARK, SHORT_MIN, SHORT_MAX, RUN_MAX, sectionHtml } from './lib/look89.mjs';
+import { CUT_MARK, SHORT_MIN, SHORT_MIN_REBUILT, SHORT_MAX, RUN_MAX, sectionHtml } from './lib/look89.mjs';
 import { bodyWords } from './lib/look89-text.mjs';
 import { shortParagraphs } from './lib/look89-excerpt.mjs';
 
@@ -78,13 +78,16 @@ async function placeOf(raw, file, goal = SHORT_GOAL) {
       const left = counts.slice(0, k).reduce((a, b) => a + b, 0);
       side = Math.min(side, Math.max(left, words - left));
     }
-    options.push({ at, words, paragraphs: i + 1, fits: words >= SHORT_MIN && words <= SHORT_MAX && side <= RUN_MAX });
+    options.push({ at, words, paragraphs: i + 1, side });
   }
-  const good = options.filter((o) => o.fits);
+  // The limits of a new issue first. An old review with a short opening gets the lower limit of a
+  // rebuilt old issue (owner decision D-057): the tool adds no word.
+  const fits = (min) => options.filter((o) => o.words >= min && o.words <= SHORT_MAX && o.side <= RUN_MAX);
+  const good = fits(SHORT_MIN).length ? fits(SHORT_MIN) : fits(SHORT_MIN_REBUILT);
   const pick = good.filter((o) => o.words <= goal).pop() ?? good[0];
   if (pick) return pick;
   return {
-    problem: `${file}: no paragraph end gives a short text of ${SHORT_MIN} to ${SHORT_MAX} words with at most ${RUN_MAX} words on a side of the quote. `
+    problem: `${file}: no paragraph end gives a short text of ${SHORT_MIN_REBUILT} to ${SHORT_MAX} words with at most ${RUN_MAX} words on a side of the quote. `
       + `The opening paragraphs have ${options.map((o) => o.words).join(', ') || 'no'} words (running total). `
       + 'Break a long paragraph in two at a sentence end, or join the mark by hand. Change no sentence.',
   };

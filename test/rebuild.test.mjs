@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MARKS, SECTIONS, SIGNS, LOOK89_REBUILT, sectionHtml } from '../scripts/lib/look89.mjs';
 import { signFor, SHELF_SIGNS } from '../scripts/lib/rebuild-signs.mjs';
-import { checkRebuild, CONTENT_DRIFT } from '../scripts/lib/rebuild-check.mjs';
+import { checkRebuild } from '../scripts/lib/rebuild-check.mjs';
 import { inputsOf } from '../scripts/check-rebuild.mjs';
 
 const REBUILT = readdirSync('scripts/rebuild').filter((n) => /^\d{3}\.json$/.test(n)).map((n) => n.slice(0, 3)).sort();
@@ -96,16 +96,44 @@ const faults = [
   ['a score of a later day', /^scores of /, (io) => { io.reviews[0].data.overall += 1; }],
   ['a changed ranking table', /ranking table/, (io) => { io.newHtml = io.newHtml.replace(/(<table class="top50-table">[\s\S]*?<td class="rank">)/, '$1 '); }],
   ['a wrong count in the burst', /burst of the masthead/, (io) => { io.newHtml = io.newHtml.replace(/(<p class="burst[^"]*"><b>)\d+/, '$199'); }],
-  ['an old review that is in no content file', /lost text in player-profiles/, (io) => {
-    io.oldHtml = io.oldHtml.replace(/(<section\b[^>]*\bid="player-profiles"[\s\S]*?<div class="prose">)/,
-      `$1<p>${Array.from({ length: CONTENT_DRIFT + 5 }, (_, i) => `quokka${i}`).join(' ')}</p>`);
+  ['a verdict word in the review file that is not the word of the score table', /^scores of .*the table of the magazine says/, (io) => {
+    io.reviews[0].data.verdict = io.reviews[0].data.overall >= 90 ? 'GOOD' : 'ESSENTIAL';
+  }],
+  ['a section that the old page has and the new page does not', /lost text in retro-ads: the old page has this section/, (io) => {
+    io.newHtml = io.newHtml.replace(sectionHtml(io.newHtml, 'retro-ads'), '');
   }],
 ];
 for (const [name, fault, change] of faults) {
   test(`the proof finds ${name}`, { skip: sample ? false : 'no old page is in this copy of the repo' }, async () => {
-    const io = await inputsOf(sample);
+    const io = structuredClone(await inputsOf(sample)); // a test changes its own copy
     change(io);
     const { problems } = checkRebuild(io);
     assert.ok(problems.some((p) => fault.test(p)), `expected a fault like ${fault}; got: ${problems.join(' | ') || 'none'}`);
+  });
+}
+
+// Owner decision D-057 (2026-12-25). Three things are a note for the log, and no fault.
+const noted = [
+  ['old review text that is on no page of today: the review page of today is the text', /^player-profiles: \d+ of \d+ words of the old section are on no page of today/, (io) => {
+    io.oldHtml = io.oldHtml.replace(/(<section\b[^>]*\bid="player-profiles"[\s\S]*?<div class="prose">)/,
+      `$1<p>${Array.from({ length: 300 }, (_, i) => `quokka${i}`).join(' ')}</p>`);
+  }],
+  ['a verdict word that the old page printed against the score table: the page prints the word of the table', /^scores of .*the old page printed .* (GOOD|ESSENTIAL); the table of the magazine says/, (io) => {
+    const banner = /(<div class="score-card">[\s\S]*?<div class="verdict-banner[^"]*">)([^<]*)(<\/div>)/.exec(io.oldHtml);
+    io.oldHtml = io.oldHtml.replace(banner[0], `${banner[1]}${/GOOD/.test(banner[2]) ? 'ESSENTIAL' : 'GOOD'}${banner[3]}`);
+  }],
+  // Retro Ads has no tile in "In this issue": the test takes the section away and nothing more.
+  ['a section that the old page does not have', /^retro-ads: the old page has no such section/, (io) => {
+    io.newHtml = io.newHtml.replace(sectionHtml(io.newHtml, 'retro-ads'), '');
+    io.oldHtml = io.oldHtml.replace(sectionHtml(io.oldHtml, 'retro-ads'), '');
+  }],
+];
+for (const [name, note, change] of noted) {
+  test(`the proof accepts ${name}`, { skip: sample ? false : 'no old page is in this copy of the repo' }, async () => {
+    const io = structuredClone(await inputsOf(sample)); // a test changes its own copy
+    change(io);
+    const { problems, notes } = checkRebuild(io);
+    assert.deepEqual(problems, []);
+    assert.ok(notes.some((n) => note.test(n)), `expected a note like ${note}; got: ${notes.join(' | ') || 'none'}`);
   });
 }

@@ -57,7 +57,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       failed = true;
       for (const problem of problems) console.error(`✖ #${slug}: ${problem}`);
     } else {
-      console.log(`✔ #${slug}: no new text, no lost text, the scores of its day, the table of its day`);
+      // Old words of the reviews and the fight that are on no page of today: the notes list them (owner decision D-057).
+      const gone = notes.reduce((n, note) => n + Number(/^(?:player-profiles|boss-fight): (\d+) of \d+ words/.exec(note)?.[1] ?? 0), 0);
+      console.log(`✔ #${slug}: no new text; ${gone ? `the old text is on the new page or on a page of today, but for ${gone} words of the reviews and the fight (see the notes)` : 'no lost text'}; the scores of its day; the table of its day`);
     }
   }
   process.exit(failed ? 1 : 0);

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {
   checkL1, checkL2, checkL3, checkL4, checkL5, checkL6, checkL7, checkL8, checkL9, checkL10, checkLook89, lookProblems,
 } from '../scripts/lib/look89-checks.mjs';
-import { MARKS, PICTURE_SECTIONS, LOOK89_FIRST, LOOK89_REBUILT, sectionHtml } from '../scripts/lib/look89.mjs';
+import { MARKS, PICTURE_SECTIONS, LOOK89_FIRST, LOOK89_REBUILT, SHORT_MIN_REBUILT, sectionHtml } from '../scripts/lib/look89.mjs';
 import { ISSUE, allThere, shippedIssue, openIssue, words } from './helpers/look89-fixture.mjs';
 
 let good;
@@ -221,6 +221,48 @@ test('the gate: an old issue of the list is rebuilt in the new look, and no othe
   // The other way: the rebuilt issue cannot go back to the old look by a copy of an old page.
   const oldFile = '<html lang="en"><head></head><body></body></html>';
   fails(lookProblems({ slug: '021', published: true }, oldFile, onlyOne), /^L1: issue #021 is rebuilt in the new look\. Give it look: '89' in src\/data\/issues\.js\.$/);
+});
+
+// Owner decision D-057 (2026-12-25): a rebuilt old issue prints the words of its old page, so it has two
+// exceptions. A new issue (#023 and later) has none of them.
+const rebuiltIssue = { ...ISSUE, slug: '021' };
+const newIssue = { ...ISSUE, slug: '023' };
+
+test('the gate: a rebuilt old issue can have a short text from 60 words, and a new issue cannot (D-057)', () => {
+  assert.equal(SHORT_MIN_REBUILT, 60);
+  const first = /<p>First paragraph\.[\s\S]*?<\/p>/.exec(good)[0];
+  const second = /<p>Second paragraph\.[\s\S]*?<\/p>/.exec(good)[0];
+  const short = good.replace(first, '<p>Too short.</p>'); // 102 words
+  assert.deepEqual(lookProblems(rebuiltIssue, short, onlyOne), []);
+  fails(lookProblems(newIssue, short, allThere), /^L5: review "test-channel": the short text is 102 words; the gate accepts 120 to 320\./);
+  const tooShort = short.replace(second, `<p>${words(40)}</p>`); // 42 words
+  fails(lookProblems(rebuiltIssue, tooShort, onlyOne), /^L5: review "test-channel": the short text is 42 words; the gate accepts 60 to 320\./);
+  // The fight block has the same two limits.
+  const fight = /<p>The fight starts\.[\s\S]*?<\/p>/.exec(good)[0];
+  const shortFight = good.replace(fight, '<p>The fight starts.</p>'); // 3 + 59 words
+  assert.deepEqual(lookProblems(rebuiltIssue, shortFight, onlyOne), []);
+  fails(lookProblems(newIssue, shortFight, allThere), /^L6: fight "alpha-vs-beta": the short text is 6\d words; the gate accepts 120 to 320\./);
+});
+
+test('the gate: a rebuilt old issue shows the sections that its old page has, and a new issue has all eleven (D-057)', () => {
+  const without = (html, id) => html
+    .replace(sectionHtml(html, id), '')
+    .replace(new RegExp(`\\s*<a class="t[^"]*" role="tab" id="tab-${id}"[^>]*>[^<]*</a>`), '');
+  for (const id of ['game-over', 'retro-ads', 'time-capsule', 'save-point', 'high-scores', 'boss-fight', 'player-profiles']) {
+    const page = without(good, id);
+    assert.equal(sectionHtml(page, id), null, `the test page has no section ${id}`);
+    assert.deepEqual(lookProblems(rebuiltIssue, page, onlyOne), [], `a rebuilt old issue with no section ${id}`);
+    fails(lookProblems(newIssue, page, allThere), new RegExp(`^L3: section "${id}" is missing`));
+  }
+  // A tab with no section is a fault, and a section with no tab is a fault.
+  fails(lookProblems(rebuiltIssue, good.replace(sectionHtml(good, 'game-over'), ''), onlyOne), /^L3: the tab bar has a tab for "game-over", and the page has no such section/);
+  fails(lookProblems(rebuiltIssue, good.replace('href="#cheat-codes"', 'href="#cheats"'), onlyOne), /^L3: the tab bar has no tab for "cheat-codes"/);
+  // A rebuilt old issue keeps each other rule: the order, the labels of the sections that are there.
+  fails(lookProblems(rebuiltIssue, good.replace(/>PARODY AD</, '>AD<'), onlyOne), /^L8: ad 1 has no "PARODY AD" label/);
+  // A page with no section is no issue.
+  let empty = good;
+  for (const id of ['press-start', 'now-loading', 'time-capsule', 'player-profiles', 'boss-fight', 'high-scores', 'hidden-levels', 'cheat-codes', 'game-over', 'save-point', 'retro-ads']) empty = without(empty, id);
+  fails(lookProblems(rebuiltIssue, empty, onlyOne), /^L3: the page has no section/);
 });
 
 test('the list of rebuilt issues: old issues only, each one time, in order, with #021', () => {
