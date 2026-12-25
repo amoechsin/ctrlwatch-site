@@ -20,8 +20,9 @@ related:
 updated: 2026-12-01
 draft: false
 ---
-
 In early March 2016, a Swedish musician named Martin Molin uploaded a video of a hand-cranked wooden machine playing a song by dropping a couple of thousand steel marbles onto a vibraphone, a bass and a drum kit. It was into the millions of views within days and has since been watched hundreds of millions of times — the exact count depends on which snapshot you trust, and we don't print numbers we can't pin. The Marble Machine is one of the platform's genuinely iconic artifacts: a piece of engineering that is also a piece of music that is also, frame for frame, one of the most rewatchable videos YouTube has ever hosted. If the Maker Issue needed a founding document, this would be it.
+
+<!-- more -->
 
 That is not why Wintergatan is in this issue. It's in this issue because of what happened next, which is the most instructive failure the maker genre has ever filmed.
 

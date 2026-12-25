@@ -46,7 +46,9 @@
 
 <!-- THE BREAK RULE, for every section: no more than about 150 words of text in a row.
      Then put a pull quote (blockquote.pq), a box (aside.box), a picture or a heading (h3).
-     The gate fails a run above 200 words. -->
+     The gate fails a run above 200 words.
+     A pull quote takes the colour of its section: pq yellow in Press Start, pq blue in
+     Now Loading, pq green in Time Capsule and Hidden Levels, plain pq in the other sections. -->
 
 <!-- THE PICTURE RULE, for Press Start, Now Loading, Time Capsule, High Scores, Hidden Levels,
      Cheat Codes, Game Over and Yob's Save Point: no more than about 250 words of text with no
@@ -109,7 +111,8 @@
     <div class="opener-head"><p class="label">Current events &amp; coming up</p><h2 class="vh">Now Loading</h2></div>
     <p class="intro">ONE OR TWO SENTENCES THAT OPEN THE SECTION.</p>
   </header>
-  <!-- Six items. Each one has a drawn sign. Put one box (a number box or a quote) after each second item. -->
+  <!-- Six items. Each one has a drawn sign. Put one box between two items, about one box for each two items:
+       a number box (aside.box.numbox, as below) or a pull quote (blockquote.pq). -->
   <div class="news">
     <article class="item">
       <span class="num">1</span><span class="tag">THE TAG</span>
@@ -143,7 +146,10 @@
        Signs: sign-gear, sign-book, sign-star, sign-column, sign-flask, sign-note.
        A speaker tag is not a break: the break rule counts the questions and the
        answers as one run of text. Put an "On the screen" box or a pull quote
-       after each exchange, or in a long answer.
+       after each exchange, or in a long answer. To break a long answer: close its
+       paragraph, put the box or the quote, and go on in a new <p> with no speaker tag.
+       An "On the screen" box repeats one or two sentences of the interview: the words
+       stay in the question or the answer too.
        The picture rule: the frame is the first picture. After it, put a drawn sign
        about every 250 words, before a question or an answer. Take the sign that fits
        what the two talk about there. Not a picture of a person. -->
@@ -296,7 +302,8 @@
   </header>
   <div class="letters">
     <div class="mail">
-      <!-- One article for each letter. In the reply, the first one to three sentences are the big lines (p.punch). -->
+      <!-- One article for each letter. In the reply, the first one to three sentences are the big lines (p.punch).
+           In the stars line, the stars inside <i> are the empty ones: ★★★<i>★★</i> is 3 of 5. -->
       <article class="letter">
         <p class="from">FROM: NAME — PLACE</p>
         <div class="paper"><p>"THE LETTER."</p></div>

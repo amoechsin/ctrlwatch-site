@@ -36,3 +36,15 @@
   for = "/issues/_shell.css"
   [headers.values]
     Cache-Control = "public, max-age=86400, must-revalidate"
+
+## The sample page of the new look is gone: issue #021 is rebuilt in the new
+## look (2026-12-25), so the old address of the sample goes to the issue.
+[[redirects]]
+  from = "/look89/sample"
+  to = "/issues/021/"
+  status = 301
+
+[[redirects]]
+  from = "/look89/sample/*"
+  to = "/issues/021/"
+  status = 301

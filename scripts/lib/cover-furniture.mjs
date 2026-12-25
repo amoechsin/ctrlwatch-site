@@ -9,14 +9,20 @@
  *                          scanlines, border), composited OVER the hero.
  *
  * Everything reframes per target aspect via frame(width,height). Rasterised by
- * @resvg/resvg-js with explicit font buffers, so 'Archivo Black' / 'Share Tech
- * Mono' resolve deterministically offline.
+ * @resvg/resvg-js with explicit font files, so 'Archivo Black' / 'Share Tech
+ * Mono' resolve deterministically offline. These two fonts hold no "▶": the
+ * arrow of a cover line is a drawn triangle (resvg draws a whole line in one
+ * font, so a second font for one sign is no way).
  */
 import { NEON, escapeXml as esc } from './cover-palette.mjs';
 
 export const MAX_FLASHES = 6;
 const LOGO_FONT = 'Archivo Black';
 const MONO_FONT = 'Share Tech Mono';
+/** The width of one Share Tech Mono letter, in font sizes (test/cover-fonts.test.mjs measures it). */
+export const MONO_ADVANCE = 0.54;
+/** About the width of one Archivo Black capital, in font sizes: enough to fit a label in a star. */
+const LOGO_ADVANCE = 0.7;
 
 /* ---------------------------------------------------------------- geometry */
 
@@ -64,12 +70,12 @@ function attrStr(o) {
     .join(' ');
 }
 
-function text(body, o) {
+export function text(body, o) {
   return `<text ${attrStr(o)}>${body}</text>`;
 }
 
 /** Greedy word-wrap into lines no longer than maxChars. */
-function wrapWords(s, maxChars) {
+export function wrapWords(s, maxChars) {
   const words = String(s).split(/\s+/);
   const lines = [];
   let cur = '';
@@ -104,7 +110,9 @@ function flashRect(t, color, u, { fontK = 22, padX = 16, h = 56, italic = false 
 function flashStar(t, color, u, big) {
   const r = (big ? 96 : 86) * u;
   const lines = String(t).split('|').map((s) => esc(s.trim()));
-  const fs = (lines.length > 1 ? 30 : 38) * u;
+  // The longest line fits inside the star: a label that is wider than the star has dark letters on the dark cover.
+  const longest = Math.max(...String(t).split('|').map((s) => s.trim().length), 1);
+  const fs = Math.min((lines.length > 1 ? 30 : 38) * u, (r * 1.36) / (longest * LOGO_ADVANCE));
   const startY = -((lines.length - 1) * fs * 0.55) + fs * 0.34;
   const tspans = lines
     .map((l, i) => text(l, {
@@ -259,10 +267,18 @@ export function buildFurnitureSvg(issue, { width, height }) {
   const clSize = width * 0.023;
   const clMax = aspect === 'wide' ? 1 : 3;
   const clSvg = coverLines.slice(0, clMax)
-    .map((ln, i) => text(esc(ln), {
-      x: width / 2, y: (clStart + i * clSize * 1.5).toFixed(1), 'text-anchor': 'middle',
-      'font-family': MONO_FONT, 'font-size': clSize.toFixed(1), fill: NEON.cyan,
-    }))
+    .map((ln, i) => {
+      const y = clStart + i * clSize * 1.5;
+      const look = { 'font-family': MONO_FONT, 'font-size': clSize.toFixed(1), fill: NEON.cyan };
+      const arrow = /^▶\s*/.exec(ln);
+      if (!arrow) return text(esc(ln), { x: width / 2, y: y.toFixed(1), 'text-anchor': 'middle', ...look });
+      // The line stays in the centre: the triangle and its space take the place of two letters.
+      const rest = ln.slice(arrow[0].length);
+      const w = clSize * MONO_ADVANCE;
+      const x0 = width / 2 - ((rest.length + 2) * w) / 2;
+      const triangle = `<path data-arrow="1" d="M${x0.toFixed(1)} ${(y - clSize * 0.66).toFixed(1)} L${(x0 + w * 1.15).toFixed(1)} ${(y - clSize * 0.33).toFixed(1)} L${x0.toFixed(1)} ${y.toFixed(1)} Z" fill="${NEON.cyan}"/>`;
+      return triangle + text(esc(rest), { x: (x0 + 2 * w).toFixed(1), y: y.toFixed(1), 'text-anchor': 'start', ...look });
+    })
     .join('');
 
   /* price (bottom-left) + barcode (bottom-right) */

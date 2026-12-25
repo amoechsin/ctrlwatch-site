@@ -20,8 +20,9 @@ related:
 updated: 2026-12-01
 draft: false
 ---
-
 Every maker on YouTube is afraid of one thing: the build that doesn't work. Edit around it, reshoot it, montage past it. Simone Giertz built a career out of aiming for it. The toothbrush helmet that went viral in 2015 brushed approximately no teeth. The alarm clock slapped her awake with a rubber arm. The machines in her self-declared "shitty robots" era were engineered — properly engineered, with real motors and real mechanisms — to do their jobs badly, on camera, while their maker watched with the expression of a scientist whose hypothesis has been confirmed. It looked like comedy. It was, on the quiet, the most honest engineering content on the platform: machines whose failure was the specification, built by a woman teaching herself robotics in public and refusing to pretend otherwise.
+
+<!-- more -->
 
 #### What It Does
 

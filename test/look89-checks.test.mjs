@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {
   checkL1, checkL2, checkL3, checkL4, checkL5, checkL6, checkL7, checkL8, checkL9, checkL10, checkLook89, lookProblems,
 } from '../scripts/lib/look89-checks.mjs';
-import { MARKS, PICTURE_SECTIONS, sectionHtml } from '../scripts/lib/look89.mjs';
+import { MARKS, PICTURE_SECTIONS, LOOK89_FIRST, LOOK89_REBUILT, sectionHtml } from '../scripts/lib/look89.mjs';
 import { ISSUE, allThere, shippedIssue, openIssue, words } from './helpers/look89-fixture.mjs';
 
 let good;
@@ -67,6 +67,14 @@ test('L5 fails with a short text that is too long or too short', async () => {
   const para = /<p>First paragraph\.[\s\S]*?<\/p>/.exec(good)[0];
   fails(checkL5(good.replace(para, `<p>${words(230)}</p>`), allThere), /^L5: review "test-channel": the short text is 3\d\d words/);
   fails(checkL5(good.replace(para, '<p>Too short.</p>'), allThere), /^L5: review "test-channel": the short text is 1\d\d words/);
+});
+
+test('L5 and L6 say how to repair a short text: the content file, then --refresh', () => {
+  const para = /<p>First paragraph\.[\s\S]*?<\/p>/.exec(good)[0];
+  const hint = /Change the text above the cut mark in the content file\. Then run `npm run inject:look -- --refresh=<issue number>`\.$/;
+  fails(checkL5(good.replace(para, '<p>Too short.</p>'), allThere), hint);
+  const fightPara = /<article class="fight"[\s\S]*?(<p>[\s\S]*?<\/p>)/.exec(good)[1];
+  fails(checkL6(good.replace(fightPara, '<p>Short.</p>'), allThere), hint);
 });
 
 test('L5 fails with a missing card file, a missing review page, a missing "Reviewed by" line', () => {
@@ -190,10 +198,31 @@ test('the skeleton that the writer copies passes the checks that need no tool', 
 });
 
 test('the gate: issues.js and the file must agree on the look', () => {
-  const oldIssue = { slug: '021', published: true };
+  const oldIssue = { slug: '020', published: true };
   const oldFile = '<html lang="en"><head></head><body></body></html>';
   assert.deepEqual(lookProblems(oldIssue, oldFile, allThere), [], 'an old issue has no new-look check');
   assert.deepEqual(lookProblems(ISSUE, good, allThere), []);
   fails(lookProblems(oldIssue, good, allThere), /^L1: issues\.js says the old look, but the file has data-look="89"$/);
   fails(lookProblems(ISSUE, oldFile, allThere), /^L1: issues\.js says look: '89', but the file does not have data-look="89"$/);
+});
+
+test('the gate: an issue below #023 cannot be a new-look issue (D-046)', () => {
+  assert.equal(LOOK89_FIRST, 23);
+  fails(lookProblems({ ...ISSUE, slug: '022' }, good, allThere), /^L1: issue #022 is below #023, the first new-look issue\. #022 and lower keep the old look\.$/);
+  assert.deepEqual(lookProblems({ ...ISSUE, slug: '023' }, good, allThere), []);
+});
+
+test('the gate: issue #021 is the one old issue that is rebuilt in the new look', () => {
+  assert.deepEqual(LOOK89_REBUILT, ['021']);
+  assert.deepEqual(lookProblems({ ...ISSUE, slug: '021' }, good, allThere), []);
+  fails(lookProblems({ ...ISSUE, slug: '020' }, good, allThere), /^L1: issue #020 is below #023, the first new-look issue\. #022 and lower keep the old look\.$/);
+  // The other way: the rebuilt issue cannot go back to the old look by a copy of an old page.
+  const oldFile = '<html lang="en"><head></head><body></body></html>';
+  fails(lookProblems({ slug: '021', published: true }, oldFile, allThere), /^L1: issue #021 is rebuilt in the new look\. Give it look: '89' in src\/data\/issues\.js\.$/);
+});
+
+test('the gate: an issue from #023 on cannot be an old-look issue (D-046)', () => {
+  const oldFile = '<html lang="en"><head></head><body></body></html>';
+  fails(lookProblems({ slug: '023', published: true }, oldFile, allThere), /^L1: issue #023 is a new-look issue \(#023 and later\)\. Give it look: '89' in src\/data\/issues\.js, and build its page from the skeleton, as \.claude\/skill\/ctrlwatch-html-generation\/SKILL\.md says\.$/);
+  assert.deepEqual(lookProblems({ slug: '022', published: true }, oldFile, allThere), [], '#022 keeps the old look');
 });

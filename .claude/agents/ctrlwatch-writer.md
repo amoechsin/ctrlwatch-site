@@ -86,7 +86,7 @@ Corpus-scale analysis found these tics; a review that ships them unexamined read
 
 - **Player Profiles / Boss Fights / Concepts** land as content-collection markdown (`src/content/reviews|vs|concepts/[slug].md`). Frontmatter must satisfy the zod schema: `verdict` must match the band of `overall` or the build fails; review slugs must match `creators.json`; `originatingIssue` format `#NNN`; link 2–4 `related` siblings.
 - **Every content output carries the SEO/AEO block** (canonical URL, title ≤60 chars incl. ` | CTRL+WATCH`, meta description ≤155 in magazine voice, JSON-LD type per skill, 3–7 internal link targets). Outputs missing it are incomplete.
-- **Issue HTML** goes through `ctrlwatch-html-generation` (Layout & Readability Contract for #017+: 75ch measure, hash tab routing, accessible tabs, required section ids). After content lands: `npm run ship:issue`.
+- **Issue HTML** goes through `ctrlwatch-html-generation` (#023 and later: copy the skeleton, no style code in the file, the length limits, the break rule and the picture rule; a review file and a fight file carry the cut mark `<!-- more -->`). After content lands: `npm run ship:issue`.
 - **After every issue**: the tracker gets updated (`ctrlwatch-tracker-update`) — it is the source of truth, and `npm run verify` fails the deploy if generated data goes stale against it.
 
 ## Quality Checklist (before submitting any draft)

@@ -1,429 +1,109 @@
 ---
 name: ctrlwatch-html-generation
-description: "Generates complete, publication-ready HTML files for CTRL+WATCH magazine issues. Use this skill whenever generating, styling, or structuring a CTRL+WATCH HTML output - including full issues, individual section renders, or any time CRT retro styling is needed. Must be read before writing any CTRL+WATCH HTML. Covers the complete design system: color palette, typography, tab navigation, CRT effects, scoring cards, Top 50 table, section order, and file verification. If the user says anything about generating a CTRL+WATCH issue, creating the HTML, or outputting a new issue file, read this skill first."
+description: "Builds the page of a CTRL+WATCH issue: public/issues/NNN/index.html. Read it before you write or change an issue page, one section of it, or the entry of an issue in src/data/issues.js. Issue #023 and later use the new look (Loud 1989): a skeleton to copy, no style code in the file, length limits, the break rule, the picture rule, and blocks that a tool fills. Also holds the SEO/AEO block of an issue page."
 ---
 
-# CTRL+WATCH HTML Generation Skill
-
-## Workflow
-
-1. Read the continuity tracker from `docs/continuity/CTRLWATCH_Continuity_Tracker.md` before writing any HTML (never `.claude/tracker.md` — it is deprecated)
-2. Read this skill fully before writing any HTML
-3. Generate the complete HTML as a single self-contained file
-4. Copy output to `public/issues/[NNN]/index.html`
-5. Verify file size with `wc -c` — target 160–175KB, minimum 140KB
-6. Report file size to user
-
----
-
-## File Naming Convention
-
-```
-CTRLWATCH_Issue0XX_ThemeName.html
-```
-Examples: `CTRLWATCH_Issue013_TheGlobalIssue.html`
-
----
-
-## Document Structure
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CTRL+WATCH — Issue #0XX — THE [THEME] ISSUE</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&family=VT323&family=Exo+2:wght@300;400;600;700&family=Russo+One&display=swap" rel="stylesheet">
-  <style>/* All CSS inline — no external stylesheets */</style>
-</head>
-<body>
-  <!-- CRT overlay -->
-  <!-- Header -->
-  <!-- Tab navigation -->
-  <!-- Section panels -->
-  <!-- Footer -->
-  <script>/* Tab switching JS inline */</script>
-</body>
-</html>
-```
-
-**Critical:** Single self-contained file. No external CSS. No external JS. Google Fonts CDN is the only external dependency permitted. (`inject:shell` adds the cross-issue `_shell.css` link after the fact; the fenced `inject:*` blocks add the trust legend, subscribe banner, and SEO/OG metadata — do NOT hand-write those, and do NOT include a blanket "work of satirical fiction" legal line.)
-
----
-
-## Layout & Readability Contract (#017+, mandatory)
-
-These fixes are retrofitted into #001–#016 via `_shell.css`/injectors; new issues bake them into the template directly:
-
-1. **Prose measure:** long-form text columns cap at `max-width: 75ch; margin-inline: auto;` (≈720px). Never let paragraphs run the full ~1152px wrap — 140+ chars/line is the single worst readability defect the old templates shipped.
-2. **Hash-based tab routing:** `showTab()` MUST read `location.hash` on load and write it on switch (`pushState` or hash assignment on click). On load with no hash, show Press Start and do NOT write to the URL: a hash written on load makes the browser jump to that section, and the issue opens below its masthead and tabs (the fault of #017–#021, repaired by `inject:tabhash` v2). This is so `/issues/NNN/#high-scores` lands on the right tab, sections are shareable, and back-button restores state. Panel `id`s stay `high-scores`, `player-profiles`, `boss-fight`, etc. — the injectors and SEO ItemList parser depend on them.
-3. **Accessible tabs:** tab bar gets `role="tablist"`, buttons `role="tab"` + `aria-selected` + `aria-controls`, panels `role="tabpanel"`; arrow-key navigation between tabs.
-4. **Tab-label contrast:** inactive tab labels at ≥4.5:1 against the tab-bar background (use `--text-secondary` `#9090A0`, not `--text-dim` `#505060`, for 9px Press Start 2P labels).
-5. **Reduced motion:** wrap marquee/flicker/boot animations in `@media (prefers-reduced-motion: no-preference)`, or provide a `prefers-reduced-motion: reduce` block disabling them.
-
----
-
-## Color System
-
-```css
-:root {
-  --bg-primary:    #0A0A12;   /* Near-black — page background */
-  --bg-secondary:  #0F0F1A;   /* Slightly lighter — section backgrounds */
-  --bg-card:       #12121E;   /* Card/panel background */
-  --bg-header:     #08080F;   /* Header strip */
-
-  --cyan:          #00F0FF;   /* Primary neon — headlines, active tabs */
-  --magenta:       #FF00AA;   /* Secondary — score accents, alerts */
-  --yellow:        #FFE600;   /* Tertiary — ESSENTIAL verdict, stars */
-  --green:         #39FF14;   /* Positive — score bars, EXCELLENT */
-  --orange:        #FF6B00;   /* Warning — MEDIOCRE, notable moves */
-  --red:           #FF2244;   /* Danger — GAME OVER verdict */
-
-  --text-primary:  #E0E0E8;   /* Body text */
-  --text-secondary:#9090A0;   /* Secondary/metadata text */
-  --text-dim:      #505060;   /* Decorative, disabled */
-
-  --border-color:  #1E1E30;   /* Panel borders */
-  --glow-cyan:     0 0 10px #00F0FF, 0 0 20px rgba(0,240,255,0.3);
-  --glow-magenta:  0 0 10px #FF00AA, 0 0 20px rgba(255,0,170,0.3);
-  --glow-yellow:   0 0 10px #FFE600, 0 0 20px rgba(255,230,0,0.3);
-}
-```
-
----
-
-## Typography
-
-| Use | Font | Weight |
-|-----|------|--------|
-| Magazine masthead | `Orbitron` | 900 |
-| Section headings | `Orbitron` | 700 |
-| Subheadings | `Orbitron` | 400 |
-| Tab labels | `Press Start 2P` | 400 |
-| Body copy | `Exo 2` | 400 |
-| Pull quotes | `Russo One` | 400 |
-| Scores / verdicts / data | `VT323` | 400 |
-| Metadata / tags | `Exo 2` | 300, uppercase, tracked |
-
-**VT323 sizing:** Always use at least 24px. This font renders poorly small.
-
----
-
-## CRT Overlay
-
-Apply as a fixed pseudo-element over the entire page. Never omit.
-
-```css
-body::before {
-  content: '';
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.15) 2px,
-    rgba(0, 0, 0, 0.15) 4px
-  );
-  pointer-events: none;
-  z-index: 9999;
-}
-```
-
----
-
-## Header
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│  [LEFT: issue number + price spoof]  CTRL+WATCH  [RIGHT: date + "EST. 2023"] │
-│  ░░░░ THE [THEME] ISSUE ░░░░                                │
-└─────────────────────────────────────────────────────────────┘
-```
-
-- Masthead `CTRL+WATCH` in Orbitron 900, cyan glow
-- Theme subtitle in Press Start 2P, smaller
-- Issue number: `ISSUE #0XX` in VT323
-- Fake price: `£2.50 / $3.25` in text-secondary
-- Horizontal pixel dividers above and below using border-image or repeating gradient
-
----
-
-## Tab Navigation
-
-Eleven tabs. Order is fixed:
-
-| # | Tab Label | Section ID |
-|---|-----------|------------|
-| 1 | PRESS START | `press-start` |
-| 2 | NOW LOADING | `now-loading` |
-| 3 | TIME CAPSULE | `time-capsule` |
-| 4 | PLAYER PROFILES | `player-profiles` |
-| 5 | BOSS FIGHT | `boss-fight` |
-| 6 | HIGH SCORES | `high-scores` |
-| 7 | HIDDEN LEVELS | `hidden-levels` |
-| 8 | CHEAT CODES | `cheat-codes` |
-| 9 | GAME OVER | `game-over` |
-| 10 | YOB'S SAVE POINT | `yobs-save-point` |
-| 11 | RETRO ADS | `retro-ads` |
-
-**Tab styling rules:**
-- Font: `Press Start 2P`, 9–10px
-- Active tab: `var(--cyan)` border-bottom, background slightly lighter, text cyan
-- Inactive tab: `var(--text-dim)` text, no bottom border
-- Hover: `var(--text-secondary)` text
-- Tab bar: horizontal scroll on mobile, `overflow-x: auto`
-- No rounded corners anywhere — angular only
-
-**Tab switching JS pattern:**
-
-```javascript
-function showTab(tabId) {
-  document.querySelectorAll('.section-panel').forEach(p => p.style.display = 'none');
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(tabId).style.display = 'block';
-  document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
-}
-// Default: show press-start on load
-document.addEventListener('DOMContentLoaded', () => showTab('press-start'));
-```
-
----
-
-## Scoring Card Component
-
-Used in Player Profiles and Boss Fight.
-
-```
-┌─────────────────────────────────────────────────────┐
-│  [CHANNEL NAME]                    [SCORE] / 100    │
-│  ─────────────────────────────────────────────────  │
-│  Content Quality    [██████████░░░░░]   88          │
-│  Consistency        [████████░░░░░░░]   72          │
-│  Replay Value       [█████████░░░░░░]   85          │
-│  Community          [████████░░░░░░░]   76          │
-│  X-Factor           [████████████░░]   94           │
-│  ─────────────────────────────────────────────────  │
-│  ░░░░░░░░░░ EXCELLENT ░░░░░░░░░░                    │
-└─────────────────────────────────────────────────────┘
-```
-
-- Score bars: CSS width percentage, color-coded by score range
-- Overall score in `VT323`, large (48–64px)
-- Verdict in `Press Start 2P`, color by verdict tier (see below)
-- Angular border, no border-radius
-
-**Score bar colors:**
-- 90–100: `var(--yellow)` with glow
-- 80–89: `var(--green)`
-- 70–79: `var(--cyan)`
-- 60–69: `var(--text-secondary)` (grey)
-- 50–59: `var(--orange)`
-- Below 50: `var(--red)`
-
-**Verdict colors:**
-| Verdict | Color |
-|---------|-------|
-| ESSENTIAL | `var(--yellow)` + glow |
-| EXCELLENT | `var(--green)` |
-| GOOD | `var(--cyan)` |
-| AVERAGE | `var(--text-secondary)` |
-| MEDIOCRE | `var(--orange)` |
-| GAME OVER | `var(--red)` + glow |
-
----
-
-## Top 50 Table (HIGH SCORES section)
-
-Full table. Every row. No truncating.
-
-```css
-.top50-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: 'Exo 2', sans-serif;
-}
-.top50-table th {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 8px;
-  color: var(--cyan);
-  border-bottom: 1px solid var(--border-color);
-  padding: 8px 12px;
-  text-align: left;
-}
-.top50-table td {
-  padding: 6px 12px;
-  border-bottom: 1px solid var(--border-color);
-  color: var(--text-primary);
-}
-```
-
-**Column order:** Rank | Channel | Score | Genre | Movement
-
-**Movement indicators:**
-- `↑N` — green
-- `↓N` — orange/red
-- `—` — text-dim
-- `NEW` — cyan, bold
-
-Top 3 rows get special treatment: slightly brighter background, rank in larger VT323.
-
----
-
-## Pull Quotes
-
-```css
-.pull-quote {
-  font-family: 'Russo One', sans-serif;
-  font-size: 1.4rem;
-  color: var(--cyan);
-  border-left: 4px solid var(--magenta);
-  padding: 16px 24px;
-  margin: 32px 0;
-  background: rgba(0, 240, 255, 0.05);
-  font-style: italic;
-}
-```
-
-Used in Player Profiles, Boss Fight, Time Capsule, Press Start. Minimum one per reviewed channel.
-
----
-
-## Retro Ad Layout
-
-Three columns on desktop, single column on mobile. Each ad:
-
-```
-┌─────────────────────────────────────┐
-│  ██ [PRODUCT NAME] ██               │
-│  ─────────────────────────────────  │
-│  Tagline in Press Start 2P          │
-│  Body copy in Exo 2                 │
-│  • Feature bullet                   │
-│  • Feature bullet                   │
-│  ─────────────────────────────────  │
-│  ONLY £49.99  ☎ CALL NOW            │
-│  *fine print disclaimer*            │
-└─────────────────────────────────────┘
-```
-
-Border: 3px solid `var(--magenta)` with box-shadow glow. Background: dark with slight colour tint per ad.
-
----
-
-## Pixel Dividers
-
-Between major sections and sub-sections. Two styles:
-
-**Heavy (between sections):**
-```css
-.pixel-divider {
-  height: 4px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--cyan) 0px, var(--cyan) 8px,
-    transparent 8px, transparent 16px
-  );
-  margin: 40px 0;
-}
-```
-
-**Light (within sections):**
-```css
-.pixel-divider-light {
-  height: 2px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--border-color) 0px, var(--border-color) 4px,
-    transparent 4px, transparent 8px
-  );
-  margin: 24px 0;
-}
-```
-
----
-
-## Yob Mascot
-
-Rendered as inline SVG blob character in the Save Point section. Green (`var(--green)`), roughly 60x60px, positioned left of Yob's intro text. Simple blob shape — no complex paths needed.
-
-```svg
-<svg width="60" height="60" viewBox="0 0 60 60">
-  <ellipse cx="30" cy="32" rx="22" ry="20" fill="#39FF14" opacity="0.9"/>
-  <ellipse cx="30" cy="20" rx="18" ry="16" fill="#39FF14"/>
-  <!-- eyes: two white circles with black pupils -->
-  <circle cx="24" cy="19" r="4" fill="white"/>
-  <circle cx="36" cy="19" r="4" fill="white"/>
-  <circle cx="25" cy="20" r="2" fill="#0A0A12"/>
-  <circle cx="37" cy="20" r="2" fill="#0A0A12"/>
-  <!-- mouth: simple arc or line -->
-  <path d="M 25 27 Q 30 31 35 27" stroke="#0A0A12" stroke-width="2" fill="none"/>
-</svg>
-```
-
----
-
-## Letter Rating Stars (Yob's Save Point)
-
-```css
-.star-rating { color: var(--yellow); font-size: 1.2rem; }
-.star-empty  { color: var(--text-dim); }
-```
-
-Stars displayed as ★★★☆☆ etc. followed by a verdict tag in magenta:
-```html
-<span class="verdict-tag">RUBBISH</span> / <span class="verdict-tag">DECENT</span> / etc.
-```
-
----
-
-## Section Minimum Lengths
-
-| Section | Minimum |
-|---------|---------|
-| Press Start (editor's letter) | 500 words |
-| Now Loading (per news item) | 120 words × 6 items |
-| Time Capsule (per interview) | 8 exchanges, with stage directions |
-| Player Profile (per review) | 700 words + scorecard |
-| Boss Fight | 1,200 words + dual scorecard |
-| High Scores | Full Top 50 table + editorial notes |
-| Hidden Levels (per entry) | 250 words |
-| Cheat Codes | 800 words |
-| Game Over (per trend) | 180 words × 5 trends |
-| Yob's Save Point | 6–8 letters with responses |
-| Retro Ads | 3–5 ads, full copy |
-
-**Total target:** 17,000–22,000 words. Never truncate a section to hit a length cap — expand other sections instead.
-
----
-
-## Footer
-
-```
-CTRL+WATCH is a work of satirical fiction. All channel reviews represent editorial opinion only.
-Time Capsule interviews are fictional. Historical figures did not participate.
-© CTRL+WATCH [YEAR] — Issue #0XX
-```
-
-Font: `Exo 2`, 10px, `var(--text-dim)`. Centered. Full width.
-
----
-
-## Quality Checks Before Output
-
-- [ ] All eleven tabs present and switching correctly
-- [ ] CRT overlay renders (body::before pseudo-element)
-- [ ] No external stylesheets or JS (Google Fonts CDN excepted)
-- [ ] Scoring cards use correct verdict color per score
-- [ ] All Top 50 entries present with movement indicators
-- [ ] Pull quotes in every Player Profile
-- [ ] Time Capsule disclaimer present for every interview
-- [ ] Yob SVG renders in Save Point
-- [ ] File written to `public/issues/[NNN]/index.html` (matches Workflow step 4)
-- [ ] File size verified with `wc -c` and reported to user
+# CTRL+WATCH issue page
 
+An issue page is one HTML file: `public/issues/NNN/index.html`. You write the words. One shared style file gives the look. Tools write the parts that hold scores.
+
+## Which look
+
+| Issue | Look | How its page is made |
+|---|---|---|
+| #023 and later | New look, "Loud 1989": bright paper | This file |
+| #021 | New look. The owner had this one old issue rebuilt (2026-12-25). | It is a shipped page: change it as "A tool block is a copy, made once" says. Do not copy it for a new issue. |
+| #022 and lower, but for #021 | Old look: dark terminal | The page of #020 (`public/issues/020/index.html`) is the model: its structure and its style code. The rest of this file is for #023 and later. |
+
+The gate (`npm run verify`) fails a new-look page with a number below 023, and an old-look page with the number 023 or higher. Issue #021 is the one exception: the gate lists it (`LOOK89_REBUILT` in `scripts/lib/look89.mjs`).
+
+## Who writes what
+
+| Part | Who |
+|---|---|
+| The words of each section, the "In this issue" tiles, Yob's second opinions | you, in the issue file |
+| A review and a fight: the full text, with a cut mark | you, in `src/content/reviews/<slug>.md` and `src/content/vs/<a>-vs-<b>.md` (skills `ctrlwatch-player-profile` and `ctrlwatch-boss-fight`) |
+| The masthead, the tabs, the stickers, the markup of each part | you copy them from the skeleton |
+| The review blocks, the fight block, the painted cover | the tool `inject:look`, from the content files and `src/data/issues.js` |
+| The style link, the script link, the mode script, the subscribe banner, the trust legend, the SEO and OG blocks | the other tools of `npm run ship:issue` |
+
+So the issue file holds words and markup only. Style code, scripts, scores, Player Cards, review text and the legal line all come from the tools.
+
+The SEO parts of the issue file come from the tools too. `inject:seo` writes the meta description (it is the `subtitle` in `src/data/issues.js`: one sentence, 155 characters or fewer), the canonical link and the ranking list. `inject:og` writes the social tags. You write the `<title>` in the form of the skeleton. The block of "Required SEO/AEO outputs" at the end of this file goes next to the page, in your report or the pull request body: write no JSON-LD into the issue file.
+
+Links: the tiles of "In this issue" link to the tabs of this page. The links to `/reviews/` and `/vs/` are in the blocks that the tool fills. The link to `/top50/` is in the skeleton. In running text, a link to a page of the site is welcome where the text names that page: `/reviews/<slug>/`, `/vs/<a>-vs-<b>/`, `/concepts/<slug>/`, `/top50/`. Link only to a page that exists.
+
+## Steps
+
+1. **Read first.** The continuity tracker (`docs/continuity/CTRLWATCH_Continuity_Tracker.md`), then this file, then the skeleton with its notes: `.claude/skill/ctrlwatch-html-generation/skeleton-89.html`.
+2. **Write the content files.** Each review of the issue has its file, and the fight has its file, each with the cut mark `<!-- more -->`. Done when `src/content/reviews/<slug>.md` exists for each review and `src/content/vs/<a>-vs-<b>.md` exists for the fight.
+3. **Add the issue to `src/data/issues.js`** with `look: '89'` and `published: true`. Add `hero` only when the owner supplied a painted cover. With no `hero`, the place of the cover in Press Start stays empty: that is right.
+4. **Copy the skeleton** to `public/issues/NNN/index.html`. Start from the skeleton each time, not from the page of the last issue: an old-look page has another markup and its own style code, and a shipped new-look page holds the filled blocks and the tool lines of its own issue. Put your words in the place of each line in capitals. Keep every tag, class name and id: the style file and the gate read them. To add a part, copy its sample in the skeleton. These labels are not samples and stay as they are: the words in the stickers, `IN THIS ISSUE`, `ON THE SCREEN`, `YOB'S PICK` and `PARODY AD`. `THE NUMBER` and `NOTABLE MOVEMENTS` stay, or change to fit.
+5. **Player Profiles and Boss Fight.** For each review: one `<article class="profile" data-slug="<slug>" data-kicker="…">` that holds Yob's second opinion, `<p class="yob-says">`, one or two sentences of opinion. For the fight: one empty `<article class="fight" data-slug="<a>-vs-<b>"></article>`. `data-kicker` is the label over the channel name: up to five words in capitals that say why the channel is in this issue, such as `NEW ★ TOP 50 #30`, `FIRST REVIEW` or `RE-REVIEW`. A rank in it is the rank in the table of this issue. Write no score and no verdict in it (no number out of 100, no tier word such as EXCELLENT): the tool prints them.
+6. **Hold the lengths, the break rule and the picture rule** (below) while you write each section.
+7. **Delete the notes.** Each `<!-- … -->` note of the skeleton goes. The two `ctrlwatch:cover` lines and the `<!-- GoatCounter analytics -->` line stay.
+8. **Run `npm run ship:issue`.** It fills the blocks, adds the links and runs the gate.
+9. **Repair what the gate reports, then run it again.** A fault line names its check (L1 to L10), the section and the first words of the text. Done when the run prints `✔ verify-pipeline: all checks passed.`, its new-look line counts this issue, and `npm run build` and `npm test` pass. The run ends with a checklist for the person who ships; those two commands are on it.
+
+## A tool block is a copy, made once
+
+`inject:look` writes each review block and the fight block between two marks (`<!-- ctrlwatch:profile:start -->` to `<!-- ctrlwatch:profile:end -->`). A block is a snapshot of the issue as it shipped: a later run leaves it as it is, so a new score next year does not rewrite an old issue.
+
+- To change the text of a block, change its content file above the cut mark. Then run `npm run inject:look -- --refresh=NNN` and `npm run verify`.
+- The fact pass works the same way: after a change to a review file or the fight file of this issue, run `--refresh=NNN` before the pull request.
+- After the issue is merged, a fact fix goes through `node scripts/apply-replacements.mjs`: one entry for the content file and one for the issue file, with the same sentence.
+
+## Lengths
+
+A length counts the running text of a part: its paragraphs. A word is what stands between two spaces. A headline, a tag, a meta line, a label, a box, a pull quote and a kill shot are not counted. The one exception is a parody ad.
+
+| Section | In the issue file |
+|---|---|
+| Press Start | 500 to 800 words, plus up to five "In this issue" tiles |
+| Now Loading | 6 items, 120 to 190 words each |
+| Time Capsule | 8 to 12 exchanges for each interview; an exchange is one line of C+W with its answer (skill `ctrlwatch-time-capsule`) |
+| Player Profiles | Yob's second opinion only. The short review is the text above the cut mark of the review file: 200 to 270 words. |
+| Boss Fight | nothing. The short fight is the text above the cut mark of the fight file: 200 to 270 words. |
+| High Scores | the full table of 50 rows, then the notes: up to 150 words each |
+| Hidden Levels | 250 to 320 words for each entry, with one pull quote in it |
+| Cheat Codes | 800 to 1,500 words |
+| Game Over | 5 trends. Each one: 160 to 190 words, then its kill shot (up to 60 words) |
+| Yob's Save Point | 6 to 8 letters. A letter: up to 170 words. A reply: up to 320 words; its first one to three sentences are the big lines (`p.punch`). Yob's intro: one or two sentences. |
+| Retro Ads | 3 to 5 ads. The whole ad is counted, with its name, features, small print and price: up to 240 words. |
+
+The upper limits are the phone limit: with a longer review, entry, reply or ad, a reader on a phone scrolls more than about one and a half screens with no picture (owner decision D-050). The gate cannot measure a screen, so these numbers do that work. The gate accepts 120 to 320 words for a short review and a short fight.
+
+## The break rule and the picture rule
+
+The notes at the top of `<main>` in the skeleton hold both rules in full, with the place of each sign. In short:
+
+- **The break rule, in every section:** after about 150 words of text comes a pull quote, a box, a picture or a subhead. The gate (L4) fails a run above 200 words. About 150 is the target and 200 is the limit: a Now Loading item, or the text of a Game Over trend, is one run. In an interview a speaker tag is not a break.
+- **The picture rule,** in Press Start, Now Loading, Time Capsule, High Scores, Hidden Levels, Cheat Codes, Game Over and Yob's Save Point: after about 250 words of text comes a drawn sign, `<figure class="spot sign-NAME" aria-hidden="true"></figure>`. The gate (L10) fails a run above 350 words. Each parody ad has one sign before its text, and the gate fails an ad with no picture.
+- **The 23 signs:** star, gear, book, column, flask, note, screen, play, camera, eye, robot, chat, mail, heart, cash, chart, clock, bolt, hammer, key, pad, warning, skull. Take the sign that fits the subject. A sign appears one time in a section (in Time Capsule: one time in an interview). A sign shows a thing: an interview frame shows the sign of its shelf.
+- **The pictures are the magazine's own:** Player Cards, the painted cover, stickers, drawn signs, Yob, score graphics (owner decisions D-045 and D-051).
+
+## The masthead and the tabs
+
+Copy the masthead and the tab bar from the skeleton. Change four things: the issue number, the month and year, the theme line, and the burst. The burst shouts one number of this issue, such as the count of new reviews; delete it when the issue has no such number. The 11 tabs, their order and their ids are fixed.
+
+## The ranking table
+
+High Scores is a real table: `<table class="top50-table">` with the five columns Rank, Channel, Score, Genre, Move, and `<td class="rank">` in each row. The tools read it for the Top 50 list. Row classes: `top3` for ranks 1 to 3, `new-entry` for a new channel. Move classes: `mv-up`, `mv-down`, `mv-flat`, `mv-new`. The numbers come from skill `ctrlwatch-top50-updater`.
+
+## Honest labels
+
+- Each interview opens with the warning: `⚠ SATIRICAL / FICTIONAL — FULL NAME did not participate in this Q&amp;A.`
+- Each parody ad carries `<p class="par">PARODY AD</p>`.
+- A review block prints "Reviewed by: the C+W desk". The tool writes it. The desk is the magazine's one reviewer.
+- The trust legend and the subscribe banner come from the tools: the footer of the skeleton is complete as it is.
+
+## Checks before the pull request
+
+- [ ] `npm run ship:issue` prints `✔ verify-pipeline: all checks passed.`, and the new-look line counts this issue. `npm run build` and `npm test` pass.
+- [ ] Each length is inside its limit in the table above.
+- [ ] The file holds no note of the skeleton and no sample line in capitals from the skeleton.
+- [ ] If a review file or the fight file changed after the first `npm run ship:issue`: `npm run inject:look -- --refresh=NNN` ran after the last change.
+- [ ] `git status` shows no change in `public/issues/` for an older issue. If `npm run covers` wrote a cover of an older issue again (`public/covers/`), that file stays out of the commit.
 
 ## Required SEO/AEO outputs
 

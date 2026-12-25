@@ -15,6 +15,19 @@ Total length: **1,200–1,800 words** plus dual scorecard.
 
 ---
 
+## The Fight File (issue #023 and later)
+
+A fight is written one time, in `src/content/vs/<a>-vs-<b>.md`, with the two slugs in alphabetical order. The issue page and the fight page both read that file.
+
+- **Frontmatter:** the fields of the `bossFights` schema in `src/content.config.ts`. `scoresA` and `scoresB` hold the dual scorecard; `winner` is `A` or `B`. Two fields are for the issue: `pullQuote` (the quote that the issue prints) and `nickA` / `nickB` (a short name for each corner, such as "THE FACTORY"; optional).
+- **The short fight, above the cut mark:** the first 200 to 270 words of the body are a complete short fight: what is at stake, who wins, and the reason. Write two or three paragraphs of about equal length, each of 135 words or fewer. Paragraphs only: a heading, a list, a table or a quote comes after the mark.
+- **The cut mark:** one line, `<!-- more -->`, after the short fight. It appears one time in the file.
+- **The full fight, below the mark:** the Tale of the Tape, the five rounds, The Decision and the Post-Fight. With the short fight it runs 1,200 to 1,800 words.
+
+The tool `inject:look` builds the fight block of the issue from this file: the two corners with their Player Cards, the round-by-round table from the scores, the short fight with the pull quote, and the winner. The title card and the scorecard of the issue come from the tool. The gate fails a short fight below 120 or above 320 words, and more than 200 words on one side of the quote.
+
+---
+
 ## Continuity Check — Used Matchups
 
 Never repeat a pairing. **Read the continuity tracker → "Boss Fight — Used Matchups"** before selecting any matchup. The tracker holds the complete, current list of used matchups, used channels, and pre-approved safe matchups. Do not rely on any inline list — the tracker is the source of truth and this skill must not duplicate it.
@@ -46,8 +59,8 @@ A good Boss Fight requires:
 Category: [What They're Competing In — e.g., "History Comedy", "Music Theory"]
 ```
 
-### 2. Introduction (2–3 paragraphs)
-Why does this matchup matter? What does it reveal about YouTube, the issue theme, or the genre? This is not just setup — it's the argument the fight will prove or disprove. Don't just say "both channels are great." Say what's at stake.
+### 2. The Short Fight (2–3 paragraphs, above the cut mark)
+This text is the whole fight in the issue, so it names the winner and the reason. Why does this matchup matter? What does it reveal about YouTube, the issue theme, or the genre? This is not just setup — it's the argument the fight will prove or disprove. Don't just say "both channels are great." Say what's at stake.
 
 ### 3. Tale of the Tape
 Quick-reference stats comparison. Presented as a two-column table or visual layout.
@@ -173,12 +186,13 @@ Before finalising any Boss Fight:
 
 - [ ] Matchup not used before (check continuity tracker)
 - [ ] Neither channel reviewed in a previous Boss Fight (check tracker)
-- [ ] Introduction argues a real thesis — not just setup
+- [ ] The short fight argues a real thesis — not just setup
 - [ ] Tale of the Tape includes honest weakness for both channels
 - [ ] Five rounds completed — all categories covered
 - [ ] At least one draw in the rounds (makes the fight feel real)
 - [ ] X-Factor round is the longest and most argued
 - [ ] Dual scorecard complete with all five categories
+- [ ] The text above the cut mark is a complete short fight: 200 to 270 words, two or three paragraphs, paragraphs only; `pullQuote` is filled
 - [ ] Winner declared — no hedging, no draws at overall level
 - [ ] Editorial override (if used) argued explicitly
 - [ ] Loser acknowledged genuinely — not as a consolation, as a real point

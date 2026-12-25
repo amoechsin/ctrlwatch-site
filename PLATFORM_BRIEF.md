@@ -51,7 +51,7 @@ These reflect the existing site and are not open for revision during Phase 0/1.
 | A3 | **`src/data/issues.js` is the platform source of truth** for issue metadata (titles, dates, cover colors, publication status). | Existing implementation |
 | A4 | **The continuity tracker is the editorial source of truth** for cross-issue content (channel reviews, Time Capsule subjects, Boss Fights, Top 50). Read-only from the platform; parsed at build time for Creator Index. | Editorial workflow |
 | A5 | **Stack is locked:** Astro + pure CSS + vanilla JS + Netlify. No framework additions for Phase 0/1. | Existing implementation |
-| A6 | **Design tokens are locked:** color palette (`tokens.css`), Press Start 2P + Share Tech Mono. New tokens only for Print Mode (see section 4 of `BRIEF.md`). | Existing implementation |
+| A6 | **Design tokens are locked:** color palette (`tokens.css`), Press Start 2P + Share Tech Mono. New tokens only for Print Mode (see section 4 of `BRIEF.md`). *Note, 2026-12-24 (owner decision D-046): the issue pages of #023 and later have their own colours and fonts in `public/issues/_look89.css`. This row still holds for the Astro pages and `tokens.css`.* | Existing implementation |
 | A7 | **Print Mode is real design work, not a CSS swap.** Proper print typography: drop caps, column rules, true pull-quote layout, serif body. Half-implemented Print Mode is worse than none. | New for v2.0 |
 | A8 | **GoatCounter is the analytics canon.** Phase 3 demand-gate decisions read from GoatCounter, not from added trackers. | Existing setup |
 
@@ -249,7 +249,7 @@ Print Mode is a render target alongside Terminal Mode. Add these tokens — don'
 - Toggle button in site header, consistent location
 - Visual treatment: old TV/VCR input-selector aesthetic. Suggested labels (pick one and commit): `[CRT]/[PRINT]` | `[TERMINAL]/[MAGAZINE]` | `[VHS]/[PRINT]`
 - Preference persists across sessions (`localStorage` key: `ctrlwatch_mode`)
-- Default mode: Terminal (existing aesthetic)
+- Default mode: Terminal (existing aesthetic). *Note, 2026-12-24 (owner decision D-046): the issue pages of #023 and later open in paper, with the terminal as a button. The Astro pages keep Terminal as the default.*
 - Print Mode applies across: homepage, archive, about, start, creators, search results, all 15 issue HTMLs
 - Mode swap is instant — CSS class toggle on `<html>`, no page reload
 - `Cmd+P` from Print Mode produces a clean PDF without web chrome (Nav, Footer hidden in print stylesheet)

@@ -51,9 +51,10 @@ The Standards Editor is at level 1 or higher in `docs/team/authority.md`: its fi
 
 1. Save the JSON list as `<scratchpad>/fixes-<NNN>.json`.
 2. `npm run fix:apply -- <scratchpad>/fixes-<NNN>.json --root <worktree> --dry`, then the same command without `--dry`. On a mismatch, read the printed text again, correct the entry, and run it again. Nothing is written until every entry matches.
-3. If the tracker changed and `public/issues/<NNN>/CTRLWATCH_Continuity_Tracker_VERIFIED_Post<NNN>.md` was a byte copy of it before your change (`cmp`), copy the tracker over it again. That snapshot is public. Only issues #014 to #021 have one; never create one (D-039).
-4. In the working copy: `npm run build:creators && npm run build:search`. If the only change in `src/data/creators.json` or `public/search-index.json` is the `generatedAt` line, restore that file with `git checkout -- <file>`.
-5. In the working copy: `npm run verify && npm test && npm run build`. All three must pass. If one fails, stop, keep the working copy, and report the failure with its output.
+3. A new-look issue (`look: '89'` in `src/data/issues.js`) that is not merged yet: if a fix changed a review file or a fight file, run `npm run inject:look -- --refresh=<NNN>` in the working copy. The review blocks and the fight block of the issue page are copies of those files, and this run makes them again. For a new-look issue that is merged, the list has one entry for the content file and one for the issue file, and `--refresh` is not run.
+4. If the tracker changed and `public/issues/<NNN>/CTRLWATCH_Continuity_Tracker_VERIFIED_Post<NNN>.md` was a byte copy of it before your change (`cmp`), copy the tracker over it again. That snapshot is public. Only issues #014 to #021 have one; never create one (D-039).
+5. In the working copy: `npm run build:creators && npm run build:search`. If the only change in `src/data/creators.json` or `public/search-index.json` is the `generatedAt` line, restore that file with `git checkout -- <file>`.
+6. In the working copy: `npm run verify && npm test && npm run build`. All three must pass. If one fails, stop, keep the working copy, and report the failure with its output.
 
 ## 6. Commit, push, report on the PR
 

@@ -30,7 +30,7 @@ import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { issues } from '../src/data/issues.js';
-import { isLook89 } from './lib/look89.mjs';
+import { isLook89, LOOK89_REBUILT } from './lib/look89.mjs';
 import { lookProblems } from './lib/look89-checks.mjs';
 
 const problems = [];
@@ -156,7 +156,7 @@ for (const issue of published) {
     lookOk = false;
   }
 }
-if (lookOk) ok(`${lookCount} new-look issue(s) pass the checks L1 to L10; no old issue carries the new-look mark`);
+if (lookOk) ok(`${lookCount} new-look issue(s) pass the checks L1 to L10; the old issues with the new-look mark are the rebuilt ones (${LOOK89_REBUILT.join(', ')})`);
 
 // ---------- verdict ----------
 if (problems.length) {

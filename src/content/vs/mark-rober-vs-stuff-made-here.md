@@ -21,15 +21,17 @@ scoresB:
   overall: 86
 description: "Mark Rober vs Stuff Made Here: the factory against the garage. Rober takes it 89–86 — and the fight is really about what an engineering video is for."
 originatingIssue: "#021"
+pullQuote: "Stuff Made Here is the conscience of engineering YouTube. Mark Rober is its ambassador. The genre survives on the first and grows on the second — and only one of those jobs wins a Boss Fight."
 related:
   - jacob-geller-vs-jenny-nicholson
   - ai-explained-vs-two-minute-papers
 updated: 2026-12-01
 ---
-
 Two engineers walk into the ring, and between them they own the two ends of the genre. [Mark Rober](/reviews/mark-rober/) holds 89 and #13 in the [Top 50](/top50/), awarded back in Issue #002 and refreshed since: the ex-NASA engineer who industrialised wonder — eighty-plus million subscribers, glitter bombs, squirrel obstacle courses, a toy company, a school curriculum. [Stuff Made Here](/reviews/stuff-made-here/) holds 86 and #37, a Top 50 resident since the Premiere Issue: Shane Wighton, one garage, roughly 4.75 million subscribers on mid-2026 third-party figures, and a catalogue of machines built to humiliate their own maker — the basketball hoop that can't miss, the robot barber, the bat that makes every hit a home run.
 
 This is a re-affirmation fight, on the precedent of Townsends–Tasting History and Geller–Nicholson: both men walk in with standing scores, and the scores stand. What the fight decides is the Maker Issue's central question, which the scorecard alone can't: when an engineer points a camera at the work, who is the video for — the audience, or the work?
+
+<!-- more -->
 
 | Tale of the Tape | Mark Rober | Stuff Made Here |
 |---|---|---|
