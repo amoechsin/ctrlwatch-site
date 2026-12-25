@@ -213,20 +213,22 @@ export function checkLook89(html, ctx) {
  * LOOK89_FIRST or higher, and an issue with that number or higher is a
  * new-look issue (the robot built #021 from a copy of the page of #020).
  * The one exception both ways is an issue of LOOK89_REBUILT: an old issue
- * that the owner had rebuilt in the new look.
+ * that the owner had rebuilt in the new look. `ctx.rebuilt` is that list for
+ * a test; the gate gives none and gets LOOK89_REBUILT.
  * An old issue then has no more checks here; a new-look issue gets L1 to L10.
  */
 export function lookProblems(issue, html, ctx) {
+  const rebuilt = ctx?.rebuilt ?? LOOK89_REBUILT;
   const inFile = hasLook89Attr(html);
   const inData = isLook89(issue);
   if (inFile !== inData) {
     return [`L1: issues.js says ${inData ? "look: '89'" : 'the old look'}, but the file ${inFile ? 'has' : 'does not have'} data-look="89"`];
   }
-  if (inData && Number(issue.slug) < LOOK89_FIRST && !LOOK89_REBUILT.includes(issue.slug)) {
+  if (inData && Number(issue.slug) < LOOK89_FIRST && !rebuilt.includes(issue.slug)) {
     const first = String(LOOK89_FIRST).padStart(3, '0');
     return [`L1: issue #${issue.slug} is below #${first}, the first new-look issue. #022 and lower keep the old look.`];
   }
-  if (!inData && LOOK89_REBUILT.includes(issue.slug)) {
+  if (!inData && rebuilt.includes(issue.slug)) {
     return [`L1: issue #${issue.slug} is rebuilt in the new look. Give it look: '89' in src/data/issues.js.`];
   }
   if (!inData && Number(issue.slug) >= LOOK89_FIRST) {

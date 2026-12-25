@@ -35,10 +35,12 @@ export const LOOK89_FIRST = 23;
 
 /**
  * The old issues that are rebuilt in the new look by an owner decision
- * (2026-12-25: issue #021). The gate lets these be new-look issues below
- * LOOK89_FIRST, and fails one of them that has the old look.
+ * (2026-12-25: issue #021 first, then the other old issues, the newest
+ * first). The gate lets these be new-look issues below LOOK89_FIRST, and
+ * fails one of them that has the old look. The tool and the recipe of a
+ * rebuild: scripts/rebuild-issue-look.mjs.
  */
-export const LOOK89_REBUILT = ['021'];
+export const LOOK89_REBUILT = ['020', '021'];
 
 /** The line that ends the short text in a review file or a fight file. */
 export const CUT_MARK = '<!-- more -->';

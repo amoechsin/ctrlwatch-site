@@ -25,6 +25,8 @@ Industries do not, as a rule, answer YouTube videos. They ignore them, or they s
 
 Then the second number, and the review has to hold both. Between "This Is Financial Advice" in September 2023 and "Belle and the Meaning of Place" in July 2026, the public Folding Ideas channel put out nine videos, seven of them forty minutes or longer: about one every three or four months. Folding Ideas scores 84. It does not enter the [Top 50](/top50/). That is the hard argument of this review, and we intend to own it rather than apologise for it.
 
+<!-- more -->
+
 #### What It Does
 
 Olson is Canadian, works out of Alberta, and has published as Folding Ideas since the early 2010s. The channel's roots are in film and media criticism, but over the years it found a larger subject: belief — specifically, how communities talk themselves into things the evidence won't support. "In Search of a Flat Earth" (2020) is the template. Olson went to Lake Minnewanka and ran an actual curvature experiment, the essayist doing the fieldwork rather than citing someone who did, and then pivoted into the origins of flat-earth belief and the QAnon-adjacent conspiracy culture it bled into. "Line Goes Up" turned the same method on a market. "This Is Financial Advice" (September 2023) turned it on meme-stock culture. Read together they form an unofficial trilogy about what happens when a crowd decides the facts are negotiable, and nobody on the platform has written that subject better.

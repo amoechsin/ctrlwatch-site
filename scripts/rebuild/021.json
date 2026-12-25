@@ -1,0 +1,23 @@
+{
+  "source": "b548ee78d5093e6a8ea0f9afd236a031be05c6ae",
+  "shelf": { "sign": "gear", "name": "Engineers &amp; Inventors" },
+  "number": { "n": "8,000", "what": "qualified public watch hours in the trailing year" },
+  "onScreen": "Two thousand steel marbles, lifted and dropped onto instruments by hand-cranked wooden gears. It plays a song.",
+  "signs": {
+    "press-start": ["hammer", "book", "camera"],
+    "now-loading": ["chart", "warning", "clock", "cash", "robot", "mail"],
+    "time-capsule": ["heart", "book", "star", "warning", "cash", "hammer", "eye", "clock", "warning", "cash", "hammer", "star", "camera", "key", "bolt", "eye", "cash", "play", "clock", "camera", "chart", "heart", "hammer", "camera", "flask", "chat", "clock", "star"],
+    "high-scores": ["star", "clock"],
+    "hidden-levels": ["gear", "clock", "screen", "hammer", "chat", "bolt"],
+    "cheat-codes": ["eye", "cash", "camera", "chart", "robot", "key"],
+    "game-over": ["bolt", "clock", "camera", "hammer", "skull"],
+    "save-point": ["mail", "gear", "star", "column", "heart", "hammer", "eye", "chat"],
+    "retro-ads": ["clock", "hammer", "bolt", "eye"]
+  },
+  "yobSays": {
+    "simone-giertz": "Give me a useless robot over a sensible chair any day of the week, mate. The grown-up stuff is brilliant and all, but my slimy green heart belongs to the rubbish ones.",
+    "wintergatan": "Waiting on a marble machine is worse than waiting on a bus. I'd still wait, because it's a gorgeous racket and I'm a soft old blob, and if you tell anyone I'll deny it.",
+    "grandpa-amu": "Too hard, you miserable lot. No nails, no wittering, no nonsense: every loudmouth with a workshop and a microphone should be made to watch this in silence, and that includes me.",
+    "troom-troom": "Too kind, if you ask me. A soggy cardboard box is more use on a rainy afternoon than these craft hacks, so bin the hacks and give the kids the box."
+  }
+}

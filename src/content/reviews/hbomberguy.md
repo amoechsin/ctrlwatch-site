@@ -26,6 +26,8 @@ In December 2023 a British essayist uploaded a video called "Plagiarism and You(
 
 Call the model what it is: the event-essay. Harry Brewis doesn't run a channel in the sense this magazine usually grades — a cadence, a relationship, a weekly appointment you keep. He runs something closer to a theatre that opens rarely, sells out every time, and leaves the street arguing for a month afterwards. The Essay Issue was always going to have to price that model, and the price is 89: EXCELLENT, NEW at #17 in the [Top 50](/top50/), and stopped at ESSENTIAL's door by exactly one thing, which is the calendar.
 
+<!-- more -->
+
 #### What It Does
 
 Brewis is from Halifax, West Yorkshire, and read English literature at Aberystwyth. The public record since the Plagiarism video is short: as of December 2026 it is still the newest upload on his YouTube channel, three years on. An "Adobe Must Die" edition went to his Patreon backers in August 2025; nothing new has reached the public channel. From 2020 through 2023 the rhythm was one to three essays a year. Since then the public calendar has been blank, and the essays don't arrive so much as erupt.

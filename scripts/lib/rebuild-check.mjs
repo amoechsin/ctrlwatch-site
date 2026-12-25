@@ -1,0 +1,183 @@
+/**
+ * The proof of a rebuild: an old issue in the new look says what the old
+ * page said. Four checks, for scripts/check-rebuild.mjs and for the tests.
+ *
+ *   1. No new text. Each piece of text of the new page is a text of the old
+ *      page, of a review file or the fight file of the issue, of the page
+ *      skeleton (a label), or of the file of the issue (the shelf name, a line
+ *      of Yob).
+ *   2. No lost text. Each word of the old page is on the new page. A word of
+ *      an old review or of the old fight can be in its content file in place
+ *      of the page: the issue prints the short text, and the full text is at
+ *      /reviews/ and /vs/. Each correction note is on the new page, whole.
+ *   3. The scores of each review block are the scores that the old page printed.
+ *   4. The ranking table is the table of the old page, letter for letter.
+ */
+import { SECTIONS, sectionHtml } from './look89.mjs';
+
+/**
+ * Tags that are part of a sentence. Each other tag ends a piece of text. The
+ * new look uses <b>, <i> and <span> for labels, so they end a piece. A piece
+ * that is cut short is still a text of its source: a cut gives no false fault.
+ */
+const INLINE = 'em|strong|a|cite|sup|sub';
+const ENTITIES = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ', middot: '·', mdash: '—', ndash: '–', rarr: '→', larr: '←', hellip: '…', times: '×', pound: '£', star: '☆', starf: '★' };
+
+const decode = (s) => s
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);
+const bare = (html) => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
+/** Text for a comparison: no tags, one space between words, lower case. A decoration sign is no text. */
+export const norm = (html) => decode(bare(html).replace(/<[^>]+>/g, ''))
+  .replace(/[▌▶◀☠☆★→▸■□●]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+/** The pieces of text of `html`: the text between two tags that are not part of a sentence. */
+export const pieces = (html) => bare(html)
+  .replace(new RegExp(`</?(?:${INLINE})\\b[^>]*>`, 'gi'), '')
+  .split(/<[^>]+>/).map(norm).filter((piece) => /\p{L}/u.test(piece));
+/** The words of `html`: letters and digits. So "£19.99/BUCKET" and "£19.99 /BUCKET" are the same words. */
+export const wordsOf = (html) => norm(bare(html).replace(/<[^>]+>/g, ' ')).match(/[\p{L}\p{N}]+/gu) ?? [];
+const bag = (list) => list.reduce((m, w) => m.set(w, (m.get(w) ?? 0) + 1), new Map());
+const minus = (a, ...others) => [...a].flatMap(([w, n]) => Array(Math.max(0, n - others.reduce((sum, b) => sum + (b.get(w) ?? 0), 0))).fill(w));
+
+/** The old section, with the letters section of #014 to #016 under its old name. */
+export const oldSectionOf = (oldHtml, id) =>
+  sectionHtml(oldHtml, id) ?? (id === 'save-point' ? sectionHtml(oldHtml, 'yobs-save-point') : null);
+
+/** The text of the old page that no reader loses: lines of the old tools and labels of the old template. */
+function withoutOldFurniture(section) {
+  return section
+    .replace(/<!-- ctrlwatch:([a-z0-9-]+):start -->[\s\S]*?<!-- ctrlwatch:\1:end -->/g, ' ')
+    .replace(/<div class="(?:section-label|canon-link)"[^>]*>[\s\S]*?<\/div>/g, ' ');
+}
+
+/** The labels that the tools of the new look print into a review block and a fight block. */
+const TOOL_LABELS = [
+  'scores', 'overall', 'c+w verdict', 'read the full review', 'read the full fight', 'reviewed by: the c+w desk',
+  'content quality', 'consistency', 'replay value', 'community', 'x-factor', 'vs', 'winner', 'round by round',
+  'tale of the tape', 'the fight', 'wins', 'draw', 'boss fight', 'category', 'total', 'the winner',
+  'letters go to the address below.',
+];
+/** A line that a tool builds from the number of the issue or from the address of a page. */
+const TOOL_LINES = [
+  /^reviewed by: the c\+w desk · issue #\d{3}$/,
+  /^ctrl-watch\.xyz\/(?:reviews|vs)\/[a-z0-9-]+\/$/,
+  /^the cover of issue #\d{3}\.$/,
+];
+/**
+ * The old review and the old fight are not on the new page: the issue prints the
+ * short text, and the full text is in the content file. Some words of the old
+ * page are in neither: the line of labels under a channel name, "/100", a round
+ * number, and a sentence that a later fact-check changed in one place only.
+ * Up to this many words in a section are a note for a reader. More is a fault:
+ * the content file is no longer the text that the issue printed.
+ */
+export const CONTENT_DRIFT = 60;
+
+/** Every string and number in the frontmatter of a content file, as text. */
+const valuesOf = (data) => Object.values(data ?? {}).flatMap((v) =>
+  (v && typeof v === 'object' ? valuesOf(v) : [String(v)]));
+
+/**
+ * @param {object} io
+ *   oldHtml, newHtml   the two pages
+ *   skeleton           the page skeleton of the new look
+ *   reviews            [{ slug, data, html }]: frontmatter and rendered body of each review file
+ *   fight              { slug, data, html } of the fight file
+ *   cfg                the file of the issue (scripts/rebuild/NNN.json)
+ * @returns {{ problems: string[], notes: string[] }} `problems` fail the rebuild; `notes` are for a reader.
+ */
+export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg }) {
+  const problems = [];
+  const notes = [];
+  const content = [...reviews, fight].filter(Boolean);
+  const contentHtml = content.map((c) => `${c.html} ${valuesOf(c.data).join(' \n ')}`).join(' \n ');
+
+  // ---- 1. no new text ----
+  const sources = `${norm(oldHtml)} \n ${norm(contentHtml)} \n ${valuesOf(content.map((c) => c.data)).map((v) => norm(v)).join(' \n ')}`;
+  const labels = new Set([...pieces(skeleton), ...TOOL_LABELS]);
+  const own = new Set([
+    ...(cfg.shelves ?? [cfg.shelf]).filter(Boolean).map((s) => norm(`The ${s.name} shelf.`)),
+    ...Object.values(cfg.yobSays ?? {}).map(norm),
+    // The winner line of the fight block: the name of a fighter and the two totals.
+    ...(fight ? [fight.data.channelA, fight.data.channelB].flatMap((name) => [
+      norm(`${name} · ${fight.data.scoresA?.overall}–${fight.data.scoresB?.overall}`),
+      norm(`${name} · ${fight.data.scoresB?.overall}–${fight.data.scoresA?.overall}`),
+    ]) : []),
+  ]);
+  for (const s of SECTIONS) {
+    const section = sectionHtml(newHtml, s.id);
+    if (!section) { problems.push(`${s.id}: the new page has no such section`); continue; }
+    for (const piece of pieces(section)) {
+      if (sources.includes(piece) || labels.has(piece) || own.has(piece)) continue;
+      if (TOOL_LINES.some((line) => line.test(piece))) continue;
+      problems.push(`new text in ${s.id}: "${piece.slice(0, 140)}${piece.length > 140 ? '…' : ''}"`);
+    }
+  }
+
+  // ---- 2. no lost text ----
+  const contentWords = bag(wordsOf(contentHtml));
+  for (const s of SECTIONS) {
+    const oldSection = oldSectionOf(oldHtml, s.id);
+    const newSection = sectionHtml(newHtml, s.id);
+    if (!oldSection) { notes.push(`${s.id}: the old page has no such section`); continue; }
+    if (!newSection) continue;
+    const fromContent = ['player-profiles', 'boss-fight'].includes(s.id);
+    const lost = minus(bag(wordsOf(withoutOldFurniture(oldSection))), bag(wordsOf(newSection)), ...(fromContent ? [contentWords] : []));
+    if (!lost.length) continue;
+    const list = `${lost.slice(0, 80).join(' ')}${lost.length > 80 ? ' …' : ''}`;
+    if (fromContent && lost.length <= CONTENT_DRIFT) notes.push(`${s.id}: ${lost.length} words of the old page are not on the new page and not in a content file: ${list}`);
+    else if (fromContent) problems.push(`lost text in ${s.id}: ${lost.length} words of the old page are not on the new page and not in a content file (the limit is ${CONTENT_DRIFT}): ${list}`);
+    else problems.push(`lost text in ${s.id} (${lost.length} words): ${list}`);
+  }
+
+  // A correction note is an honest label: each one of the old page is on the new page, whole, in its section.
+  // The word count above does not prove this in the two sections that read the content files.
+  for (const s of SECTIONS) {
+    const now = norm(sectionHtml(newHtml, s.id) ?? '');
+    for (const m of (oldSectionOf(oldHtml, s.id) ?? '').matchAll(/<p\b[^>]*>\s*(?:<strong>)?\s*Correction\b[\s\S]*?<\/p>/g)) {
+      const note = norm(m[0]);
+      if (!now.includes(note)) problems.push(`lost text in ${s.id}: a correction note of the old page is not on the new page: "${note.slice(0, 100)}…"`);
+    }
+  }
+
+  // ---- 3. the scores ----
+  const oldProfiles = oldSectionOf(oldHtml, 'player-profiles') ?? '';
+  const cards = [...oldProfiles.matchAll(/<div class="score-card">([\s\S]*?)<div class="verdict-banner[^"]*">([^<]*)<\/div>/g)].map((m) => ({
+    name: norm(/class="channel-name"[^>]*>([\s\S]*?)<\/span>/.exec(m[1])?.[1] ?? ''),
+    overall: Number(/class="overall-score[^"]*"[^>]*>\s*(\d+)/.exec(m[1])?.[1]),
+    axes: [...m[1].matchAll(/class="cat-score"[^>]*>\s*(\d+)/g)].map((x) => Number(x[1])),
+    verdict: norm(m[2]),
+  }));
+  const key = (name) => norm(String(name)).replace(/[^a-z0-9]+/g, '');
+  for (const review of reviews) {
+    const card = cards.find((c) => key(c.name) === key(review.data.channel)) ?? cards.find((c) => key(c.name) === key(review.slug));
+    if (!card) { problems.push(`scores: the old page has no score card for "${review.data.channel}"`); continue; }
+    const a = review.data.axes ?? {};
+    const now = { overall: review.data.overall, axes: [a.contentQuality, a.consistency, a.replayValue, a.community, a.xFactor], verdict: norm(review.data.verdict) };
+    if (card.overall !== now.overall || card.verdict !== now.verdict || card.axes.join() !== now.axes.join()) {
+      problems.push(`scores of "${review.data.channel}": the old page printed ${card.overall} ${card.verdict.toUpperCase()} (${card.axes.join(', ')}); the review file has ${now.overall} ${now.verdict.toUpperCase()} (${now.axes.join(', ')}). The rebuilt issue must print the scores of its day.`);
+    }
+  }
+  if (fight) {
+    const oldFight = norm(oldSectionOf(oldHtml, 'boss-fight') ?? '');
+    for (const side of ['scoresA', 'scoresB']) {
+      for (const [axis, value] of Object.entries(fight.data[side] ?? {})) {
+        if (!new RegExp(`(?<!\\d)${value}(?!\\d)`).test(oldFight)) problems.push(`fight scores: ${side}.${axis} is ${value} in the fight file; the old Boss Fight section prints no ${value}`);
+      }
+    }
+  }
+
+  // The burst of the masthead shouts the count of reviews.
+  const shouted = /<p class="burst[^"]*"><b>(\d+)<\/b>/.exec(newHtml)?.[1];
+  const blocks = (sectionHtml(newHtml, 'player-profiles')?.match(/<article class="profile"/g) ?? []).length;
+  if (shouted !== undefined && Number(shouted) !== blocks) problems.push(`the burst of the masthead says ${shouted}; the page has ${blocks} reviews`);
+  if (blocks !== reviews.length) problems.push(`the page has ${blocks} review blocks; ${reviews.length} review files name this issue`);
+
+  // ---- 4. the ranking table ----
+  const table = (html) => /<table class="top50-table">[\s\S]*?<\/table>/.exec(html)?.[0] ?? null;
+  if (!table(oldHtml)) notes.push('the old page has no table with class "top50-table"');
+  else if (table(oldHtml) !== table(newHtml)) problems.push('the ranking table of the new page is not the table of the old page');
+
+  return { problems, notes };
+}

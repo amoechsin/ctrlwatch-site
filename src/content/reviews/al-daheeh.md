@@ -25,6 +25,8 @@ Count the addresses. Around 2014, a young Egyptian starts an explainer show on h
 
 Al-Daheeh is CTRL+WATCH's first Arabic-language Player Profile, the overdue answer to the Arabic-language gap the magazine flagged in Issue #013, and it is the right first one, because few channels make the essay's quietest claim more forcefully: the platform is never the point. The voice is. Its audience has followed it through every door.
 
+<!-- more -->
+
 One disclosure, made once and plainly: our seat for this review is further from the stage than usual. We could not verify individual episode titles to the standard this magazine now holds itself to, so this profile works at the level of arc, register and cultural position, and it names no episode it cannot stand behind. Readers who watch the show in its own language will see things we can't. We would rather print that than fake the view.
 
 #### What It Does

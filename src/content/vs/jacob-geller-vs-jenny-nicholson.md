@@ -20,6 +20,7 @@ scoresB:
   xFactor: 96
   overall: 91
 description: "Jacob Geller vs Jenny Nicholson: the first all-ESSENTIAL Boss Fight. Both keep 91; Geller edges it on X-Factor, the cathedral over the courtroom."
+pullQuote: "Jenny Nicholson is the essay's best defence. Jacob Geller is its definition. Only one of those wins a Boss Fight; the form needs both to survive the decade."
 originatingIssue: "#020"
 related:
   - agadmator-vs-gothamchess
@@ -30,6 +31,8 @@ updated: 2026-12-06
 Across nineteen issues of Boss Fights, one corner of the ring has always been the challenger. Not this time. [Jacob Geller](/reviews/jacob-geller/) holds 91 and ESSENTIAL, awarded in Issue #012. [Jenny Nicholson](/reviews/jenny-nicholson/) holds 91 and ESSENTIAL, awarded two issues later. In the [Top 50](/top50/) they sit four places apart, at #5 and #9, kept apart by a single X-Factor point and three other channels on 91. This is the first Boss Fight in the magazine's history in which both fighters walk in holding the belt, and nobody is putting it down.
 
 Staging it at all looks like bad manners. It is the Essay Issue's whole argument. A form deserves a canon, and a canon is not a shelf of things you like. It is a running argument about which things matter more, and why, conducted in public by people who could be wrong. You don't get a canon without somebody being told, politely, that they came second. So: two ways the long essay can be great. Geller builds cathedrals. He walks in through a video game and comes out in modern art, anatomy, the haunted house and the history of fear, and his signature move is the pivot, the moment one subject turns into another without a visible seam. Nicholson builds courtrooms. She takes one subject, gives it four hours, enters every receipt into evidence and delivers it all in a deadpan so patient that it ends up reading as the verdict. One essay connects. The other convicts.
+
+<!-- more -->
 
 | Tale of the Tape | Jacob Geller | Jenny Nicholson |
 |---|---|---|
