@@ -23,6 +23,8 @@ Let's get the obvious out of the way: this is the gaming issue, and Choque de Cu
 
 Now: the show itself. *Choque de Cultura* — roughly, "culture clash" — began as a sketch and metastasised into a format. The central conceit is the *Programa Rolézim* car-review segment, hosted by the legendary Renan and a rotating cast of presenters whose grasp of automotive journalism is, charitably, gestural. The puppets and sucata-adjacent staging are deliberately cheap. The absurdism is not. This is comedy built on the gap between an enormous, confident television-talk-show *register* and the complete absence of any actual content underneath it — anti-expertise as performance art.
 
+<!-- more -->
+
 #### What It Does Extraordinarily Well
 
 The voice is the achievement. Renan and company speak in a hyper-specific Brazilian vernacular — malandro cadence, working-class swagger, peripheral São Paulo slang — that is so committed and so internally consistent that the lack of automotive substance becomes the joke rather than a flaw. They are not pretending to know about cars badly. They are performing a *complete and confident worldview* that happens to contain no cars. That is a much harder and rarer thing, and it is why the channel spawned a genuine catchphrase ecosystem: lines from the show became Brazilian internet vernacular, which is the surest sign a comedy has stopped being content and started being culture.

@@ -26,6 +26,8 @@ draft: false
 
 Start with an admission, because the readers who remember Issue #011 have earned it: we dropped this channel for a crime it didn't commit. Summoning Salt left our Top 50 at 82, reason logged as "displaced" — not a quality complaint, just crowding at the bottom of the table in a busy issue. Eight issues of accumulated evidence have made that displacement indefensible, and the Competition Issue is the only honest place to say so. Nobody on this platform — nobody — documents competition itself better than a man you almost never see, narrating the decades-long wars over hundredths of a second in games older than most of the people fighting them.
 
+<!-- more -->
+
 #### What It Does
 
 The format has not changed since the early days, which is precisely the point; it has *deepened*. A World Record Progression video takes one game — Mike Tyson's Punch-Out!!, the original Super Mario Bros., "The History of Minus World Speedruns" (December 2024), "The History of 120 Star's Early Era" (April 2025) — and tells the history of its record the way a war historian tells a campaign: era by era, runner by runner, heartbreak by heartbreak, over the synth swell of HOME's "We're Finally Landing," for years an intro so ritualised that the first chord functioned as a starting pistol (the films since late 2024 open on other music). What has changed is scale. The early videos ran twenty minutes; the recent work runs feature-length, often past the hour, each one effectively a documentary film researched out of forum archives, dead YouTube accounts, and Twitch VODs that this channel is often the only institution bothering to preserve.

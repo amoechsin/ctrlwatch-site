@@ -24,6 +24,8 @@ For most of YouTube's first decade, "games criticism" meant a score out of ten a
 
 The format is deceptively plain. Brown picks a single design problem — how a game teaches you its rules without tutorials, how a metroidvania structures its locks and keys, what makes a boss fight *feel* fair — and dismantles it with the calm precision of someone who has actually thought about it for longer than a release window allows. There is no rage, no thumbnail face, no "you won't BELIEVE." There is a thesis, a body of evidence drawn from across the medium, and a conclusion you can disagree with on its merits. That this counts as radical tells you everything about the genre he was working against.
 
+<!-- more -->
+
 #### What It Does Extraordinarily Well
 
 "Boss Keys" is the case study. What began as a series mapping the dungeon design of Zelda games became, across its run, a genuine taxonomy — a way of *seeing* progression-gating that didn't exist in popular discourse before Brown drew the node graphs himself. He didn't just describe the design; he built the tool for describing it. That is the difference between a reviewer and a critic, and it is the difference that earns the Content Quality score. Game Maker's Toolkit produces frameworks, not verdicts.

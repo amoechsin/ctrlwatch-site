@@ -214,6 +214,7 @@ export const issues = [
     tag: 'GAMING',
     rating: null,
     published: true,
+    look: '89',
     hero: 'heroes/016-hero.png',
     coverStar: 'yob',
     price: '£4.99',
@@ -240,6 +241,7 @@ export const issues = [
     tag: 'AI',
     rating: null,
     published: true,
+    look: '89',
     hero: 'heroes/017-hero.png',
     coverStar: 'yob',
     price: '£4.99',
@@ -292,6 +294,7 @@ export const issues = [
     tag: 'COMPETITION',
     rating: null,
     published: true,
+    look: '89',
   },
   {
     slug: '020',

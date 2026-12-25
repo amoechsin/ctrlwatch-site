@@ -35,16 +35,21 @@ export const LOOK89_FIRST = 23;
 
 /**
  * The old issues that are rebuilt in the new look by an owner decision
- * (2026-12-25: issue #021). The gate lets these be new-look issues below
- * LOOK89_FIRST, and fails one of them that has the old look.
+ * (2026-12-25: issue #021 first, then the other old issues, the newest
+ * first). The gate lets these be new-look issues below LOOK89_FIRST, and
+ * fails one of them that has the old look. The tool and the recipe of a
+ * rebuild: scripts/rebuild-issue-look.mjs.
  */
-export const LOOK89_REBUILT = ['021'];
+export const LOOK89_REBUILT = ['016', '017', '019', '021'];
 
 /** The line that ends the short text in a review file or a fight file. */
 export const CUT_MARK = '<!-- more -->';
 
 /** Words of short text the gate accepts (the writing rule is 200 to 300). */
 export const SHORT_MIN = 120;
+// A rebuilt old issue prints the opening of its old review, and the tool adds no word: some openings
+// are shorter than SHORT_MIN (owner decision D-057, 2026-12-25). A new issue has SHORT_MIN.
+export const SHORT_MIN_REBUILT = 60;
 export const SHORT_MAX = 320;
 /** The longest run of text with no break that the gate accepts. */
 export const RUN_MAX = 200;

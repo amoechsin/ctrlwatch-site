@@ -24,6 +24,8 @@ Every barber shop has the argument — the rapper who fell off, the movie everyb
 
 The essayist behind the pseudonym is a Black American former teacher with a sociology PhD-candidate background, whose channel began, by the best available account, in spring 2020. It has since passed 1.2 million subscribers and joined Nebula as a member channel. The output is long, chaptered and infrequent: three- and four-hour projects that arrive when the argument is finished, not when the algorithm is hungry.
 
+<!-- more -->
+
 #### What It Does
 
 The essay that announced the channel's ambition was "Bo Burnham's Inside and White Liberal Performative Art" (2021), which took Burnham's acclaimed lockdown special and put its thesis in the title before the first frame had played. The multi-part "Understanding the Black Manosphere" series pointed the same instruments at a corner of the internet most critics only sneer at from a distance; again the title is the method, understanding first and indictment second. A roughly three-hour essay took on the Kendrick Lamar–Drake beef. And on 18 February 2026 came "I'm Afraid of Tyler Perry," around four hours of criticism aimed at Perry's body of work. Aftermath covered it under the headline "The Bell Finally Tolls For Tyler Perry." Four hours on one of Black American entertainment's biggest institutions, under a title that puts the fear up front.

@@ -25,6 +25,8 @@ How does half a billion people learn what a neural network is when the machine t
 
 Dot CSV is where the Spanish-speaking world goes to understand the machine. Santana has been publishing seriously since March 2018 (the channel itself dates to roughly 2017). He is not translating English content. He is doing the primary explanatory work in Spanish, at a level of rigour that would be notable in any language, and that happens to be nearly unique in his.
 
+<!-- more -->
+
 #### What It Does
 
 The foundational text is the neural-network series "¿Qué es una Red Neuronal?" — Parte 1: La Neurona (19 March 2018), Parte 2: La Red, and Parte 3: Backpropagation (3 October 2018), with a Parte 3.5: Las Matemáticas de Backpropagation for the ones who want the calculus and not just the intuition. It is a genuine curriculum: start from a single artificial neuron, build up to the network, then open the hood on how the thing actually learns. Anyone who has watched 3Blue1Brown's English treatment of the same subject will recognise the ambition, and the comparison is not embarrassing.

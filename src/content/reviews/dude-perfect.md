@@ -22,6 +22,8 @@ draft: false
 
 Let's establish what this review is not, because sixty-three million subscribers include a lot of eight-year-olds we have no interest in wounding. Dude Perfect is not a scam, not slop, not cynical. Five Texas A&M roommates turned backyard basketball wagers into the biggest trick-shot channel on the platform through seventeen years of genuine skill, genuine friendship, and a family-safe register that is rarer and harder than the internet admits. The trick shots are real; the work ethic is real; the 30 for 30 documentary ESPN gave them in 2024 was earned. When we score this channel 58, we are not saying the men failed. We are saying the format did — and that its failure is the single most instructive one in the whole Competition Issue.
 
+<!-- more -->
+
 #### What It Does
 
 Trick shots, "battles," stereotype sketches, and Overtime — the recurring variety show that increasingly carries the main channel. The five personas (the Beard, the Twins, the Purple Hoser, the Tall Guy) are fixed like Saturday-morning characters, the production is immaculate, and the register never once, in seventeen years, risks a moment a brand manager would flag. That discipline built an audience the size of a country and a business now shaped like one: a nine-figure investment from Highmount Capital in 2024, a first-ever CEO hired out of the NBA's content operation (his exit was announced in September 2026), and plans for a $100M theme park with a 330-foot trick-shot tower, for which no site has been named.

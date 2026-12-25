@@ -25,6 +25,8 @@ More than nine hundred videos. Somewhere north of 240 million views. One whitebo
 
 Computerphile is the computing sister to Numberphile, part of Brady Haran's network and produced day-to-day by Sean Riley. The model is deliberately unglamorous: find a working academic, put a camera on them, and let them explain the thing they actually do for a living, at length, with a marker. No host performs curiosity on your behalf. Instead, someone who knows the material talks to someone off-camera who does not, which turns out to be one of the most durable explainer formats ever devised — and also one of the least reliable.
 
+<!-- more -->
+
 #### What It Does
 
 The channel's canon is a short list of genuinely great uploads. "How NOT to Store Passwords!" (20 November 2013), presented by a young Tom Scott before Tom Scott was TOM SCOTT, remains a near-perfect nine minutes of security pedagogy and gets cited to this day. Mike Pound is the resident star: his neural-network series — "Inside a Neural Network," the convolutional-net explainers — did the unfashionable work of making machine learning legible years before every channel on the platform discovered it, and his live SQL-injection demonstration is a small classic of showing rather than telling. Rob Miles built out an AI-safety strand here and still appears, alongside a channel of his own (worth a look — he turns up in this issue's Hidden Levels). And Professor David Brailsford's "Turing's Enigma Problem" is the kind of thing you send people who think they understand the Bombe and don't.

@@ -1,0 +1,275 @@
+# The Old Issues in the New Look — Recipe and List
+
+> **For a worker with no memory of this job (a robot run, or a new session):** this file is the whole job. Read it to the end. Do "At the start of each run". Then do ONE issue: the first open line of "The list" (a line with a condition is open only when its condition is true). Do the steps in their order. Obey each rule of "The rules". When a step fails two times, do "When an issue does not pass", and end the run.
+
+**Goal:** each old issue of CTRL+WATCH gets the new look ("Loud 1989"), the newest first, down to #001. The owner asked for this on 2026-12-25: "converting all the old issues to the new look starting from most recent going back to the oldest". Issue #021 was the first (2026-12-25, merged). This job does the others.
+
+**How:** a tool reads the old page from git and writes the new page with the same words. No person and no robot writes a sentence. A second tool proves it: no new text, no lost text, the scores of the day, the table of the day.
+
+**Where:** the branch `design/old-issues-new-look`. One commit for each issue. A draft pull request to `main` holds the issues that are not merged yet, and it has a preview link. The owner looks at the preview and merges from the phone during the week (owner's word, 2026-12-25). A merge closes the pull request: the next run opens a new one. Nothing of this job goes live before the owner merges.
+
+**Design of the new look:** `docs/superpowers/specs/2026-12-24-new-look-design.md`. **How #021 was done:** `docs/superpowers/plans/2026-12-25-issue-021-new-look.md`.
+
+---
+
+## The rules
+
+1. **Write no sentence.** Not in a page, not in a review file, not in a fight file, not in the tracker. The words of a rebuilt page are the words of the old page. The one text that is not from the old page is a label of the new look (the tools print it) and the name of the Time Capsule shelf (from the tracker).
+2. **Change no check to make an issue pass.** Not the gate (`scripts/verify-pipeline.mjs`, `scripts/lib/look89-checks.mjs`, the limits in `scripts/lib/look89.mjs`), not the proof (`scripts/lib/rebuild-check.mjs`), not a test. A fault is repaired in the rebuild tool, or in the file of the issue. A new test is welcome. A repair of the tool comes with a test that fails without it.
+3. **Change no page by hand.** A rebuilt page is the page that the tool writes (a test checks this). To change a page: change the tool or `scripts/rebuild/NNN.json`, and run the steps again.
+4. **Touch `main` never.** No push to `main`, no merge, no `gh pr ready`. The owner merges.
+5. **Make no picture and spend no money.** No `npm run hero:gen`. Each issue keeps the cover that it has. A new cover is the owner's pick.
+6. **Do not run `npm run cards`.** Each review has its card (`public/cards/<slug>.png`). When a card is missing, the issue does not pass: write it down.
+7. **Stage files by name.** Never `git add .` or `git add -A`. Never stage `.drafts-018/`.
+8. **The repo is public.** No home-folder path, no mail address of a person, no key and no robot id in a file or in a commit message.
+9. **Leave alone:** `docs/team/authority.md`, each file in `.claude/agents/`, the continuity tracker, the page of an issue that is not the one of this run.
+10. **One issue for each run.** The newest open issue of the list. Not two.
+11. **Issue #020 keeps the old look until the pull request for issue #022 is open.** The tracker binds the monthly robot: it builds #022 from the page of #020 on `main` and from the `issues.js` entry of #020 (run of 2027-01-01). The owner merges this job during the week, so no commit of this branch changes `public/issues/020/index.html` or the entry of #020 before that pull request is open. The line of #020 in "The list" has the check.
+
+---
+
+## At the start of each run
+
+```bash
+git fetch origin
+git checkout design/old-issues-new-look
+git pull --ff-only origin design/old-issues-new-look
+git merge origin/main
+```
+
+- `git merge origin/main` brings in what the owner merged, and the issue of the monthly robot. With a conflict in `src/data/issues.js` or `scripts/lib/look89.mjs`: keep the two changes (the entry of the new issue, and each `look: '89'` line). With another conflict: stop, write it into "What waits for the owner", and end the run.
+- Then `npm ci` when `node_modules` is not there, and `npm run verify && npm test`. Each must pass before the first change. When one fails: that is the first work of the run. Repair it, or write it down and end the run.
+
+---
+
+## The steps for one issue (the page build of #014 to #020)
+
+`NNN` is the number, with three digits. Run each command from the repo root.
+
+**Step 1. The file of the issue.** Write `scripts/rebuild/NNN.json`:
+
+```json
+{
+  "source": "<the full id of the commit that holds the old page>",
+  "shelf": { "sign": "<gear|book|star|column|flask|note>", "name": "<the name of the shelf>" }
+}
+```
+
+- `source`: run `git rev-parse origin/main`. The old page of NNN must be in that commit (`git show <id>:public/issues/NNN/index.html | grep -c 'data-look="89"'` prints 0).
+- `shelf`: the Time Capsule shelf of the issue. Read the Time Capsule entry of the issue in `docs/continuity/CTRLWATCH_Continuity_Tracker.md`; the note below the list names the category (#020: "ESSAYISTS", so `"name": "Essayists"`). Write the name with capitals at the start of each word, and `&amp;` for "&". The sign: `gear` engineers and inventors, computing, makers of games; `book` writers, and cooks who are known for their books; `star` athletes, entertainers, comedians, players; `column` historians, rulers, statesmen; `flask` scientists; `note` musicians. When the interviews of one issue are from more than one category, write `"shelves": [ … ]` in place of `"shelf"`: one entry for each interview, in page order. When the tracker names no category for a person: stop, as "When an issue does not pass" says.
+
+**Step 2. The cut marks.**
+
+```bash
+node scripts/rebuild-content-marks.mjs NNN --dry
+node scripts/rebuild-content-marks.mjs NNN
+```
+
+The tool puts `<!-- more -->` into each review file and the fight file of the issue, and gives the fight file the pull quote of the old page. It changes no sentence. A fight with a long pull quote gets a shorter text: the fight block has no picture below its round table, and the phone limit counts the quote too. It ends with a fault line when a file needs a hand:
+
+- "no paragraph end gives a short text of 60 to 320 words": the opening of the text is too short or too long for the gate. The tool takes the limits of a new issue first (120 to 320 words); an old review with a shorter opening gets the lower limit of a rebuilt old issue, 60 words (owner decision D-057). When a paragraph is too long: break it in two at a sentence end (a new empty line between two sentences; no other change), and run the tool again. When the opening is below 60 words up to the first heading: the issue does not pass. Write it down; do not move a heading and do not add a word.
+- "has 0 pull quotes": write `pullQuote: "<…>"` into the frontmatter of the fight file by hand, above `originatingIssue:`. The quote is whole sentences of the old Boss Fight section that stand next to each other: the verdict of the fight. Copy it letter for letter. 8 to 45 words.
+
+**Step 3. The list of the gate and the entry of the issue.**
+
+- `scripts/lib/look89.mjs`: add `'NNN'` to `LOOK89_REBUILT`. Keep the list in order, the lowest number first.
+- `src/data/issues.js`: the entry of NNN gets `look: '89',` in a new line after `published: true,`. Change no other field.
+
+**Step 4. The page.**
+
+```bash
+node scripts/rebuild-issue-look.mjs NNN
+npm run inject:og && npm run inject:seo && npm run inject:subscribe && npm run inject:trust && npm run inject:shell && npm run inject:look
+git status --short
+```
+
+Expected in `git status`: `public/issues/NNN/index.html`, the new folder `public/issues/NNN/cards/`, the content files of step 2, the two files of step 3, `scripts/rebuild/NNN.json`. No page of another issue.
+
+A fault line of the rebuild tool says what it needs. The common ones:
+
+- "the tile of … is N words": give `"tiles": { "<section id>": { "h": "…", "d": "…" } }` in the file of the issue. Each text is copied from the old page, letter for letter: up to 10 words for `h`, up to 20 for `d`.
+- "the header of the old section has a paragraph that is no intro and no correction note", "no review file … for the channel", or a section that the tool does not know: the old page has a part that the tool has no place for. Repair the tool (rule 2: with a test), or write it down.
+
+**An issue with a painted cover (`hero` in its entry: #016, #017, #018).** Its page shows the cover, and the fill tool needs `public/covers/NNN-page.jpg`. Make it, and put back each other cover file:
+
+```bash
+npm run covers
+git checkout -- public/covers/016-og.png public/covers/016-splash.png public/covers/016-square.png public/covers/017-og.png public/covers/017-splash.png public/covers/017-square.png public/covers/018-og.png public/covers/018-splash.png public/covers/018-square.png
+git status --short public/covers public/og-default.png
+```
+
+Expected after this: one new file, `public/covers/NNN-page.jpg`, and no changed cover file. When another cover file shows as changed: `git checkout --` that file too. Stage `NNN-page.jpg` only. Then run `npm run inject:look` again. (The owner decides later if the covers of #016 to #018 get the letters of the new font and a bright cover.)
+
+**Step 5. The checks.** Each one must pass.
+
+```bash
+npm run verify
+node scripts/check-rebuild.mjs NNN
+npm test
+npm run build
+```
+
+- `npm run verify` prints `N new-look issue(s) pass the checks L1 to L10` and `all checks passed`.
+- `node scripts/check-rebuild.mjs NNN` prints a line that starts with `✔ #NNN:`. A `note:` line is for the log of this file; it is no fault. Copy each note into the log: the owner reads there how many old words of the reviews and of the fight are on no page of today (owner decision D-057).
+- `npm test`: no test fails. A test that reads NNN as an old-look page can fail now. Read the test. Give it the repair that the new look needs: the test must still check its point for the issues that have the old look. Do not delete a test.
+- `npm run build`: the page count is the count before the run.
+
+A fault of the proof and its repair:
+
+- "new text in …": the page holds a text that is in no source. Find where it comes from. A label that a tool prints is added to `TOOL_LABELS` in `scripts/lib/rebuild-check.mjs` ONLY when it is in the code of a tool of the new look, letter for letter. No other text is added there.
+- "lost text in …": the tool left a part of the old page out. Give the part its place in the tool. (Old words of a review or of the fight that are on no page of today are a note, and no fault: D-057.)
+- "scores of …": a later issue gave the channel new numbers, and the review file has them. The rebuilt issue must print the numbers of its day. The fill tool has no way to do this yet: the issue does not pass. Write it down. (A verdict word that the old page printed against the score table of the magazine is a note: the new page prints the word of the table.)
+- "the ranking table …": the table must be the table of the old page, letter for letter.
+
+**Step 6. The length on a phone.** A reader on a phone must not scroll more than about one and a half screens with no picture (owner decision D-050). The word limits of the gate do this work. When Chrome is on the machine, measure it too, and write the numbers into the log. When it is not, write "not measured" into the log.
+
+**Step 7. The commit and the push.**
+
+- In "The list" of this file: the line of NNN gets `[x]`, the date, and the short id of the commit comes with the next run (write "this commit").
+- In "The log" of this file: three to six lines. What ran, the results, each `note:` line of the proof, what waits for the owner.
+- Stage by name: the page, each file of `public/issues/NNN/cards/`, the content files, `scripts/rebuild/NNN.json`, `scripts/lib/look89.mjs`, `src/data/issues.js`, this file, and each file that a repair changed.
+- The message: `feat(NNN): the page of issue #NNN is rebuilt in the new look`, and the trailer lines that the session gives.
+- `git push origin design/old-issues-new-look`. The push is allowed by the owner's word for this job (see "The owner's word"). With no such word in that part: do not push; end the run.
+- The pull request. `gh pr list --head design/old-issues-new-look --state open` shows the open one. With none: open a new draft pull request to `main` (`gh pr create --draft --base main`). The title: `Old issues in the new look: #NNN`; add each later issue to the title with `gh api -X PATCH repos/{owner}/{repo}/pulls/<number> -f title=…` (`gh pr edit` fails on this repo). The body has three parts: "Summary" (the issues of this pull request, one line each), "Evidence" (the results of step 5 and step 6 for each issue), "Merge Danger" (a two-way door: `git revert` of the merge puts each old page back; blast radius: the pages of the named issues). The body ends with the line that the session gives for a pull request.
+- Never `gh pr ready`, never a merge: the owner does the two on the phone.
+
+---
+
+## When an issue does not pass
+
+1. Put the repo back: `git checkout -- .` and delete the new files of this run (`git status --short` names them). Keep nothing of a half-done issue.
+2. In "The list": the line of NNN gets `[!]` and one sentence that says what stopped it, with the fault line of the tool.
+3. In "What waits for the owner": one entry, in plain words, with two options at most and a pick.
+4. Commit this file only: `docs(rebuild): issue #NNN waits for the owner`. Push.
+5. End the run. The next run takes the next open line: an issue with `[!]` is not open.
+
+---
+
+## The older page builds (#013 and lower)
+
+The tool knows the page build of #014 to #021. The old pages of #013 and lower have other builds, and some have fewer than eleven sections.
+
+- Do not build such a page by hand, and do not copy text by hand.
+- The way: teach the tool the older build. One page family at a time, with tests. The proof (`node scripts/check-rebuild.mjs NNN`) and the gate must pass with no change to them.
+- A section that the old page does not have: the new page does not have it, and the tab bar has no tab for it (owner decision D-057; the gate and the proof accept this for a rebuilt old issue). The tool must leave out the section, its tab and its tile. Write no text for a section that the old page does not have.
+
+---
+
+## The list
+
+Newest first. `[ ]` open, `[x]` done, `[!]` waits for the owner. A line with a condition is open only when its condition is true.
+
+- [x] **#021** — done 2026-12-25, merged (pull request #21). Its file `scripts/rebuild/021.json` holds the picks of that day.
+- [ ] **#020** — **CONDITION: the pull request for issue #022 is open or merged.** Check: `git cat-file -e origin/main:public/issues/022/index.html` has exit code 0, or `gh pr list --state open --json number,files --jq '.[] | select(any(.files[]; .path == "public/issues/022/index.html")) | .number'` prints a number. With the condition false: skip this line. With it true: do this line before each other open line. The issue was rebuilt on 2026-12-25 (commit `9c4d088`) and passed each check; it was put back to the old look on the same day, by rule 11. Its file, for step 1: `"source"` is `4fdee481a4b219f49aafc9b086b8c87ae073cb40` (the commit of `main` before this job; it holds the old page of #020), `"shelf": { "sign": "book", "name": "Essayists" }`. The cut marks are in its files. After its rebuild, change one sentence of `.claude/skill/ctrlwatch-html-generation/SKILL.md`: the model of the old look is then `git show 4fdee48:public/issues/020/index.html` only.
+- [x] **#019** — done 2026-12-25 (this commit; a robot run). Shelf: Athletes &amp; Arena Voices. Two reviews have the lower limit (`ibai-llanos` 95 words, `summoning-salt` 112). The pull quote of the fight was copied by hand from "The Decision" of the old page (step 2). The proof: 177 old words of the reviews and the fight are on no page of today (the log has the notes).
+- [ ] **#018** — open since D-057. Two reviews open with fewer than 120 words (`fall-of-civilizations` 118, `kings-and-generals` 96): they get the lower limit. A rough count finds about 380 words of the old reviews that are not in the review files: copy the note of the proof into the log. Painted cover.
+- [x] **#017** — done 2026-12-25 (commit `81d2787`). Shelf: Computing Pioneers. Its page shows its dark painted cover (`public/covers/017-page.jpg`).
+- [x] **#016** — done 2026-12-25 (commit `9441037`). Shelf: Gaming Pioneers. Its page shows its dark painted cover (`public/covers/016-page.jpg`).
+- [ ] **#015** — open since D-057 (the three stops below are notes now). A trial run on 2026-12-25 passed the gate, and the proof of that day stopped it: "lost text in player-profiles: 129 words", "lost text in boss-fight: 284 words" (51 of the 66 sentences of the old fight are not in the fight file), and "scores of \"De Mi Rancho a Tu Cocina\": the old page printed 80 GOOD; the review file has 80 EXCELLENT". The picks of that trial, for the next run: shelf `{ "sign": "book", "name": "Culinary" }`; pull quote of the fight, from the old page: "Tasting History is the best history channel about food. Townsends is a place. You can keep a better channel, or you can keep a place. We keep the place." The tool knows the page build of #015 now (labels from the headings, two groups of notes under the table).
+- [ ] **#014** — a trial run on 2026-12-25 stopped in the tool: the Time Capsule of the old page has another build (`span.tc-speaker`), and so have the headlines (`h3.news-headline`, `h3.go-title`) and the letters (`p.letter-body`). Six review files name #014, and the old page prints four reviews (the two others are the channels of the fight): the tool needs a rule for this. The interviews are four comedians and two writers: use `"shelves"`. The pull quote of the old fight is a `<p class="pull-quote">`, which the cut-mark tool does not read yet. A rough count finds about 640 words of the old fight that are not in the fight file (point 5).
+- [ ] **#013** — older page build.
+- [ ] **#012** — older page build.
+- [ ] **#011** — older page build.
+- [ ] **#010** — older page build.
+- [ ] **#009** — older page build.
+- [ ] **#008** — older page build.
+- [ ] **#007** — older page build.
+- [ ] **#006** — older page build.
+- [ ] **#005** — older page build.
+- [ ] **#004** — older page build.
+- [ ] **#003** — older page build.
+- [ ] **#002** — older page build.
+- [ ] **#001** — older page build.
+
+Issue #022 does not exist yet. The monthly robot builds it in the old look on 2027-01-01. It joins this list after its merge.
+
+---
+
+## The owner's word
+
+- 2026-12-25: "i dont want you to stop with converting all the old issues to the new look starting from most recent going back to the oldest". This is the word for the job.
+- 2026-12-25: "i want to do it while on vacation". The owner merges from the phone during the week, pull request by pull request. This is why issue #020 waits (rule 11).
+- 2026-12-25: "yes", to six picks of the session (notebook entry D-057 in `docs/team/decisions.md`). The push of the branch `design/old-issues-new-look` after each issue: **allowed.** A draft pull request to `main`: **allowed.** The four rules of "The owner's decisions" below: decided. The merge and the button "Ready for review": the owner only.
+
+---
+
+## The owner's decisions (D-057, 2026-12-25)
+
+The owner said yes to each of these. The gate and the proof have them, with tests. They are for a rebuilt old issue only: an issue from #023 on has no exception.
+
+1. **A short review.** The gate accepts a short text of 60 to 320 words for a rebuilt old issue. Some old reviews open with fewer than 120 words up to their first heading, and the tool adds no word.
+2. **Fewer than eleven sections.** A rebuilt old issue shows the sections that its old page has.
+3. **Old text that is on no page of today.** The new look prints the opening of a review and of the fight, with a button to the full text at `/reviews/` and `/vs/`. For some old issues the page of today is another text than the text that the issue printed (measured on #015: 51 of the 66 sentences of the old fight are not in the fight file). The page of today is the text. The rebuild takes the old text off the live site, and git keeps it. The proof counts the words and lists them in a note: copy each note into the log.
+4. **A verdict word that the old page printed wrong.** The page of #015 printed "80 GOOD" for De Mi Rancho a Tu Cocina; the table of the magazine says that 80 to 89 is EXCELLENT. A rebuilt page prints the word of the table. The numbers stay as printed.
+
+---
+
+## What waits for the owner
+
+1. **Yob's second opinion.** The page of #021 has one line of Yob for each review; a writer wrote the four lines on 2026-12-25, and the owner read them. A rebuilt page of this job has none: rule 1. The owner can ask for them later; they go into `"yobSays"` of the file of the issue.
+2. **The covers.** An issue with no painted cover shows no cover on its page. #016 to #018 show their dark painted cover. A bright cover for an old issue is the owner's pick of a picture.
+
+---
+
+## The log
+
+**2026-12-25, issue #020 (a local session).** The rebuild tool of #021 was deleted after its one run (commit `0806384`). It is back as a general tool: `scripts/rebuild-issue-look.mjs`, with `scripts/rebuild-content-marks.mjs`, `scripts/check-rebuild.mjs` and the sign picker `scripts/lib/rebuild-signs.mjs`. Proof that the general tool is the old tool: with `scripts/rebuild/021.json` it writes the page of #021 that the old tool wrote, byte for byte.
+
+- The cut marks of #020: four reviews (194, 145, 210 and 210 words) and the fight (247 words; the pull quote is the one of the old page). No sentence changed.
+- Found by the proof on its first run: the old page of #020 has two correction notes of December 2026 (Player Profiles, Hidden Levels), and the tool of #021 had no place for a note. Now each note stays, in a plain box at the top of its section (`aside.correction`; a new style of five lines in `public/issues/_look89.css`). The proof checks each note by itself.
+- The gate: 2 new-look issues pass L1 to L10. The proof: no new text, no lost text, the scores of the day, the table of the day. Notes of the proof: Player Profiles, 16 words of the old page are in no content file (`waiting waiting sitting follows ago 100 100 100 100 enter enter joins joins roll next spends`: the label line under each channel name, "/100", and single words of sentences that a fact-check changed in the review file); Boss Fight, 11 words (`category tonight tonight known latest round round round 3 overall implications`).
+- Measured on a phone (390 × 844, headless Chrome), the longest stretch with no picture, in screens: Press Start 1.5, Now Loading 1.17, Time Capsule 1.16, Player Profiles 1.29, Boss Fight 1.4, High Scores 0.85, Hidden Levels 1.0, Cheat Codes 0.99, Game Over 1.34, Yob's Save Point 1.36, Retro Ads 0.97. No broken picture at the two sizes. Two changes of the tool came from this measure: a pull quote and a subhead count as text height when the tool places a sign, and the notice of Yob's page opens with a sign.
+- The burst of the masthead: the tool writes the count of the reviews. It says "NEW" when each review is a first review.
+- `npm test`: 290 of 290. `npm run verify`: all checks passed. `npm run verify:team`: OK. `npm run build`: 146 pages.
+- Not done: nothing is pushed. No director looked at the page.
+
+**2026-12-25, issue #017 (the same local session).** #019 and #018 wait for the owner (the short openings), so #017 was next.
+
+- The cut marks: four reviews (197, 167, 176 and 178 words) and the fight (208 words; the pull quote of the old page). No sentence changed.
+- The painted cover: `npm run covers` made `public/covers/017-page.jpg`; the nine cover files of #016 to #018 were put back, and no other cover file changed.
+- The gate found a fault on the first run: Game Over of #017 is one trend of more than 400 words, and the tool gave a trend one sign only (L10). Repair in the tool: a long trend gets one more sign. The page of #020 got one sign from the same repair.
+- The proof gave a false fault on the first run: it did not find the fight scores in the old page, where two table cells stand side by side with no space. Repair in the proof: it reads the words of the old section with a space for each tag. The test of #017 covers it.
+- The five correction notes of the old page are on the new page (Player Profiles, Boss Fight, Hidden Levels, Cheat Codes, Yob's Save Point).
+- Notes of the proof: Player Profiles, 38 words of the old page are in no content file (the label line under each channel name with its counts, "/100", and single words of sentences that the fact-check of December 2026 changed in the review file); Boss Fight, 15 words (labels of the old tale of the tape and of the rounds).
+- Phone, the longest stretch with no picture, in screens: Press Start 0.98, Now Loading 0.6, Time Capsule 0.99, Player Profiles 1.19, Boss Fight 1.26, High Scores 1.14, Hidden Levels 0.93, Cheat Codes 1.15, Game Over 1.12, Yob's Save Point 1.04, Retro Ads 0.8. No broken picture.
+- `npm test`: all pass. `npm run verify`: 3 new-look issues pass L1 to L10. `npm run build`: 146 pages.
+
+**2026-12-25, issue #016 (the same local session).**
+
+- The cut marks: four reviews (208, 191, 196 and 185 words) and the fight (189 words; the pull quote of the old page, 40 words). No sentence changed.
+- The old page marks the label of two reviews only ("NEW ★ Top 50 #21", "NEW ★ Top 50 #38"). The tool stopped. Repair in the tool: a review with no marked label gets the last part of its small line as its label ("DOES NOT ENTER TOP 50", the words of the old page).
+- The old page numbers its Game Over trends "01" to "05". The proof found "1" to "5" on the new page as lost text. Repair in the tool: it prints the number of the old page.
+- The phone measure found the fight at 1.55 screens with no picture (235 words and a quote of 40 words). Repair in the cut-mark tool: a word of the quote counts as two words of the text, so this fight is cut after paragraph 2. Measured again: 1.33. The marks of the fights of #020 and #017 come out the same with the new rule.
+- The painted cover: `public/covers/016-page.jpg` is new; no other cover file changed.
+- Notes of the proof: Player Profiles, 13 words of the old page are in no content file (`player player player 21 gmtk 100 100 100 100 profile profile profile 38`: labels and "/100"); Boss Fight, 38 words (the names and labels of the old tale of the tape, the round numbers, and words of sentences that are not in the fight file).
+- Phone, the longest stretch with no picture, in screens: Press Start 1.23, Now Loading 0.59, Time Capsule 1.15, Player Profiles 1.41, Boss Fight 1.33, High Scores 1.16, Hidden Levels 1.03, Cheat Codes 0.92, Game Over 0.92, Yob's Save Point 1.13, Retro Ads 0.7. No broken picture.
+- `npm test`: all pass. `npm run verify`: 4 new-look issues pass L1 to L10. `npm run build`: 146 pages.
+
+**2026-12-25, trials of #015 and #014 (the same local session). Both are put back; no file of the two issues is changed.**
+
+- #015: the tool stopped two times, and each stop is repaired in the tool. (1) The old page has no small line under a channel name and no marked label: the label is now the part of the heading after the dash ("THE NEGATIVE REVIEW"), and a heading with no dash gives no label. (2) The notes under the ranking table have two groups and one note with no bold opening: the tool now keeps the order of the old page. A paragraph that is only the old link to the live ranking is left out, because the button above the notes is that link.
+- #015 then passed the gate (L1 to L10), and the proof stopped it for three reasons: see its line in the list, and points 5 and 6 of "What waits for the owner". The proof is right: the fight page of today is another text than the fight that the issue printed.
+- #014: the tool stopped in the Time Capsule. See its line in the list.
+- These repairs have no test of their own yet: the test of a page build is the rebuilt issue, and no issue of this build is rebuilt. The first rebuilt issue of the build (#015) gives the test.
+- After the repairs the tool writes the pages of #016, #017, #020 and #021 as before (`node --test test/rebuild.test.mjs`: 18 of 18).
+
+**2026-12-25, issue #020 is put back to the old look (the same local session).** The owner wants to merge during the week, from the phone. The tracker binds the monthly robot to the page of #020 and to its `issues.js` entry for issue #022 (run of 2027-01-01). So this branch holds no change of that page and of that entry: the page is the page of `main`, the card copies and `scripts/rebuild/020.json` are gone, `LOOK89_REBUILT` is 016, 017, 021. The cut marks of the four review files and of the fight file of #020 stay: the review pages and the fight page do not print them. The rebuild of #020 is one run of the steps, after the condition of its line is true.
+
+**2026-12-25, the owner's yes (D-057), and the rules that it changes (the same local session).**
+
+- The gate: a rebuilt old issue can have a short text from 60 words (`SHORT_MIN_REBUILT`), and it shows the sections that its old page has: a check of a section that such a page does not have is left out, a tab with no section is a fault. An issue from #023 on has no exception. Tests: `test/look89-checks.test.mjs` (two new tests), `test/look89-rules.test.mjs` (the rule text in `SKILL.md` and `CLAUDE.md`).
+- The proof: old words of the reviews and of the fight that are on no page of today are a note with the count; a verdict word that the old page printed against the score table is a note; a section that the old page does not have is a note. A fault as before: new text, lost text in each other section, a lost correction note, a lost section, other numbers, a verdict word in a review file that is not the word of the table, another ranking table. Tests: `test/rebuild.test.mjs` (ten fault cases, three note cases).
+- The cut-mark tool: it takes the limits of a new issue first, and the lower limit when no paragraph end fits.
+- The result line of the proof says how many old words are on no page of today.
+- `npm test`: all pass. `npm run verify`: 3 new-look issues pass L1 to L10. The pages of #016, #017 and #021 pass the proof as before.
+
+**2026-12-25, issue #019 (a robot run, 16:03 UTC).** The condition of #020 is false (no page of #022 on `main`, and no open pull request holds one), so #019 was the first open line. At the start: `npm run verify` passed, `npm test` 297 of 297, `npm run build` 146 pages.
+
+- The cut marks: four reviews (`dude-perfect` 127, `ibai-llanos` 95, `jomboy-media` 131, `summoning-salt` 112 words) and the fight (165 words). No sentence changed. The old Boss Fight section has no pull quote, so step 2 was done by hand: `pullQuote` is the last three sentences of "The Decision" of the old page, 32 words, letter for letter ("Levy won the boom. … the other one wins something slower."). The owner can pick another: it is one line in `src/content/vs/agadmator-vs-gothamchess.md`.
+- The file of the issue: source `4fdee48`, shelf `star`, "Athletes &amp; Arena Voices" (the tracker: "ATHLETES & ARENA VOICES"). The tool wrote the page on its first run; no repair of a tool, no change of a check. No painted cover: the page shows no cover.
+- The gate: 4 new-look issues pass L1 to L10 (016, 017, 019, 021). `npm run verify`: all checks passed. `npm test`: 297 of 297. `npm run build`: 146 pages, as before.
+- The proof: `✔ #019: no new text; the old text is on the new page or on a page of today, but for 177 words of the reviews and the fight (see the notes); the scores of its day; the table of its day`.
+- Note of the proof, Player Profiles: 63 of 2653 words of the old section are on no page of today: `negative evaluation connective tissue shelf shelf price documentaries ve fine moves 100 100 100 100 hold honestly superb curdling says though centre moments secretly high body 16 17m enter enter broadcasting yes sixteen depending tracker squint must must profile nation talking below 62m schedule unlike twelve pelé interview rotating babe ruth tabs pitcher frame brag explicit group pressed becoming diversified conglomerate explains thinned`.
+- Note of the proof, Boss Fight: 114 of 1608 words of the old section are on no page of today: `category him whole coverage tal same layout carlsen niemann presenter est 8m still known weakness redistributed per per board board round round round round side split gotham but instructional sharper while taking stand applaud corners these metronome metronome temperament doesn need 3 ask brutal catalogues old revisit revisit headlines were build factories replayed squares serves 4 author sheer comment roasts sacrifices rooook liturgy achievement congregation pause find winning move capita arguably area 5 channels sincerity surf hard truth scorecard metabolise …` (the tool cuts the list there). The rough count of the list line (about 450 words) was too high: the proof counts 114.
+- Phone (390 × 844, headless Chrome, a measure script of this run; the web fonts were not loaded, so the text stands in a stand-in font), the longest stretch with no picture, in screens: Press Start 1.24, Now Loading 0.98, Time Capsule 1.12, Player Profiles 1.06, Boss Fight 1.02, High Scores 1.01, Hidden Levels 1.0, Cheat Codes 1.43, Game Over 1.2, Yob's Save Point 1.39, Retro Ads 1.4. The same script gives #017 and #016 numbers within about 0.1 of their log lines for most sections (Retro Ads comes out higher: 1.33 and 1.29). No broken picture at 390 × 844 and at 1280 × 800.
+- Waits for the owner: a look at `/issues/019/` in the preview, and the merge. No director looked at the page.

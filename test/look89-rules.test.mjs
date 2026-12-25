@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import {
-  SECTIONS, SIGNS, CUT_MARK, SHORT_MIN, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, LOOK89_FIRST, LOOK89_REBUILT, REVIEWED_BY,
+  SECTIONS, SIGNS, CUT_MARK, SHORT_MIN, SHORT_MIN_REBUILT, SHORT_MAX, RUN_MAX, PICTURE_SECTIONS, PICTURE_MAX, LOOK89_FIRST, LOOK89_REBUILT, REVIEWED_BY,
 } from '../scripts/lib/look89.mjs';
 
 const read = (path) => readFileSync(path, 'utf8');
@@ -21,6 +21,12 @@ const hasNot = (text, needle, where) => assert.ok(!text.includes(needle), `${whe
 // The text of one "## " section of a markdown file; '' when the heading is absent.
 const part = (text, heading) => (text.split(`\n## ${heading}\n`)[1] ?? '').split('\n## ')[0];
 const classesIn = (text) => [...text.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(' '));
+
+test('the rule files give a rebuilt old issue its two exceptions, and no other issue (D-057)', () => {
+  const rule = `its short text can have ${SHORT_MIN_REBUILT} to ${SHORT_MAX} words, and it shows the sections that its old page has. An issue from #0${LOOK89_FIRST} on has no exception.`;
+  has(PAGE, rule, 'the page skill');
+  has(CLAUDE, rule, 'CLAUDE.md');
+});
 
 test('the page skill names the skeleton, the mark of the new look and the tools', () => {
   for (const needle of [
@@ -137,9 +143,9 @@ test('each page starts from the skeleton, and the rules name both sides of the f
   has(CLAUDE, `fails an old-look issue from #0${LOOK89_FIRST} on`, 'CLAUDE.md');
 });
 
-test('the rules name the one rebuilt issue, and the sample page is gone', () => {
-  // Owner decision of 2026-12-25: issue #021 is rebuilt in the new look. The gate lists it.
-  assert.deepEqual(LOOK89_REBUILT, ['021']);
+test('the rules name the list of rebuilt issues, and the sample page is gone', () => {
+  // Owner decision of 2026-12-25: issue #021 is rebuilt in the new look, and then the other old issues. The gate lists them.
+  assert.ok(LOOK89_REBUILT.includes('021'));
   has(PAGE, 'LOOK89_REBUILT', 'the page skill');
   has(CLAUDE, 'LOOK89_REBUILT', 'CLAUDE.md');
   hasNot(CLAUDE, 'look:sample', 'CLAUDE.md');
