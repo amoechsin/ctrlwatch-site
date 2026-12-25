@@ -24,6 +24,8 @@ In 2016, the games trade press was dying in slow motion — outlets folding, sta
 
 The output is documentary in the proper sense — sit-down interviews, location shoots at studios, multi-part series on the making of specific games. The Rocket League documentary, the Witcher and CD Projekt Red series, the long film on the history of Devolver Digital: these are not "video essays" stitched from b-roll. They are reported pieces, with access, where the people who actually built the thing talk on camera at length. O'Dwyer's old broadcast training shows in every frame — the man knows how to conduct an interview, how to let a silence sit, how to cut a talking head so it breathes.
 
+<!-- more -->
+
 #### What It Does Extraordinarily Well
 
 The access is the moat. Noclip gets developers to say true things — about crunch, about cancelled projects, about the parts of game-making that PR usually sands smooth — because O'Dwyer arrives as a journalist, not a hype machine, and the industry has learned to trust that distinction. Where a sponsored "behind the scenes" video exists to sell, a Noclip doc exists to *document*. That difference is the entire value proposition, and the audience pays for it precisely because they can tell the difference.

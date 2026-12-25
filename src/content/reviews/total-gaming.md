@@ -24,6 +24,8 @@ Here is a fact that should embarrass Western games media more than it does: one 
 
 The content itself is straightforward to the point of austerity: gameplay of *Free Fire* — Garena's mobile battle royale, enormous across India, Southeast Asia and Latin America, largely invisible in the West — narrated in energetic Hindi, with a heavy run of custom-room matches, challenges, and gimmick games. There is no face cam. The voice does everything. It is, formally, one of the most stripped-down major channels in existence: screen, gameplay, voice, daily, forever.
 
+<!-- more -->
+
 #### What It Does Extraordinarily Well
 
 The consistency is, frankly, astonishing, and the 95 is earned without exaggeration. This is a daily-upload machine sustained at a scale that would break almost any solo Western creator, and the reliability is itself the product. Ajju Bhai's audience knows that there will be a video today, and tomorrow, and the day after — and for a young, mobile-first audience without disposable income or stable internet, that dependable free daily ritual is genuinely valuable. We should be careful not to sneer at it. Showing up every day for years is a discipline most ESSENTIAL channels in this magazine cannot match.

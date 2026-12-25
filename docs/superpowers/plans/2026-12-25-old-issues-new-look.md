@@ -51,7 +51,7 @@ node scripts/rebuild-content-marks.mjs NNN --dry
 node scripts/rebuild-content-marks.mjs NNN
 ```
 
-The tool puts `<!-- more -->` into each review file and the fight file of the issue, and gives the fight file the pull quote of the old page. It changes no sentence. It ends with a fault line when a file needs a hand:
+The tool puts `<!-- more -->` into each review file and the fight file of the issue, and gives the fight file the pull quote of the old page. It changes no sentence. A fight with a long pull quote gets a shorter text: the fight block has no picture below its round table, and the phone limit counts the quote too. It ends with a fault line when a file needs a hand:
 
 - "no paragraph end gives a short text of 120 to 320 words": the opening of the text is too short or too long for the gate. When a paragraph is too long: break it in two at a sentence end (a new empty line between two sentences; no other change), and run the tool again. When the opening is too short (below 120 words up to the first heading): the issue does not pass with today's gate. Write it down; do not move a heading and do not add a word.
 - "has 0 pull quotes": write `pullQuote: "<…>"` into the frontmatter of the fight file by hand, above `originatingIssue:`. The quote is one whole sentence, or two that stand together, of the old Boss Fight section: the verdict of the fight. Copy it letter for letter. 8 to 45 words.
@@ -147,8 +147,8 @@ Newest first. `[ ]` open, `[x]` done, `[!]` waits for the owner.
 - [x] **#020** — done 2026-12-25 (commit `9c4d088`). Shelf: Essayists.
 - [!] **#019** — waits for the owner, point 1 of "What waits for the owner": two reviews open with fewer than 120 words (`ibai-llanos` 95, `summoning-salt` 112). Fault line: "no paragraph end gives a short text of 120 to 320 words". Also: the old Boss Fight section has no pull quote (step 2 says what to do).
 - [!] **#018** — waits for the owner, point 1 of "What waits for the owner": two reviews open with fewer than 120 words (`fall-of-civilizations` 118, `kings-and-generals` 96). Painted cover.
-- [x] **#017** — done 2026-12-25 (this commit). Shelf: Computing Pioneers. Its page shows its dark painted cover (`public/covers/017-page.jpg`).
-- [ ] **#016** — painted cover. The letters section has the old name `yobs-save-point`; the tool knows it.
+- [x] **#017** — done 2026-12-25 (commit `81d2787`). Shelf: Computing Pioneers. Its page shows its dark painted cover (`public/covers/017-page.jpg`).
+- [x] **#016** — done 2026-12-25 (this commit). Shelf: Gaming Pioneers. Its page shows its dark painted cover (`public/covers/016-page.jpg`).
 - [ ] **#015** — the old Boss Fight section has no pull quote.
 - [ ] **#014** — the old Boss Fight section has no pull quote.
 - [ ] **#013** — older page build.
@@ -207,3 +207,14 @@ Issue #022 does not exist yet. The monthly robot builds it in the old look on 20
 - Notes of the proof: Player Profiles, 38 words of the old page are in no content file (the label line under each channel name with its counts, "/100", and single words of sentences that the fact-check of December 2026 changed in the review file); Boss Fight, 15 words (labels of the old tale of the tape and of the rounds).
 - Phone, the longest stretch with no picture, in screens: Press Start 0.98, Now Loading 0.6, Time Capsule 0.99, Player Profiles 1.19, Boss Fight 1.26, High Scores 1.14, Hidden Levels 0.93, Cheat Codes 1.15, Game Over 1.12, Yob's Save Point 1.04, Retro Ads 0.8. No broken picture.
 - `npm test`: all pass. `npm run verify`: 3 new-look issues pass L1 to L10. `npm run build`: 146 pages.
+
+**2026-12-25, issue #016 (the same local session).**
+
+- The cut marks: four reviews (208, 191, 196 and 185 words) and the fight (189 words; the pull quote of the old page, 40 words). No sentence changed.
+- The old page marks the label of two reviews only ("NEW ★ Top 50 #21", "NEW ★ Top 50 #38"). The tool stopped. Repair in the tool: a review with no marked label gets the last part of its small line as its label ("DOES NOT ENTER TOP 50", the words of the old page).
+- The old page numbers its Game Over trends "01" to "05". The proof found "1" to "5" on the new page as lost text. Repair in the tool: it prints the number of the old page.
+- The phone measure found the fight at 1.55 screens with no picture (235 words and a quote of 40 words). Repair in the cut-mark tool: a word of the quote counts as two words of the text, so this fight is cut after paragraph 2. Measured again: 1.33. The marks of the fights of #020 and #017 come out the same with the new rule.
+- The painted cover: `public/covers/016-page.jpg` is new; no other cover file changed.
+- Notes of the proof: Player Profiles, 13 words of the old page are in no content file (`player player player 21 gmtk 100 100 100 100 profile profile profile 38`: labels and "/100"); Boss Fight, 38 words (the names and labels of the old tale of the tape, the round numbers, and words of sentences that are not in the fight file).
+- Phone, the longest stretch with no picture, in screens: Press Start 1.23, Now Loading 0.59, Time Capsule 1.15, Player Profiles 1.41, Boss Fight 1.33, High Scores 1.16, Hidden Levels 1.03, Cheat Codes 0.92, Game Over 0.92, Yob's Save Point 1.13, Retro Ads 0.7. No broken picture.
+- `npm test`: all pass. `npm run verify`: 4 new-look issues pass L1 to L10. `npm run build`: 146 pages.

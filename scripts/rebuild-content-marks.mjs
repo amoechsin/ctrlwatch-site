@@ -12,7 +12,8 @@
  * The mark goes to the paragraph end that gives the most words up to
  * SHORT_GOAL (the phone limit, owner decision D-050); with none, to the first
  * paragraph end inside the limits of the gate. The pull quote of the fight
- * is the pull quote that the old page prints in its Boss Fight section.
+ * is the pull quote that the old page prints in its Boss Fight section. A
+ * long pull quote gives the fight a shorter text (FIGHT_ROOM).
  *
  * A file that has the mark stays as it is. A file where no paragraph end fits
  * is named, and the tool ends with exit code 1: a person (or the robot) breaks
@@ -28,6 +29,11 @@ import { bodyWords } from './lib/look89-text.mjs';
 import { shortParagraphs } from './lib/look89-excerpt.mjs';
 
 const SHORT_GOAL = 270; // words: the writing rule of the short text (200 to 270)
+// The fight block has no picture below its round table: the short text, the pull quote and the button
+// stand in one stretch. A word of the quote takes about the room of two words of the text. Measured on
+// a phone (390 x 844): 252 words + a quote of 28 = 1.4 screens (#020); 235 + 40 = 1.55 (#016, too long).
+const FIGHT_ROOM = 310; // words of the text + 2 x words of the quote
+const wordsOf = (s) => (s.match(/[\p{L}\p{N}][\p{L}\p{N}’'-]*/gu) ?? []).length;
 
 const slug = process.argv.slice(2).find((a) => /^\d{3}$/.test(a));
 const dry = process.argv.includes('--dry');
@@ -54,7 +60,7 @@ async function filesOf(dir) {
  * The place of the cut mark in `raw`: { at, words, paragraphs } or { problem }.
  * `at` is the index in `raw` just after the last paragraph of the short text.
  */
-async function placeOf(raw, file) {
+async function placeOf(raw, file, goal = SHORT_GOAL) {
   const bodyStart = raw.indexOf('\n---', 3) + 4; // after the line that closes the frontmatter
   const body = raw.slice(bodyStart);
   const ends = []; // the end index (in raw) of each opening paragraph
@@ -75,13 +81,20 @@ async function placeOf(raw, file) {
     options.push({ at, words, paragraphs: i + 1, fits: words >= SHORT_MIN && words <= SHORT_MAX && side <= RUN_MAX });
   }
   const good = options.filter((o) => o.fits);
-  const pick = good.filter((o) => o.words <= SHORT_GOAL).pop() ?? good[0];
+  const pick = good.filter((o) => o.words <= goal).pop() ?? good[0];
   if (pick) return pick;
   return {
     problem: `${file}: no paragraph end gives a short text of ${SHORT_MIN} to ${SHORT_MAX} words with at most ${RUN_MAX} words on a side of the quote. `
       + `The opening paragraphs have ${options.map((o) => o.words).join(', ') || 'no'} words (running total). `
       + 'Break a long paragraph in two at a sentence end, or join the mark by hand. Change no sentence.',
   };
+}
+
+/** The pull quotes that the old page prints in its Boss Fight section. */
+function oldQuotes() {
+  const old = execFileSync('git', ['show', `${cfg.source}:public/issues/${slug}/index.html`], { encoding: 'utf8', maxBuffer: 1e8 });
+  return [...(sectionHtml(old, 'boss-fight') ?? '').matchAll(/<div class="pull-quote"[^>]*>([\s\S]*?)<\/div>/g)]
+    .map((q) => q[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
 }
 
 let failed = false;
@@ -94,15 +107,14 @@ for (const dir of ['reviews', 'vs']) {
     const notes = [];
     if (raw.includes(CUT_MARK)) notes.push('has the cut mark');
     else {
-      const place = await placeOf(raw, file);
+      const quote = dir === 'vs' ? matter(raw).data.pullQuote ?? oldQuotes()[0] ?? '' : '';
+      const place = await placeOf(raw, file, dir === 'vs' ? Math.min(SHORT_GOAL, FIGHT_ROOM - 2 * wordsOf(quote)) : SHORT_GOAL);
       if (place.problem) { failed = true; console.error(`✖ ${place.problem}`); continue; }
       raw = `${raw.slice(0, place.at)}\n\n${CUT_MARK}${raw.slice(place.at)}`;
       notes.push(`cut mark after paragraph ${place.paragraphs}: ${place.words} words`);
     }
     if (dir === 'vs' && !matter(raw).data.pullQuote) {
-      const old = execFileSync('git', ['show', `${cfg.source}:public/issues/${slug}/index.html`], { encoding: 'utf8', maxBuffer: 1e8 });
-      const quotes = [...(sectionHtml(old, 'boss-fight') ?? '').matchAll(/<div class="pull-quote"[^>]*>([\s\S]*?)<\/div>/g)]
-        .map((q) => q[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+      const quotes = oldQuotes();
       if (quotes.length !== 1) {
         failed = true;
         console.error(`✖ ${file}: the Boss Fight section of the old page has ${quotes.length} pull quotes; the tool needs one. Write "pullQuote" by hand: a sentence of the old fight text.`);

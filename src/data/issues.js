@@ -214,6 +214,7 @@ export const issues = [
     tag: 'GAMING',
     rating: null,
     published: true,
+    look: '89',
     hero: 'heroes/016-hero.png',
     coverStar: 'yob',
     price: '£4.99',

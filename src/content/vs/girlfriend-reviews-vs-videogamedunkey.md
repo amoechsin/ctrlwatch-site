@@ -20,6 +20,7 @@ scoresB:
   overall: 84
 description: "Boss Fight: Girlfriend Reviews vs Videogamedunkey, gaming criticism. Dunkey takes it 84–80 on irreplaceability — the round-by-round case."
 title: "Girlfriend Reviews vs Videogamedunkey | CTRL+WATCH"
+pullQuote: "Girlfriend Reviews invented the best new idea in gaming criticism. Dunkey didn't invent an idea — he became an institution. One of those is copyable. The other had to be earned a joke at a time, and that's the whole fight."
 originatingIssue: "#016"
 related:
   - dan-carlin-vs-joe-rogan
@@ -30,6 +31,8 @@ updated: 2026-07-01
 Here is the strangest fact about gaming criticism on YouTube in 2026: the two channels that move the most units have nothing in common except the games they don't really review. Videogamedunkey will spend nine minutes calling a game a "knockoff" and crash its Steam page within the hour. Girlfriend Reviews will spend nine minutes describing what it was like to live in an apartment with someone playing that same game for three weeks straight, and the publisher will frame the quote. Neither is doing what GameSpot does. Both have made GameSpot look like a typewriter.
 
 What's at stake in this fight is the central question of the Gaming Issue: **what is a game review actually reviewing?** Dunkey's answer is the artifact — the thing, its design, its lies, its moment-to-moment feel, stripped of marketing and delivered through a comic register so practiced that the criticism arrives before you've registered it as criticism. Girlfriend Reviews' answer is the experience — not the game but the *gravity well* of the game, the way a release reorganises a household, a relationship, a Tuesday. One reviews the object. One reviews the orbit.
+
+<!-- more -->
 
 This is a real fight because both approaches are legitimately new, both have demonstrable cultural power, and the obvious winner — the bigger, more influential, more imitated channel — has a genuine weakness the challenger exploits cleanly. We could be wrong. We don't think we are, but we could be.
 

@@ -469,7 +469,13 @@ function mustBePrinted(issueText) {
 { // Player Profiles and Boss Fight: open blocks, as the writer leaves them
   const sec = oldSection('player-profiles');
   intro['player-profiles'] = introOf(sec);
-  const kickers = [...sec.matchAll(/<strong style="[^"]*">([^<]+)<\/strong>/g)].map((m) => m[1].toUpperCase());
+  // The label over a review: the marked label of the small line under the channel name.
+  // A small line with no marked label gives its last part (issue #016: "does not enter Top 50").
+  const smallLines = [...sec.matchAll(/<h3\b[\s\S]*?<\/h3>\s*<p style="[^"]*">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+  const marked = [...sec.matchAll(/<strong style="[^"]*">([^<]+)<\/strong>/g)].map((m) => m[1].toUpperCase());
+  const kickers = smallLines.length !== marked.length && smallLines.length
+    ? smallLines.map((line) => (/<strong style="[^"]*">([^<]+)<\/strong>/.exec(line)?.[1] ?? text(line.split(/&middot;|·/).at(-1))).toUpperCase())
+    : marked;
   // The reviews in the order of the old page: each channel name of the page finds its review file.
   const files = await contentOf('reviews');
   const key = (name) => text(name).toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -555,8 +561,11 @@ function mustBePrinted(issueText) {
   tile('game-over', 'Game Over', one(elements(sec, 'div', 'go-trend')[0].inner, 'div', 'go-title'), intro['game-over']);
   body['game-over'] = ['<div class="trends">', ...elements(sec, 'div', 'go-trend').flatMap((trend, i) => {
     const paras = children(trend.inner).filter((c) => c.tag === 'p').map((c) => `<p>${c.inner}</p>`).join('\n');
+    // The number of the old page when it prints one ("01" in #014 to #016); a count when it prints a sign.
+    const old = text(elements(trend.inner, 'div', 'go-num')[0]?.inner ?? '');
+    const num = /^\d+$/.test(old) ? old : i + 1;
     return [
-      '<article class="trend">', `<span class="num">${i + 1}</span>`, spot('game-over', one(trend.inner, 'div', 'go-title') + ' ' + paras), `<h3>${one(trend.inner, 'div', 'go-title')}</h3>`,
+      '<article class="trend">', `<span class="num">${num}</span>`, spot('game-over', one(trend.inner, 'div', 'go-title') + ' ' + paras), `<h3>${one(trend.inner, 'div', 'go-title')}</h3>`,
       ...prose(paras, 'pq', { signs: 'game-over' }), // a long trend gets one more sign (issue #017 has one trend of 400 words)
       `<blockquote class="killshot">${one(trend.inner, 'div', 'go-killshot')}</blockquote>`,
       '</article>',
