@@ -48,6 +48,7 @@ If the owner picks no candidate, the page ships with an empty cover place, as th
 - The furniture is `scripts/lib/cover-furniture89.mjs`: the red logo of the issue page with its yellow and ink shadows and its blue bar, the strap in an ink block, the title in yellow with an ink edge on the paper under the masthead, flat stickers with hard shadows, the cover lines and the price in an ink strip at the foot. No glow, no scanlines.
 - The tool finds the subject of the picture (all that is not paper) and fits the whole of it into the free box of each size. On the wide size (the picture for social cards) the words have the left and the picture stands at the right.
 - `npm run hero:gen -- NNN "<subject>" --bright` makes a bright candidate; the recipe file has the bright text.
+- **Yob has edge (owner, 2026-12-25).** On the first bright cover (picture 10) the owner said: "i think the YOB looks too cuddly - i want a bit of edge on him, a little bit oscar the grouchy. es not supposed to look like a baby animation". Then: "can you also show options of him with a mohawk or similar?". The pick: "picture 21": the same scene, a scowl with thick brows and a pink punk mohawk. The picture tool asks for this Yob from now on (the constant `YOB` in `scripts/generate-hero.mjs`; the recipe file says the same). Only the attitude comes from the character that the owner named: the look is Yob's own.
 - The dark kind does not change, and the covers of #016 to #018 do not change. A bright cover for #023 and later is a later decision of the owner.
 
 ## 7. The gate and the rule texts

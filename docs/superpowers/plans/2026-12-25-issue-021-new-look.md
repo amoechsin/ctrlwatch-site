@@ -243,3 +243,19 @@ This part replaces points 1 and 3 of the open list above.
 2. **Task 6 Step 4:** the owner's word for the push, the draft pull request on top of PR #20, the notebook entry (the decision for #021 in the new look, and the bright cover).
 3. **Task 6 Step 5:** the window (the robot's #022 pull request is open; PR #20 is merged; the owner's phone check).
 4. **Later decisions of the owner:** the covers of #016 to #018 with the right letters; a bright cover for #023 and later.
+
+---
+
+## Build log, part 3 (2026-12-25): Yob with edge
+
+**The owner's words.** On the cover with picture 10: "i think the YOB looks too cuddly - i want a bit of edge on him, a little bit oscar the grouchy. es not supposed to look like a baby animation". On the next sheet (pictures 13 to 18, a grumpy Yob): "looks better - can you also show options of him with a mohawk or similar?". On the sheet with punk hair (pictures 19 to 27): "picture 21".
+
+- **The picture.** Picture 21 is `public/covers/heroes/021-hero.png` (`npm run hero:pick -- 021 21`): the scene of picture 10 (wrench, small robot, yellow starburst, gears) with a scowl, thick brows and a pink mohawk. The reference of the service call was the candidate 15, and before it picture 10.
+- **The picture tool.** `scripts/generate-hero.mjs` has one description of Yob for the two kinds of cover (`YOB`): rude and grumpy, heavy brows, half-closed eyes, a crooked smirk, a pink mohawk, not cute. The recipe file says the same. The covers of #016 to #018 keep the old, soft Yob.
+- **One fault found and repaired.** On the wide cover (the picture for social cards) the big burst "87% EXCELLENT" hid the mouth of Yob: the picture is small on that size. The burst now stands with the words, at the right of the title, and the small label "+ HIDDEN LEVELS x5" has the foot of the picture, as on the other two sizes. A new test holds this (`test/cover-furniture89.test.mjs`): it fails with the old place and passes with the new one.
+- **Files:** the four cover files of #021 are made again. The page file did not change (it points at the same file names).
+- **Checks at the end:** `npm test` 277 of 277; `npm run verify` all checks passed, 1 new-look issue; `npm run verify:team` OK; `npm run build` 146 pages. One picture of the page at 1280×1000: the new cover stands in Press Start.
+
+**Not done:** the Art Director did not see this cover (its score of 6 of 7 is for the cover with picture 10). The small face of Yob at the head of a reply on the page is the old drawing, with no mohawk.
+
+**Open:** the list of part 2 holds. One more later decision of the owner: the drawn Yob on the page (the face at the head of a reply) gets the new look of Yob, or stays.
