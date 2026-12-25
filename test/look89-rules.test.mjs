@@ -112,3 +112,21 @@ test('CLAUDE.md describes the new look, and keeps the old look for old issues', 
     'L1 to L10', 'cw-mode-v7', 'npm run look:sample', `#0${LOOK89_FIRST}`, '#001–#022', CUT_MARK, '`#FBF8EF`', '`#0A0A12`',
   ]) has(CLAUDE, needle, 'CLAUDE.md');
 });
+
+test('the other rule files name the new look', () => {
+  const brief = read('docs/team/briefs/look-and-feel.md');
+  has(brief, REVIEWED_BY, 'the look-and-feel brief');
+  has(brief, 'public/issues/_look89.css', 'the look-and-feel brief');
+  hasNot(brief, '**Print Mode exists.**', 'the look-and-feel brief');
+  assert.equal(read('PLATFORM_BRIEF.md').split('owner decision D-046').length - 1, 2, 'PLATFORM_BRIEF.md has the two notes');
+  const writer = read('.claude/agents/ctrlwatch-writer.md');
+  has(writer, 'copy the skeleton', 'the writer agent');
+  hasNot(writer, '75ch', 'the writer agent');
+  has(read('src/data/issues.js'), " *   look: '89',", 'the comment at the top of issues.js');
+});
+
+test('the fact-check command makes the blocks of a new-look issue again after a fix', () => {
+  const command = read('.claude/commands/fact-check-issue.md');
+  has(command, 'npm run inject:look -- --refresh=<NNN>', 'the fact-check command');
+  has(command, "`look: '89'`", 'the fact-check command');
+});

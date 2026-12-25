@@ -21,6 +21,11 @@
  *     { kind: 'banner',    text: 'PLAYER CARDS INSIDE!', color: '#FF00AA' },
  *     { kind: 'flash',     text: '+ TIME CAPSULE',       color: '#39FF14' },
  *   ],
+ *
+ * OPTIONAL look. Issue #023 and later have the new look ("Loud 1989"):
+ *
+ *   look: '89',   // the issue file then has data-look="89" on <html>. `npm run verify`
+ *                 // checks that the two agree, and fails the mark on an issue below #023.
  */
 export const issues = [
   {

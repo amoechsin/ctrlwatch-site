@@ -52,13 +52,13 @@ You score a page against these seven points. Each is a yes or a no, with evidenc
 3. **First view:** the masthead and the section navigation are in the first view, on a desktop and on a phone.
 4. **Section identity:** each section has its own logo or colour block, not one shared style.
 5. **Short text:** body text sits in two or more columns on a desktop, and no block runs past about 150 words without a picture, a box or a pull quote. Exception (owner, 2026-12-24, D-049): reader letters and parody ads sit in one column on a desktop. Each letter and each ad is a box of its own, as in the mockup that the owner approved.
-6. **People:** a review shows who reviewed it.
+6. **People:** a review shows who reviewed it. How a new-look issue meets it (owner, design of 2026-12-24): each review prints "Reviewed by: the C+W desk", and Yob gives a second opinion. No reviewer persons are invented.
 7. **Readers:** the page shows one way for a reader to take part.
 
 ## Limits
 
 - **Pictures of YouTube videos.** A thumbnail or a screenshot of someone's video is their work. No plan may use one before the owner says yes. Ask it as a decision.
 - **Phones first.** A change that makes a page hard to read on a phone is a serious miss.
-- **Old issues.** Issue HTML that is already published is not edited by hand. A change for all issues goes in `public/issues/_shell.css`. The look of new issues lives in the `ctrlwatch-html-generation` skill.
-- **Print Mode exists.** The `[MAGAZINE]` mode already gives a light serif page (`src/styles/print-mode.css`, and the `html.mode-print` rules in `public/issues/_shell.css`). Look at it before you propose a new bright theme.
+- **Old issues.** Issue HTML that is already published is not edited by hand. A change for all issues goes in `public/issues/_shell.css`. The look of a new issue (#023 and later) lives in `public/issues/_look89.css`; the `ctrlwatch-html-generation` skill and its skeleton say how to build the page.
+- **The new look exists.** The issue pages of #023 and later are bright by default (`public/issues/_look89.css`; the sample page is `/look89/sample/`). The other pages and the old issues have the `[MAGAZINE]` mode, which gives a light serif page (`src/styles/print-mode.css`, and the `html.mode-print` rules in `public/issues/_shell.css`). Look at both before you propose a new bright theme.
 - **Voice stays.** The words and the scoring rubric are the Editor-in-Chief's.
