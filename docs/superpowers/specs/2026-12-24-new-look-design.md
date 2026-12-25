@@ -1,7 +1,7 @@
 # CTRL+WATCH New Look — Design, piece 1: the issue page
 
 **Date:** 2026-12-24
-**Status:** Design approved section by section by the owner on 2026-12-24 (the look, then the build list). Sections 7.1 to 7.7 are built on the branch `design/new-look-1989` (plan: `docs/superpowers/plans/2026-12-24-new-look-issue-page.md`). Four answers of the owner came after the build: on 2026-12-24 the drawn signs in the text sections (D-048), the one column of letters and ads (D-049), and the limit of the picture rule on a phone (D-050); on 2026-12-25 the list of what counts as a picture (D-051).
+**Status:** Design approved section by section by the owner on 2026-12-24 (the look, then the build list). Sections 7.1 to 7.7 are built and merged (PR #18, merge commit `ebcb84d`, 2026-12-25, D-053; plan: `docs/superpowers/plans/2026-12-24-new-look-issue-page.md`). Section 7.8, the rules, has its own plan: `docs/superpowers/plans/2026-12-25-new-look-robot-rules.md`. Four answers of the owner came after the build: on 2026-12-24 the drawn signs in the text sections (D-048), the one column of letters and ads (D-049), and the limit of the picture rule on a phone (D-050); on 2026-12-25 the list of what counts as a picture (D-051).
 **Next step:** the owner opens the sample page on a real phone. Then the plan of PR 2 (section 7.8).
 
 ---
@@ -215,8 +215,8 @@ Length rules for #023 and later. "Same" means the rule of today's skill.
 | Press Start | 500 words or more | same, plus up to five "In this issue" tiles |
 | Now Loading | 6 items, 120 words each | same |
 | Time Capsule | 8 to 12 exchanges for each interview | same |
-| Player Profile | 700 words in the issue | **200 to 300 words in the issue.** The full review of 700 to 1,000 words is in the review file. |
-| Boss Fight | 1,200 words in the issue | **200 to 300 words in the issue,** plus the round-by-round table. The full fight of 1,200 to 1,800 words is in the fight file. |
+| Player Profile | 700 words in the issue | **200 to 270 words in the issue.** The full review of 700 to 1,000 words is in the review file. |
+| Boss Fight | 1,200 words in the issue | **200 to 270 words in the issue,** plus the round-by-round table. The full fight of 1,200 to 1,800 words is in the fight file. |
 | High Scores | the full table and notes | same |
 | Hidden Levels | 250 words for each entry | same |
 | Cheat Codes | 800 words | same |
@@ -225,14 +225,15 @@ Length rules for #023 and later. "Same" means the rule of today's skill.
 | Retro Ads | 3 to 5 ads | same; each has the "PARODY AD" label |
 
 - **Total:** about 14,000 to 19,000 words (today: 17,000 to 22,000).
-- **Slack in the gate:** the writing rule for a review and a fight is 200 to 300 words. The gate accepts 120 to 320.
+- **Slack in the gate:** the writing rule for a review and a fight is 200 to 270 words. The gate accepts 120 to 320. The design said 200 to 300 at first. The plan of the rules (2026-12-25) made it 270: the longest short review of the sample page has 273 words, and it gives 1.55 phone screens with no picture, which is the owner's limit (D-050).
+- **Upper limits (the plan of the rules, 2026-12-25):** the phone limit of D-050 needs an upper limit where the old rule had only a lower one. The limits are the lengths of the sample page, which the Art Director scored: a Now Loading item 120 to 200 words, a Hidden Levels entry 250 to 350, a Game Over trend 180 to 240, a note below the chart up to 150, a letter up to 170, a reply of Yob up to 350, a parody ad up to 230, Press Start 500 to 800, Cheat Codes 800 to 1,500. The gate cannot measure a screen, so the rule for the writer holds these numbers.
 - **The break rule:** in every section, no run of text is longer than about 150 words without a pull quote, a box, a picture or a heading. The gate fails a run above 200 words.
 - **The picture rule (D-048, D-050, D-051):** in Press Start, Now Loading, Time Capsule, High Scores, Hidden Levels, Cheat Codes, Game Over and Yob's Save Point, no run of text is longer than about 250 words without a picture. The picture is a drawn sign of 4.3. In an interview the frame at its head is the first picture, and no sign shows a person. Press Start has one more sign beside its last paragraph when the text below the last sign is above about 150 words: the sign-off and the tiles below the letter show no picture. In High Scores the rule is for the notes below the chart: the first note has a sign. In Yob's Save Point a reply is a narrow column, so its text is long on a phone: a reply above about 150 words has one sign near its middle, and a reply above about 300 words has two. A letter has no sign. The gate fails a run above 350 words. For the gate, a reply of Yob starts with a picture (Yob's face), and the text of the chart is not counted. A picture is what the brief lists (D-051): a Player Card, a painted cover, a sticker, a drawn sign, Yob, and a score graphic (the ranking chart, the round bars of a Boss Fight, a score box). Player Profiles and Boss Fight have their own pictures: the Player Cards, the score boxes, the round-by-round bars. The list names no price star. So each parody ad shows one drawn sign, before its text, and the gate fails an ad that shows no picture. On a phone, the owner's limit is about one and a half screens with no picture (D-050); the rule for a desktop is a picture on every screen. Measured on the sample page, with only the pictures of that list counted: the longest stretch with no picture is about 1.1 screens on a desktop (1280×800; Now Loading at 1.08 and Hidden Levels at 1.05) and about 1.5 screens on a phone (390×844; the longest are Player Profiles at 1.55, Yob's Save Point at 1.54, Hidden Levels at 1.51 and Retro Ads at 1.51). High Scores and Yob's Save Point came into the rule after the owner's answer: the first measure had left them out, and on a phone they showed up to 1.9 screens with no picture.
 - **The file-size rule of today** (140KB or more) goes away. The file has no style code, so its size says nothing.
 
 ### One text, one home
 
-The robot writes a review one time, in its review file. The first 200 to 300 words are a complete short review: who the channel is, and the verdict with its reason. Then comes one line with the cut mark:
+The robot writes a review one time, in its review file. The first 200 to 270 words are a complete short review: who the channel is, and the verdict with its reason. They are two or three paragraphs of about equal length, because the tool puts the pull quote between two paragraphs and the gate fails more than 200 words on one side of it. Then comes one line with the cut mark:
 
 ```
 <!-- more -->
@@ -321,7 +322,7 @@ For an old issue the checks stay as they are. For an issue with `look: '89'`:
 
 | # | Check | Checklist point |
 |---|---|---|
-| L1 | `look: '89'` in `issues.js` and `data-look="89"` in the file agree. The file has no `<style>` block. | 1 Paper |
+| L1 | `look: '89'` in `issues.js` and `data-look="89"` in the file agree. The file has no `<style>` block. A new-look issue has the number 023 or higher, and an issue with the number 023 or higher is a new-look issue (D-046; added with the rules). | 1 Paper |
 | L2 | The fences: `og`, `seo`, `subscribe`, `trust`, `_look89.css?v=`, `_look89.js?v=`, `cw-mode-v7`, one `fight` block, one `profile` block for each `<article class="profile">`. | — |
 | L3 | The masthead and the tab bar come before the first section. All 11 section ids are there, each with its sticker. | 3 First view, 4 Section identity |
 | L4 | No run of text above 200 words without a break (6, the break rule). | 2 Pictures, 5 Short text |
@@ -347,11 +348,16 @@ The gate cannot see a screen. Whether each screen shows a picture, and whether t
 | File | Change |
 |---|---|
 | `.claude/skill/ctrlwatch-html-generation/SKILL.md` | The new look for #023 and later: the skeleton, the parts, the length rules of section 6, the break rule, the checks before output. The old template text (own style code, the dark colours, the CRT overlay, the size check) is removed. The SEO/AEO block stays. |
-| `.claude/skill/ctrlwatch-player-profile/SKILL.md` | The first 200 to 300 words are a complete short review. Then the cut mark. |
+| `.claude/skill/ctrlwatch-player-profile/SKILL.md` | The first 200 to 270 words are a complete short review. Then the cut mark. |
 | `.claude/skill/ctrlwatch-boss-fight/SKILL.md` | The same for a fight. The two new optional fields. |
 | `CLAUDE.md` | Design language, the pipeline list, Print Mode: the new look for new issues, `inject:look`, the look checks of the gate. |
 | `PLATFORM_BRIEF.md` | A note at A6 (the tokens) and at P1-4 (the default mode): D-046 changed them for new issues. |
 | `docs/team/briefs/look-and-feel.md` | How point 6 is met (the C+W desk and Yob). The limit "Print Mode exists" names the new look. The exception of point 5 for letters and ads (D-049) is in the brief from 2026-12-24, and the list of what counts as a picture (D-051) from 2026-12-25; they did not wait for PR 2. |
+| `.claude/skill/ctrlwatch-top50-updater/SKILL.md` | Added by the plan of the rules: the table example gets the class names of the skeleton (`mv-up`, `mv-down`, `mv-flat`, `mv-new`). A note below the chart is 100 to 150 words. |
+| `.claude/agents/ctrlwatch-writer.md` | Added by the plan of the rules: the one line about the issue page names the skeleton, not the old layout contract. |
+| `.claude/commands/fact-check-issue.md` | Added by the plan of the rules: after a fix in a review file or a fight file of a new-look issue that is not merged, the command runs `npm run inject:look -- --refresh=NNN`. |
+| `src/data/issues.js` | Added by the plan of the rules: the comment at the top explains `look: '89'`. |
+| The gate | Added by the plan of the rules: the check of the first number (L1), both ways: no new-look issue below #023, and no old-look issue from #023 on. And a repair hint in the length fault of L5 and L6: change the content file, then run `--refresh`. |
 | The robot's cloud prompt | The session reads it. If a line conflicts with the new skill, the session shows the owner the change and waits for a yes. |
 
 ## 8. How the data moves
@@ -433,7 +439,8 @@ The piece is done when:
 
 ## 13. Not known yet
 
-- The robot's cloud prompt is not read for this design. Section 7.8 has the step.
-- Copies of the CTRL+WATCH skills may exist outside this repo. Which copy the robot reads is not checked. The plan checks it before PR 2.
+- The robot's cloud prompt was read on 2026-12-25. No line conflicts with the new rules. It is not changed. One optional sentence about `npm run inject:look -- --refresh=NNN` waits for the owner's answer; with a yes, it is added after the robot run of 2027-01-01, so that the run for #022 reads the prompt of today.
+- Eight copies of the CTRL+WATCH skills exist in the owner's account. The robot does not read them: the log of its run of 2026-12-01 shows eight `Read` calls of `SKILL.md` files in `.claude/skill/` of the repo and no `Skill` tool call, and no account skill or plugin is attached to the task (checked 2026-12-25). The account copies do not get the changes of PR 2.
+- The same log shows that the robot built the page of #021 from a copy of the page of #020. So the page skill says: start from the skeleton each time. And the gate fails an old-look issue with the number 023 or higher.
 - A real phone has not shown the look. The mockup was tested in a desktop browser at phone size.
 - Q-040 (a painted cover for #021 and later) is open. Until the owner answers it, a new issue has no painted cover, and the cover slot stays empty.
