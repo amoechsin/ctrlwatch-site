@@ -73,6 +73,34 @@ Fill the `<<…>>` slots from the issue. Keep everything else fixed.
 > **Negative prompt:** text, lettering, words, numbers, logo, watermark,
 > signature, UI, frame, border, real person, photorealistic face.
 
+### Bright variant (`coverLook: '89'`)
+The cover of a new-look issue can be bright, like its page. First one: issue
+#021 (owner decision, 2026-12-25). The picture is **the subject on plain cream
+paper**: no scene behind it, no dark area. The cover tool finds the subject
+(all that is not paper) and fits the whole of it into each of the three sizes,
+so the picture needs no safe margins. The furniture is
+`scripts/lib/cover-furniture89.mjs`: the red logo of the issue page, the title
+on the paper under it, flat stickers with hard shadows, the cover lines in an
+ink strip at the foot.
+
+- Make candidates: `npm run hero:gen -- NNN "<subject clause>" --bright`. The
+  reference is the newest bright hero.
+- In `issues.js`: `coverLook: '89'`, and flash colours from the new look (red
+  `#E5252A`, blue `#1397DD`, pink `#FF2D8E`, yellow `#FFD400`, green
+  `#19B24B`).
+- The same hard constraints: no text in the art, no real-person likeness.
+
+> Hand-painted 1989 video-game-magazine cover illustration, bold gouache and
+> airbrush, thick confident ink outlines, loud flat saturated colours: bright
+> red, sky blue, hot pink, sunshine yellow and fresh green on a warm cream paper
+> background. Subject: **<<Yob …, the same character as in the reference
+> image>>**, **<<wearing brass welding goggles pushed up on his forehead, proudly
+> holding a big wrench up high like a trophy, with a small friendly home-made
+> robot beside him, in front of one big yellow comic starburst shape>>**. Bright
+> daylight, cheerful and energetic. No dark background, no neon glow, no black
+> areas. Yob is big and fills most of the lower two thirds of the picture, with
+> plain warm cream space in the upper third. Portrait orientation.
+
 ### Symbolic-special variant (`coverStar: 'symbolic'`)
 Drop the Yob clause; describe the conceptual scene instead, e.g. *"a colossal
 neon CRT monolith cracking open over a chrome city"*. Same medium, palette,

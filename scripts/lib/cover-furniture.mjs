@@ -70,12 +70,12 @@ function attrStr(o) {
     .join(' ');
 }
 
-function text(body, o) {
+export function text(body, o) {
   return `<text ${attrStr(o)}>${body}</text>`;
 }
 
 /** Greedy word-wrap into lines no longer than maxChars. */
-function wrapWords(s, maxChars) {
+export function wrapWords(s, maxChars) {
   const words = String(s).split(/\s+/);
   const lines = [];
   let cur = '';
