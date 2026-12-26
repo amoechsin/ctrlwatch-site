@@ -24,6 +24,8 @@ There is a man cooking dinner, and you are inside his skull. The camera is strap
 
 Kenji López-Alt is overqualified to the point of absurdity: MIT, years on professional lines, culinary director at Serious Eats, the James Beard Award-winning *The Food Lab*, the number-one bestseller *The Wok*. He could have made a glossy, sponsor-slick show. Instead, during the 2020 lockdowns, he started filming his family's dinner on a GoPro, mostly unedited, and 1.7 million people decided that *this* — the dropped garlic, the late-night spam fried rice over a roaring outdoor wok burner, the corrections in real time — was the thing they wanted.
 
+<!-- more -->
+
 What he does extraordinarily well is dissolve the gap between the expert and the kitchen. Most cooking instruction performs mastery; Kenji simply *has* it, and refuses to perform it. The science is load-bearing — when he tells you why you dry the steak, why the wok must be screaming, why the eggs go in when they do, you trust it, because the credibility architecture means he has earned the word "because." His landmark "House Special Fried Rice" is a genuine high point of the format: a man teaching technique by doing it correctly while talking to you like an adult.
 
 > "Kenji is what happens when a man with nothing left to prove decides to stop performing competence and simply have it, on camera, with the mistakes left in."

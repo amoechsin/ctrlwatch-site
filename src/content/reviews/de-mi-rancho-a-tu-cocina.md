@@ -23,6 +23,8 @@ An older woman cooks outdoors, on a wood fire, in Michoacán. There is no narrat
 
 "De Mi Rancho a Tu Cocina" — "from my ranch to your kitchen" — breaks every rule of content strategy. It is slow. It is untranslated. It refuses spectacle. And it works on millions of people because it is the precise opposite of optimisation: it is *transmission*. What Doña Ángela is doing is passing down a regional foodway — the corn, the fire, the pots, the patience — that is genuinely endangered, and the channel has become an accidental archive of it. This is YouTube doing the thing it is almost never credited for: preserving a vanishing human practice because someone pointed a camera at it and didn't stop.
 
+<!-- more -->
+
 > "Every AI recipe farm on earth is trying to manufacture exactly what Doña Ángela has and cannot lose: the unmistakable evidence that a real person, in a real place, actually made the food."
 
 What it does extraordinarily well is be unfakeable. You cannot AI-generate Doña Ángela. You cannot template her. The wood smoke, the worn hands, the specific Michoacán techniques, the grandchild-energy of the address to camera — these are the load-bearing authenticity the slop channels are, this very year, trying and failing to counterfeit. Her Community score is enormous and earned: the comments are a diaspora coming home, people cooking their grandmothers' food again because here is a grandmother showing them how.

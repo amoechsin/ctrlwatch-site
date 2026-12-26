@@ -21,6 +21,7 @@ scoresB:
   overall: 90
 description: "Boss Fight: Tasting History vs Townsends, cooking the past. Townsends takes it 90–86 on irreplaceability — citation versus immersion, round by round."
 title: "Tasting History vs Townsends — Boss Fight"
+pullQuote: "Tasting History is the best history channel about food. Townsends is a place. You can keep a better channel, or you can keep a place. We keep the place."
 originatingIssue: "#015"
 related:
   - kurzgesagt-vs-ted-ed
@@ -31,6 +32,8 @@ updated: 2026-06-06
 Here is a fact that should disqualify this fight and instead makes it essential: these two channels have cooked together. There is a video — "Tasting History in the Nutmeg Tavern with Townsends" — in which Max Miller travels into Jon Townsend's eighteenth-century world and the two stand in the firelight being delighted by each other. This is not a grudge match. It is a fight between friends, the hardest kind to call and the most honest, because there is no villain to hide behind. Both channels recover the past and serve it to millions who would otherwise never taste it. The only question is which theory of the past wins.
 
 And they are genuinely different theories. [Townsends](/reviews/townsends/) believes the past is a *place*, and that the way to know it is to live inside it — wear the clothes, build the fire, cook the portable soup over four full videos, and let rigour arrive through total immersion rather than footnotes. [Tasting History](/reviews/tasting-history-with-max-miller/) believes the past is a *record*, and that the way to honour it is to cite it — put the primary source on screen, acknowledge where the record goes quiet, resist the romance. Immersion versus citation. The reenactor versus the historian.
+
+<!-- more -->
 
 ## Round 1 — Content Quality
 

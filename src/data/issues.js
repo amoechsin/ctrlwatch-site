@@ -203,6 +203,7 @@ export const issues = [
     tag: 'FOOD',
     rating: null,
     published: true,
+    look: '89',
   },
   {
     slug: '016',
