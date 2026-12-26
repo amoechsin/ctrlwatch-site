@@ -11,7 +11,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MARKS, SECTIONS, SIGNS, LOOK89_REBUILT, sectionHtml } from '../scripts/lib/look89.mjs';
 import { signFor, SHELF_SIGNS } from '../scripts/lib/rebuild-signs.mjs';
-import { checkRebuild } from '../scripts/lib/rebuild-check.mjs';
+import { checkRebuild, oldSectionOf, panelHtml } from '../scripts/lib/rebuild-check.mjs';
+import { isPanelBuild, toSectionBuild } from '../scripts/lib/rebuild-old-builds.mjs';
 import { inputsOf } from '../scripts/check-rebuild.mjs';
 
 const REBUILT = readdirSync('scripts/rebuild').filter((n) => /^\d{3}\.json$/.test(n)).map((n) => n.slice(0, 3)).sort();
@@ -75,7 +76,9 @@ for (const slug of REBUILT) {
 }
 
 // The proof must find a fault. Each case changes one thing in a page that passes.
-const sample = REBUILT.find(inGit);
+// These cases change the html of the page build of #014 to #021. The panel build (#013) has its own cases below.
+const oldPage = (slug) => execFileSync('git', ['show', `${config(slug).source}:public/issues/${slug}/index.html`], { encoding: 'utf8', maxBuffer: 1e8 });
+const sample = REBUILT.find((slug) => inGit(slug) && !isPanelBuild(oldPage(slug)));
 const faults = [
   ['a new sentence', /new text in cheat-codes/, (io) => {
     io.newHtml = io.newHtml.replace(/(<section\b[^>]*\bid="cheat-codes"[\s\S]*?<\/header>)/, '$1<p>This sentence is new, and no issue printed it.</p>');
@@ -137,3 +140,81 @@ for (const [name, note, change] of noted) {
     assert.ok(notes.some((n) => note.test(n)), `expected a note like ${note}; got: ${notes.join(' | ') || 'none'}`);
   });
 }
+
+// ---------- the older page builds (owner decision D-058, 2026-12-26) ----------
+
+test('the proof reads a section of the panel build, up to the div that closes it', () => {
+  const page = '<div id="now-loading" class="section-panel"><div class="news-item"><p>One.</p></div><div><div>Two.</div></div></div><div id="time-capsule" class="section-panel"><p>Three.</p></div>';
+  assert.equal(panelHtml(page, 'now-loading'), '<div id="now-loading" class="section-panel"><div class="news-item"><p>One.</p></div><div><div>Two.</div></div></div>');
+  assert.equal(oldSectionOf(page, 'time-capsule'), '<div id="time-capsule" class="section-panel"><p>Three.</p></div>');
+  assert.equal(oldSectionOf(page, 'retro-ads'), null, 'a section that the page does not have');
+  assert.equal(panelHtml('<div id="now-loading" class="other">x</div>', 'now-loading'), null, 'a div with the id and with no class section-panel is no section');
+  const letters = '<div id="yobs-save-point" class="section-panel"><p>Dear Yob.</p></div>';
+  assert.equal(oldSectionOf(letters, 'save-point'), letters, 'the letters section under its old name');
+  // A page of the build of #014 to #021 is read as before.
+  assert.equal(oldSectionOf('<section id="game-over"><p>x</p></section>', 'game-over'), '<section id="game-over"><p>x</p></section>');
+});
+
+test('the panel build is turned into the section build with no word added and none lost', { skip: REBUILT.includes('013') ? skipOf('013') : 'issue #013 is not rebuilt' }, () => {
+  const old = oldPage('013');
+  assert.ok(isPanelBuild(old));
+  const turned = toSectionBuild(old);
+  assert.ok(!isPanelBuild(turned));
+  const wordsOf = (html) => html.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, ' ').replace(/<!-- ctrlwatch:([a-z0-9-]+):start -->[\s\S]*?<!-- ctrlwatch:\1:end -->/g, ' ')
+    .replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').match(/[\p{L}\p{N}]+/gu).sort().join(' ');
+  for (const s of SECTIONS) {
+    const before = oldSectionOf(old, s.id);
+    const after = oldSectionOf(turned, s.id);
+    assert.ok(before && after, `section ${s.id}`);
+    assert.equal(wordsOf(after), wordsOf(before), `section ${s.id}: the same words`);
+  }
+  // A page of the build of #014 to #021 comes back as it is.
+  const later = REBUILT.find((slug) => slug !== '013' && inGit(slug));
+  if (later) assert.equal(toSectionBuild(oldPage(later)), oldPage(later));
+});
+
+// The proof is as strict on the panel build as on the build of #014 to #021.
+const panelFaults = [
+  ['a new sentence', /new text in cheat-codes/, (io) => {
+    io.newHtml = io.newHtml.replace(/(<section\b[^>]*\bid="cheat-codes"[\s\S]*?<\/header>)/, '$1<p>This sentence is new, and no issue printed it.</p>');
+  }],
+  ['a lost paragraph', /lost text in now-loading/, (io) => {
+    const section = sectionHtml(io.newHtml, 'now-loading');
+    io.newHtml = io.newHtml.replace(section, section.replace(/<p>[^<]{200,}<\/p>/, ''));
+  }],
+  ['a lost line under the name of a part', /lost text in game-over/, (io) => {
+    const section = sectionHtml(io.newHtml, 'game-over');
+    io.newHtml = io.newHtml.replace(section, section.replace(/<p class="intro">[\s\S]*?<\/p>/, ''));
+  }],
+  ['a lost section', /lost text in retro-ads: the old page has this section/, (io) => {
+    io.newHtml = io.newHtml.replace(sectionHtml(io.newHtml, 'retro-ads'), '');
+  }],
+  ['a score of a later day', /^scores of /, (io) => { io.reviews.find((r) => r.slug === 'caspian-report').data.overall += 1; }],
+  ['a review file with no score card on the old page that is no fighter', /the old page has no score card for "Nobody"/, (io) => {
+    io.reviews.push({ slug: 'nobody', data: { channel: 'Nobody', overall: 80, verdict: 'EXCELLENT', axes: {} }, html: '' });
+  }],
+  ['a fighter with a review file whose numbers are not the numbers of the fight', /a fighter of the fight.*The numbers must be the numbers of the fight/, (io) => {
+    io.reviews.find((r) => r.slug === 'ted-ed').data.axes.xFactor += 1;
+  }],
+  ['a review block for a fighter that the old page did not review', /the page has 6 review blocks; 5 review files name this issue as a review of the page/, (io) => {
+    io.newHtml = io.newHtml.replace('<article class="profile"', '<article class="profile" data-slug="ted-ed"></article><article class="profile"');
+  }],
+  ['a number of the fight file that the old fight does not print', /^fight scores: scoresB\.xFactor is 79/, (io) => {
+    io.fight.data.scoresB.xFactor = 79;
+    io.reviews.find((r) => r.slug === 'ted-ed').data.axes.xFactor = 79;
+  }],
+];
+for (const [name, fault, change] of panelFaults) {
+  test(`the panel build (#013): the proof finds ${name}`, { skip: REBUILT.includes('013') ? skipOf('013') : 'issue #013 is not rebuilt' }, async () => {
+    const io = structuredClone(await inputsOf('013'));
+    change(io);
+    const { problems } = checkRebuild(io);
+    assert.ok(problems.some((p) => fault.test(p)), `expected a fault like ${fault}; got: ${problems.join(' | ') || 'none'}`);
+  });
+}
+
+test('the panel build (#013): a fighter with a review file is no review of the page, and the proof says so in a note', { skip: REBUILT.includes('013') ? skipOf('013') : 'issue #013 is not rebuilt' }, async () => {
+  const { problems, notes } = checkRebuild(await inputsOf('013'));
+  assert.deepEqual(problems, []);
+  assert.ok(notes.some((n) => /^"TED-Ed" is a fighter of the fight/.test(n)), notes.join(' | '));
+});

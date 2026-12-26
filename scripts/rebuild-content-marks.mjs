@@ -24,7 +24,8 @@ import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import matter from 'gray-matter';
 import { issues } from '../src/data/issues.js';
-import { CUT_MARK, SHORT_MIN, SHORT_MIN_REBUILT, SHORT_MAX, RUN_MAX, sectionHtml } from './lib/look89.mjs';
+import { CUT_MARK, SHORT_MIN, SHORT_MIN_REBUILT, SHORT_MAX, RUN_MAX } from './lib/look89.mjs';
+import { oldSectionOf } from './lib/rebuild-check.mjs';
 import { bodyWords } from './lib/look89-text.mjs';
 import { shortParagraphs } from './lib/look89-excerpt.mjs';
 
@@ -96,7 +97,7 @@ async function placeOf(raw, file, goal = SHORT_GOAL) {
 /** The pull quotes that the old page prints in its Boss Fight section. */
 function oldQuotes() {
   const old = execFileSync('git', ['show', `${cfg.source}:public/issues/${slug}/index.html`], { encoding: 'utf8', maxBuffer: 1e8 });
-  return [...(sectionHtml(old, 'boss-fight') ?? '').matchAll(/<div class="pull-quote"[^>]*>([\s\S]*?)<\/div>/g)]
+  return [...(oldSectionOf(old, 'boss-fight') ?? '').matchAll(/<div class="pull-quote"[^>]*>([\s\S]*?)<\/div>/g)]
     .map((q) => q[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
 }
 

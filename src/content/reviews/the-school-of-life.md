@@ -25,6 +25,8 @@ Alain de Botton's operation — because it is an operation, a multi-country busi
 
 The problem is the gap between what the channel promises and what it delivers. It promises philosophy. It delivers philosophy-flavoured self-help. These are genuinely different things. When The School of Life explains Marcus Aurelius, it explains the parts of Marcus Aurelius that feel like contemporary life coaching and does not explain the parts that are strange, demanding, or require the reader to change their understanding of what virtue means. The channel is, in this sense, a very good museum gift shop for ideas — it sells attractively produced tokens of the real thing.
 
+<!-- more -->
+
 > The School of Life is the channel that taught nine million people to use Kierkegaard's name in conversation while making it unnecessary to read Kierkegaard. Whether this is net positive for the world is a question Kierkegaard would have found more interesting than The School of Life does.
 
 The global reach is real and worth acknowledging in the context of this issue. The School of Life has translated content into multiple languages, maintains genuinely local operations in cities outside the Anglophone world, and has made a version of European humanist philosophy accessible to audiences who would otherwise encounter it only through academic institutions. This is not nothing. The question is what version of the philosophy survives the accessibility. In this case, the answer is: the comforting parts.
