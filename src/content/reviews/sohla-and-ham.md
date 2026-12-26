@@ -24,6 +24,8 @@ You may know her face from the most-watched food-media operation of the 2010s, w
 
 Here is the argument of CTRL+WATCH's entire [Food Issue](/issues/015/), compressed into one creator. Sohla was the engine of the content machine — the hands that actually knew what they were doing while the brand monetised the personalities around her. She has a James Beard Award for *Start Here*, a cookbook explicitly built to teach the fundamentals the content era skipped. And having seen the machine from the inside, she walked out and started doing the unprofitable thing: long, dense, genuinely instructional cooking for a tiny audience that wants to actually learn. The channel is proof that the technical heart of food media and the algorithmic success of food media were never the same organ.
 
+<!-- more -->
+
 > "Sohla El-Waylly was the proof, hiding in plain sight, that the most-watched food on the internet and the best-cooked food on the internet were never the same thing."
 
 What she does extraordinarily well is teach at a professional level without condescension or shortcut. Her Content Quality is elite — a working chef's knowledge, delivered with a writer's clarity and a comedian's timing. Where [Tasty](/reviews/tasty/) hid the cook, Sohla *is* the cook: fully present, opinionated, funny, exacting. The X-Factor is the whole arc — the most capable person in the room declining to play the game the room was built for.

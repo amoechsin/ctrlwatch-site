@@ -25,6 +25,8 @@ We didn't. That oversight says more about us than about the channel, and we're a
 
 What Like Stories of Old does is take a film — sometimes famous, sometimes not — and use it as a lens for examining a specific philosophical problem. Not "here is what this film is about" but "here is what this film forces us to confront about longing, or identity, or the stories we tell ourselves to keep moving." The approach sounds academic and functions as something considerably closer to therapy — if therapy involved sustained analysis of Andrei Tarkovsky and careful argument about the nature of nostalgia.
 
+<!-- more -->
+
 Van der Linden's voice is the channel's instrument. Measured, precise, occasionally devastating in its quietness. He does not perform emotion; he pursues it through argument, and the viewer arrives at the feeling by following the thinking rather than being told what to feel. This is a rarer technique than it sounds. Most essay channels know how to tell you a film is sad. Like Stories of Old makes you understand why the sadness is specifically yours.
 
 > Like Stories of Old is proof that the best English-language video essayist currently working is not English — and that this should make us rethink what we mean when we talk about the YouTube voice.

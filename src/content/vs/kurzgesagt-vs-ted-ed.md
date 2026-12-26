@@ -18,6 +18,7 @@ scoresB:
   xFactor: 78
   overall: 85
 description: "Boss Fight: Kurzgesagt vs TED-Ed, global animated education. Kurzgesagt wins the fight 91–85; TED-Ed wins the issue's argument."
+pullQuote: "TED-Ed is a library. Kurzgesagt is a fire. Libraries are more useful. Fires are more necessary."
 originatingIssue: "#013"
 related:
   - danny-gonzalez-vs-drew-gooden
@@ -30,6 +31,8 @@ Both channels have the same stated mandate: take difficult ideas and make them a
 Kurzgesagt — German for "in a nutshell," a Munich studio of around fifty people — makes animated documentaries about existential questions. They are not, despite appearances, primarily educational. They are primarily philosophical — questions about meaning and scale and mortality dressed in the visual language of science. The education is the vehicle. The wonder is the destination.
 
 TED-Ed is the animation arm of TED. It produces animated lessons — short, structured, curriculum-adjacent — in collaboration with educators and animators worldwide. Its mandate is genuinely pedagogical in a way Kurzgesagt's isn't: these are lessons, with learning objectives, available in dozens of languages, designed to supplement formal education globally. The question of which serves a global audience better depends entirely on what you think "serving a global audience" means.
+
+<!-- more -->
 
 | Tale of the Tape | Kurzgesagt | TED-Ed |
 |---|---|---|

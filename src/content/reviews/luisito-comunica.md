@@ -25,6 +25,8 @@ Luis Villar Sudek — known universally as Luisito Comunica — is, by subscribe
 
 The Luisito Comunica format is deceptively simple: a personable Mexican creator travels to places — often places that travel YouTube does not typically cover, though he covers the expected destinations too — and films his experience with a warmth and self-deprecating humour that reads across cultural contexts without requiring translation. He has been to North Korea. He has documented life in Venezuela during economic collapse. He covered the 2020 Beirut explosion's aftermath. He has also done videos from Cancún where he eats a lot of tacos. The range is genuine — broader than most, and more willing to sit with difficulty than the travel genre typically permits.
 
+<!-- more -->
+
 The Spanish-language audience Luisito Comunica has built spans Mexico, the Caribbean, Central and South America, Spain, and significant communities in the United States. It is not an audience defined by a single national identity but by a linguistic community that YouTube's recommendation algorithm historically underserves relative to English-language content — despite being larger, by raw numbers, than many European markets combined. When critics talk about "global YouTube," they tend to mean "YouTube from several English-speaking countries." Luisito Comunica's existence is a standing argument against this parochialism.
 
 > Luisito Comunica has 43 million subscribers and this is the first time an English-language YouTube magazine has formally reviewed him. That sentence is the review.

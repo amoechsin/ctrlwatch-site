@@ -20,6 +20,16 @@
  * verdict word that the old page printed against the score table of the
  * magazine (the new page prints the word of the table; the numbers stay), and
  * a section that the old page does not have.
+ *
+ * Owner decision D-058 (2026-12-26): the proof reads the older page builds too.
+ * Each check is as strict as it was. Three things are new:
+ *   - a section of an old page can be a `<div id="…" class="section-panel">`
+ *     (issue #013), and not only a `<section id="…">`;
+ *   - the name of an old score card can have the class `channel-name-big`;
+ *   - a review file that names the issue is no review of the page when the old
+ *     Player Profiles section has no score card for its channel and the channel
+ *     is a fighter of the fight of the issue (#013: TED-Ed). Its numbers must be
+ *     the numbers of the fight file, which the old Boss Fight section prints.
  */
 import { SECTIONS, sectionHtml } from './look89.mjs';
 
@@ -48,9 +58,26 @@ export const wordsOf = (html) => norm(bare(html).replace(/<[^>]+>/g, ' ')).match
 const bag = (list) => list.reduce((m, w) => m.set(w, (m.get(w) ?? 0) + 1), new Map());
 const minus = (a, ...others) => [...a].flatMap(([w, n]) => Array(Math.max(0, n - others.reduce((sum, b) => sum + (b.get(w) ?? 0), 0))).fill(w));
 
-/** The old section, with the letters section of #014 to #016 under its old name. */
-export const oldSectionOf = (oldHtml, id) =>
-  sectionHtml(oldHtml, id) ?? (id === 'save-point' ? sectionHtml(oldHtml, 'yobs-save-point') : null);
+/**
+ * A section of an older page build: `<div id="…" class="section-panel">` up to the
+ * `</div>` that closes it (issue #013). Null if absent.
+ */
+export function panelHtml(html, id) {
+  const open = new RegExp(`<div\\b(?=[^>]*\\bid="${id}")(?=[^>]*\\bclass="[^"]*\\bsection-panel\\b)[^>]*>`).exec(html);
+  if (!open) return null;
+  const any = /<(\/?)div\b[^>]*>/g;
+  any.lastIndex = open.index + open[0].length;
+  let depth = 1;
+  let m;
+  while (depth && (m = any.exec(html))) depth += m[1] ? -1 : 1;
+  return html.slice(open.index, m ? any.lastIndex : html.length);
+}
+
+/** The old section, with the letters section of #013 to #016 under its old name. */
+export const oldSectionOf = (oldHtml, id) => {
+  const read = (name) => sectionHtml(oldHtml, name) ?? panelHtml(oldHtml, name);
+  return read(id) ?? (id === 'save-point' ? read('yobs-save-point') : null);
+};
 
 /** The text of the old page that no reader loses: lines of the old tools and labels of the old template. */
 function withoutOldFurniture(section) {
@@ -102,8 +129,41 @@ const valuesOf = (data) => Object.values(data ?? {}).flatMap((v) =>
  * @returns {{ problems: string[], notes: string[] }} `problems` fail the rebuild; `notes` are for a reader.
  */
 export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg }) {
+  reviews = reviews ?? [];
   const problems = [];
   const notes = [];
+  const key = (name) => norm(String(name)).replace(/[^a-z0-9]+/g, '');
+
+  // The score cards of the old page. A card names its channel in a span.channel-name (#014 and later)
+  // or in a span.channel-name-big (#013).
+  const oldProfiles = oldSectionOf(oldHtml, 'player-profiles') ?? '';
+  const cards = [...oldProfiles.matchAll(/<div class="score-card">([\s\S]*?)<div class="verdict-banner[^"]*">([^<]*)<\/div>/g)].map((m) => ({
+    name: norm(/class="channel-name(?:-big)?"[^>]*>([\s\S]*?)<\/span>/.exec(m[1])?.[1] ?? ''),
+    overall: Number(/class="overall-score[^"]*"[^>]*>\s*(\d+)/.exec(m[1])?.[1]),
+    axes: [...m[1].matchAll(/class="cat-score"[^>]*>\s*(\d+)/g)].map((x) => Number(x[1])),
+    verdict: VERDICTS.find((v) => norm(m[2]).includes(v)) ?? norm(m[2]),
+  }));
+  const cardOf = (review) => cards.find((c) => key(c.name) === key(review.data.channel)) ?? cards.find((c) => key(c.name) === key(review.slug));
+
+  // A fighter of the fight has a review file that names the issue, and the old page printed no review of it
+  // (owner decision D-058). Such a file is no review of the page. Its numbers are the numbers of the fight
+  // file; the check of the fight below finds them in the old Boss Fight section.
+  const sideOf = (review) => (!fight || cardOf(review) ? null
+    : ['A', 'B'].find((side) => key(fight.data[`channel${side}`]) === key(review.data.channel)) ?? null);
+  const allReviews = reviews;
+  reviews = allReviews.filter((review) => !sideOf(review));
+  for (const review of allReviews.filter(sideOf)) {
+    const side = sideOf(review);
+    const inFight = fight.data[`scores${side}`] ?? {};
+    const a = review.data.axes ?? {};
+    const mine = [a.contentQuality, a.consistency, a.replayValue, a.community, a.xFactor, review.data.overall];
+    const theirs = [inFight.contentQuality, inFight.consistency, inFight.replayValue, inFight.community, inFight.xFactor, inFight.overall];
+    if (mine.join() !== theirs.join()) {
+      problems.push(`scores of "${review.data.channel}": a fighter of the fight, with no review on the old page. The review file has ${mine.join(', ')}; the fight file has ${theirs.join(', ')}. The numbers must be the numbers of the fight.`);
+    } else {
+      notes.push(`"${review.data.channel}" is a fighter of the fight: the old page printed no review of it, and the new page shows none. Its numbers are the numbers of the fight.`);
+    }
+  }
   const content = [...reviews, fight].filter(Boolean);
   const contentHtml = content.map((c) => `${c.html} ${valuesOf(c.data).join(' \n ')}`).join(' \n ');
 
@@ -160,16 +220,8 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg }
   }
 
   // ---- 3. the scores ----
-  const oldProfiles = oldSectionOf(oldHtml, 'player-profiles') ?? '';
-  const cards = [...oldProfiles.matchAll(/<div class="score-card">([\s\S]*?)<div class="verdict-banner[^"]*">([^<]*)<\/div>/g)].map((m) => ({
-    name: norm(/class="channel-name"[^>]*>([\s\S]*?)<\/span>/.exec(m[1])?.[1] ?? ''),
-    overall: Number(/class="overall-score[^"]*"[^>]*>\s*(\d+)/.exec(m[1])?.[1]),
-    axes: [...m[1].matchAll(/class="cat-score"[^>]*>\s*(\d+)/g)].map((x) => Number(x[1])),
-    verdict: VERDICTS.find((v) => norm(m[2]).includes(v)) ?? norm(m[2]),
-  }));
-  const key = (name) => norm(String(name)).replace(/[^a-z0-9]+/g, '');
   for (const review of reviews) {
-    const card = cards.find((c) => key(c.name) === key(review.data.channel)) ?? cards.find((c) => key(c.name) === key(review.slug));
+    const card = cardOf(review);
     if (!card) { problems.push(`scores: the old page has no score card for "${review.data.channel}"`); continue; }
     const a = review.data.axes ?? {};
     const now = { overall: review.data.overall, axes: [a.contentQuality, a.consistency, a.replayValue, a.community, a.xFactor], verdict: norm(review.data.verdict) };
@@ -198,7 +250,7 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg }
   const shouted = /<p class="burst[^"]*"><b>(\d+)<\/b>/.exec(newHtml)?.[1];
   const blocks = (sectionHtml(newHtml, 'player-profiles')?.match(/<article class="profile"/g) ?? []).length;
   if (shouted !== undefined && Number(shouted) !== blocks) problems.push(`the burst of the masthead says ${shouted}; the page has ${blocks} reviews`);
-  if (blocks !== reviews.length) problems.push(`the page has ${blocks} review blocks; ${reviews.length} review files name this issue`);
+  if (blocks !== reviews.length) problems.push(`the page has ${blocks} review blocks; ${reviews.length} review files name this issue${allReviews.length > reviews.length ? ' as a review of the page' : ''}`);
 
   // ---- 4. the ranking table ----
   const table = (html) => /<table class="top50-table">[\s\S]*?<\/table>/.exec(html)?.[0] ?? null;
