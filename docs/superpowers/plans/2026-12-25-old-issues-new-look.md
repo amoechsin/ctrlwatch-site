@@ -18,7 +18,7 @@
 2. **Change no check to make an issue pass.** Not the gate (`scripts/verify-pipeline.mjs`, `scripts/lib/look89-checks.mjs`, the limits in `scripts/lib/look89.mjs`), not the proof (`scripts/lib/rebuild-check.mjs`), not a test. A fault is repaired in the rebuild tool, or in the file of the issue. A new test is welcome. A repair of the tool comes with a test that fails without it.
 3. **Change no page by hand.** A rebuilt page is the page that the tool writes (a test checks this). To change a page: change the tool or `scripts/rebuild/NNN.json`, and run the steps again.
 4. **Touch `main` never.** No push to `main`, no merge, no `gh pr ready`. The owner merges.
-5. **Make no picture and spend no money.** No `npm run hero:gen`. Each issue keeps the cover that it has. A new cover is the owner's pick.
+5. **Make no picture and spend no money.** No `npm run hero:gen` in a robot run. A rebuild keeps the cover that the issue has. A new cover is the owner's pick of a picture: the part "The covers of the old issues" says how an old issue gets one, in a session with the owner.
 6. **Do not run `npm run cards`.** Each review has its card (`public/cards/<slug>.png`). When a card is missing, the issue does not pass: write it down.
 7. **Stage files by name.** Never `git add .` or `git add -A`. Never stage `.drafts-018/`.
 8. **The repo is public.** No home-folder path, no mail address of a person, no key and no robot id in a file or in a commit message.
@@ -155,6 +155,65 @@ The tool knows the page build of #014 to #021. The old pages of #013 and lower h
 
 ---
 
+## The covers of the old issues
+
+**The owner's word (2026-12-26):** each old issue gets a cover too, with a theme like the theme of the issue. This is the second job of this plan. It does not stop the page rebuild and it does not wait for it: an issue can get its cover before or after its page.
+
+**What a cover is here.** The bright cover of #021 (`coverLook: '89'`): Yob with attitude on plain cream paper, in a scene of the theme of the issue, with the red logo and flat stickers. One style for all issues, one theme for each. The recipe of the picture is `scripts/lib/cover-art-recipe.md`, part "Bright variant".
+
+**Who does what.**
+
+- **The rebuild robot makes no cover.** A picture costs money and needs a key (`FAL_KEY`), and the owner picks each picture by eye. Rule 5 holds for each robot run.
+- **A session with the owner makes the covers.** The session makes four candidates for an issue, shows one sheet, and the owner names a number ("picture 3"). No picture goes into the repo without that word. The owner can say "make them again" with another subject.
+- A batch is fine: the candidates of several issues in one sitting, one sheet for each issue.
+
+**The steps for one cover.** `NNN` is the number of the issue.
+
+1. The subject. Start from the line of NNN in the table below. The owner can give another. The subject is a scene for Yob: no words in the picture, and no face of a real person (the hard rules of the picture recipe).
+2. `npm run hero:gen -- NNN "<subject>" --bright`. The candidates land in `public/covers/heroes/candidates/` (not in git).
+3. The owner picks. `npm run hero:pick -- NNN <number>` writes `public/covers/heroes/NNN-hero.png`.
+4. `src/data/issues.js`, the entry of NNN: `hero: 'heroes/NNN-hero.png'`, `coverStar: 'yob'`, `coverLook: '89'`, `price: '£4.99'`, `coverLines` and `flashes` (colours of the new look). Change no other field.
+5. The words on the cover. Rule 1 holds: a cover line and a sticker are words of the issue. A name, a headline, a score or a count of the old page, with the section label in front ("▶ BOSS FIGHT: A vs B"). Three cover lines, up to six stickers. The owner reads them on the sheet of step 6.
+6. `npm run covers`, then `git status --short public/covers`. Expected: the three sizes of NNN (`NNN-splash.png`, `NNN-square.png`, `NNN-og.png`), and `NNN-page.jpg` when the page of NNN has the new look. Put back each cover file of another issue that shows as changed. Show the owner the three sizes.
+7. `npm run inject:og`. When the page of NNN has the new look: `npm run inject:look -- --refresh=NNN`, so the page shows the cover. An old-look page shows no cover: it gets the social picture and the archive picture only, and the cover comes onto the page with its rebuild.
+8. The checks: `npm run verify`, `npm test`, `npm run build`, and `node scripts/check-rebuild.mjs NNN` when NNN is rebuilt. Then the commit, `feat(NNN): a bright cover for issue #NNN`, the push, and a line in the pull request. Stage by name: the hero, the cover files of NNN, `src/data/issues.js`, the page of NNN, this file.
+
+**Three limits.**
+
+- **#020:** rule 11 holds. No change of its `issues.js` entry before the pull request for issue #022 is open. Its picture can be made and picked before that day; steps 4 to 8 wait.
+- **#016, #017, #018** have a dark painted cover. A bright one takes its place only when the owner says so for that issue: the line of the table says "has a dark cover".
+- **Money.** Four candidates for each of 20 issues are 80 pictures, and more when the owner asks for a second sheet. The session says the count before each batch.
+
+**The table.** Newest first. `[ ]` no bright cover, `[x]` done. The subject is a start for the picture tool, and no text of the magazine; the owner changes it freely.
+
+| | Issue | Theme | A subject to start from (Yob is …) |
+|---|---|---|---|
+| [x] | #021 | The Maker Issue | done 2026-12-25: the wrench, the goggles and the small robot |
+| [ ] | #020 | The Essay Issue | at a big typewriter with a tall stack of paper, a pen behind the ear (waits: rule 11) |
+| [ ] | #019 | The Competition Issue | on the top step of a winner's podium, holding a gold cup up high |
+| [ ] | #018 | The History Issue | has a dark cover. In a knight's helmet, unrolling a long old map |
+| [ ] | #017 | The Machine Issue | has a dark cover. Nose to nose with a robot copy of himself |
+| [ ] | #016 | The Gaming Issue | has a dark cover. Gripping a huge arcade joystick with both hands |
+| [ ] | #015 | The Food Issue | in a chef's hat, tossing a pan with food flying out of it |
+| [ ] | #014 | The Comedy Issue | on a small stage at a microphone stand, a rubber chicken in the other hand |
+| [ ] | #013 | The Global Issue | sitting on top of a big globe, spinning it with one hand |
+| [ ] | #012 | The Collisions Issue | between two bumper cars at the moment they crash, with stars flying |
+| [ ] | #011 | The Politics Issue | at a speaker's stand with a megaphone, paper ballots flying around |
+| [ ] | #010 | The Music Issue | playing an electric guitar next to a tall speaker stack |
+| [ ] | #009 | The Niche Issue | looking through a big magnifying glass at a very small trophy |
+| [ ] | #008 | The Nostalgia Issue | hugging an old television set with video tapes piled around |
+| [ ] | #007 | The Voice Issue | shouting into a big old radio microphone, headphones on |
+| [ ] | #006 | The Longevity Issue | leaning on a giant hourglass with a long white beard |
+| [ ] | #005 | The Underground Issue | climbing out of a street manhole with a torch |
+| [ ] | #004 | The Spectacle Issue | as a circus ringmaster in a top hat, fireworks behind him |
+| [ ] | #003 | The Vision Issue | looking through a big brass telescope |
+| [ ] | #002 | The Algorithm Issue | pulling the lever of a huge machine of gears and conveyor belts |
+| [ ] | #001 | The Premiere Issue | cutting a red ribbon with giant scissors, on a red carpet |
+
+A theme word here is the title of the issue in `src/data/issues.js`. Before a batch, the session reads the page of each issue and fits the subject to what the issue says: a title alone can mislead ("The Vision Issue").
+
+---
+
 ## The list
 
 Newest first. `[ ]` open, `[x]` done, `[!]` waits for the owner. A line with a condition is open only when its condition is true.
@@ -189,6 +248,7 @@ Issue #022 does not exist yet. The monthly robot builds it in the old look on 20
 
 - 2026-12-25: "i dont want you to stop with converting all the old issues to the new look starting from most recent going back to the oldest". This is the word for the job.
 - 2026-12-25: "i want to do it while on vacation". The owner merges from the phone during the week, pull request by pull request. This is why issue #020 waits (rule 11).
+- 2026-12-26: "I want you to add to the plan to add covers even in the old issues using similar themes". This is the word for the part "The covers of the old issues". The session's reading, not the owner's words: "similar themes" means the bright cover style of #021 for each old issue, with a scene that fits the theme of that issue. Not said by the owner yet: a yes to the money for the pictures, and a yes to a bright cover in place of the dark covers of #016 to #018.
 - 2026-12-25: "yes", to six picks of the session (notebook entry D-057 in `docs/team/decisions.md`). The push of the branch `design/old-issues-new-look` after each issue: **allowed.** A draft pull request to `main`: **allowed.** The four rules of "The owner's decisions" below: decided. The merge and the button "Ready for review": the owner only.
 
 ---
@@ -207,7 +267,7 @@ The owner said yes to each of these. The gate and the proof have them, with test
 ## What waits for the owner
 
 1. **Yob's second opinion.** The page of #021 has one line of Yob for each review; a writer wrote the four lines on 2026-12-25, and the owner read them. A rebuilt page of this job has none: rule 1. The owner can ask for them later; they go into `"yobSays"` of the file of the issue.
-2. **The covers.** An issue with no painted cover shows no cover on its page. #016 to #018 show their dark painted cover. A bright cover for an old issue is the owner's pick of a picture.
+2. **The covers.** An issue with no painted cover shows no cover on its page. #016 to #018 show their dark painted cover. Each old issue gets a bright cover with its own theme (owner's word, 2026-12-26; the part "The covers of the old issues"). It waits for three things from the owner: a sitting with a session to pick the pictures, a yes to the cost (about 80 pictures for one sheet of each issue), and a yes or no to a bright cover for #016, #017 and #018.
 3. **Issue #018 and the second review of OverSimplified.** The page of #018 prints four reviews. One is a second look at OverSimplified (79 in #012, 80 in #018). Its review file says "first reviewed in #012", which is true. The rebuild tool and the proof take the reviews of an issue from that line only, so they find three. Two options. (a) The owner allows one new rule in the tool and in the proof: a review of the old page whose file names an older issue belongs to the page too, when the channel name is the same and the numbers of the file are the numbers of the old page. This is a change of the proof, so it needs the owner's yes; it comes with tests. (b) The file of OverSimplified names #018 as its issue. This makes the line "first reviewed in" of its review page and of its Player Card wrong, moves its link from the page of #012 to the page of #018, and needs a new card picture. **Pick: (a).** It is the same case for each later issue with a second review, and it changes no fact of the magazine.
 4. **Issue #014 and the two review files of its fight.** The page of #014 prints four reviews (Jenny Nicholson, Ryan George / Pitch Meeting, Eddy Burback, Porta dos Fundos). Drew Gooden and Danny Gonzalez got their scores in the Boss Fight of #014, and each has a review page that says "first reviewed in #014", which is true. The proof takes each review file that names the issue as a review of the page, so it asks for six review blocks and for six score cards; the old page has four. It is the mirror of point 3. Two options. (a) The owner allows one new rule in the tool and in the proof: a review file that names the issue is no review of the page when the old Player Profiles section has no score card for its channel and the channel is a fighter of the fight of that issue. The proof still checks its numbers: the fight file and the old Boss Fight section must print them. This is a change of the proof, so it needs the owner's yes; it comes with tests. (b) The new page shows six review blocks. Then the page of #014 prints two reviews that the issue never printed, and the masthead shouts "6 reviews"; the proof stops this too (no score card), so it needs the same yes. **Pick: (a).** It changes no fact of the magazine, and the new page shows what the old page showed. One yes for point 3 and point 4 opens #018 and #014.
 
@@ -314,3 +374,5 @@ The owner said yes to each of these. The gate and the proof have them, with test
 - Not tried: the gate (L1 to L10), the fill tools, the phone measure. No page was built on the branch.
 - The repo was put back. No page, no content file, no tool and no check changed. This commit holds this file only.
 - The next run takes #013: the first issue with an older page build.
+
+**2026-12-26, the covers join the plan (the same session, on the owner's word).** New part: "The covers of the old issues", with the steps for one cover, three limits and a table of 21 issues with a subject to start from. Rule 5 and point 2 of "What waits for the owner" point to it. No picture was made, no cover file and no entry of `src/data/issues.js` changed, and the task of the robot is as it was: it makes no cover. This commit holds this file only.
