@@ -25,6 +25,8 @@ Chris Broad, a Yorkshireman who has lived in Japan for over a decade, has spent 
 
 The key difference between Broad and most travel YouTubers is temporal. He has been in Japan long enough to have opinions about it that aren't first impressions. When he criticises Japanese work culture, or the specific loneliness of rural Japan, or the ways that tourist-friendly Japan and everyday Japan are different countries, he speaks from sustained exposure rather than the outsider's privileged naivety. This makes him less universally charming than a creator who sees Japan as uniformly wonderful, and considerably more useful.
 
+<!-- more -->
+
 The production quality has grown substantially — his more recent documentary-style series on cycling Japan's coast or exploring specific regions are genuinely accomplished — while maintaining the dry wit that made the channel. Broad is funny in a specifically English way that translates better than it should, partly because the dryness is applied to situations of genuine emotional difficulty: language failure, cultural misunderstanding, the vertigo of being permanently foreign.
 
 > Abroad in Japan is what travel YouTube looks like when the creator decides to stay long enough to find out they were wrong about where they'd arrived.

@@ -24,6 +24,8 @@ Let us be fair to Tasty before we are not, because the fairness is the point. In
 
 Tasty solved a distribution problem by removing a cook. That was the masterstroke and it is also the indictment. The hands belong to no one. There is no face to trust, no voice to learn from, no person who can be wrong and therefore no person who can be right. The recipes look built for how they photograph from above, not for whether they work in your kitchen — a complaint that has trailed the channel through food communities for the better part of a decade. The cheese pulls, the rainbow layer cakes, the "giant [X]" spectacles aren't dishes; they're events, optimised for the half-second of the scroll. It is cooking content carefully engineered to teach you nothing, because teaching requires a teacher, and the teacher was the variable they cut to make the format scale.
 
+<!-- more -->
+
 > "Tasty is a cooking show that solved the problem of the cook by deleting the cook. It worked. That's the tragedy."
 
 Here is the genuinely good thing, the one we're required to name: the production is *excellent*. The lighting, the timing, the colour, the relentless competence of the edit — Tasty is, frame for frame, more polished than almost anything else in the [Food Issue](/issues/015/). And that is exactly why it earns a negative review rather than a shrug. This was not made by people who couldn't do better. It was made by people who discovered that better wasn't necessary — that you could remove the human, the instruction, the accuracy, and the reason, and the numbers would hold. The polish is the tell: the high production value of a thing that has decided substance is a cost centre.

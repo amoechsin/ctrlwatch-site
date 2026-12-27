@@ -24,6 +24,8 @@ Most cooking channels give you a video. Chinese Cooking Demystified gives you a 
 
 Steph cooks; Chris handles much of the writing and framing; together since 2017 they have built the most rigorous English-language guide to Chinese regional cooking on the internet. The remit is enormous — Sichuan, Cantonese, the Northeast, dim sum, the specific witchcraft of wok hei — and they treat it with the seriousness of people who know exactly how much most Western coverage of "Chinese food" flattens. When they make mapo tofu, they tell you which doubanjiang to hunt down and why the supermarket version will betray you. It is the [Kenji](/reviews/j-kenji-lopez-alt/) "why," pointed at a cuisine English-language YouTube has spent two decades badly summarising.
 
+<!-- more -->
+
 > "In a category racing to remove every word that isn't strictly necessary, Chinese Cooking Demystified bet everything on the opposite: that somewhere out there were hundreds of thousands of people who wanted the footnote."
 
 What it does extraordinarily well is earn trust through documentation. The written recipes are the spine, and they make every video feel like the visible tip of a much larger body of research. This is reference-grade content — the kind people bookmark, return to, and cook from for years. Its Replay Value is exceptional precisely because it isn't chasing the feed: a CCD video from 2021 is as useful today as the day it went up, the opposite of how most of the category ages.

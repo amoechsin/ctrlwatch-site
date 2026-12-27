@@ -2,7 +2,8 @@
 /**
  * Rebuild the page of an old issue in the new look ("Loud 1989").
  * It is the tool that rebuilt issue #021, made general for the issues with
- * the page build of #014 to #021.
+ * the page build of #014 to #021. An older page build is turned into that
+ * build first (scripts/lib/rebuild-old-builds.mjs: the panel build of #013).
  *
  *   node scripts/rebuild-issue-look.mjs 020
  *   node scripts/rebuild-issue-look.mjs 020 --out=/tmp/x     write to another folder
@@ -39,6 +40,7 @@ import { issues } from '../src/data/issues.js';
 import { MARKS, SECTIONS, SIGNS, sectionHtml } from './lib/look89.mjs';
 import { wordCount } from './lib/look89-text.mjs';
 import { signFor, SHELF_SIGNS } from './lib/rebuild-signs.mjs';
+import { isPanelBuild, toSectionBuild } from './lib/rebuild-old-builds.mjs';
 
 const slug = process.argv.slice(2).find((a) => /^\d{3}$/.test(a));
 if (!slug) { console.error('Give the number of the issue: node scripts/rebuild-issue-look.mjs 020'); process.exit(1); }
@@ -331,7 +333,11 @@ function prose(html, quoteClass, { lead = false, signs = null, start = 0 } = {})
   for (const c of children(html)) {
     if (c.tag === 'h3' || c.tag === 'h4') blocks.push({ html: `<h3>${c.inner}</h3>` });
     else if (c.classes.includes('pull-quote')) blocks.push({ html: `<blockquote class="${quoteClass}">${c.inner}</blockquote>` });
-    else if (c.tag === 'p') {
+    else if (c.classes.includes('cc-tip')) {
+      // A tip box of the panel build (issue #013): its label and its text, in a box.
+      const paras = children(c.inner).filter((x) => x.tag === 'p').map((x) => `<p>${noStyle(x.inner)}</p>`).join('');
+      blocks.push({ html: `<aside class="box tip"><b>${one(c.inner, 'div', 'cc-tip-num')}</b>${paras}</aside>` });
+    } else if (c.tag === 'p') {
       blocks.push({ inner: noStyle(c.inner), open: first ? '<p class="lead">' : '<p>' });
       first = false;
     }
@@ -341,7 +347,10 @@ function prose(html, quoteClass, { lead = false, signs = null, start = 0 } = {})
 
 // ---------- the sections ----------
 
-const old = execFileSync('git', ['show', SOURCE], { encoding: 'utf8', maxBuffer: 1e8 }).replace(/<!--[\s\S]*?-->/g, '');
+const printed = execFileSync('git', ['show', SOURCE], { encoding: 'utf8', maxBuffer: 1e8 });
+// The panel build (issue #013): the line under the name of each part is the intro of the new section.
+const PANEL_BUILD = isPanelBuild(printed);
+const old = toSectionBuild(printed).replace(/<!--[\s\S]*?-->/g, '');
 // Issues #014 to #016 name the letters section "yobs-save-point".
 const oldSection = (id) => {
   const sec = sectionHtml(old, id) ?? (id === 'save-point' ? sectionHtml(old, 'yobs-save-point') : null);
@@ -363,7 +372,7 @@ const NO_HEADER_INTRO = new Set(['press-start', 'boss-fight', 'save-point']);
 function correctionsOf(id, sec) {
   const paras = headerParas(sec);
   const others = paras.filter((para) => !isCorrection(para));
-  if (others.length > (NO_HEADER_INTRO.has(id) ? 0 : 1)) {
+  if (others.length > (NO_HEADER_INTRO.has(id) && !PANEL_BUILD ? 0 : 1)) {
     throw new Error(`${id}: the header of the old section has a paragraph that is no intro and no correction note: "${text(others.at(-1)).slice(0, 80)}…". Give it a place in the tool.`);
   }
   const notes = paras.filter(isCorrection);
@@ -388,8 +397,13 @@ const tile = (id, name, head, line) => {
   if (wordCount(d) > TILE_LINE) throw new Error(`the tile of ${id}: the small line is ${wordCount(d)} words ("${d}"). Give "tiles": { "${id}": { "d": "…" } } in ${CONFIG}: up to ${TILE_LINE} words of the issue.`);
   tiles.push(`<a class="tile" href="#${id}"><span class="k">${name}</span><span class="h">${h}</span><span class="d">${d}</span></a>`);
 };
-/** The rest of a long intro, as the text that opens the section. */
-const opening = (rest, quoteClass) => (rest ? ['<div class="cols">', ...prose(`<p>${rest}</p>`, quoteClass), '</div>'] : []);
+/** The rest of a long intro, as the text that opens the section. More than one text: one paragraph each. */
+const opening = (rest, quoteClass) => {
+  const paras = [rest].flat().filter(Boolean);
+  return paras.length ? ['<div class="cols">', ...prose(paras.map((para) => `<p>${para}</p>`).join('\n'), quoteClass), '</div>'] : [];
+};
+/** The italic paragraph under the head of a part of the panel build: it opens the section. */
+const ledeOf = (sec) => noStyle(one(sec, 'p', 'old-lede'));
 const oldText = text(old);
 function mustBePrinted(issueText) {
   if (!oldText.includes(text(issueText))) throw new Error(`Not a text of issue #${slug}: "${issueText}"`);
@@ -398,6 +412,7 @@ function mustBePrinted(issueText) {
 { // Press Start
   const sec = oldSection('press-start');
   headline['press-start'] = titleOf(sec);
+  if (PANEL_BUILD) intro['press-start'] = introOf(sec);
   const kids = children(one(sec, 'div', 'prose'));
   const sign = kids.find((c) => c.tag === 'p' && text(c.inner).startsWith('— The Editor'));
   const letter = kids.filter((c) => c !== sign && !text(c.inner).includes('PRESS START'));
@@ -430,6 +445,7 @@ function mustBePrinted(issueText) {
   const sec = oldSection('time-capsule');
   const [short, rest] = splitIntro(introOf(sec));
   intro['time-capsule'] = short;
+  const capsuleLede = ledeOf(sec);
   if (ON_SCREEN) mustBePrinted(ON_SCREEN);
   const talks = elements(sec, 'div', 'tc-interview');
   const shelves = cfg.shelves ?? talks.map(() => cfg.shelf);
@@ -437,7 +453,7 @@ function mustBePrinted(issueText) {
     throw new Error(`${CONFIG}: give "shelf": { "sign", "name" }, or "shelves" with one for each of the ${talks.length} interviews. A shelf sign is one of: ${SHELF_SIGNS.join(', ')}.`);
   }
   tile('time-capsule', 'Time Capsule', one(talks[0].inner, 'div', 'tc-subject'), text(one(talks[0].inner, 'div', 'tc-meta')).split(' · ').slice(0, 2).join(' · '));
-  body['time-capsule'] = [...opening(rest, 'pq green'), ...talks.flatMap((talk, at) => {
+  body['time-capsule'] = [...opening([rest, capsuleLede], 'pq green'), ...talks.flatMap((talk, at) => {
     scope = `time-capsule ${at}`;
     shown[scope] = new Set([shelves[at].sign]); // the frame shows the sign of the shelf
     // A speaker tag is not a break: the turns of a talk are one run of text.
@@ -447,6 +463,9 @@ function mustBePrinted(issueText) {
       const who = `<span class="who${speaker.classes.includes('tc-subj') ? ' s' : ''}">${speaker.inner}</span>`;
       return { inner: line, label: who };
     });
+    // The panel build opens an interview with a paragraph that sets the scene: it is no word of a speaker.
+    const scene = one(talk.inner, 'div', 'tc-intro');
+    if (scene) turns.unshift({ inner: `<span class="dir">${scene}</span>` });
     // The box goes after the answer to the question that has its words.
     const boxAt = ON_SCREEN ? turns.findIndex((t) => text(t.inner).includes(ON_SCREEN)) : -1;
     if (boxAt !== -1) turns.splice(boxAt + 2, 0, { html: `<aside class="box onscreen"><b>ON THE SCREEN</b>${ON_SCREEN}</aside>` });
@@ -458,7 +477,7 @@ function mustBePrinted(issueText) {
       `<div><h3 class="tc-name">${one(talk.inner, 'div', 'tc-subject')}</h3><p class="tc-meta">${one(talk.inner, 'div', 'tc-meta')}</p></div>`,
       '</header>',
       '<div class="qa cols">', ...flow(turns, 'pq green', 'time-capsule').filter(Boolean), '</div>',
-      `<blockquote class="pq green final">${one(talk.inner, 'div', 'tc-final')}</blockquote>`,
+      ...(one(talk.inner, 'div', 'tc-final') ? [`<blockquote class="pq green final">${one(talk.inner, 'div', 'tc-final')}</blockquote>`] : []),
       '</article>',
     ];
     scope = null;
@@ -485,9 +504,15 @@ function mustBePrinted(issueText) {
       : marked.length ? smallLines.map((line) => (/<strong style="[^"]*">([^<]+)<\/strong>/.exec(line)?.[1] ?? text(line.split(/&middot;|·/).at(-1))).toUpperCase())
         : smallLines.map(() => '');
   // The reviews in the order of the old page: each channel name of the page finds its review file.
-  const files = await contentOf('reviews');
   const key = (name) => text(name).toLowerCase().replace(/[^a-z0-9]+/g, '');
   const names = elements(sec, 'span', 'channel-name').map((x) => key(x.inner));
+  const fights = await contentOf('vs');
+  if (fights.length !== 1) throw new Error(`${fights.length} fight files have originatingIssue "${issue.number}"; the tool needs one`);
+  // A fighter of the fight can have a review file that names the issue, with no review on the old page
+  // (issue #013: TED-Ed got its scores in the fight). Such a file is no review of the page (owner decision D-058).
+  const fighters = [fights[0].data.channelA, fights[0].data.channelB].map((name) => key(String(name)));
+  const files = (await contentOf('reviews')).filter((f) =>
+    names.includes(key(f.data.channel)) || names.includes(key(f.slug)) || !fighters.includes(key(f.data.channel)));
   const REVIEWS = names.map((name) => {
     const hit = files.find((f) => key(f.data.channel) === name) ?? files.find((f) => key(f.slug) === name);
     if (!hit) throw new Error(`no review file with originatingIssue "${issue.number}" for the channel "${name}" of the old page. Files: ${files.map((f) => f.slug).join(', ') || 'none'}`);
@@ -501,15 +526,16 @@ function mustBePrinted(issueText) {
   // "NEW" is true when each review is a first review. A re-evaluation is a review, and not a new one.
   const allNew = !kickers.some((k) => /\bRE-?(?:EVALUATION|REVIEW)/.test(k));
   burst = `<b>${REVIEWS.length}</b>${allNew ? 'NEW<br>' : ''}REVIEWS`;
-  const fights = await contentOf('vs');
-  if (fights.length !== 1) throw new Error(`${fights.length} fight files have originatingIssue "${issue.number}"; the tool needs one`);
   const FIGHT = fights[0].slug;
   const fight = oldSection('boss-fight');
-  intro['boss-fight'] = one(fight, 'div', 'bf-subtitle');
+  intro['boss-fight'] = PANEL_BUILD ? introOf(fight) : one(fight, 'div', 'bf-subtitle');
   body['boss-fight'] = [`<article class="fight" data-slug="${FIGHT}"></article>`];
   tile('player-profiles', 'Player Profiles', one(sec, 'span', 'channel-name'), kickers[0]);
-  const [fighters, category] = text(intro['boss-fight']).split(' · ');
-  tile('boss-fight', 'Boss Fight', fighters, category);
+  // The panel build prints the two names and the category in two lines of the old section.
+  const [pair, category] = PANEL_BUILD
+    ? [text(one(fight, 'div', 'bf-fighters')), text(one(fight, 'div', 'bf-category'))]
+    : text(intro['boss-fight']).split(' · ');
+  tile('boss-fight', 'Boss Fight', pair, category);
 }
 
 { // High Scores
@@ -541,7 +567,7 @@ function mustBePrinted(issueText) {
   const sec = oldSection('hidden-levels');
   const [short, rest] = splitIntro(introOf(sec));
   intro['hidden-levels'] = short;
-  body['hidden-levels'] = [...opening(rest, 'pq green'), '<div class="levels">', ...elements(sec, 'div', 'hl-card').flatMap((card) => {
+  body['hidden-levels'] = [...opening([rest, ledeOf(sec)], 'pq green'), '<div class="levels">', ...elements(sec, 'div', 'hl-card').flatMap((card) => {
     const pick = card.classes.includes('yobs-pick');
     const paras = children(card.inner).filter((c) => c.tag === 'p').map((c) => `<p>${c.inner}</p>`).join('\n');
     return [
@@ -587,9 +613,13 @@ function mustBePrinted(issueText) {
 
 { // Yob's Save Point
   const sec = oldSection('save-point');
-  const [short, rest] = splitIntro(one(sec, 'div', 'yob-text').replace(/<span style="[^"]*">([\s\S]*?)<\/span>/g, '$1'));
+  const yobText = one(sec, 'div', 'yob-text').replace(/<span style="[^"]*">([\s\S]*?)<\/span>/g, '$1');
+  // The panel build: the line under the name of the part is the intro, and the words of Yob open the letters
+  // under their heading ("YOB SPEAKS").
+  const [short, rest] = PANEL_BUILD ? [introOf(sec), yobText] : splitIntro(yobText);
   intro['save-point'] = short;
-  const yobOpens = rest ? ['<article class="letter">', '<div class="reply">', ...flow([{ inner: rest }], 'pq', 'save-point', REPLY_STEP), '</div>', '</article>'] : [];
+  const speaks = one(sec, 'div', 'yob-speaks');
+  const yobOpens = rest ? ['<article class="letter">', '<div class="reply">', ...(speaks ? [`<p class="punch">${speaks}</p>`] : []), ...flow([{ inner: rest }], 'pq', 'save-point', REPLY_STEP), '</div>', '</article>'] : [];
   const letters = elements(sec, 'div', 'letter').flatMap((letter) => {
     const reply = one(letter.inner, 'div', 'yob-reply').replace(/<span style="[^"]*">([\s\S]*?)<\/span>/g, '$1');
     // The big lines: the first sentences of the reply, up to three, until there are 12 words.
@@ -636,15 +666,21 @@ function mustBePrinted(issueText) {
   intro['retro-ads'] = introOf(sec);
   body['retro-ads'] = ['<div class="ads">', ...elements(sec, 'div', 'ad-box').flatMap((ad) => {
     const cta = one(ad.inner, 'div', 'ad-cta');
-    const price = /^(£[\d.,]+)\s*(?:·\s*)?([\s\S]*)$/.exec(cta) ?? [null, cta, ''];
+    // "£19.99 · PER BUCKET": the price is the big line. A line of another form is the big line, whole.
+    // The panel build (issue #013) has longer lines, "ONLY £299.99 — ORDER NOW ☎": the price is the big
+    // line there too, with the words before it above and the words after it below.
+    const m = PANEL_BUILD ? /^(?:([^£]*?)\s+)?(£[\d.,]+)\s*(?:[·—]\s*)?([\s\S]*)$/.exec(cta) : null;
+    const price = m ? [null, m[2], m[3]] : /^(£[\d.,]+)\s*(?:·\s*)?([\s\S]*)$/.exec(cta) ?? [null, cta, ''];
+    const before = m?.[1] ?? '';
+    const bodies = elements(ad.inner, 'p', 'ad-body').map((x) => x.inner);
     return [
       '<article class="ad">', '<p class="par">PARODY AD</p>', '<div>',
       `<h3>${one(ad.inner, 'div', 'ad-name')}</h3>`, `<p class="tagline">${one(ad.inner, 'div', 'ad-tagline')}</p>`,
-      spot('retro-ads', one(ad.inner, 'div', 'ad-name') + ' ' + one(ad.inner, 'p', 'ad-body')) + `<p>${one(ad.inner, 'p', 'ad-body')}</p>`,
+      spot('retro-ads', one(ad.inner, 'div', 'ad-name') + ' ' + bodies.join(' ')) + bodies.map((para) => `<p>${para}</p>`).join(''),
       `<ul>${elements(ad.inner, 'li').map((li) => `<li>${li.inner}</li>`).join('')}</ul>`,
       `<p class="fine">${one(ad.inner, 'p', 'ad-fineprint')}</p>`,
       '</div>',
-      `<div class="price-wrap sh"><p class="price star-16"><b>${price[1]}</b><small>${price[2]}</small></p></div>`,
+      `<div class="price-wrap sh"><p class="price star-16">${before ? `<small>${before}</small>` : ''}<b>${price[1]}</b><small>${price[2]}</small></p></div>`,
       '</article>',
     ];
   }), '</div>'];
@@ -667,6 +703,9 @@ for (const s of SECTIONS) {
   const headEnd = sec.indexOf('</header>') + '</header>'.length;
   let opener = sec.slice(0, headEnd);
   if (headline[s.id]) opener = opener.replace(/<h2 class="headline">[\s\S]*?<\/h2>/, `<h2 class="headline">${headline[s.id]}</h2>`);
+  // An old letter with no title (the panel build): the name of the section is its heading, as in each other section.
+  else opener = opener.replace(/<h2 class="headline">[\s\S]*?<\/h2>/, `<h2 class="vh">${s.tab}</h2>`);
+  if (intro[s.id] && !/<p class="intro">/.test(opener)) opener = opener.replace('</header>', '  <p class="intro"></p>\n  </header>');
   opener = opener.replace(/\s*<p class="intro">[\s\S]*?<\/p>/, intro[s.id] ? `\n    <p class="intro">${intro[s.id]}</p>` : '');
   page = page.replace(sec, `${opener}\n${body[s.id].join('\n')}\n</section>`);
 }

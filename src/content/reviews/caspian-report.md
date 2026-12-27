@@ -24,6 +24,8 @@ Caspian Report is, by any honest measure, the closest thing YouTube has produced
 
 This matters enormously because the alternative — the confident, oversimplified geopolitics video that names a villain and draws an arrow — is extraordinarily popular. It requires no epistemic humility. Caspian Report requires quite a lot. Its audience, which has grown to over two million without algorithmic dependence on virality, has self-selected for a tolerance for complexity that most creators would never bet on.
 
+<!-- more -->
+
 > Caspian Report is the channel that treats its audience like graduate students and has discovered, to its apparent slight surprise, that two million people wanted to be treated that way.
 
 The production is deliberate: animated maps, clean visual language, narration that does not condescend. The pace is slower than most YouTube dictates — Caspian Report does not rush its arguments, which means some videos feel long even when they aren't, and a few actually are. The consistency issue is not frequency (uploads are regular if not weekly) but coverage selection: the channel has strong opinions about which geographies are worth sustained analysis and has, historically, underserved sub-Saharan Africa and South America relative to its stated global mandate. This is not a fatal flaw but it is a real one, and it sits somewhat ironically in an issue about the costs of looking at the world through one window.

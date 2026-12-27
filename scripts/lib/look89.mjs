@@ -40,7 +40,7 @@ export const LOOK89_FIRST = 23;
  * fails one of them that has the old look. The tool and the recipe of a
  * rebuild: scripts/rebuild-issue-look.mjs.
  */
-export const LOOK89_REBUILT = ['016', '017', '019', '021'];
+export const LOOK89_REBUILT = ['013', '015', '016', '017', '019', '021'];
 
 /** The line that ends the short text in a review file or a fight file. */
 export const CUT_MARK = '<!-- more -->';
