@@ -28,6 +28,8 @@ The readers have been asking for this one since [Issue #012](/issues/012/), and 
 
 This is a re-evaluation, so the rules apply: state the old number, explain what moved it, and be honest that the move is small. The old number was 79 in #012. The move is a single point, driven by two upward revisions we can defend — Replay Value and Community — against one number that has, if anything, gotten worse. The result crosses a tier line without pretending to be a revolution. It is a clarification with consequences.
 
+<!-- more -->
+
 #### What hasn't changed: the craft
 
 Nothing about the work argues against the channel. The animated wars remain some of the most cinematically constructed history on the platform. The French Revolution is a three-act thriller in which a country eats itself alive; the Cold War is a chess match with a body count; the Napoleon video does not summarise Napoleon so much as *perform* him, with structure and momentum and an understanding of what to show and when to cut. The comedy is not decoration on top — the comedy *is* the pacing, the visual gags landing because the timing is cinematic-grade, the jokes about taxation hitting harder because you have already been made to care about the peasants being taxed. Content Quality at 88 says the work is elite. It always was.

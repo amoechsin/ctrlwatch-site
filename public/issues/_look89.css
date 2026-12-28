@@ -120,8 +120,11 @@ html.tabs-on .sec + .sec::before { display: none; }
 .label { display: inline-block; margin: 0; background: var(--c); color: var(--on-c); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px; transform: rotate(-2deg); border: 2px solid var(--ink); }
 /* The page script writes --len on a headline and on the name above an
    interview: the letters of its longest word.
-   A long word gets smaller letters. With no script a long word breaks. */
-.headline { font-size: clamp(22px, calc(var(--head-w) / (var(--len, 6) * .8)), var(--head-max)); line-height: .95; letter-spacing: -.02em; margin: 12px 0 0; color: var(--red); filter: drop-shadow(min(4px, .07em) min(4px, .07em) 0 var(--shadow)); text-transform: uppercase; overflow-wrap: anywhere; }
+   A long word gets smaller letters. With no script a long word breaks.
+   The script writes --words on a headline too: the count of its words. A
+   headline of more than 9 words gets smaller letters, down to 55% of the
+   full size (#014 has one of 16 words). With no script it has the full size. */
+.headline { font-size: clamp(22px, calc(var(--head-w) / (var(--len, 6) * .8)), calc(var(--head-max) * clamp(.55, 9 / var(--words, 4), 1))); line-height: .95; letter-spacing: -.02em; margin: 12px 0 0; color: var(--red); filter: drop-shadow(min(4px, .07em) min(4px, .07em) 0 var(--shadow)); text-transform: uppercase; overflow-wrap: anywhere; }
 
 .st-press .a { left: 6px; top: 0; width: 150px; height: 150px; border-radius: 50%; background: var(--yellow); border: 4px solid var(--ink); }
 .st-press .b { left: 10px; top: 76px; width: 184px; padding: 10px 12px 12px; background: var(--red); color: var(--on-red); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow); transform: rotate(-7deg); line-height: .95; }

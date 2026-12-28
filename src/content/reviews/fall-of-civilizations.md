@@ -23,6 +23,8 @@ draft: false
 
 Somewhere in "The Bronze Age Collapse — Mediterranean Apocalypse" (2019) — the channel's second episode, barely an hour long — a whole interconnected world of palaces and trade routes and scribes goes dark, city by city, and Paul Cooper does not raise his voice. He narrates the end of a civilisation the way a good novelist narrates a death: quietly, with music underneath and the weight left to do its own work. That restraint is the channel. Fall of Civilizations is not history YouTube trying to be cinema. It is literary nonfiction that happens to be uploaded to a video site, and the writing is the craft in a way almost nothing else in the genre can claim.
 
+<!-- more -->
+
 #### What It Does
 
 Cooper is a published novelist — the book *Fall of Civilizations* came out through Duckworth — and the channel is podcast-first, with YouTube the secondary window. That lineage matters, because it explains the shape of the thing. Episodes run feature-length, from an hour to nearly seven hours, each with music and a prose register you would not be embarrassed to see between hard covers. Episode 1, "Roman Britain — The Work of Giants Crumbled" (2019), set the template; six years on, Ep 18 covered Egypt (Feb 2024), Ep 19 the Mongol Empire (Dec 2024), Ep 20 the Achaemenid Persian Empire (Nov 2025), and Ep 21 Majapahit (July 2026). Four episodes in thirty months. Read that number twice, because the whole review turns on it.

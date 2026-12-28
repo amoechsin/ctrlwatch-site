@@ -23,6 +23,8 @@ Eddy Burback ate at every Olive Garden in Manhattan, and then he ate at every Ol
 
 Burback came up in the Drew Gooden / Danny Gonzalez / Kurtis Conner ecosystem, started as a commentary YouTuber, and somewhere around 2022 quietly committed to a different project: **real-world stunts framed as comic essays**. The "I Spent a Week at Every Olive Garden" video was the breakthrough; "We Lived in Bass Pro Shops for 24 Hours" cemented it; the Buc-ee's video confirmed he was building a body of work, not just doing a bit. He is what happens when a commentary YouTuber decides to actually *go outside*, and what he finds outside is the same thing the commentary YouTubers were already mocking, except now it is on camera and you cannot pretend you were just making it up.
 
+<!-- more -->
+
 #### What He Does Extraordinarily Well
 
 The first thing is the deadpan. Burback's camera presence is a man genuinely confused by what he is seeing, who has chosen to keep going. The sincerity of the confusion is the engine. When he sits in his fortieth Olive Garden of the day and the waitress asks how he's doing, the joke is not the punchline he delivers; the joke is that the punchline is barely a punchline, and the confusion is real, and we are watching a man slowly realise that the experience he is documenting is genuinely, structurally, weirder than anything he could have written.

@@ -12,8 +12,9 @@ import { join } from 'node:path';
 import { MARKS, SECTIONS, SIGNS, LOOK89_REBUILT, sectionHtml } from '../scripts/lib/look89.mjs';
 import { signFor, SHELF_SIGNS } from '../scripts/lib/rebuild-signs.mjs';
 import { checkRebuild, oldSectionOf, panelHtml } from '../scripts/lib/rebuild-check.mjs';
-import { isPanelBuild, toSectionBuild } from '../scripts/lib/rebuild-old-builds.mjs';
+import { isPanelBuild, toSectionBuild, withLaterTags } from '../scripts/lib/rebuild-old-builds.mjs';
 import { inputsOf } from '../scripts/check-rebuild.mjs';
+import { nameKey, secondReviewsOf } from '../scripts/lib/rebuild-reviews.mjs';
 
 const REBUILT = readdirSync('scripts/rebuild').filter((n) => /^\d{3}\.json$/.test(n)).map((n) => n.slice(0, 3)).sort();
 const config = (slug) => JSON.parse(readFileSync(`scripts/rebuild/${slug}.json`, 'utf8'));
@@ -78,7 +79,9 @@ for (const slug of REBUILT) {
 // The proof must find a fault. Each case changes one thing in a page that passes.
 // These cases change the html of the page build of #014 to #021. The panel build (#013) has its own cases below.
 const oldPage = (slug) => execFileSync('git', ['show', `${config(slug).source}:public/issues/${slug}/index.html`], { encoding: 'utf8', maxBuffer: 1e8 });
-const sample = REBUILT.find((slug) => inGit(slug) && !isPanelBuild(oldPage(slug)));
+// The sample is the page that these cases were written on (#015): in #014 the first review file is a fighter
+// of the fight, which is no review of the page; #014 has its own tests below.
+const sample = REBUILT.find((slug) => slug !== '014' && inGit(slug) && !isPanelBuild(oldPage(slug)));
 const faults = [
   ['a new sentence', /new text in cheat-codes/, (io) => {
     io.newHtml = io.newHtml.replace(/(<section\b[^>]*\bid="cheat-codes"[\s\S]*?<\/header>)/, '$1<p>This sentence is new, and no issue printed it.</p>');
@@ -168,8 +171,8 @@ test('the panel build is turned into the section build with no word added and no
     assert.ok(before && after, `section ${s.id}`);
     assert.equal(wordsOf(after), wordsOf(before), `section ${s.id}: the same words`);
   }
-  // A page of the build of #014 to #021 comes back as it is.
-  const later = REBUILT.find((slug) => slug !== '013' && inGit(slug));
+  // A page of the build of #015 to #021 comes back as it is.
+  const later = REBUILT.find((slug) => !['013', '014'].includes(slug) && inGit(slug));
   if (later) assert.equal(toSectionBuild(oldPage(later)), oldPage(later));
 });
 
@@ -217,4 +220,92 @@ test('the panel build (#013): a fighter with a review file is no review of the p
   const { problems, notes } = checkRebuild(await inputsOf('013'));
   assert.deepEqual(problems, []);
   assert.ok(notes.some((n) => /^"TED-Ed" is a fighter of the fight/.test(n)), notes.join(' | '));
+});
+
+// A second review (owner decision D-059): the old page of #018 prints a review of OverSimplified, and its
+// review file names #012, the issue of its first score. The proof is as strict on it as on each other review.
+const skip018 = REBUILT.includes('018') ? skipOf('018') : 'issue #018 is not rebuilt';
+const secondFaults = [
+  ['a second review with the numbers of another day', /^scores of "OverSimplified": the old page printed 80/, (io) => {
+    const file = io.otherReviews.find((r) => r.slug === 'oversimplified');
+    file.data.overall = 79;
+    file.data.verdict = 'GOOD';
+  }],
+  ['a second review with one other axis number', /^scores of "OverSimplified"/, (io) => {
+    io.otherReviews.find((r) => r.slug === 'oversimplified').data.axes.community += 1;
+  }],
+  ['a review block with no review file of the page', /the page has 4 review blocks; 3 review files name this issue/, (io) => {
+    io.otherReviews = io.otherReviews.filter((r) => r.slug !== 'oversimplified');
+  }],
+  ['a file of a later issue, which is no second review', /the page has 4 review blocks; 3 review files name this issue/, (io) => {
+    io.otherReviews.find((r) => r.slug === 'oversimplified').data.originatingIssue = '#019';
+  }],
+  ['a lost review block of the second review', /the page has 3 review blocks; 4 review files are reviews of this issue/, (io) => {
+    io.newHtml = io.newHtml.replace(/<article class="profile" data-slug="oversimplified"[\s\S]*?<\/article>/, '');
+  }],
+  ['a review block for a channel that the old page did not review', /the page has 5 review blocks; 4 review files are reviews of this issue/, (io) => {
+    // A file of an older issue with no score card on the old page is no second review.
+    assert.ok(io.otherReviews.some((r) => r.slug === 'jacob-geller'));
+    io.newHtml = io.newHtml.replace('<article class="profile"', '<article class="profile" data-slug="jacob-geller"></article><article class="profile"');
+  }],
+];
+for (const [name, fault, change] of secondFaults) {
+  test(`a second review (#018): the proof finds ${name}`, { skip: skip018 }, async () => {
+    const io = structuredClone(await inputsOf('018'));
+    change(io);
+    const { problems } = checkRebuild(io);
+    assert.ok(problems.some((p) => fault.test(p)), `expected a fault like ${fault}; got: ${problems.join(' | ') || 'none'}`);
+  });
+}
+
+test('a second review (#018): the file of the first score is a review of the page, and the proof says so in a note', { skip: skip018 }, async () => {
+  const { problems, notes } = checkRebuild(await inputsOf('018'));
+  assert.deepEqual(problems, []);
+  assert.equal(notes.filter((n) => /is a second review/.test(n)).length, 1, notes.join(' | '));
+  assert.ok(notes.some((n) => /^"OverSimplified" is a second review: its review file names #012/.test(n)));
+});
+
+test('a second review: no other rebuilt issue has one', async () => {
+  for (const slug of REBUILT.filter((s) => s !== '018' && inGit(s))) {
+    const { notes } = checkRebuild(await inputsOf(slug));
+    assert.equal(notes.filter((n) => /is a second review/.test(n)).length, 0, `#${slug}`);
+  }
+});
+
+test('a second review: the tools find the file of an older issue for a channel of the old page', () => {
+  const mine = [{ slug: 'nota-bene', data: { channel: 'Nota Bene', originatingIssue: '#018' } }];
+  const others = [
+    { slug: 'oversimplified', data: { channel: 'OverSimplified', originatingIssue: '#012' } },
+    { slug: 'later', data: { channel: 'Later', originatingIssue: '#019' } },
+    { slug: 'jacob-geller', data: { channel: 'Jacob Geller', originatingIssue: '#012' } },
+  ];
+  const found = (names) => secondReviewsOf(names.map(nameKey), mine, others, '#018').map((f) => f.slug);
+  assert.deepEqual(found(['Nota Bene', 'OverSimplified']), ['oversimplified']);
+  assert.deepEqual(found(['Nota Bene']), [], 'a file of an older issue with no card on the old page is no review of the page');
+  assert.deepEqual(found(['Later']), [], 'a file of a later issue is no second review');
+  assert.deepEqual(found(['Nobody']), []);
+});
+
+// The first page of the section build (#014) writes five things with another tag than the later pages.
+test('the tags of #014 become the tags of the later pages, with no word added and none lost', { skip: REBUILT.includes('014') ? skipOf('014') : 'issue #014 is not rebuilt' }, () => {
+  const old = oldPage('014');
+  const turned = toSectionBuild(old);
+  assert.equal(turned, withLaterTags(old));
+  assert.notEqual(turned, old);
+  const words = (html) => html.replace(/<[^>]+>/g, ' ').match(/[\p{L}\p{N}]+/gu).join(' ');
+  assert.equal(words(turned), words(old), 'the same words in the same order');
+  assert.ok(!/<span class="tc-speaker|<h3 class="(?:news-headline|go-title)"|<p class="letter-body"/.test(turned));
+  assert.match(turned, /<div class="tc-speaker tc-subj">RADNER:<\/div>/);
+  assert.match(turned, /<div class="bf-subtitle">DREW GOODEN vs DANNY GONZALEZ — POST-VINE COMEDY COMMENTARY<\/div>/);
+  // Small cases, and a page of a later build is not changed.
+  assert.equal(withLaterTags('<h3 class="go-title">A</h3><h3>B</h3>'), '<div class="go-title">A</div><h3>B</h3>');
+  assert.equal(withLaterTags('<p class="letter-body">"Dear <em>Yob</em>."</p><p>x</p>'), '<div class="letter-body">"Dear <em>Yob</em>."</div><p>x</p>');
+});
+
+test('#014: the two fighters with a review file are no reviews of the page, and the proof says so', { skip: REBUILT.includes('014') ? skipOf('014') : 'issue #014 is not rebuilt' }, async () => {
+  const io = await inputsOf('014');
+  const { problems, notes } = checkRebuild(io);
+  assert.deepEqual(problems, []);
+  assert.equal(notes.filter((n) => /is a fighter of the fight/.test(n)).length, 2, notes.join(' | '));
+  assert.equal((sectionHtml(io.newHtml, 'player-profiles').match(/<article class="profile"/g) ?? []).length, 4);
 });

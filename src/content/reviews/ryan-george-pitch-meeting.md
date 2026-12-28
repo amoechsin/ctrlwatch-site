@@ -23,6 +23,8 @@ Pitch Meeting is the simplest sketch on YouTube. Ryan George plays both characte
 
 Comedy theorists will tell you that the hardest joke in the world is the same joke told for the seventh time. Ryan George is, by this metric, doing the hardest job in YouTube comedy. He has been doing it for eight years. The joke has not gotten old, which is itself the joke, which is itself the additional joke. **Pitch Meeting is comedy as Zen koan. The format is the punchline.**
 
+<!-- more -->
+
 #### What He Does Extraordinarily Well
 
 The mechanical thing first: George plays both halves of the conversation, alone, in a single edit, without a co-star, without studio polish, in roughly the same green-cushioned office every time. The voice for the two characters is barely differentiated — it is the same voice, doing two things, and your brain accepts that they are two characters because the script says so and George commits to it. The cheapness of the production is part of the bit. He doesn't fix it; he never has. Every Pitch Meeting looks like the first Pitch Meeting. Every Pitch Meeting is the first Pitch Meeting.

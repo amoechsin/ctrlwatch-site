@@ -23,6 +23,8 @@ draft: false
 
 Two thousand videos. A billion-plus views. Historians on staff, multiple narrators, and half a dozen series running in parallel — the Mongol invasions here, the Hundred Years' War there, the Napoleonic Wars and the Ottoman conquests advancing on their own schedules like production lines that never quite stop. Kings and Generals is the documentary factory, and the question it forces is one this issue's special feature takes up in full: is this history, or is it history-shaped throughput? The honest answer is that it is genuinely both, and the score is the exact ratio between them.
 
+<!-- more -->
+
 #### What It Does
 
 The craft is real and should not be condescended to. This is not a slop mill dressed up — there are actual historians involved, the animated battle maps are clear and purposeful, and the channel's whole method is to render the logic of a campaign legible rather than merely narrate its outcome. Recent work like "The Day the Mongols Came: Europe's Greatest Military Threat" (Nov 2025) does the specific thing Kings and Generals is best at: taking a campaign most viewers have never heard of and making its stakes and mechanics intelligible in a way a textbook rarely manages.

@@ -23,6 +23,8 @@ The Star Wars: Galactic Starcruiser hotel was a 100,000-square-foot, $5,000-a-ca
 
 The Galactic Starcruiser video is the obvious entry point but it is also the late-stage Nicholson, the form fully matured. The earlier work — the Bronycon fandom autopsy, the needlessly thorough Dear Evan Hansen roast, the Evermore theme-park post-mortem — is the apprenticeship. The form is consistent across all of it: Nicholson identifies a piece of culture that is sincere, enormous, and absurd, and then she describes it. Slowly. With an absolute deadpan. With the specificity of someone who actually went and looked. The comedy is in the mismatch between the calm, methodical voice and the cumulative ridiculousness of what she is calmly, methodically describing.
 
+<!-- more -->
+
 #### What She Does Extraordinarily Well
 
 The first thing is research. Nicholson does not parachute into a topic; she lives in it for months. The Star Wars hotel video contains every detail of every meal, every rehearsed line of every cast member, every prop, every disappointment. She has receipts. She has photos. She has the hotel-issue paper menu and she has read it. The comedy is built on this foundation and could not exist without it: when she observes that the wine list contained a bottle described as having "notes of Endor," the joke works because we trust she is not making this up. **Most YouTube comedy asks you to trust the comedian's bit. Nicholson asks you to trust her notes.**

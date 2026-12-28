@@ -26,6 +26,7 @@ import matter from 'gray-matter';
 import { issues } from '../src/data/issues.js';
 import { CUT_MARK, SHORT_MIN, SHORT_MIN_REBUILT, SHORT_MAX, RUN_MAX } from './lib/look89.mjs';
 import { oldSectionOf } from './lib/rebuild-check.mjs';
+import { cardNamesOf, nameKey, secondReviewsOf } from './lib/rebuild-reviews.mjs';
 import { bodyWords } from './lib/look89-text.mjs';
 import { shortParagraphs } from './lib/look89-excerpt.mjs';
 
@@ -46,15 +47,27 @@ const cfg = JSON.parse(await readFile(CONFIG, 'utf8'));
 
 const NOT_A_PARAGRAPH = /^(?:#{1,6}\s|\||(?:[-*+]|\d+[.)])\s|>|```|~~~|<!--)/;
 
-/** The files of `dir` with `originatingIssue` of this issue. */
+/**
+ * The files of `dir` with `originatingIssue` of this issue. For the reviews, the file of a second review too:
+ * a channel of the old page whose file names an older issue (owner decision D-059).
+ */
 async function filesOf(dir) {
   const out = [];
+  const others = [];
   for (const name of (await readdir(`src/content/${dir}`)).filter((n) => n.endsWith('.md')).sort()) {
     const file = `src/content/${dir}/${name}`;
     const raw = await readFile(file, 'utf8');
-    if (matter(raw).data.originatingIssue === issue.number) out.push({ file, raw });
+    const entry = { file, raw, slug: name.replace(/\.md$/, ''), data: matter(raw).data };
+    (entry.data.originatingIssue === issue.number ? out : others).push(entry);
   }
-  return out;
+  if (dir !== 'reviews') return out;
+  const old = execFileSync('git', ['show', `${cfg.source}:public/issues/${slug}/index.html`], { encoding: 'utf8', maxBuffer: 1e8 });
+  // A file that names the issue and has no score card on the old page is no review of the page: a fighter
+  // of the fight (owner decision D-058). It gets no mark; the rebuild tool and the proof judge it.
+  const names = cardNamesOf(old);
+  const onPage = out.filter((f) => names.includes(nameKey(f.data.channel)) || names.includes(nameKey(f.slug)));
+  for (const f of out.filter((x) => !onPage.includes(x))) console.log(`= ${f.file} — no score card on the old page: no review of the page, no mark`);
+  return [...onPage, ...secondReviewsOf(names, onPage, others, issue.number)];
 }
 
 /**
@@ -97,8 +110,8 @@ async function placeOf(raw, file, goal = SHORT_GOAL) {
 /** The pull quotes that the old page prints in its Boss Fight section. */
 function oldQuotes() {
   const old = execFileSync('git', ['show', `${cfg.source}:public/issues/${slug}/index.html`], { encoding: 'utf8', maxBuffer: 1e8 });
-  return [...(oldSectionOf(old, 'boss-fight') ?? '').matchAll(/<div class="pull-quote"[^>]*>([\s\S]*?)<\/div>/g)]
-    .map((q) => q[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+  return [...(oldSectionOf(old, 'boss-fight') ?? '').matchAll(/<(div|p) class="pull-quote"[^>]*>([\s\S]*?)<\/\1>/g)]
+    .map((q) => q[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
 }
 
 let failed = false;
