@@ -40,7 +40,7 @@ import { issues } from '../src/data/issues.js';
 import { MARKS, SECTIONS, SIGNS, sectionHtml } from './lib/look89.mjs';
 import { wordCount } from './lib/look89-text.mjs';
 import { signFor, SHELF_SIGNS } from './lib/rebuild-signs.mjs';
-import { isPanelBuild, toSectionBuild } from './lib/rebuild-old-builds.mjs';
+import { isCardBuild, isPanelBuild, toSectionBuild } from './lib/rebuild-old-builds.mjs';
 import { secondReviewsOf } from './lib/rebuild-reviews.mjs';
 
 const slug = process.argv.slice(2).find((a) => /^\d{3}$/.test(a));
@@ -350,7 +350,9 @@ function prose(html, quoteClass, { lead = false, signs = null, start = 0 } = {})
 
 const printed = execFileSync('git', ['show', SOURCE], { encoding: 'utf8', maxBuffer: 1e8 });
 // The panel build (issue #013): the line under the name of each part is the intro of the new section.
-const PANEL_BUILD = isPanelBuild(printed);
+// The card build (issue #012) has the line under the name of a part too, and a headline of its own in each part.
+const CARD_BUILD = isCardBuild(printed);
+const PANEL_BUILD = isPanelBuild(printed) || CARD_BUILD;
 const old = toSectionBuild(printed).replace(/<!--[\s\S]*?-->/g, '');
 // Issues #014 to #016 name the letters section "yobs-save-point".
 const oldSection = (id) => {
@@ -433,7 +435,8 @@ function mustBePrinted(issueText) {
   body['now-loading'] = ['<div class="news">', ...elements(sec, 'div', 'news-item').flatMap((item, i) => {
     const issueText = one(item.inner, 'p', 'news-body');
     return [
-      `<article class="item"><span class="num">${i + 1}</span><span class="tag">${one(item.inner, 'div', 'news-tag').replace(/^▶\s*/, '')}</span>`,
+      // An item of the card build (issue #012) has no tag.
+      `<article class="item"><span class="num">${i + 1}</span>${one(item.inner, 'div', 'news-tag') ? `<span class="tag">${one(item.inner, 'div', 'news-tag').replace(/^▶\s*/, '')}</span>` : ''}`,
       spot('now-loading', one(item.inner, 'div', 'news-headline') + ' ' + issueText),
       `<h3>${one(item.inner, 'div', 'news-headline')}</h3>`, ...flow([{ inner: issueText }], 'pq blue'), '</article>',
       ...(NUMBER && text(issueText).includes(`${NUMBER.n} ${NUMBER.what}`)
@@ -608,7 +611,8 @@ function mustBePrinted(issueText) {
     return [
       '<article class="trend">', `<span class="num">${num}</span>`, spot('game-over', one(trend.inner, 'div', 'go-title') + ' ' + paras), `<h3>${one(trend.inner, 'div', 'go-title')}</h3>`,
       ...prose(paras, 'pq', { signs: 'game-over' }), // a long trend gets one more sign (issue #017 has one trend of 400 words)
-      `<blockquote class="killshot">${one(trend.inner, 'div', 'go-killshot')}</blockquote>`,
+      // A trend of the card build (issue #012) has no last line of its own.
+      ...(one(trend.inner, 'div', 'go-killshot') ? [`<blockquote class="killshot">${one(trend.inner, 'div', 'go-killshot')}</blockquote>`] : []),
       '</article>',
     ];
   }), '</div>'];
@@ -689,6 +693,9 @@ function mustBePrinted(issueText) {
   }), '</div>'];
 }
 
+// The card build: the headline of each part of the old page is the headline of the new section.
+if (CARD_BUILD) for (const s of SECTIONS) headline[s.id] ??= titleOf(oldSection(s.id));
+
 for (const [id, left] of Object.entries(SIGNS_OF)) {
   if (left.length) throw new Error(`${id}: ${left.length} sign(s) of "signs" in the file of the issue are not used: ${left.join(', ')}`);
 }
@@ -705,7 +712,8 @@ for (const s of SECTIONS) {
   const sec = sectionHtml(page, s.id);
   const headEnd = sec.indexOf('</header>') + '</header>'.length;
   let opener = sec.slice(0, headEnd);
-  if (headline[s.id]) opener = opener.replace(/<h2 class="headline">[\s\S]*?<\/h2>/, `<h2 class="headline">${headline[s.id]}</h2>`);
+  // A section of the skeleton with no headline gets one when the old page has a headline for it (the card build, #012).
+  if (headline[s.id]) opener = opener.replace(/<h2 class="(?:headline|vh)">[\s\S]*?<\/h2>/, `<h2 class="headline">${headline[s.id]}</h2>`);
   // An old letter with no title (the panel build): the name of the section is its heading, as in each other section.
   else opener = opener.replace(/<h2 class="headline">[\s\S]*?<\/h2>/, `<h2 class="vh">${s.tab}</h2>`);
   if (intro[s.id] && !/<p class="intro">/.test(opener)) opener = opener.replace('</header>', '  <p class="intro"></p>\n  </header>');

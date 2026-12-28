@@ -170,6 +170,7 @@ export const issues = [
     tag: 'COLLISIONS',
     rating: null,
     published: true,
+    look: '89',
   },
   {
     slug: '013',

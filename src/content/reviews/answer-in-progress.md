@@ -25,6 +25,8 @@ What makes Answer in Progress distinct from the ocean of "I investigated X" chan
 
 The production values have grown significantly from the channel's early days, but the core remains lo-fi in spirit — Cruz talking to the camera with the energy of someone telling their smartest friend about something they just learned. The comedy isn't scripted; it's the natural humour of a person who finds the world genuinely funny when she looks at it closely enough. The editing is quick, playful, and self-aware without being performatively self-deprecating.
 
+<!-- more -->
+
 The collision here is Science × Personal Essay × Comedy, but the ratio shifts per video. Some lean heavier on the research; some lean heavier on the personal narrative. The best episodes — like her investigation of procrastination or her deep dive into language death — hit the sweet spot where all three elements are load-bearing. When any one element drops out, you notice: a purely research video feels like it's missing her voice; a purely personal video feels like it's missing its spine.
 
 Cruz also deserves credit for existing in a space — young, female, internet-native science communicator — that is chronically undervalued by legacy media and chronically misunderstood by the algorithm. She has built her audience without clickbait, without controversy, without the kind of parasocial intensity that some creators trade in. The audience comes for the curiosity and stays for the honesty. At 1.5 million subscribers, there's significant runway left.

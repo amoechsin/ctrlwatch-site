@@ -137,6 +137,166 @@ const PANEL = {
   },
 };
 
+// ---------- the card build (issue #012) ----------
+
+/**
+ * The card build (issue #012): each part is a `<section id="…" class="tab-content">` that opens with a
+ * `div.section-label` (the name of the part), a `div.section-title` (a headline of its own) and, in some
+ * parts, one paragraph. The text stands in `div.content-card` boxes. Two parts have another name than
+ * today: `special-feature` (Cheat Codes) and `yob` (Yob's Save Point).
+ *   - The headline of each part is the headline of the new section.
+ *   - The paragraph under it is the intro. In Boss Fight the line of the category is the intro.
+ */
+export const isCardBuild = (html) => /<section id="press-start" class="tab-content\b/.test(html);
+/** The name of a section of today in the card build. */
+export const CARD_IDS = { 'cheat-codes': 'special-feature', 'save-point': 'yob' };
+
+const paras = (html) => [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map((m) => m[1].trim());
+const bare = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const must = (value, what) => { if (!value) throw new Error(`the card build: ${what}`); return value; };
+
+const CARD = {
+  'press-start': (rest) => `<div class="prose">\n${must(one(rest, 'div', 'content-card'), 'Press Start has no div.content-card').inner}\n</div>`,
+
+  'now-loading': (rest) => elements(rest, 'div', 'news-bite').map((bite) => {
+    const body = paras(bite.inner);
+    if (body.length !== 1) throw new Error(`the card build: a news item has ${body.length} paragraphs; the tool knows one`);
+    return `<div class="news-item">\n<div class="news-headline">${one(bite.inner, 'div', 'news-headline').inner}</div>\n<p class="news-body">${body[0]}</p>\n</div>`;
+  }).join('\n'),
+
+  // A turn is a paragraph that opens with the name of the speaker and a colon. A stage direction is an <em> in brackets.
+  'time-capsule': (rest) => elements(rest, 'div', 'content-card').map((card) => {
+    const turns = [...card.inner.matchAll(/<p class="interview-([qa])">([\s\S]*?)<\/p>/g)].map((m) => {
+      const who = /^([^:<]{1,30}:)\s*/.exec(m[2]);
+      if (!who) throw new Error(`the card build: a turn of an interview has no speaker: "${bare(m[2]).slice(0, 60)}"`);
+      const line = m[2].slice(who[0].length).replace(/<em>(\[[^<]*\])<\/em>/g, '<span class="tc-stage">$1</span>');
+      return `<div class="tc-exchange"><div class="tc-speaker ${m[1] === 'q' ? 'tc-cw' : 'tc-subj'}">${who[1]}</div><div class="tc-line">${line}</div></div>`;
+    });
+    return [
+      '<div class="tc-interview">',
+      `<div class="tc-disclaimer">${must(one(card.inner, 'div', 'interview-disclaimer'), 'an interview has no disclaimer').inner}</div>`,
+      `<div class="tc-subject">${one(card.inner, 'div', 'interview-subject-header').inner}</div>`,
+      `<div class="tc-meta">${one(card.inner, 'div', 'interview-subject-meta').inner}</div>`,
+      ...turns,
+      '</div>',
+    ].join('\n');
+  }).join('\n'),
+
+  // The tool reads the name of each review and the line under it. The text and the scores come from the review files.
+  'player-profiles': (rest) => elements(rest, 'div', 'content-card').map((card) => {
+    const scoreName = /<div class="score-card-header">\s*<span>([^<]*)<\/span>/.exec(card.inner);
+    if (!scoreName) throw new Error('the card build: a review has no score card');
+    return `<h3>${one(card.inner, 'div', 'interview-subject-header').inner}</h3>\n<p style="">${one(card.inner, 'div', 'interview-subject-meta').inner}</p>\n<span class="channel-name">${scoreName[1]}</span>`;
+  }).join('\n'),
+
+  'boss-fight': (rest) => `<div class="bf-fighters">${must(one(rest, 'div', 'boss-fight-fighters'), 'Boss Fight has no div.boss-fight-fighters').inner}</div>`,
+
+  // The table gets the cell names that the style file knows (issue #013). Each cell keeps its text.
+  // The boxes of notes above and below the table are the groups of notes; a bold first line is a group heading.
+  'high-scores': (rest) => {
+    const table = must(/<table class="rankings-table">[\s\S]*?<\/table>/.exec(rest), 'High Scores has no table.rankings-table');
+    const head = /<thead>[\s\S]*?<\/thead>/.exec(table[0])?.[0] ?? '';
+    const rows = [...table[0].replace(head, '').matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((row) => {
+      const cells = [...row[1].matchAll(/<td\b([^>]*)>([\s\S]*?)<\/td>/g)];
+      if (cells.length !== 5) throw new Error(`the card build: a row of the ranking table has ${cells.length} cells; the tool knows five`);
+      const [rank, channel, score, genre] = cells.map((c) => c[2].replace(/<\/?(?:strong|span)\b[^>]*>/g, '').trim());
+      const moveText = cells[4][2].replace(/<\/?span\b[^>]*>/g, '').trim();
+      const kind = /rank-new/.test(cells[4][0]) ? 'new' : /rank-down/.test(cells[4][1]) ? 'down' : /rank-up/.test(cells[4][1]) ? 'up' : /rank-same/.test(cells[4][1]) ? 'none' : null;
+      if (!kind) throw new Error(`the card build: the tool does not know the move cell of row ${rank}`);
+      const cls = Number(rank) <= 3 ? ' class="top3"' : kind === 'new' ? ' class="new-entry"' : '';
+      return `<tr${cls}><td class="rank-num">${rank}</td><td class="channel-cell">${channel}</td><td class="score-cell">${score}</td><td class="genre-cell">${genre}</td><td class="move-${kind}">${moveText}</td></tr>`;
+    });
+    const notes = elements(rest, 'div', 'content-card').map((card) => card.inner
+      .replace(/<p style="font-weight:700;[^"]*">([\s\S]*?)<\/p>/g, '<h4>$1</h4>')
+      .replace(/<p style="[^"]*">/g, '<p>')).join('\n');
+    return `<table class="top50-table">\n${head}\n<tbody>\n${rows.join('\n')}\n</tbody>\n</table>\n<div class="prose">\n${notes}\n</div>`;
+  },
+
+  'hidden-levels': (rest) => elements(rest, 'div', 'hidden-level-card').map((card) => {
+    const pick = one(card.inner, 'div', 'yob-pick-stamp');
+    return [
+      `<div class="hl-card${pick ? ' yobs-pick' : ''}">`,
+      ...(pick ? [`<div class="hl-pick-badge">${pick.inner}</div>`] : []),
+      `<div class="hl-name">${one(card.inner, 'div', 'interview-subject-header').inner}</div>`,
+      `<div class="hl-meta">${one(card.inner, 'div', 'interview-subject-meta').inner} <b>${one(card.inner, 'div', 'sub-count').inner}</b></div>`,
+      ...paras(card.inner).map((para) => `<p>${para}</p>`),
+      '</div>',
+    ].join('\n');
+  }).join('\n'),
+
+  // The boxes of the feature are one text. A bold first line of a box is a subhead; a paragraph that is one
+  // bold line with a style is a smaller subhead. The box of the seven types is a run of paragraphs.
+  'cheat-codes': (rest) => `<div class="prose">\n${elements(rest, 'div', 'content-card').map((card) => card.inner
+    .replace(/<div style="[^"]*">([\s\S]*?)<\/div>/g, '$1')
+    .replace(/<p style="font-weight:700;[^"]*">([\s\S]*?)<\/p>/g, '<h3>$1</h3>')
+    .replace(/<p\b[^>]*>\s*<strong style="[^"]*Orbitron[^"]*">([^<]*)<\/strong>\s*<\/p>/g, '<h4>$1</h4>')
+    .replace(/<strong style="[^"]*">/g, '<strong>')
+    .replace(/<p style="[^"]*">/g, '<p>')).join('\n')}\n</div>`,
+
+  'game-over': (rest) => rename(rename(rest, 'gameover-entry', 'go-trend'), 'gameover-title', 'go-title'),
+
+  // A letter: who wrote it, the letter (one paragraph in italics), and the reply of Yob with the stars and his word.
+  'save-point': (rest) => elements(rest, 'div', 'content-card').map((card) => {
+    const reply = must(one(card.inner, 'div', 'yob-response'), 'a letter has no reply of Yob');
+    const letter = paras(card.inner.replace(reply.whole, ''));
+    const answer = paras(reply.inner);
+    if (letter.length !== 1 || answer.length !== 1) throw new Error(`the card build: a letter has ${letter.length} paragraphs and a reply of ${answer.length}; the tool knows one and one`);
+    return [
+      '<div class="letter">',
+      `<div class="letter-from">${one(card.inner, 'div', 'letter-from').inner}</div>`,
+      `<div class="letter-body">${letter[0].replace(/^<em>([\s\S]*)<\/em>$/, '$1')}</div>`,
+      `<div class="yob-reply">${answer[0]}</div>`,
+      `<span class="star-rating">${one(reply.inner, 'span', 'yob-rating').inner}<span class="star-empty"></span></span>`,
+      `<span class="verdict-tag">${one(reply.inner, 'span', 'yob-verdict').inner}</span>`,
+      '</div>',
+    ].join('\n');
+  }).join('\n'),
+
+  // The list of an ad is a run of lines with "►" and a line break: each line is one point of the list.
+  'retro-ads': (rest) => elements(rest, 'div', 'retro-ad').map((ad) => [
+    '<div class="ad-box">',
+    `<div class="ad-name">${one(ad.inner, 'div', 'retro-ad-title').inner}</div>`,
+    `<div class="ad-tagline">${one(ad.inner, 'div', 'retro-ad-tagline').inner}</div>`,
+    ...paras(one(ad.inner, 'div', 'retro-ad-body').inner).map((para) => `<p class="ad-body">${para}</p>`),
+    `<ul>${one(ad.inner, 'div', 'retro-ad-features').inner.split(/<br\s*\/?>/).map((line) => line.replace(/^\s*►\s*/, '').trim()).filter(Boolean).map((line) => `<li>${line}</li>`).join('')}</ul>`,
+    `<div class="ad-cta">${one(ad.inner, 'div', 'retro-ad-price').inner}</div>`,
+    `<p class="ad-fineprint">${one(ad.inner, 'div', 'retro-ad-disclaimer').inner}</p>`,
+    '</div>',
+  ].join('\n')).join('\n'),
+};
+
+function cardToSectionBuild(html) {
+  let page = html;
+  for (const { id } of SECTIONS) {
+    const oldId = CARD_IDS[id] ?? id;
+    const section = new RegExp(`<section id="${oldId}" class="tab-content[^"]*">([\\s\\S]*?)</section>`).exec(html);
+    if (!section) continue; // an old issue can have fewer sections
+    const inner = section[1]
+      .replace(/<!-- ctrlwatch:([a-z0-9-]+):start -->[\s\S]*?<!-- ctrlwatch:\1:end -->/g, '') // the lines of the old tools
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/&(?![a-zA-Z]+;|#\d+;|#x[0-9a-fA-F]+;)/g, '&amp;');
+    const label = one(inner, 'div', 'section-label');
+    const title = one(inner, 'div', 'section-title');
+    if (!label || !title) throw new Error(`the card build: the part "${oldId}" has no div.section-label or no div.section-title`);
+    const rest = inner.slice(inner.indexOf(title.whole) + title.whole.length);
+    // The paragraph under the headline, before the first box. In Boss Fight: the line of the category.
+    const para = /^\s*<p style="[^"]*">([\s\S]*?)<\/p>/.exec(rest);
+    const category = id === 'boss-fight' ? /<div class="boss-fight-header">\s*<div style="[^"]*">([^<]*)<\/div>/.exec(rest) : null;
+    const intro = para?.[1] ?? category?.[1] ?? '';
+    page = page.replace(section[0], () => [
+      `<section id="${id}" class="tab-content">`,
+      '<div class="section-header">',
+      `<div class="section-label">${label.inner}</div>`,
+      `<h2 class="section-title">${title.inner}</h2>`,
+      ...(intro ? [`<p>${intro}</p>`] : []),
+      '</div>',
+      CARD[id](para ? rest.slice(para[0].length) : rest),
+      '</section>',
+    ].join('\n'));
+  }
+  return page;
+}
+
 /**
  * The first page of the section build (issue #014) writes five things with another tag than #015 to #021:
  * the speaker of an interview is a `span`, a headline of Now Loading and of Game Over is an `h3`, the text
@@ -156,6 +316,7 @@ export function withLaterTags(html) {
  * the build of #015 to #021 comes back as it is.
  */
 export function toSectionBuild(html) {
+  if (isCardBuild(html)) return cardToSectionBuild(html);
   if (!isPanelBuild(html)) return withLaterTags(html);
   let page = html;
   for (const { id } of SECTIONS) {

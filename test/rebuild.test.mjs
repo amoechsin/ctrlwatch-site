@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import { MARKS, SECTIONS, SIGNS, LOOK89_REBUILT, sectionHtml } from '../scripts/lib/look89.mjs';
 import { signFor, SHELF_SIGNS } from '../scripts/lib/rebuild-signs.mjs';
 import { checkRebuild, oldSectionOf, panelHtml } from '../scripts/lib/rebuild-check.mjs';
-import { isPanelBuild, toSectionBuild, withLaterTags } from '../scripts/lib/rebuild-old-builds.mjs';
+import { isCardBuild, isPanelBuild, toSectionBuild, withLaterTags, CARD_IDS } from '../scripts/lib/rebuild-old-builds.mjs';
 import { inputsOf } from '../scripts/check-rebuild.mjs';
 import { nameKey, secondReviewsOf } from '../scripts/lib/rebuild-reviews.mjs';
 
@@ -81,7 +81,7 @@ for (const slug of REBUILT) {
 const oldPage = (slug) => execFileSync('git', ['show', `${config(slug).source}:public/issues/${slug}/index.html`], { encoding: 'utf8', maxBuffer: 1e8 });
 // The sample is the page that these cases were written on (#015): in #014 the first review file is a fighter
 // of the fight, which is no review of the page; #014 has its own tests below.
-const sample = REBUILT.find((slug) => slug !== '014' && inGit(slug) && !isPanelBuild(oldPage(slug)));
+const sample = REBUILT.find((slug) => slug !== '014' && inGit(slug) && !isPanelBuild(oldPage(slug)) && !isCardBuild(oldPage(slug)));
 const faults = [
   ['a new sentence', /new text in cheat-codes/, (io) => {
     io.newHtml = io.newHtml.replace(/(<section\b[^>]*\bid="cheat-codes"[\s\S]*?<\/header>)/, '$1<p>This sentence is new, and no issue printed it.</p>');
@@ -172,7 +172,7 @@ test('the panel build is turned into the section build with no word added and no
     assert.equal(wordsOf(after), wordsOf(before), `section ${s.id}: the same words`);
   }
   // A page of the build of #015 to #021 comes back as it is.
-  const later = REBUILT.find((slug) => !['013', '014'].includes(slug) && inGit(slug));
+  const later = REBUILT.find((slug) => !['012', '013', '014'].includes(slug) && inGit(slug));
   if (later) assert.equal(toSectionBuild(oldPage(later)), oldPage(later));
 });
 
@@ -308,4 +308,95 @@ test('#014: the two fighters with a review file are no reviews of the page, and 
   assert.deepEqual(problems, []);
   assert.equal(notes.filter((n) => /is a fighter of the fight/.test(n)).length, 2, notes.join(' | '));
   assert.equal((sectionHtml(io.newHtml, 'player-profiles').match(/<article class="profile"/g) ?? []).length, 4);
+});
+
+// The card build (issue #012; D-058). The proof is as strict on it as on the later builds.
+const skip012 = REBUILT.includes('012') ? skipOf('012') : 'issue #012 is not rebuilt';
+
+test('the card build (#012): the proof reads each section, each score card and the ranking table of the old page', { skip: skip012 }, () => {
+  const old = oldPage('012');
+  assert.ok(isCardBuild(old) && !isPanelBuild(old));
+  for (const s of SECTIONS) assert.ok(oldSectionOf(old, s.id), `section ${s.id}`);
+  assert.equal(oldSectionOf(old, 'cheat-codes'), sectionHtml(old, 'special-feature'), 'Cheat Codes under its old name');
+  assert.equal(oldSectionOf(old, 'save-point'), sectionHtml(old, 'yob'), "Yob's Save Point under its old name");
+  // A page of a later build is not a card build.
+  assert.ok(!isCardBuild('<section id="press-start" class="section-panel">'));
+});
+
+test('the card build is turned into the section build with no word added and none lost', { skip: skip012 }, () => {
+  const old = oldPage('012');
+  const turned = toSectionBuild(old);
+  const bag = (html) => html.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, ' ').replace(/<!-- ctrlwatch:([a-z0-9-]+):start -->[\s\S]*?<!-- ctrlwatch:\1:end -->/g, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').match(/[\p{L}\p{N}]+/gu).sort().join(' ');
+  // The reviews and the fight come from the content files: the tool reads the names of these two sections only.
+  for (const s of SECTIONS.filter((x) => !['player-profiles', 'boss-fight'].includes(x.id))) {
+    const before = sectionHtml(old, CARD_IDS[s.id] ?? s.id);
+    const after = sectionHtml(turned, s.id);
+    assert.ok(before && after, `section ${s.id}`);
+    assert.equal(bag(after), bag(before), `section ${s.id}: the same words`);
+  }
+});
+
+const cardFaults = [
+  ['a new sentence', /new text in cheat-codes/, (io) => {
+    io.newHtml = io.newHtml.replace(/(<section\b[^>]*\bid="cheat-codes"[\s\S]*?<\/header>)/, '$1<p>This sentence is new, and no issue printed it.</p>');
+  }],
+  ['a lost paragraph of the special feature', /lost text in cheat-codes/, (io) => {
+    const section = sectionHtml(io.newHtml, 'cheat-codes');
+    io.newHtml = io.newHtml.replace(section, section.replace(/<p>[^<]{200,}<\/p>/, ''));
+  }],
+  ['a lost letter', /lost text in save-point/, (io) => {
+    const section = sectionHtml(io.newHtml, 'save-point');
+    io.newHtml = io.newHtml.replace(section, section.replace(/<article class="letter">[\s\S]*?<\/article>/, ''));
+  }],
+  ['a lost headline of a part', /lost text in game-over/, (io) => {
+    const section = sectionHtml(io.newHtml, 'game-over');
+    io.newHtml = io.newHtml.replace(section, section.replace(/<h2 class="headline">[\s\S]*?<\/h2>/, '<h2 class="vh">Game Over</h2>'));
+  }],
+  ['a lost section', /lost text in save-point: the old page has this section/, (io) => {
+    io.newHtml = io.newHtml.replace(sectionHtml(io.newHtml, 'save-point'), '');
+  }],
+  ['a score of a later day', /^scores of "Jacob Geller": the old page printed 91/, (io) => {
+    const file = io.reviews.find((r) => r.slug === 'jacob-geller');
+    file.data.overall = 89;
+    file.data.verdict = 'EXCELLENT';
+  }],
+  ['one other axis number', /^scores of "Nas Daily"/, (io) => { io.reviews.find((r) => r.slug === 'nas-daily').data.axes.community += 1; }],
+  ['a changed score in the ranking table', /ranking table of the new page is not the table of the old page: row 1 /, (io) => {
+    io.newHtml = io.newHtml.replace('<td class="score-cell">96</td>', '<td class="score-cell">97</td>');
+  }],
+  ['a changed name in the ranking table', /ranking table of the new page is not the table of the old page: row /, (io) => {
+    io.newHtml = io.newHtml.replace('<td class="channel-cell">Kurzgesagt</td>', '<td class="channel-cell">Kurzgesagt!</td>');
+  }],
+  ['a lost row of the ranking table', /ranking table of the new page has 50 rows; the table of the old page has 51/, (io) => {
+    io.newHtml = io.newHtml.replace(/<tr class="top3"><td class="rank-num">2<\/td>[\s\S]*?<\/tr>/, '');
+  }],
+  ['two rows of the ranking table in another order', /ranking table of the new page is not the table of the old page: row /, (io) => {
+    io.newHtml = io.newHtml.replace(/(<tr class="top3"><td class="rank-num">1<\/td>[\s\S]*?<\/tr>)(\s*)(<tr class="top3"><td class="rank-num">2<\/td>[\s\S]*?<\/tr>)/, '$3$2$1');
+  }],
+  ['a fighter whose history does not give this issue the overall of the fight', /^scores of "OverSimplified": a fighter of the fight/, (io) => {
+    io.reviews.find((r) => r.slug === 'oversimplified').data.history = [{ issue: '#012', score: 78, verdict: 'GOOD' }];
+  }],
+  ['a fighter with other numbers and no history', /^scores of "OverSimplified": a fighter of the fight/, (io) => {
+    delete io.reviews.find((r) => r.slug === 'oversimplified').data.history;
+  }],
+  ['a review block for a fighter that the old page did not review', /the page has 6 review blocks; 5 review files name this issue as a review of the page/, (io) => {
+    io.newHtml = io.newHtml.replace('<article class="profile"', '<article class="profile" data-slug="oversimplified"></article><article class="profile"');
+  }],
+];
+for (const [name, fault, change] of cardFaults) {
+  test(`the card build (#012): the proof finds ${name}`, { skip: skip012 }, async () => {
+    const io = structuredClone(await inputsOf('012'));
+    change(io);
+    const { problems } = checkRebuild(io);
+    assert.ok(problems.some((p) => fault.test(p)), `expected a fault like ${fault}; got: ${problems.join(' | ') || 'none'}`);
+  });
+}
+
+test('the card build (#012): the two fighters are no reviews of the page, and the proof says so', { skip: skip012 }, async () => {
+  const { problems, notes } = checkRebuild(await inputsOf('012'));
+  assert.deepEqual(problems, []);
+  assert.ok(notes.some((n) => /^"OverSimplified" is a fighter of the fight.*numbers of a later review \(80\); its history gives #012 the 79 of the fight/.test(n)), notes.join(' | '));
+  assert.ok(notes.some((n) => /^"Sam O'Nella Academy" is a fighter of the fight.*Its numbers are the numbers of the fight\.$/.test(n)));
+  assert.ok(!notes.some((n) => /no table with class/.test(n)), 'the ranking table was compared');
 });

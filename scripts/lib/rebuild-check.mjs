@@ -38,6 +38,22 @@
  * with the name of its channel and no file that names the issue has that name.
  * Check 3 holds for it as for each review: the numbers of the file must be the
  * numbers of the old page.
+ *
+ * The card build (issue #012; D-058, in a session of 2026-12-28). Each check is
+ * as strict as it was. Four things are new:
+ *   - two sections have another name in the old page: `special-feature` is
+ *     Cheat Codes, and `yob` is Yob's Save Point;
+ *   - a score card of that build names its channel in the first `span` of a
+ *     `div.score-card-header`, with `span.score-value` for each axis,
+ *     `span.score-total-value` for the overall and `span.verdict-tag`;
+ *   - the ranking table of that build is a `table.rankings-table` with styles
+ *     in its cells. The new page prints it with the cell names of the style
+ *     file. The proof compares the two tables row for row and cell for cell:
+ *     the text of each cell, letter for letter;
+ *   - a fighter of the fight whose review file has the numbers of a later
+ *     review (#012: OverSimplified, 79 in the fight, 80 in #018) is still no
+ *     review of the page, when the `history` of the file gives this issue the
+ *     overall of the fight. The page prints the numbers of the fight file.
  */
 import { SECTIONS, sectionHtml } from './look89.mjs';
 
@@ -81,10 +97,17 @@ export function panelHtml(html, id) {
   return html.slice(open.index, m ? any.lastIndex : html.length);
 }
 
-/** The old section, with the letters section of #013 to #016 under its old name. */
+/** The names of a section in the old pages: #013 to #016 (`yobs-save-point`) and the card build of #012. */
+const OLD_NAMES = { 'save-point': ['yobs-save-point', 'yob'], 'cheat-codes': ['special-feature'] };
+
+/** The old section, under its name of today or under its old name. */
 export const oldSectionOf = (oldHtml, id) => {
   const read = (name) => sectionHtml(oldHtml, name) ?? panelHtml(oldHtml, name);
-  return read(id) ?? (id === 'save-point' ? read('yobs-save-point') : null);
+  for (const name of [id, ...(OLD_NAMES[id] ?? [])]) {
+    const found = read(name);
+    if (found) return found;
+  }
+  return null;
 };
 
 /** The text of the old page that no reader loses: lines of the old tools and labels of the old template. */
@@ -100,6 +123,9 @@ const TOOL_LABELS = [
   'content quality', 'consistency', 'replay value', 'community', 'x-factor', 'vs', 'winner', 'round by round',
   'tale of the tape', 'the fight', 'wins', 'draw', 'boss fight', 'category', 'total', 'the winner',
   'letters go to the address below.',
+  // The name of the tile of Cheat Codes, from the rebuild tool (`tile('cheat-codes', 'Cheat Codes', …)`).
+  // The old page of #012 names the section "Special Feature", so the name is in no text of that page.
+  'cheat codes',
 ];
 /** A line that a tool builds from the number of the issue or from the address of a page. */
 const TOOL_LINES = [
@@ -143,6 +169,7 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg, 
   const problems = [];
   const notes = [];
   const key = (name) => norm(String(name)).replace(/[^a-z0-9]+/g, '');
+  const numberOf = (n) => Number(String(n ?? '').replace(/\D/g, '')) || NaN;
 
   // The score cards of the old page. A card names its channel in a span.channel-name (#014 and later)
   // or in a span.channel-name-big (#013).
@@ -153,12 +180,21 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg, 
     axes: [...m[1].matchAll(/class="cat-score"[^>]*>\s*(\d+)/g)].map((x) => Number(x[1])),
     verdict: VERDICTS.find((v) => norm(m[2]).includes(v)) ?? norm(m[2]),
   }));
+  // A score card of the card build (issue #012).
+  for (const m of oldProfiles.matchAll(/<div class="score-card">\s*<div class="score-card-header">\s*<span>([^<]*)<\/span>([\s\S]*?)<span class="score-total-value"[^>]*>\s*(\d+)/g)) {
+    const word = norm(/<span class="verdict-tag[^"]*">([^<]*)<\/span>/.exec(m[2])?.[1] ?? '');
+    cards.push({
+      name: norm(m[1]),
+      overall: Number(m[3]),
+      axes: [...m[2].matchAll(/class="score-value"[^>]*>\s*(\d+)/g)].map((x) => Number(x[1])),
+      verdict: VERDICTS.find((v) => word.includes(v)) ?? word,
+    });
+  }
   const cardOf = (review) => cards.find((c) => key(c.name) === key(review.data.channel)) ?? cards.find((c) => key(c.name) === key(review.slug));
 
   // A second review (owner decision D-059): the old page has a score card for a channel, no review file
   // that names the issue has its name, and the file of the channel names an older issue. The file is a
   // review of the page. The check of the scores below reads it as each other review.
-  const numberOf = (n) => Number(String(n ?? '').replace(/\D/g, '')) || NaN;
   const seconds = [];
   for (const card of cards) {
     if (reviews.some((r) => cardOf(r) === card)) continue;
@@ -182,7 +218,13 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg, 
     const a = review.data.axes ?? {};
     const mine = [a.contentQuality, a.consistency, a.replayValue, a.community, a.xFactor, review.data.overall];
     const theirs = [inFight.contentQuality, inFight.consistency, inFight.replayValue, inFight.community, inFight.xFactor, inFight.overall];
-    if (mine.join() !== theirs.join()) {
+    // A later issue gave the fighter new numbers (a second review), and the review file has them. The page
+    // shows no review of the fighter, and the fight block prints the numbers of the fight file. The file
+    // must still say what this issue gave: its `history` has the overall of the fight for this issue.
+    const then = (review.data.history ?? []).find((h) => numberOf(h.issue) === numberOf(issue));
+    if (mine.join() !== theirs.join() && then && Number(then.score) === Number(inFight.overall)) {
+      notes.push(`"${review.data.channel}" is a fighter of the fight: the old page printed no review of it, and the new page shows none. Its review file has the numbers of a later review (${review.data.overall}); its history gives ${then.issue} the ${then.score} of the fight.`);
+    } else if (mine.join() !== theirs.join()) {
       problems.push(`scores of "${review.data.channel}": a fighter of the fight, with no review on the old page. The review file has ${mine.join(', ')}; the fight file has ${theirs.join(', ')}. The numbers must be the numbers of the fight.`);
     } else {
       notes.push(`"${review.data.channel}" is a fighter of the fight: the old page printed no review of it, and the new page shows none. Its numbers are the numbers of the fight.`);
@@ -278,8 +320,20 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg, 
 
   // ---- 4. the ranking table ----
   const table = (html) => /<table class="top50-table">[\s\S]*?<\/table>/.exec(html)?.[0] ?? null;
-  if (!table(oldHtml)) notes.push('the old page has no table with class "top50-table"');
-  else if (table(oldHtml) !== table(newHtml)) problems.push('the ranking table of the new page is not the table of the old page');
+  // The card build (issue #012): a table.rankings-table with styles in its cells. The new page prints it with
+  // the cell names of the style file, so the two tables are compared row for row: the text of each cell.
+  const oldRankings = /<table class="rankings-table">[\s\S]*?<\/table>/.exec(oldHtml)?.[0] ?? null;
+  const cellsOf = (html) => [...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)]
+    .map((row) => [...row[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) => decode(cell[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()).join(' | '));
+  if (table(oldHtml)) {
+    if (table(oldHtml) !== table(newHtml)) problems.push('the ranking table of the new page is not the table of the old page');
+  } else if (oldRankings) {
+    const was = cellsOf(oldRankings);
+    const now = cellsOf(table(newHtml) ?? '');
+    const at = was.findIndex((row, i) => row !== now[i]);
+    if (was.length !== now.length) problems.push(`the ranking table of the new page has ${now.length} rows; the table of the old page has ${was.length}`);
+    else if (at !== -1) problems.push(`the ranking table of the new page is not the table of the old page: row ${at} is "${now[at]}", and the old page prints "${was[at]}"`);
+  } else notes.push('the old page has no table with class "top50-table"');
 
   return { problems, notes };
 }
