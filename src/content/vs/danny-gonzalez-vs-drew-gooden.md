@@ -18,6 +18,7 @@ scoresB:
   xFactor: 92
   overall: 86
 description: "Boss Fight: Danny Gonzalez vs Drew Gooden, post-Vine comedy commentary. Drew takes it 86–84 on irreplaceability — the round-by-round case."
+pullQuote: "In ten years, Drew Gooden will be cited as the YouTuber who proved deadpan still worked. Whether that's a compliment or a eulogy is the question this Boss Fight cannot answer."
 originatingIssue: "#014"
 related:
   - kurzgesagt-vs-ted-ed
@@ -30,6 +31,8 @@ Best friends. Parallel careers. Same agent, same touring history, same general b
 That is, in fact, the test we ran. We ran it twice. We disagreed. The Editor and the Reviews Editor disagreed. We had to put it to the room. The room split 4–3. We are publishing the result of the 4–3 vote.
 
 What's at stake in this fight isn't really which YouTuber is funnier. It's a question about **what comedy values most**. Restraint or commitment. Iceberg or volcano. The deadpan that trusts the audience to find the joke, or the explicit chaos that hands the joke over with both hands and stays late to make sure you got it. Both are valid comic positions. We have to pick one anyway.
+
+<!-- more -->
 
 | Tale of the Tape | Danny Gonzalez | Drew Gooden |
 |---|---|---|

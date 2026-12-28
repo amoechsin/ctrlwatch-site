@@ -22,6 +22,8 @@ Porta dos Fundos has 26 million subscribers, has been making YouTube comedy for 
 
 The format is studio-quality sketch comedy, multiple uploads per week, in Portuguese, with subtitles available in roughly twenty languages but rarely the first thing English-speaking viewers encounter. The troupe — founded in Rio in 2012 by Fábio Porchat, Antonio Pedro Tabet, and three others — produces sketches that are structurally indistinguishable from peak-era SNL or Key & Peele in terms of writing, performance, and production. The reason most readers of this magazine have not heard of them is not that they aren't excellent. It is that the Anglosphere comedy press has, for thirteen years, decided they don't count. **That decision was wrong.**
 
+<!-- more -->
+
 #### What They Do Extraordinarily Well
 
 The first thing is volume at quality. Porta dos Fundos uploads multiple times a week and the median sketch is genuinely good — not "good for an internet sketch troupe," but good in the way that a strong SNL Update segment is good. The hit rate is the production miracle. Most sketch troupes who upload at this volume produce mostly mediocre content with the occasional standout. Porta produces consistently strong work, and a few times a year produces something that breaks containment internationally — usually a Christmas special, usually one that gets them protested or sued.

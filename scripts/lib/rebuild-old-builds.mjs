@@ -138,11 +138,25 @@ const PANEL = {
 };
 
 /**
+ * The first page of the section build (issue #014) writes five things with another tag than #015 to #021:
+ * the speaker of an interview is a `span`, a headline of Now Loading and of Game Over is an `h3`, the text
+ * of a letter is a `p`, and the line under "BOSS FIGHT" has a `span` with a style around "vs".
+ * Each gets the tag of the later pages. No word changes.
+ */
+export function withLaterTags(html) {
+  return html
+    .replace(/<span class="(tc-speaker[^"]*)">([^<]*)<\/span>/g, '<div class="$1">$2</div>')
+    .replace(/<h3 class="(news-headline|go-title)">([\s\S]*?)<\/h3>/g, '<div class="$1">$2</div>')
+    .replace(/<p class="letter-body">([\s\S]*?)<\/p>/g, '<div class="letter-body">$1</div>')
+    .replace(/(<div class="bf-subtitle">[^<]*)<span style="[^"]*">([^<]*)<\/span>/g, '$1$2');
+}
+
+/**
  * The html of an old page in the build that the rebuild tool reads. A page of
- * the build of #014 to #021 comes back as it is.
+ * the build of #015 to #021 comes back as it is.
  */
 export function toSectionBuild(html) {
-  if (!isPanelBuild(html)) return html;
+  if (!isPanelBuild(html)) return withLaterTags(html);
   let page = html;
   for (const { id } of SECTIONS) {
     const oldId = panelHtml(html, id) ? id : (id === 'save-point' ? 'yobs-save-point' : null);

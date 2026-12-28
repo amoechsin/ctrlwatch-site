@@ -193,6 +193,7 @@ export const issues = [
     tag: 'COMEDY',
     rating: null,
     published: true,
+    look: '89',
   },
   {
     slug: '015',

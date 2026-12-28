@@ -537,7 +537,7 @@ function mustBePrinted(issueText) {
   // The panel build prints the two names and the category in two lines of the old section.
   const [pair, category] = PANEL_BUILD
     ? [text(one(fight, 'div', 'bf-fighters')), text(one(fight, 'div', 'bf-category'))]
-    : text(intro['boss-fight']).split(' · ');
+    : text(intro['boss-fight']).split(text(intro['boss-fight']).includes(' · ') ? ' · ' : ' — '); // #014 joins them with a dash
   tile('boss-fight', 'Boss Fight', pair, category);
 }
 
