@@ -25,6 +25,8 @@ Nexpo builds dread in the narration. This is the fundamental thing the channel d
 
 The best Nexpo videos — the investigations into internet rabbit holes, the documentation of digital folklore, the pieces that begin as curiosity and end somewhere genuinely uncomfortable — function as guided experiences. You are not passively watching. You are following. The distinction matters because following requires the leader to make decisions about pacing and revelation, and Nexpo makes those decisions thoughtfully. When to slow down. When to pull back. When to let a piece of disturbing source material sit without immediate commentary.
 
+<!-- more -->
+
 > "You feel like you're being walked through something by someone who has already been through it. Not panic. Considered unease."
 
 **Content Quality: 84.** The limiting factor is unevenness — Nexpo's lesser videos, which exist, feel more like well-produced genre entries than the best work, which feels like something without a direct comparable. The best work is genuinely original. The second-tier work is very good internet horror. The gap between those is more pronounced than in the channels scoring above 88, and the average of the two is 84.

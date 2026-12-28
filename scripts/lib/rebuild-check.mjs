@@ -54,6 +54,16 @@
  *     review (#012: OverSimplified, 79 in the fight, 80 in #018) is still no
  *     review of the page, when the `history` of the file gives this issue the
  *     overall of the fight. The page prints the numbers of the fight file.
+ *
+ * The block build (issue #007; D-058, in a session of 2026-12-28). Each check is
+ * as strict as it was. One thing is new:
+ *   - a score card of that build is a `div.scorecard` with `span.score-value`
+ *     for each axis, `div.final-score-number` for the overall and
+ *     `div.final-score-verdict`; the name of its channel stands above it, in a
+ *     `div.review-channel-name`.
+ * The sections of that build are `<section>` tags, two of them under an old
+ * name that the proof knew (`special-feature`, `yobs-save-point`), and its
+ * ranking table is a `table.top50-table`: letter for letter, as before.
  */
 import { SECTIONS, sectionHtml } from './look89.mjs';
 
@@ -187,6 +197,18 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg, 
       name: norm(m[1]),
       overall: Number(m[3]),
       axes: [...m[2].matchAll(/class="score-value"[^>]*>\s*(\d+)/g)].map((x) => Number(x[1])),
+      verdict: VERDICTS.find((v) => word.includes(v)) ?? word,
+    });
+  }
+  // A score card of the block build (issue #007): the name of the channel stands above the card.
+  for (const m of oldProfiles.matchAll(/<div class="review-channel-name">([^<]*)<\/div>([\s\S]*?)<div class="final-score-number[^"]*">\s*(\d+)\s*<\/div>\s*<div class="final-score-verdict">([^<]*)<\/div>/g)) {
+    const card = /<div class="scorecard">([\s\S]*)$/.exec(m[2]);
+    if (!card || /<div class="review-channel-name">/.test(m[2])) continue; // a name with no card of its own
+    const word = norm(m[4]);
+    cards.push({
+      name: norm(m[1]),
+      overall: Number(m[3]),
+      axes: [...card[1].matchAll(/class="score-value"[^>]*>\s*(\d+)/g)].map((x) => Number(x[1])),
       verdict: VERDICTS.find((v) => word.includes(v)) ?? word,
     });
   }

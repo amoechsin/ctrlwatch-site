@@ -26,6 +26,8 @@ An apology is owed. Not to JCS — they have been busy not uploading while the r
 
 JCS Criminal Psychology is, without qualification, the most formally sophisticated channel on this platform that operates in a mass-accessible genre. It does something that should be impossible: it takes publicly available police interrogation footage — the kind of footage that in lesser hands becomes either exploitation or tedium — and constructs from it some of the most tense, precisely observed documentary filmmaking available in any format. The narration is the mechanism by which this transformation occurs. And it is extraordinary narration.
 
+<!-- more -->
+
 > "It does something that should be impossible: publicly available footage transformed into some of the most precisely observed documentary filmmaking in any format."
 
 The narrator's voice is calm in a way that understates the material's horror. This is the correct choice. When someone confesses to a murder and the narration remains measured — clinical, almost — the cognitive dissonance falls entirely on the viewer. You are the one who must feel the weight of what you've just heard because the narrator has declined to feel it for you. This is Hitchcock's principle of restraint applied to true crime documentary, and it elevates the form in ways that forty-seven other channels attempting the genre have not managed.
