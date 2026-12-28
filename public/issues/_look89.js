@@ -8,11 +8,14 @@
   var bar = document.querySelector('.tabs');
 
   // The style file sets the size of a headline, and of the name above an
-  // interview, from --len: the letters of its longest word.
+  // interview, from --len: the letters of its longest word. A headline of
+  // many words gets smaller letters too, from --words: the count of its words.
   Array.prototype.forEach.call(document.querySelectorAll('.headline, .tc-name'), function (h) {
     var len = 1;
-    h.textContent.trim().split(/\s+/).forEach(function (word) { if (word.length > len) len = word.length; });
+    var words = h.textContent.trim().split(/\s+/);
+    words.forEach(function (word) { if (word.length > len) len = word.length; });
     h.style.setProperty('--len', len);
+    h.style.setProperty('--words', words.length);
   });
 
   // On a phone the tab bar scrolls sideways. This brings a tab to the middle of the bar.

@@ -114,7 +114,9 @@ test('the size of a fight name follows the length of its longest word', () => {
 test('the size of a headline follows the length of its longest word', () => {
   // The page script writes --len on a headline. A long word gets smaller
   // letters. With no script the word breaks. No letter leaves the page.
-  assert.match(css, /\.headline \{[^}]*font-size: clamp\(22px, calc\(var\(--head-w\) \/ \(var\(--len, 6\) \* \.8\)\), var\(--head-max\)\);/);
+  // The largest size is --head-max. A headline of more than 9 words gets a smaller largest size, down to 55%
+  // (the script writes --words; #014 has a headline of 17 words). With no script it is --head-max.
+  assert.match(css, /\.headline \{[^}]*font-size: clamp\(22px, calc\(var\(--head-w\) \/ \(var\(--len, 6\) \* \.8\)\), calc\(var\(--head-max\) \* clamp\(\.55, 9 \/ var\(--words, 4\), 1\)\)\);/);
   assert.match(css, /\.headline \{[^}]*overflow-wrap: anywhere;/);
   assert.equal([...css.matchAll(/--head-w: /g)].length, 2, 'one headline width for a desktop and one for a phone');
   // The text column of an opener can get narrower than its longest word.
