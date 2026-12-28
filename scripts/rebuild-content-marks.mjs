@@ -26,6 +26,7 @@ import matter from 'gray-matter';
 import { issues } from '../src/data/issues.js';
 import { CUT_MARK, SHORT_MIN, SHORT_MIN_REBUILT, SHORT_MAX, RUN_MAX } from './lib/look89.mjs';
 import { oldSectionOf } from './lib/rebuild-check.mjs';
+import { cardNamesOf, secondReviewsOf } from './lib/rebuild-reviews.mjs';
 import { bodyWords } from './lib/look89-text.mjs';
 import { shortParagraphs } from './lib/look89-excerpt.mjs';
 
@@ -46,15 +47,22 @@ const cfg = JSON.parse(await readFile(CONFIG, 'utf8'));
 
 const NOT_A_PARAGRAPH = /^(?:#{1,6}\s|\||(?:[-*+]|\d+[.)])\s|>|```|~~~|<!--)/;
 
-/** The files of `dir` with `originatingIssue` of this issue. */
+/**
+ * The files of `dir` with `originatingIssue` of this issue. For the reviews, the file of a second review too:
+ * a channel of the old page whose file names an older issue (owner decision D-059).
+ */
 async function filesOf(dir) {
   const out = [];
+  const others = [];
   for (const name of (await readdir(`src/content/${dir}`)).filter((n) => n.endsWith('.md')).sort()) {
     const file = `src/content/${dir}/${name}`;
     const raw = await readFile(file, 'utf8');
-    if (matter(raw).data.originatingIssue === issue.number) out.push({ file, raw });
+    const entry = { file, raw, slug: name.replace(/\.md$/, ''), data: matter(raw).data };
+    (entry.data.originatingIssue === issue.number ? out : others).push(entry);
   }
-  return out;
+  if (dir !== 'reviews') return out;
+  const old = execFileSync('git', ['show', `${cfg.source}:public/issues/${slug}/index.html`], { encoding: 'utf8', maxBuffer: 1e8 });
+  return [...out, ...secondReviewsOf(cardNamesOf(old), out, others, issue.number)];
 }
 
 /**

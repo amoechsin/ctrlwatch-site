@@ -23,6 +23,8 @@ draft: false
 
 The Anglosphere has a bad habit of measuring YouTube history by how it looks in English, and it keeps producing the same wrong conclusion: that the serious stuff is a niche, that education at scale needs a comedy wrapper or a documentary budget to survive. Benjamin Brillaud has spent since 2014 quietly disproving it in French. Nota Bene is one of the largest French-language history channels on the platform, more than 2.7M subscribers deep, and it is neither a comedy engine nor a prestige documentary house. It is a man explaining history clearly, twenty to forty minutes at a time, more often than almost anyone should be able to sustain — and the subscriber count says the audience was there all along, waiting for someone to talk to them in their own language at that register.
 
+<!-- more -->
+
 #### What It Does
 
 The format is deliberately unglamorous and enormously effective: accessible episodes, a genuine curiosity across eras and cultures, and a willingness to reach outside the well-trodden Western canon. The output is the headline stat. YouTube counts more than 1,100 videos since 2014 — an average of better than one a week for twelve years. That is not a channel dabbling in consistency — it is a channel that has made reliability its identity.

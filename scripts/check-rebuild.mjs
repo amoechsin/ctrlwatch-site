@@ -27,11 +27,12 @@ export async function inputsOf(slug) {
   const cfg = JSON.parse(await readFile(`scripts/rebuild/${slug}.json`, 'utf8'));
   const oldHtml = execFileSync('git', ['show', `${cfg.source}:public/issues/${slug}/index.html`], { encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'pipe'] });
   processor ??= await createMarkdownProcessor();
-  const load = async (dir) => {
+  // `mine`: the files that name this issue. With `mine` false: each other file (for a second review, D-059).
+  const load = async (dir, mine = true) => {
     const out = [];
     for (const name of (await readdir(`src/content/${dir}`)).filter((n) => n.endsWith('.md')).sort()) {
       const { data, content } = matter(await readFile(`src/content/${dir}/${name}`, 'utf8'));
-      if (data.originatingIssue === issue.number) out.push({ slug: name.replace(/\.md$/, ''), data, html: (await processor.render(content)).code });
+      if ((data.originatingIssue === issue.number) === mine) out.push({ slug: name.replace(/\.md$/, ''), data, html: (await processor.render(content)).code });
     }
     return out;
   };
@@ -42,6 +43,8 @@ export async function inputsOf(slug) {
     reviews: await load('reviews'),
     fight: (await load('vs'))[0] ?? null,
     cfg,
+    issue: issue.number,
+    otherReviews: await load('reviews', false),
   };
 }
 

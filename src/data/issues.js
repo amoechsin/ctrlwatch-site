@@ -270,6 +270,7 @@ export const issues = [
     tag: 'HISTORY',
     rating: null,
     published: true,
+    look: '89',
     hero: 'heroes/018-hero.png',
     coverStar: 'yob',
     price: '£4.99',

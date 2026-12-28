@@ -30,6 +30,14 @@
  *     Player Profiles section has no score card for its channel and the channel
  *     is a fighter of the fight of the issue (#013: TED-Ed). Its numbers must be
  *     the numbers of the fight file, which the old Boss Fight section prints.
+ *
+ * Owner decision D-059 (2026-12-28): a second review. An old page can print a
+ * review of a channel whose review file names an older issue, the issue of its
+ * first score (#018: OverSimplified, first reviewed in #012). Such a file is a
+ * review of the page too, when the old Player Profiles section has a score card
+ * with the name of its channel and no file that names the issue has that name.
+ * Check 3 holds for it as for each review: the numbers of the file must be the
+ * numbers of the old page.
  */
 import { SECTIONS, sectionHtml } from './look89.mjs';
 
@@ -126,9 +134,11 @@ const valuesOf = (data) => Object.values(data ?? {}).flatMap((v) =>
  *   reviews            [{ slug, data, html }]: frontmatter and rendered body of each review file
  *   fight              { slug, data, html } of the fight file
  *   cfg                the file of the issue (scripts/rebuild/NNN.json)
+ *   issue              the number of the issue, as "#018" (for a second review)
+ *   otherReviews       [{ slug, data, html }]: each review file that names another issue
  * @returns {{ problems: string[], notes: string[] }} `problems` fail the rebuild; `notes` are for a reader.
  */
-export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg }) {
+export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg, issue, otherReviews }) {
   reviews = reviews ?? [];
   const problems = [];
   const notes = [];
@@ -144,6 +154,20 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg }
     verdict: VERDICTS.find((v) => norm(m[2]).includes(v)) ?? norm(m[2]),
   }));
   const cardOf = (review) => cards.find((c) => key(c.name) === key(review.data.channel)) ?? cards.find((c) => key(c.name) === key(review.slug));
+
+  // A second review (owner decision D-059): the old page has a score card for a channel, no review file
+  // that names the issue has its name, and the file of the channel names an older issue. The file is a
+  // review of the page. The check of the scores below reads it as each other review.
+  const numberOf = (n) => Number(String(n ?? '').replace(/\D/g, '')) || NaN;
+  const seconds = [];
+  for (const card of cards) {
+    if (reviews.some((r) => cardOf(r) === card)) continue;
+    const hit = (otherReviews ?? []).find((r) => (key(r.data.channel) === key(card.name) || key(r.slug) === key(card.name))
+      && numberOf(r.data.originatingIssue) < numberOf(issue));
+    if (hit) seconds.push(hit);
+  }
+  for (const review of seconds) notes.push(`"${review.data.channel}" is a second review: its review file names ${review.data.originatingIssue}, the issue of its first score, and the old page prints a review of it. Its numbers must be the numbers of the old page.`);
+  reviews = [...reviews, ...seconds];
 
   // A fighter of the fight has a review file that names the issue, and the old page printed no review of it
   // (owner decision D-058). Such a file is no review of the page. Its numbers are the numbers of the fight
@@ -250,7 +274,7 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg }
   const shouted = /<p class="burst[^"]*"><b>(\d+)<\/b>/.exec(newHtml)?.[1];
   const blocks = (sectionHtml(newHtml, 'player-profiles')?.match(/<article class="profile"/g) ?? []).length;
   if (shouted !== undefined && Number(shouted) !== blocks) problems.push(`the burst of the masthead says ${shouted}; the page has ${blocks} reviews`);
-  if (blocks !== reviews.length) problems.push(`the page has ${blocks} review blocks; ${reviews.length} review files name this issue${allReviews.length > reviews.length ? ' as a review of the page' : ''}`);
+  if (blocks !== reviews.length) problems.push(`the page has ${blocks} review blocks; ${reviews.length} review files ${seconds.length ? 'are reviews of this issue' : 'name this issue'}${allReviews.length > reviews.length ? ' as a review of the page' : ''}`);
 
   // ---- 4. the ranking table ----
   const table = (html) => /<table class="top50-table">[\s\S]*?<\/table>/.exec(html)?.[0] ?? null;

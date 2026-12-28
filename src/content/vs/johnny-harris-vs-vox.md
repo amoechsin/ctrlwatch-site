@@ -19,6 +19,7 @@ scoresB:
   xFactor: 64
   overall: 72
 description: "Boss Fight: Johnny Harris vs Vox. The author who carries the form but keeps failing its discipline loses 72–66 to the machine he left behind."
+pullQuote: "The author carries the form but keeps failing its discipline. The institution builds nothing but retracts nothing. On YouTube, in 2026, the second one wins — and that should frighten you more than it comforts."
 originatingIssue: "#018"
 related:
   - internet-historian-vs-lemmino
@@ -27,6 +28,8 @@ updated: 2026-12-08
 ---
 
 They built the same thing together, and then one of them left. Between roughly 2017 and 2020, Johnny Harris and Vox co-authored the modern map explainer — the animated border, the archival pan, the whiteboard scrawl over satellite imagery, the confiding narrator who turns a geopolitical knot into a fifteen-minute story you feel clever for having watched. Vox Borders was the show; Harris was its face and its engine. Then in 2020 Vox cancelled the show, and he went out on his own, took the grammar with him, and built an 8-million-subscriber independent empire on the DNA he'd helped write. Vox kept the building and never replaced the flagship. Six years on, this is the fight the History Issue was made for: the prodigal explainer versus the abandoned machine, the author without a check on himself versus the institution without its author.
+
+<!-- more -->
 
 Here is the uncomfortable thing that has to be said before the first round, because the whole fight bends around it. Neither of these is in great shape. Harris is a phenomenal visual storyteller who keeps failing the discipline the visuals are supposed to serve. Vox is a stagnant, star-less operation that hasn't built a landmark in half a decade and whose subscriber growth has flatlined. This is not a contest between two channels at the top of their form. It is a contest to establish which kind of broken loses more slowly — and the answer tells you something real about what journalism on YouTube is actually made of.
 

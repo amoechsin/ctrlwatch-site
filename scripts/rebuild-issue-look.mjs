@@ -41,6 +41,7 @@ import { MARKS, SECTIONS, SIGNS, sectionHtml } from './lib/look89.mjs';
 import { wordCount } from './lib/look89-text.mjs';
 import { signFor, SHELF_SIGNS } from './lib/rebuild-signs.mjs';
 import { isPanelBuild, toSectionBuild } from './lib/rebuild-old-builds.mjs';
+import { secondReviewsOf } from './lib/rebuild-reviews.mjs';
 
 const slug = process.argv.slice(2).find((a) => /^\d{3}$/.test(a));
 if (!slug) { console.error('Give the number of the issue: node scripts/rebuild-issue-look.mjs 020'); process.exit(1); }
@@ -79,12 +80,12 @@ const NUMBER = cfg.number ?? null;
 const ON_SCREEN = cfg.onScreen ?? null;
 const YOB_SAYS = cfg.yobSays ?? {};
 
-/** The review files and the fight file of the issue: `originatingIssue: "#NNN"`. */
-async function contentOf(dir) {
+/** The review files and the fight file of the issue: `originatingIssue: "#NNN"`. With `mine` false: each other file. */
+async function contentOf(dir, mine = true) {
   const out = [];
   for (const name of (await readdir(`src/content/${dir}`)).filter((n) => n.endsWith('.md')).sort()) {
     const { data } = matter(await readFile(`src/content/${dir}/${name}`, 'utf8'));
-    if (data.originatingIssue === issue.number) out.push({ slug: name.replace(/\.md$/, ''), data });
+    if ((data.originatingIssue === issue.number) === mine) out.push({ slug: name.replace(/\.md$/, ''), data });
   }
   return out;
 }
@@ -511,8 +512,10 @@ function mustBePrinted(issueText) {
   // A fighter of the fight can have a review file that names the issue, with no review on the old page
   // (issue #013: TED-Ed got its scores in the fight). Such a file is no review of the page (owner decision D-058).
   const fighters = [fights[0].data.channelA, fights[0].data.channelB].map((name) => key(String(name)));
-  const files = (await contentOf('reviews')).filter((f) =>
+  const named = (await contentOf('reviews')).filter((f) =>
     names.includes(key(f.data.channel)) || names.includes(key(f.slug)) || !fighters.includes(key(f.data.channel)));
+  // A second review: the file of the channel names an older issue, the issue of its first score (owner decision D-059).
+  const files = [...named, ...secondReviewsOf(names, named, await contentOf('reviews', false), issue.number)];
   const REVIEWS = names.map((name) => {
     const hit = files.find((f) => key(f.data.channel) === name) ?? files.find((f) => key(f.slug) === name);
     if (!hit) throw new Error(`no review file with originatingIssue "${issue.number}" for the channel "${name}" of the old page. Files: ${files.map((f) => f.slug).join(', ') || 'none'}`);
