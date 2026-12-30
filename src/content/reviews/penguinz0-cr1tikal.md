@@ -29,6 +29,8 @@ The voice issue. It is always, specifically, the voice issue. And this particula
 
 The flatness has remained. The tension has gone.
 
+<!-- more -->
+
 What has replaced the tension is content volume. Penguinz0 uploads daily. Multiple videos per day in some periods. This is not inherently a problem — Isaac Asimov produced astonishing quantities of work across his career — but it is a problem when quantity is being used to fill space where quality used to live. At a daily upload rate, the voice becomes infrastructure rather than expression. You are not listening to someone choose their words. You are listening to someone's words arriving in their default pattern, which has been shaped by fifteen years of the same basic register. The voice sounds like itself because it cannot remember how to sound like anything else.
 
 **Content Quality: 60.** This is the score that will generate the letters. We understand that. But quality here is being scored against what the channel is capable of — against the evidence of what it has produced — and the delta between best-case and median output is severe. The occasional video that lands with the precision of the early work demonstrates that the capability is intact. The surrounding fifty videos demonstrate that the capability is being deployed selectively, and not very selectively.

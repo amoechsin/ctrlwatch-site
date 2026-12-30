@@ -18,6 +18,7 @@ scoresB:
   xFactor: 93
   overall: 82
 description: "Boss Fight: Oversimplified vs Sam O'Nella Academy, history comedy. Sam O'Nella wins 82–79 as the purer collision of history and comedy."
+pullQuote: "Sam O'Nella wins. But Oversimplified should know: in any issue that isn't specifically about collisions, this fight might go the other way."
 originatingIssue: "#012"
 related:
   - danny-gonzalez-vs-drew-gooden
@@ -30,6 +31,8 @@ Two channels. Both collide history with comedy animation. Both have cult followi
 But the collision is different. Sam O'Nella Academy is history filtered through absurdist chaos — stick figures, tangents, obscure topics, a delivery style that feels like your funniest friend explaining Wikipedia at 3 AM. Oversimplified is history filtered through narrative cinema — polished animation, dramatic structure, a Hollywood understanding of pacing that makes wars and revolutions feel like blockbuster films.
 
 This is a fight about what comedy does to history. Does the chaos of Sam O'Nella produce more truth? Or does the structure of Oversimplified produce more understanding?
+
+<!-- more -->
 
 | Tale of the Tape | Oversimplified | Sam O'Nella |
 |---|---|---|

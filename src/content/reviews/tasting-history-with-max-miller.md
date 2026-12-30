@@ -25,6 +25,8 @@ The format is disarmingly simple. Miller finds a historical recipe — sometimes
 
 What separates Tasting History from the growing historical cooking subgenre (see: Townsends, #9 in our Top 50) is Miller's refusal to limit himself geographically or temporally. One week it's ancient Rome. The next it's the Aztec Empire. Then 18th-century France. Then a recipe from the Titanic. The collision isn't just history × cooking — it's *all of history* × cooking, and the cooking serves as a universal translator. Everyone understands food. Food is the Rosetta Stone of the past.
 
+<!-- more -->
+
 The research is impeccable. Miller cites primary sources, acknowledges when the historical record is ambiguous, and resists the temptation to romanticise. When he cooks a recipe from a medieval monastery, he doesn't pretend the monks were wholesome wellness influencers. He tells you about the power structures, the fasting rules, the class dynamics that determined who ate what. The food is honest because the history is honest.
 
 Production values are warm and deliberate — a well-lit kitchen, clear close-ups of ingredients and techniques, Miller's affable on-camera presence serving as the connective tissue between the academic and the domestic. The editing never rushes, but it never drags. The consistency is excellent: regular uploads, reliable quality, no filler episodes.

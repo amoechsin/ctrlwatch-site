@@ -3,7 +3,8 @@
  * Rebuild the page of an old issue in the new look ("Loud 1989").
  * It is the tool that rebuilt issue #021, made general for the issues with
  * the page build of #014 to #021. An older page build is turned into that
- * build first (scripts/lib/rebuild-old-builds.mjs: the panel build of #013).
+ * build first (scripts/lib/rebuild-old-builds.mjs: the panel build of #013, the
+ * card build of #012, the block build of #007).
  *
  *   node scripts/rebuild-issue-look.mjs 020
  *   node scripts/rebuild-issue-look.mjs 020 --out=/tmp/x     write to another folder
@@ -40,7 +41,7 @@ import { issues } from '../src/data/issues.js';
 import { MARKS, SECTIONS, SIGNS, sectionHtml } from './lib/look89.mjs';
 import { wordCount } from './lib/look89-text.mjs';
 import { signFor, SHELF_SIGNS } from './lib/rebuild-signs.mjs';
-import { isPanelBuild, toSectionBuild } from './lib/rebuild-old-builds.mjs';
+import { isBlockBuild, isCardBuild, isPanelBuild, toSectionBuild } from './lib/rebuild-old-builds.mjs';
 import { secondReviewsOf } from './lib/rebuild-reviews.mjs';
 
 const slug = process.argv.slice(2).find((a) => /^\d{3}$/.test(a));
@@ -350,7 +351,10 @@ function prose(html, quoteClass, { lead = false, signs = null, start = 0 } = {})
 
 const printed = execFileSync('git', ['show', SOURCE], { encoding: 'utf8', maxBuffer: 1e8 });
 // The panel build (issue #013): the line under the name of each part is the intro of the new section.
-const PANEL_BUILD = isPanelBuild(printed);
+// The card build (issue #012) has the line under the name of a part too, and a headline of its own in each part.
+const CARD_BUILD = isCardBuild(printed);
+// The block build (issue #007) has the line under the name of a part, and no headline but in the special feature.
+const PANEL_BUILD = isPanelBuild(printed) || CARD_BUILD || isBlockBuild(printed);
 const old = toSectionBuild(printed).replace(/<!--[\s\S]*?-->/g, '');
 // Issues #014 to #016 name the letters section "yobs-save-point".
 const oldSection = (id) => {
@@ -415,14 +419,16 @@ function mustBePrinted(issueText) {
   headline['press-start'] = titleOf(sec);
   if (PANEL_BUILD) intro['press-start'] = introOf(sec);
   const kids = children(one(sec, 'div', 'prose'));
-  const sign = kids.find((c) => c.tag === 'p' && text(c.inner).startsWith('— The Editor'));
+  // The sign-off of the block build (issue #007) is three lines with styles: "Press Start, / The Editor / the month".
+  const oldSign = kids.find((c) => c.tag === 'p' && c.classes.includes('old-sign'));
+  const sign = kids.find((c) => c.tag === 'p' && text(c.inner).startsWith('— The Editor')) ?? oldSign;
   const letter = kids.filter((c) => c !== sign && !text(c.inner).includes('PRESS START'));
   const html = letter.map((c) => (c.classes.includes('pull-quote') ? `<div class="pull-quote">${c.inner}</div>` : `<p>${c.inner}</p>`)).join('\n');
   body['press-start'] = [
     '<div class="split">', '<div class="cols">', ...closingSign(prose(html, 'pq yellow', { lead: true, signs: 'press-start' }), 'press-start'), '</div>',
     MARKS.cover[0], MARKS.cover[1], // the tool `inject:look` fills this block when the issue has a painted cover
     '</div>',
-    `<p class="sign">${sign.inner}</p>`,
+    `<p class="sign">${sign === oldSign ? noStyle(sign.inner) : sign.inner}</p>`,
   ];
 }
 
@@ -433,7 +439,8 @@ function mustBePrinted(issueText) {
   body['now-loading'] = ['<div class="news">', ...elements(sec, 'div', 'news-item').flatMap((item, i) => {
     const issueText = one(item.inner, 'p', 'news-body');
     return [
-      `<article class="item"><span class="num">${i + 1}</span><span class="tag">${one(item.inner, 'div', 'news-tag').replace(/^▶\s*/, '')}</span>`,
+      // An item of the card build (issue #012) has no tag.
+      `<article class="item"><span class="num">${i + 1}</span>${one(item.inner, 'div', 'news-tag') ? `<span class="tag">${one(item.inner, 'div', 'news-tag').replace(/^▶\s*/, '')}</span>` : ''}`,
       spot('now-loading', one(item.inner, 'div', 'news-headline') + ' ' + issueText),
       `<h3>${one(item.inner, 'div', 'news-headline')}</h3>`, ...flow([{ inner: issueText }], 'pq blue'), '</article>',
       ...(NUMBER && text(issueText).includes(`${NUMBER.n} ${NUMBER.what}`)
@@ -475,7 +482,8 @@ function mustBePrinted(issueText) {
       `<aside class="warn"><p>${one(talk.inner, 'div', 'tc-disclaimer')}</p></aside>`,
       '<header class="tc-head">',
       `<figure class="portrait"><div class="frame sign-${shelves[at].sign}" aria-hidden="true"></div><figcaption>The ${shelves[at].name} shelf.</figcaption></figure>`,
-      `<div><h3 class="tc-name">${one(talk.inner, 'div', 'tc-subject')}</h3><p class="tc-meta">${one(talk.inner, 'div', 'tc-meta')}</p></div>`,
+      // The block build (issue #007) has two lines under a name: the years, and the subject of the talk.
+      `<div><h3 class="tc-name">${one(talk.inner, 'div', 'tc-subject')}</h3>${(elements(talk.inner, 'div', 'tc-meta').length ? elements(talk.inner, 'div', 'tc-meta') : [{ inner: '' }]).map((meta) => `<p class="tc-meta">${meta.inner}</p>`).join('')}</div>`,
       '</header>',
       '<div class="qa cols">', ...flow(turns, 'pq green', 'time-capsule').filter(Boolean), '</div>',
       ...(one(talk.inner, 'div', 'tc-final') ? [`<blockquote class="pq green final">${one(talk.inner, 'div', 'tc-final')}</blockquote>`] : []),
@@ -496,10 +504,13 @@ function mustBePrinted(issueText) {
   //  - The old page has no small line: the part of the heading after the dash
   //    (issue #015: "Tasty — The Negative Review"). A heading with no dash gives no label.
   //  - The old page has a small line and marks nothing (issue #014: subscribers, genre, pace): no label.
+  //  - The block build (issue #007) prints a line over a second score ("▲ MAJOR RE-SCORE // …"): the first
+  //    part of that line. A review with no such line has no label.
   const heads = [...sec.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => text(m[1]));
   const smallLines = [...sec.matchAll(/<h3\b[\s\S]*?<\/h3>\s*<p style="[^"]*">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
   const marked = [...sec.matchAll(/<strong style="[^"]*">([^<]+)<\/strong>/g)].map((m) => m[1].toUpperCase());
-  const kickers = !smallLines.length
+  const ownLabels = elements(sec, 'p', 'old-kicker').map((x) => text(x.inner).toUpperCase());
+  const kickers = ownLabels.length ? ownLabels : !smallLines.length
     ? heads.map((h) => (h.includes(' — ') ? h.split(' — ').at(-1).toUpperCase() : ''))
     : smallLines.length === marked.length ? marked
       : marked.length ? smallLines.map((line) => (/<strong style="[^"]*">([^<]+)<\/strong>/.exec(line)?.[1] ?? text(line.split(/&middot;|·/).at(-1))).toUpperCase())
@@ -526,8 +537,8 @@ function mustBePrinted(issueText) {
   for (const s of Object.keys(YOB_SAYS)) if (!REVIEWS.includes(s)) throw new Error(`${CONFIG}: "yobSays" names "${s}", which is not a review of this issue`);
   body['player-profiles'] = REVIEWS.map((s, i) =>
     `<article class="profile" data-slug="${s}"${kickers[i] ? ` data-kicker="${kickers[i]}"` : ''}>${YOB_SAYS[s] ? `\n<p class="yob-says">${YOB_SAYS[s]}</p>\n` : ''}</article>`);
-  // "NEW" is true when each review is a first review. A re-evaluation is a review, and not a new one.
-  const allNew = !kickers.some((k) => /\bRE-?(?:EVALUATION|REVIEW)/.test(k));
+  // "NEW" is true when each review is a first review. A re-evaluation or a second score is a review, and not a new one.
+  const allNew = !kickers.some((k) => /\bRE-?(?:EVALUATION|REVIEW|SCORE)/.test(k));
   burst = `<b>${REVIEWS.length}</b>${allNew ? 'NEW<br>' : ''}REVIEWS`;
   const FIGHT = fights[0].slug;
   const fight = oldSection('boss-fight');
@@ -608,7 +619,8 @@ function mustBePrinted(issueText) {
     return [
       '<article class="trend">', `<span class="num">${num}</span>`, spot('game-over', one(trend.inner, 'div', 'go-title') + ' ' + paras), `<h3>${one(trend.inner, 'div', 'go-title')}</h3>`,
       ...prose(paras, 'pq', { signs: 'game-over' }), // a long trend gets one more sign (issue #017 has one trend of 400 words)
-      `<blockquote class="killshot">${one(trend.inner, 'div', 'go-killshot')}</blockquote>`,
+      // A trend of the card build (issue #012) has no last line of its own.
+      ...(one(trend.inner, 'div', 'go-killshot') ? [`<blockquote class="killshot">${one(trend.inner, 'div', 'go-killshot')}</blockquote>`] : []),
       '</article>',
     ];
   }), '</div>'];
@@ -675,6 +687,12 @@ function mustBePrinted(issueText) {
     const m = PANEL_BUILD ? /^(?:([^£]*?)\s+)?(£[\d.,]+)\s*(?:[·—]\s*)?([\s\S]*)$/.exec(cta) : null;
     const price = m ? [null, m[2], m[3]] : /^(£[\d.,]+)\s*(?:·\s*)?([\s\S]*)$/.exec(cta) ?? [null, cta, ''];
     const before = m?.[1] ?? '';
+    // A line with no price and with words in brackets, "NOT FOR SALE (They're just accents, mate)" (issue #007):
+    // the words before the bracket are the big line, and the bracket stands below. A big line of more than
+    // eight letters gets smaller letters, so that it stays inside the star.
+    const aside = !m && !/^£/.test(cta) ? /^([^(<]+?)\s*(\([^<]*\))$/.exec(cta) : null;
+    if (aside) [price[1], price[2]] = [aside[1], aside[2]];
+    const big = aside && aside[1].length > 8 ? '<b class="long">' : '<b>';
     const bodies = elements(ad.inner, 'p', 'ad-body').map((x) => x.inner);
     return [
       '<article class="ad">', '<p class="par">PARODY AD</p>', '<div>',
@@ -683,11 +701,14 @@ function mustBePrinted(issueText) {
       `<ul>${elements(ad.inner, 'li').map((li) => `<li>${li.inner}</li>`).join('')}</ul>`,
       `<p class="fine">${one(ad.inner, 'p', 'ad-fineprint')}</p>`,
       '</div>',
-      `<div class="price-wrap sh"><p class="price star-16">${before ? `<small>${before}</small>` : ''}<b>${price[1]}</b><small>${price[2]}</small></p></div>`,
+      `<div class="price-wrap sh"><p class="price star-16">${before ? `<small>${before}</small>` : ''}${big}${price[1]}</b><small>${price[2]}</small></p></div>`,
       '</article>',
     ];
   }), '</div>'];
 }
+
+// The card build: the headline of each part of the old page is the headline of the new section.
+if (CARD_BUILD) for (const s of SECTIONS) headline[s.id] ??= titleOf(oldSection(s.id));
 
 for (const [id, left] of Object.entries(SIGNS_OF)) {
   if (left.length) throw new Error(`${id}: ${left.length} sign(s) of "signs" in the file of the issue are not used: ${left.join(', ')}`);
@@ -705,7 +726,8 @@ for (const s of SECTIONS) {
   const sec = sectionHtml(page, s.id);
   const headEnd = sec.indexOf('</header>') + '</header>'.length;
   let opener = sec.slice(0, headEnd);
-  if (headline[s.id]) opener = opener.replace(/<h2 class="headline">[\s\S]*?<\/h2>/, `<h2 class="headline">${headline[s.id]}</h2>`);
+  // A section of the skeleton with no headline gets one when the old page has a headline for it (the card build, #012).
+  if (headline[s.id]) opener = opener.replace(/<h2 class="(?:headline|vh)">[\s\S]*?<\/h2>/, `<h2 class="headline">${headline[s.id]}</h2>`);
   // An old letter with no title (the panel build): the name of the section is its heading, as in each other section.
   else opener = opener.replace(/<h2 class="headline">[\s\S]*?<\/h2>/, `<h2 class="vh">${s.tab}</h2>`);
   if (intro[s.id] && !/<p class="intro">/.test(opener)) opener = opener.replace('</header>', '  <p class="intro"></p>\n  </header>');

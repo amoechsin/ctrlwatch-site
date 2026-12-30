@@ -1,0 +1,11 @@
+{
+  "source": "b851eabd65b1d2e2df41167fe97daa1e547f1581",
+  "shelves": [
+    { "sign": "gear", "name": "Other" },
+    { "sign": "star", "name": "Film/TV" },
+    { "sign": "star", "name": "Comedy" },
+    { "sign": "note", "name": "Music" },
+    { "sign": "star", "name": "Film/TV" },
+    { "sign": "flask", "name": "Science/Philosophy" }
+  ]
+}

@@ -18,6 +18,7 @@ scoresB:
   xFactor: 96
   overall: 91
 description: "Boss Fight: Internet Historian vs Lemmino, documentary narration. The Absurdist loses to the Architect. Lemmino wins 91–87."
+pullQuote: "The Absurdist loses to the Architect. Both remain essential."
 originatingIssue: "#007"
 related:
   - veritasium-vs-vsauce
@@ -28,6 +29,8 @@ updated: 2026-05-30
 Two channels. Both narration-led. Both without faces on camera. Both with devoted audiences who would describe themselves as incapable of rationally explaining why. Both have been in the Top 50 since Issue #001, and neither has received a full review. This is the Boss Fight we owe our readers.
 
 Internet Historian and Lemmino share a formal commitment — the voice is the primary instrument — and diverge in almost every other meaningful way. Internet Historian is absurdist and comedic, building elaborate constructions from internet history and bureaucratic failure in a voice that treats everything with the same wry, slightly exhausted bemusement. Lemmino is cinematic and precise, building documentary monuments with the pacing of a feature film and a voice that sounds like it has never once been imprecise about anything in its life. One of them is funnier. One of them is, technically, better at what they do. This analysis will separate those two assessments.
+
+<!-- more -->
 
 | Tale of the Tape | Internet Historian | Lemmino |
 |---|---|---|

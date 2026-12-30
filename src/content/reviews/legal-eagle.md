@@ -25,6 +25,8 @@ The collision is law × pop culture × comedy, and it works because Stone takes 
 
 The channel's range is its strength. A video about the legal accuracy of My Cousin Vinny sits alongside analysis of real Supreme Court decisions, explanations of contract law through TikTok disputes, and deep dives into constitutional questions. The pop culture entry point is always the hook, but the legal substance is always the destination. Stone never condescends and never simplifies to the point of inaccuracy. He is, by our count, the only lawyer on YouTube who can explain the difference between a motion to dismiss and a motion for summary judgment in a way that you'll actually remember.
 
+<!-- more -->
+
 At ten million subscribers, Legal Eagle is proof that collision channels can scale. The concern at this size is always dilution — will the legal depth survive the pressure to produce more accessible content? So far, the answer is yes, largely because Stone continues to practise law and teaches as well, maintaining the expertise that gives the channel its spine. The day he stops practising is the day the collision breaks.
 
 Consistency is excellent. Community is strong — the comments are full of law students, practising attorneys, and viewers who never thought they'd care about civil procedure but now find themselves reading case law for fun. The X-Factor is the collision itself: nobody else does law × pop culture × comedy at this level, because the combination requires someone who is genuinely excellent at all three, and that Venn diagram is almost empty.

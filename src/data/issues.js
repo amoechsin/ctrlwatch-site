@@ -115,6 +115,7 @@ export const issues = [
     tag: 'VOICE',
     rating: null,
     published: true,
+    look: '89',
   },
   {
     slug: '008',
@@ -170,6 +171,7 @@ export const issues = [
     tag: 'COLLISIONS',
     rating: null,
     published: true,
+    look: '89',
   },
   {
     slug: '013',

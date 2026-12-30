@@ -25,6 +25,8 @@ This is the purest collision channel on YouTube. Geller begins with video games 
 
 What makes Geller essential — and we're using that word deliberately — is not that he covers multiple topics. It's that the topics are inseparable in his mind. He isn't a gaming commentator who sometimes talks about architecture. He is a thinker for whom games, buildings, art, and fear are all expressions of the same human questions. The collision is not a technique. It is his mode of perception.
 
+<!-- more -->
+
 The production values are deceptively simple: Geller's voice over carefully curated footage, with editing that serves rhythm rather than spectacle. There's no flashy graphics package, no attention-grabbing thumbnail gimmicks. The thumbnails are quiet. The titles are essayistic. The algorithm should hate this. Instead, it loves it, because the retention curves are obscene — once a viewer starts a Geller essay, they almost never leave. You cannot leave in the middle of a thought you didn't know you were having.
 
 The consistency question is the only soft spot: Geller uploads roughly once a month, sometimes less. But each video is a complete essay of genuine intellectual weight, and the archive improves on rewatch in a way that almost nothing else on the platform does. A video about water that you watched six months ago suddenly means something different after you've watched his video about silence. The channel isn't a library; it's a web, and every new thread strengthens every old one.

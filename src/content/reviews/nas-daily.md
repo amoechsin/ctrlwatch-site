@@ -27,6 +27,8 @@ Then the collision broke.
 
 What happened to Nas Daily is what happens when a collision becomes a brand. The one-minute constraint, which once forced creativity, became a production template. The genuine curiosity about people, which once drove the travel, became a casting process. The daily upload schedule, which once demonstrated commitment, became an industrial pipeline. Yassin built a content factory — literally, a company called Nas Company — that produces videos at scale across multiple channels with multiple hosts, and the factory does not require the collision to operate. It requires the *appearance* of the collision.
 
+<!-- more -->
+
 Watch a recent Nas Daily video and count the components: dramatic opener, emotional music, "this person is INCREDIBLE" energy, feel-good resolution, call to action. Every element is present. None of them are earned. The people featured are selected for virality, not for genuine interest. The emotional beats feel scripted. The "authentic reactions" feel rehearsed. The collision between travel and human storytelling has been replaced by something much simpler: manufactured inspiration.
 
 > The collision between travel and human storytelling has been replaced by something much simpler: manufactured inspiration.
