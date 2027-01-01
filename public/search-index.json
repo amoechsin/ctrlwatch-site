@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-06T10:47:37.134Z",
+  "generatedAt": "2027-01-01T06:56:19.504Z",
   "totals": {
-    "total": 325,
-    "issue": 21,
-    "review": 110,
-    "channel": 17,
-    "time-capsule": 120,
-    "boss-fight": 22,
-    "special": 35
+    "total": 339,
+    "issue": 22,
+    "review": 113,
+    "channel": 18,
+    "time-capsule": 125,
+    "boss-fight": 23,
+    "special": 38
   },
   "entries": [
     {
@@ -156,6 +156,13 @@
       "subtitle": "YouTube began in the shed. We grade the workshop — the garage savants, the fabricators, and the builds that exist only for the camera.",
       "url": "/issues/021/",
       "issueTag": "#021"
+    },
+    {
+      "type": "issue",
+      "title": "THE SCIENCE ISSUE",
+      "subtitle": "Science built YouTube’s authority. Nobody peer-reviews it. We grade the explainers, re-run our own numbers, and print every correction.",
+      "url": "/issues/022/",
+      "issueTag": "#022"
     },
     {
       "type": "review",
@@ -461,7 +468,7 @@
     {
       "type": "review",
       "title": "Folding Ideas",
-      "subtitle": "Video Essay / Media Criticism · 84/100 · EXCELLENT",
+      "subtitle": "Video Essay / Media Criticism · 87/100 · EXCELLENT",
       "url": "/reviews/folding-ideas/",
       "issueTag": "#020"
     },
@@ -496,7 +503,7 @@
     {
       "type": "review",
       "title": "Grandpa Amu (阿木爷爷)",
-      "subtitle": "Traditional Woodworking / Craft · 82/100 · EXCELLENT",
+      "subtitle": "Traditional Woodworking / Craft · 86/100 · EXCELLENT",
       "url": "/reviews/grandpa-amu/",
       "issueTag": "#021"
     },
@@ -510,7 +517,7 @@
     {
       "type": "review",
       "title": "hbomberguy",
-      "subtitle": "Long-Form Video Essay · 89/100 · EXCELLENT",
+      "subtitle": "Long-Form Video Essay · 86/100 · EXCELLENT",
       "url": "/reviews/hbomberguy/",
       "issueTag": "#020"
     },
@@ -690,6 +697,13 @@
       "issueTag": "#007"
     },
     {
+      "type": "channel",
+      "title": "NileBlue",
+      "subtitle": "EXCELLENT",
+      "url": "/creators/#creator-nileblue",
+      "issueTag": "#022"
+    },
+    {
       "type": "review",
       "title": "NileRed",
       "subtitle": "Chemistry · 86/100 · EXCELLENT",
@@ -746,6 +760,13 @@
       "issueTag": "#011"
     },
     {
+      "type": "review",
+      "title": "Physics Wallah - Alakh Pandey",
+      "subtitle": "Education / Exam Physics (Hindi) · 80/100 · EXCELLENT",
+      "url": "/reviews/physics-wallah/",
+      "issueTag": "#022"
+    },
+    {
       "type": "channel",
       "title": "Polymatter",
       "subtitle": "",
@@ -758,6 +779,13 @@
       "subtitle": "Sketch Comedy · 82/100 · EXCELLENT",
       "url": "/reviews/porta-dos-fundos/",
       "issueTag": "#014"
+    },
+    {
+      "type": "review",
+      "title": "Practical Engineering",
+      "subtitle": "Civil Engineering / Explainer · 84/100 · EXCELLENT",
+      "url": "/reviews/practical-engineering/",
+      "issueTag": "#022"
     },
     {
       "type": "review",
@@ -839,7 +867,7 @@
     {
       "type": "review",
       "title": "Simone Giertz",
-      "subtitle": "Invention / Product Design · 87/100 · EXCELLENT",
+      "subtitle": "Invention / Product Design · 89/100 · EXCELLENT",
       "url": "/reviews/simone-giertz/",
       "issueTag": "#021"
     },
@@ -863,6 +891,13 @@
       "subtitle": "Political Comedy / News · 79/100 · GOOD",
       "url": "/reviews/some-more-news/",
       "issueTag": "#011"
+    },
+    {
+      "type": "review",
+      "title": "Steve Mould",
+      "subtitle": "Science / Physics Demonstration · 87/100 · EXCELLENT",
+      "url": "/reviews/steve-mould/",
+      "issueTag": "#022"
     },
     {
       "type": "review",
@@ -1042,7 +1077,7 @@
     {
       "type": "review",
       "title": "Wintergatan",
-      "subtitle": "Music × Engineering · 84/100 · EXCELLENT",
+      "subtitle": "Music × Engineering · 87/100 · EXCELLENT",
       "url": "/reviews/wintergatan/",
       "issueTag": "#021"
     },
@@ -1887,6 +1922,41 @@
       "issueTag": "#021"
     },
     {
+      "type": "time-capsule",
+      "title": "Ibn al-Haytham",
+      "subtitle": "c. 965–c. 1040; the Book of Optics (seven volumes, 1011–1021); intromission proved against the eye-ray tradition; the camera obscura analysed, now in every pocket; the recommendation engine as \"the ray, built\"; corrections culture saluted (\"an error, well labelled, teaches the road\"); the feigned-madness tradition turned on creator-patron dynamics — FIRST NATURALISTS & EXPERIMENTALISTS FIGURE, non-Western lead (Lorenzo B. trendline continues, third consecutive issue)",
+      "url": "/issues/022/",
+      "issueTag": "#022"
+    },
+    {
+      "type": "time-capsule",
+      "title": "Alexander von Humboldt",
+      "subtitle": "1769–1859; Berlin, c. 1845, at work on *Cosmos*; the 1827–28 free lectures as the proto-explainer (\"I was the sketch for this\"); Chimborazo corrected in his own voice — an attempt, not a summit (\"let me add one false step at the top and you must doubt every step beneath it\"); quarrels with the word \"collision\" (it was always only the meadow); the retention graph as a barometer for attention, fastened to the mountain; blind spot: assumes audiences fund science",
+      "url": "/issues/022/",
+      "issueTag": "#022"
+    },
+    {
+      "type": "time-capsule",
+      "title": "Charles Darwin",
+      "subtitle": "1809–1882; the Sandwalk, c. 1871; recognises the algorithm instantly as selection (\"Best for what? Selection knows nothing of best. It knows suited.\"); the Wallace race told honestly; the earthworm channels as his people; the mimic-butterfly economics of AI slop; final line: \"You are the island.\"",
+      "url": "/issues/022/",
+      "issueTag": "#022"
+    },
+    {
+      "type": "time-capsule",
+      "title": "Mary Anning",
+      "subtitle": "1799–1847; Lyme Regis shore, c. 1839; the reupload economy recognised as the gentlemen geologists moved house; the girl with the phone as the emotional peak (timestamp as priority, \"her own name, the same day\"); money defended without apology (\"the men who sneer at selling have never been hungry\"); Tray and the cliff",
+      "url": "/issues/022/",
+      "issueTag": "#022"
+    },
+    {
+      "type": "time-capsule",
+      "title": "Gregor Mendel",
+      "subtitle": "1822–1884; the abbey garden, Brno, c. 1880; 28,000 plants against the n=1 stunt (\"an anecdote wearing a borrowed professor's gown\"); the view counter as beautiful bookkeeping in the wrong column; the abbot's desk as the creator-turned-CEO; the 3:1 lesson shown with the sound off; \"count, and write down the number you got and not the number you wanted\"",
+      "url": "/issues/022/",
+      "issueTag": "#022"
+    },
+    {
       "type": "boss-fight",
       "title": "Dan Carlin vs Joe Rogan",
       "subtitle": "Winner: Dan Carlin",
@@ -2039,6 +2109,13 @@
       "subtitle": "Winner: Mark Rober",
       "url": "/issues/021/",
       "issueTag": "#021"
+    },
+    {
+      "type": "boss-fight",
+      "title": "NileRed vs NileBlue",
+      "subtitle": "Winner: NileRed",
+      "url": "/issues/022/",
+      "issueTag": "#022"
     },
     {
       "type": "special",
@@ -2284,6 +2361,27 @@
       "subtitle": "the one ask — sources in the description",
       "url": "/issues/018/",
       "issueTag": "#018"
+    },
+    {
+      "type": "special",
+      "title": "Peer Review",
+      "subtitle": "Peer Review — who checks science YouTube? Four mechanisms anatomised: the self-audit (Kurzgesagt, March 2019, two deletions, Coffee Break context stated neutrally), the outside review (Veritasium/Waymo July 2021, Tom Nicholas October 2021, Muller's response paraphrased), the errata page (Tom Scott's corrections page",
+      "url": "/issues/022/",
+      "issueTag": "#022"
+    },
+    {
+      "type": "special",
+      "title": "YouTube's June 2022 Corrections feature), and the real thing visiting (Terence Tao's Feb 2025 commentary-and-corrections for the 3B1B collab",
+      "subtitle": "",
+      "url": "/issues/022/",
+      "issueTag": "#022"
+    },
+    {
+      "type": "special",
+      "title": "the SciShow knitting removal Sept–Oct 2025 per Daily Dot)",
+      "subtitle": "the SciShow knitting removal Sept–Oct 2025 per Daily Dot) — closing on YouTube's AI-slop detector flagging Kurzgesagt (July 2026) and the magazine's own Loss Column as the audit at home. NOT minted as a concept page (deliberate, #021 precedent).",
+      "url": "/issues/022/",
+      "issueTag": "#022"
     }
   ]
 }

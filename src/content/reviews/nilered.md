@@ -1,7 +1,7 @@
 ---
 channel: NileRed
 creator: Nigel Braun
-dateline: "~4.6M subs · chemistry · long-form synthesis projects · monthly-ish"
+dateline: "~11.1M subs (third-party trackers, Dec 2026) · chemistry · long-form synthesis projects · a handful of uploads a year"
 genre: Chemistry
 axes:
   contentQuality: 90

@@ -341,4 +341,15 @@ export const issues = [
       { kind: 'flash', text: '+ HIDDEN LEVELS x5', color: '#19B24B' },
     ],
   },
+  {
+    slug: '022',
+    number: '#022',
+    date: 'January 2027',
+    title: 'THE SCIENCE ISSUE',
+    subtitle: 'Science built YouTube\u2019s authority. Nobody peer-reviews it. We grade the explainers, re-run our own numbers, and print every correction.',
+    coverColor: '#FFE600',
+    tag: 'SCIENCE',
+    rating: null,
+    published: true,
+  },
 ];
