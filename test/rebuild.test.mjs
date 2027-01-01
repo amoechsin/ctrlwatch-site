@@ -133,6 +133,13 @@ const noted = [
     io.newHtml = io.newHtml.replace(sectionHtml(io.newHtml, 'retro-ads'), '');
     io.oldHtml = io.oldHtml.replace(sectionHtml(io.oldHtml, 'retro-ads'), '');
   }],
+  // A score correction of a later issue (D-036): the file has the new overall, and its history gives
+  // this issue the overall that the page prints. The page keeps the scores of its day.
+  ['a corrected score whose history gives this issue the printed overall', /^scores of .*a later correction/, (io) => {
+    const r = io.reviews[0];
+    (r.data.history ??= []).push({ issue: io.issue, score: r.data.overall, verdict: r.data.verdict });
+    r.data.overall += 1;
+  }],
 ];
 for (const [name, note, change] of noted) {
   test(`the proof accepts ${name}`, { skip: sample ? false : 'no old page is in this copy of the repo' }, async () => {

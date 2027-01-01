@@ -321,7 +321,15 @@ export function checkRebuild({ oldHtml, newHtml, skeleton, reviews, fight, cfg, 
     } else if (card.overall === now.overall && card.axes.join() === now.axes.join() && card.verdict !== now.verdict) {
       notes.push(`scores of "${review.data.channel}": the old page printed ${card.overall} ${card.verdict.toUpperCase()}; the table of the magazine says ${byTable.toUpperCase()} for ${card.overall}, and the new page prints ${byTable.toUpperCase()}. The numbers are as printed.`);
     } else if (card.overall !== now.overall || card.axes.join() !== now.axes.join()) {
-      problems.push(`scores of "${review.data.channel}": the old page printed ${card.overall} ${card.verdict.toUpperCase()} (${card.axes.join(', ')}); the review file has ${now.overall} ${now.verdict.toUpperCase()} (${now.axes.join(', ')}). The rebuilt issue must print the scores of its day.`);
+      // A later issue corrected the review (a score correction or re-evaluation), and the file has the
+      // new numbers. The page still prints the scores of its day (the blocks are snapshots). The file
+      // must say what this issue gave: its `history` has the overall that the old page printed.
+      const then = (review.data.history ?? []).find((h) => numberOf(h.issue) === numberOf(issue));
+      if (then && Number(then.score) === Number(card.overall)) {
+        notes.push(`scores of "${review.data.channel}": the review file has the numbers of a later correction (${now.overall}); its history gives ${then.issue} the ${card.overall} that the page prints.`);
+      } else {
+        problems.push(`scores of "${review.data.channel}": the old page printed ${card.overall} ${card.verdict.toUpperCase()} (${card.axes.join(', ')}); the review file has ${now.overall} ${now.verdict.toUpperCase()} (${now.axes.join(', ')}). The rebuilt issue must print the scores of its day.`);
+      }
     }
   }
   if (fight) {

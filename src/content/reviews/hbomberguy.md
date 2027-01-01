@@ -1,15 +1,15 @@
 ---
 channel: hbomberguy
 creator: Harry Brewis
-dateline: "~1.9M subs · event-scale essays · nothing new on the public channel since December 2023"
+dateline: "~1.9M subs · event-scale essays · one public upload in the last 18 months (per YouTube, read 23 Dec 2026)"
 genre: Long-Form Video Essay
 axes:
   contentQuality: 96
-  consistency: 52
+  consistency: 30
   replayValue: 92
   community: 86
   xFactor: 95
-overall: 89
+overall: 86
 verdict: EXCELLENT
 pullQuote: "hbomberguy spent two hours on evidence before he named the defendant. No other essayist at his scale would dare the wait — and no other audience would have sat through it."
 originatingIssue: "#020"
@@ -18,19 +18,23 @@ related:
   - jenny-nicholson
   - fall-of-civilizations
   - internet-historian
-updated: 2026-12-06
+history:
+  - issue: "#020"
+    score: 89
+    verdict: EXCELLENT
+updated: 2027-01-01
 draft: false
 ---
 
 In December 2023 a British essayist uploaded a video called "Plagiarism and You(Tube)," nearly four hours long, and spent roughly the first two of those hours building a case — the method, the lesser offenders, the slow stacking of evidence — before naming the person the whole thing was actually about. James Somerton, a video essayist with more than 300,000 subscribers, had, on the video's evidence, been passing off other people's scholarship as his own. Within three weeks of the upload, Somerton had hidden his videos from public view. Tedium named it the best YouTube video of the year. Nobody who was on the platform that week remembers it as an upload. They remember it as weather.
 
-Call the model what it is: the event-essay. Harry Brewis doesn't run a channel in the sense this magazine usually grades — a cadence, a relationship, a weekly appointment you keep. He runs something closer to a theatre that opens rarely, sells out every time, and leaves the street arguing for a month afterwards. The Essay Issue was always going to have to price that model, and the price is 89: EXCELLENT, NEW at #17 in the [Top 50](/top50/), and stopped at ESSENTIAL's door by exactly one thing, which is the calendar.
+Call the model what it is: the event-essay. Harry Brewis doesn't run a channel in the sense this magazine usually grades — a cadence, a relationship, a weekly appointment you keep. He runs something closer to a theatre that opens rarely, sells out every time, and leaves the street arguing for a month afterwards. The Essay Issue priced that model at 89 and a seat at #17. In issue #022 the magazine re-read the calendar against the verified record and re-priced it: 86, EXCELLENT, the theatre as magnificent as ever — and the doors, by the record, open once in eighteen months.
 
 <!-- more -->
 
 #### What It Does
 
-Brewis is from Halifax, West Yorkshire, and read English literature at Aberystwyth. The public record since the Plagiarism video is short: as of December 2026 it is still the newest upload on his YouTube channel, three years on. An "Adobe Must Die" edition went to his Patreon backers in August 2025; nothing new has reached the public channel. From 2020 through 2023 the rhythm was one to three essays a year. Since then the public calendar has been blank, and the essays don't arrive so much as erupt.
+Brewis is from Halifax, West Yorkshire, and read English literature at Aberystwyth. The public record now has a new entry, and the record matters here, so here it is in full: on 19 December 2026, "Adobe Must Die." — four hours, thirty-two minutes — reached the public YouTube channel (per YouTube, read 23 December 2026), the first public upload since "Plagiarism and You(Tube)" in December 2023. An earlier edition had gone to his Patreon backers in August 2025. From 2020 through 2023 the rhythm was one to three essays a year. The verified eighteen-month record before this issue went to press is one upload. The essays don't arrive so much as erupt.
 
 #### What It Does Extraordinarily Well
 
@@ -44,18 +48,20 @@ Then the receipts that sit outside the catalogue entirely. In January 2019, afte
 
 #### Where It Falls Short
 
-Which brings us to the 52. Consistency is the axis this model cannot win, and the cost runs deeper than the gaps themselves. When every upload has to be an event, anything smaller registers as minor, because the audience has been trained to expect four hours and a body. A habit cannot form around a schedule that isn't one, and the community is convened rather than continuous: it gathers in force, then disperses for months. Compare [Jenny Nicholson](/reviews/jenny-nicholson/), who holds ESSENTIAL on a Consistency of 65. Thirteen points is the gap between sporadic and eruptive, and it accounts for most of the distance between her 91 and his 89.
+Which brings us to the 30 — and the story of the 52 it replaced. The original number was argued from the model's mythology: one to three essays a year, when they came. Issue #022 re-scored the axis from the verified record, as the magazine did for four other channels the same month, and the record reads: one public upload in eighteen months, after a three-year public silence. On the same scale, OverSimplified's roughly one video a year holds a 35. The axis now says what the calendar says. Consistency is the axis this model cannot win, and the cost runs deeper than the gaps themselves. When every upload has to be an event, anything smaller registers as minor, because the audience has been trained to expect four hours and a body. A habit cannot form around a schedule that isn't one, and the community is convened rather than continuous: it gathers in force, then disperses for months. Compare [Jenny Nicholson](/reviews/jenny-nicholson/), who holds ESSENTIAL on a Consistency of 65. Thirty-five points is the gap between sporadic and seismic, and it accounts for the whole distance between her 91 and his 86.
 
-**The verdict.** In Issue #018, [Fall of Civilizations](/reviews/fall-of-civilizations/) entered the Top 50 at #16 on an 89 held under the line by its calendar. hbomberguy enters directly beneath it, on the same number, for the same reason — the second 89 in three issues stopped at ESSENTIAL's door by cadence alone. The [rubric](/concepts/scoring-rubric/) is doing exactly what it was built to do, and it is not comfortable to watch. EXCELLENT, 89, NEW at #17. If 2026 turns out to have an essay in it after all, you'll know before we do: the whole platform will be talking about it.
+**The verdict.** EXCELLENT, 86 — and the largest single fall in the table's history, #17 to #45, on a correction of three points. Nothing about the work changed; the record under one axis did, and the magazine's rule is that arrivals — up or down — seat at the floor of their tier. The Content Quality 96 and X-Factor 95 are untouched and remain among the highest numbers on the books. 2026 did turn out to have an essay in it after all: "Adobe Must Die." arrived on 19 December, four and a half hours of it, and the whole platform talked about it, exactly as predicted. One essay every three years, each one an earthquake, is a legitimate way to be great. The [rubric](/concepts/scoring-rubric/) prices what a subscriber can count on, and it is not comfortable to watch it work.
 
-*Correction, December 2026: as first published, this review described three videos from 2024 and 2025 as public uploads. They are not on the public YouTube channel, whose newest video dates from December 2023. The text is corrected; the scores are as printed and will be looked at again in issue #022.*
+*Correction, December 2026: as first published, this review described three videos from 2024 and 2025 as public uploads. They are not on the public YouTube channel, whose newest video at that read dated from December 2023. The text was corrected then, and the promised second look happened in issue #022.*
+
+*Score correction, January 2027 (issue #022): Consistency re-scored 52 → 30 from the verified upload record (one public upload in the eighteen months to press — "Adobe Must Die.", 19 December 2026, 4:32:06; per YouTube, read 23 December 2026). Overall 89 → 86 under the house correction rule; verdict unchanged at EXCELLENT; Top 50 seat #17 → #45. All other axes as printed. This is a correction of the record the score was argued from, not a re-evaluation of the work.*
 
 <!--
 SEO/AEO BLOCK — hbomberguy Player Profile
 Canonical URL: /reviews/hbomberguy/
-Title tag (≤60): hbomberguy Review — 89/100 | CTRL+WATCH
-Meta description (≤155): hbomberguy scores 89, EXCELLENT — the event-essay at its peak, held under the ESSENTIAL line by a public calendar blank since 2023.
-JSON-LD type: Review + aggregateRating (5-axis: 96/52/92/86/95, overall 89) + Person (Harry Brewis) + creativeWorkReviewed (hbomberguy channel as CreativeWork)
+Title tag (≤60): hbomberguy Review — 86/100 | CTRL+WATCH
+Meta description (≤155): hbomberguy scores 86, EXCELLENT — the event-essay at its peak, re-priced in #022 when the verified record read one public upload in eighteen months.
+JSON-LD type: Review + aggregateRating (5-axis: 96/30/92/86/95, overall 86) + Person (Harry Brewis) + creativeWorkReviewed (hbomberguy channel as CreativeWork)
 Internal link targets:
   - /reviews/ (hub)
   - /reviews/fall-of-civilizations/
