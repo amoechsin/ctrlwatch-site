@@ -312,6 +312,7 @@ export const issues = [
     tag: 'ESSAY',
     rating: null,
     published: true,
+    look: '89',
   },
   {
     slug: '021',
